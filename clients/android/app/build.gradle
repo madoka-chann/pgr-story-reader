@@ -1,0 +1,39 @@
+plugins { id 'com.android.application' version '9.5.3' }
+
+// build.cjs passes the exported reader and the local test key. Neither is kept in Git.
+def given = { name -> providers.gradleProperty(name).get() }
+
+layout.buildDirectory = file(given('pgrBuild'))
+
+android {
+    namespace = 'local.pgrstory.reader'
+    compileSdk = 36
+    buildToolsVersion = '36.0.0'
+    defaultConfig {
+        applicationId = 'local.pgrstory.reader'
+        minSdk = 26
+        targetSdk = 36
+        versionCode = 1
+        versionName = '0.1.0'
+    }
+    signingConfigs {
+        local {
+            storeFile = file(given('pgrKeystore'))
+            storePassword = given('pgrKeyPassword')
+            keyAlias = 'pgr-local-test'
+            keyPassword = given('pgrKeyPassword')
+        }
+    }
+    buildTypes {
+        debug { signingConfig = signingConfigs.local }
+        release { signingConfig = signingConfigs.local; minifyEnabled = false }
+    }
+    sourceSets { main { assets.srcDirs = [given('pgrAssets')] } }
+    androidResources {
+        // Already packed formats. Stored as they are, so a film can start in the middle.
+        noCompress = ['gzz', 'mp3', 'm4a', 'wav', 'mp4', 'webm', 'webp', 'png', 'jpg', 'pack', 'glb']
+    }
+    // Level 8 compiles against android.jar alone. From 9 on the build needs jlink, which the JDK inside IntelliJ leaves out.
+    compileOptions { sourceCompatibility = JavaVersion.VERSION_1_8; targetCompatibility = JavaVersion.VERSION_1_8 }
+    lint { checkReleaseBuilds = false }
+}

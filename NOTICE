@@ -1,0 +1,56 @@
+战双剧情阅读器 / PGR Story Reader
+Copyright (c) 2026 Gray Raven Fan Club
+
+中文
+----
+
+这是玩家自己做的非官方项目，和《战双帕弥什》的开发商、发行商（库洛游戏及其关联公司）没有
+关系，也没有得到他们的认可或赞助。
+
+LICENSE 里的 MIT 许可只管这个项目自己写的代码、文档，以及 sample/ 里为本仓库新写的示例剧情、
+图片和声音。
+
+它不管《战双帕弥什》的任何内容，包括剧情文字、角色和章节名称、美术、音乐、配音、影片、模型、
+特效、字体和商标。这些权利属于各自的权利人。源码里为了排目录和核对数据，会出现作品名、章节名、
+角色名和编号，写出来不代表授权你使用它们。
+
+本仓库不提供游戏素材，也不提供下载地址。要接入素材，请自己确认有权使用。
+
+章节的阅读顺序、字数和时长参考自玩家作品“战双帕弥什剧情小站”（作者 B 站 @冬凌寒冰雪），
+不在 MIT 许可范围内。配音老师名单是整理的事实信息，来源见“关于”页面。
+
+第三方组件各用各的许可证，见 THIRD-PARTY.md 和 THIRD-PARTY-LICENSES.txt。
+
+权利人如果认为这里有不妥的内容，请在仓库里提 issue，我们会处理。
+
+
+English
+-------
+
+This is an unofficial project made by fans. It is not affiliated with, endorsed
+by or sponsored by the developer or publisher of Punishing: Gray Raven (Kuro
+Games and its affiliates).
+
+The MIT License in LICENSE covers only the code and documentation written for
+this project, and the sample story, pictures and sounds in sample/ that were
+made for this repository.
+
+It does not cover anything from Punishing: Gray Raven, including story text,
+character and chapter names, artwork, music, voices, films, models, effects,
+fonts and trademarks. Those rights belong to their respective owners. Titles,
+chapter names, character names and numeric ids appear in the source only to
+order the directory and to match data. Their presence grants you no rights.
+
+This repository does not contain or link to game assets. If you connect your
+own, make sure that you have the right to use them.
+
+The reading order, word counts and reading times are based on the fan site
+"战双帕弥什剧情小站" by @冬凌寒冰雪 and are not covered by the MIT License. The
+list of voice actors is factual information; its sources are named on the
+About page.
+
+Third-party components keep their own licenses. See THIRD-PARTY.md and
+THIRD-PARTY-LICENSES.txt.
+
+If you hold rights in something here and object to its use, please open an
+issue and we will deal with it.

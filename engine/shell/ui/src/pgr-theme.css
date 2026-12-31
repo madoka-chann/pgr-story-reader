@@ -1,0 +1,68 @@
+/*
+ * shadcn/ui colour roles mapped onto the reader's own (docs/UI改进方案.md §1).
+ *
+ * The reader defines --bg/--card/--ink/--muted/--line/--accent/--soft on body for each of its four
+ * themes and dark mode, and redefines them locally (the immersive toolbar, game-skin panels).
+ * A var() resolves where it is declared, so the --ui-* roles are declared on every component
+ * element: each control follows the palette of the place it sits in.
+ * Two names collide: the reader's --accent is its brand colour and its --muted is a text colour,
+ * while shadcn's are a hover fill and a quiet fill. The @theme block in index.css therefore reads
+ * the --ui-* names below, never the reader's --accent/--muted directly.
+ */
+:where(body, [data-slot], [data-pgr-ui], pgr-select, pgr-switch, pgr-checkbox, pgr-slider, pgr-radio-group, pgr-dialog, .pgr-ui-surface) {
+  --ui-background: var(--card);
+  --ui-foreground: var(--ink);
+  --ui-card: var(--card);
+  --ui-card-foreground: var(--ink);
+  --ui-popover: var(--card);
+  --ui-popover-foreground: var(--ink);
+  --ui-primary: var(--accent);
+  --ui-primary-foreground: var(--card);
+  --ui-secondary: color-mix(in srgb, var(--ink) 7%, var(--card));
+  --ui-secondary-foreground: var(--ink);
+  --ui-muted: color-mix(in srgb, var(--ink) 6%, var(--card));
+  --ui-muted-foreground: var(--muted);
+  --ui-accent: var(--soft);
+  --ui-accent-foreground: var(--accent);
+  --ui-destructive: #b3261e;
+  --ui-border: var(--line);
+  --ui-input: var(--line);
+  --ui-ring: var(--accent);
+  --ui-radius: 4px;
+}
+body.dark :where([data-slot], [data-pgr-ui]) {
+  --ui-destructive: #ff8a80;
+}
+
+/*
+ * The stage surface (theatre, scene window, immersive overlays) is always dark and does not follow
+ * the reading themes (UI改进方案 §1 舞台面). Popups opened from the stage carry this class so
+ * they keep its palette although they are portalled to body.
+ */
+.pgr-stage-surface {
+  --card: #232e39;
+  --bg: #18212b;
+  --ink: #f5f6f7;
+  --muted: #b9c6cf;
+  --line: #4b5964;
+  --accent: #eaaa9c;
+  --soft: #473336;
+  --ui-background: var(--card);
+  --ui-foreground: var(--ink);
+  --ui-card: var(--card);
+  --ui-card-foreground: var(--ink);
+  --ui-popover: #1d2731;
+  --ui-popover-foreground: var(--ink);
+  --ui-primary: var(--accent);
+  --ui-primary-foreground: #18212b;
+  --ui-secondary: color-mix(in srgb, var(--ink) 10%, var(--card));
+  --ui-secondary-foreground: var(--ink);
+  --ui-muted: color-mix(in srgb, var(--ink) 8%, var(--card));
+  --ui-muted-foreground: var(--muted);
+  --ui-accent: var(--soft);
+  --ui-accent-foreground: var(--accent);
+  --ui-border: var(--line);
+  --ui-input: var(--line);
+  --ui-ring: var(--accent);
+  color-scheme: dark;
+}

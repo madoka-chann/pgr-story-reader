@@ -1,0 +1,377 @@
+/* 全站的按键、面板和颜色。用户 2026-12-24 选定“单块”：每个键一块黑牌，图标占左边一格，右下斜切一角，选中的整块变白。
+   html:root 只为了压过各页原来的样式（和一个属性选择器一样重），写新规则时照着加。
+   先是颜色和小节列表，再是按键，后面是面板、阅读页和角色页。 */
+/* 全站和搜索都只用这些名字。 */
+html{--lab-bg:#0b0d10;--lab-raise:#16191d;--lab-lift:#262b31;--lab-ink:#f4f6f7;--lab-soft:#b0b8bf;--lab-line:#444c54;--lab-now:#f4f6f7;--lab-on-now:#0b0d10;--lab-warm:#f7b84b;--lab-on-warm:#1b1204;
+  --lab-round:0px;--lab-key-round:0px;--lab-font:"Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;--lab-title:"PGR FontZh","Microsoft YaHei UI",sans-serif;--lab-shade:#060b11d9;--lab-shadow:0 14px 40px #000c;--lab-focus:#67d9ff;}
+
+.gd-tool svg{flex:none;}
+.gr-count:has(+span:empty),.gr-count:last-child{border-right:0;}
+html:root{--bar-glass:#0b0d10d9;--bar-lift:#262b31;--bar-ink:#f4f6f7;--bar-soft:#b0b8bf;--bar-line:#444c54;--bar-raise:#16191d;--bar-now:#fff;}
+.key-face{display:none;}
+.key-face svg{flex:none;width:21px;height:21px;}
+.key-face b{font:600 15px/1 var(--lab-font);white-space:nowrap;}
+
+/* ===== 小节列表：左边一张这章的卡片，右边是小节 ===== */
+:is(.gd-shell[data-view=section],.sr-directory){--quiet-ink:#f2f5f7;--lab-warm:#f5b84c;--quiet-soft:#a9b3bc;--quiet-now:#9be8f5;}
+html:root .gd-shell[data-view=section]{display:flex;flex-direction:column;color:var(--quiet-ink);background:#0b1520;}
+html:root .gd-shell[data-view=section]::before{background:#0b1520 var(--gd-cover,var(--gd-bg)) center 28%/cover no-repeat;}
+html:root .gd-shell[data-view=section]::after{background:linear-gradient(180deg,#0b1520b8,#0b1520e8 45%,#0b1520f7);}
+html:root .gd-shell[data-view=section] .gd-top{flex:none;}
+html:root .gd-panel{flex:1;min-height:0;box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#4a6379 transparent;color:var(--quiet-ink);background:#0d1823f2;border-radius:0;box-shadow:0 20px 50px #0008;}
+html:root .gd-panel-title{background:none;min-height:0;padding-block:22px 16px;}
+html:root .gd-panel-title::before{content:none;}
+html:root .gd-panel-title p{color:var(--quiet-soft);font-size:15px;}
+html:root :is(.gd-panel-title,.gd-list-panel) h2{font-size:clamp(24px,2.5vw,44px);font-weight:700;line-height:1.25;color:#fff;}
+html:root .gd-section-progress{display:flex;align-items:center;gap:14px;margin-top:10px;}
+html:root .gd-section-progress span{margin:0;color:var(--quiet-soft);font-size:15px;}
+html:root .gd-shell .gd-section-progress button,html:root .gd-shell .gd-origin-row [data-gd=origin-stage]{
+  height:38px;min-height:0;padding:0 14px;border:0;border-radius:0;background:#ffffff14;color:var(--quiet-ink);font-size:14px;font-weight:600;}
+html:root .gd-shell :is(.gd-section-progress button,.gd-origin-row [data-gd=origin-stage]):hover{background:#ffffff1f;color:#fff;}
+html:root .gd-origin-row{align-items:center;}
+html:root .gd-section-list button[data-gd=section]{min-height:52px;padding:13px 12px;border:0;border-radius:0;color:var(--quiet-ink);}
+html:root .gd-section-list{padding-inline:clamp(6px,2.2vw,34px);}
+html:root .gd-section-list>*+*{box-shadow:0 -1px #ffffff12;}
+html:root :is(.gd-shell,.sr-directory) .gd-section-list button[data-gd=section]:is(:hover,[aria-current=page]){background:#ffffff14;color:#fff;}
+html:root .gd-section-name{font-size:16.5px;font-weight:600;}
+html:root .gd-section-list button small{color:var(--quiet-soft);font-size:13px;}
+html:root .gd-section-list button[aria-current=page] .gd-section-name{color:var(--quiet-now);}
+html:root :is(.gd-panel,.sr-directory) :is(.gd-description-line,.gd-description-label,.gd-description-source){color:var(--quiet-soft);font-size:14.5px;}
+html:root .gd-shell[data-view=section] :is(button,select):focus-visible{outline:2px solid #67d9ff;outline-offset:-2px;}
+html:root .gd-shell[data-view=section] h2:focus{outline:none;}
+html:root .gd-panel:not(.gd-list-panel){display:grid;grid-template-columns:clamp(230px,25vw,460px) minmax(0,1fr);gap:clamp(18px,2.4vw,44px);background:none;box-shadow:none;border-radius:0;margin-inline:clamp(14px,5vw,96px);}
+html:root .gd-panel-title{position:sticky;top:0;align-self:start;align-content:end;height:min(68dvh,820px);box-sizing:border-box;padding:20px;border-radius:0;overflow:hidden;background:#263440 var(--gd-cover,none) center/cover no-repeat;}
+html:root .gd-panel-title::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 38%,#0b1520f2 88%);}
+html:root .gd-panel:not(.gd-list-panel) .gd-section-list{padding:0 0 20px;}
+html:root .gd-shell :is(.gd-section-progress button,.gd-origin-row [data-gd=origin-stage]){border-radius:0;background:#0b0d10d9;clip-path:var(--cut-corner);}
+html:root .gd-shell :is(.gd-section-progress button,.gd-origin-row [data-gd=origin-stage]):hover{background:#f4f6f7;color:#0b0d10;}
+html:root .gd-list-panel{margin-inline:clamp(14px,5vw,96px);background:none;box-shadow:none;}
+@media(max-width:760px),(max-height:500px){
+  html:root .gd-shell .gd-panel{margin:6px 10px;}
+  html:root .gd-panel-title{padding-block:12px 10px;}
+  html:root .gd-shell :is(.gd-section-progress button,.gd-origin-row [data-gd=origin-stage]){height:44px;}
+}
+@media(max-width:760px) and (orientation:portrait){
+  html:root .gd-panel:not(.gd-list-panel){grid-template-columns:minmax(0,1fr);align-content:start;gap:8px;}
+  html:root .gd-panel-title{position:relative;height:auto;min-height:210px;}
+  html:root .gd-panel-title::before{background:linear-gradient(180deg,transparent 12%,#0b1520e6 72%);}
+}
+@media(max-height:500px){html:root .gd-panel-title{height:calc(100dvh - 66px);padding:14px;}}
+/* 小说里的“本章目录”：同一份小节列表放在右边的面板里 */
+html:root #story-reader#story-reader .sr-drawer:has(.sr-directory){width:min(100%,33rem);background:#0b1520;padding-inline:0;
+  &>header{padding-inline:20px 12px;border-bottom:0;} &>.sr-drawer-body{padding-inline:0;scrollbar-gutter:auto;} & .sr-drawer-nav{padding-inline:20px;}}
+html:root .sr-directory .gd-section-list{position:relative;padding:0 20px 20px;}
+html:root .sr-directory .gd-panel-title{position:relative;height:auto;min-height:min(240px,46dvh);padding:20px 20px 14px;overflow:visible;background:none;}
+html:root .sr-directory .gd-panel-title::before{inset:0 0 -24px;background:linear-gradient(180deg,transparent 40%,#0b1520b3 78%),var(--gd-cover,none) center/cover no-repeat;mask:linear-gradient(#000 55%,transparent);}
+/* 章节图贴满画面边缘：横着时占满左边一整条，竖着时占满顶上，往小节那边慢慢淡掉，没有硬边。返回、搜索这一排浮在图上，小节往上滑到这一排底下就淡掉。 */
+html:root .gd-shell[data-view=section]:has(.gd-panel-title){
+  --bar:clamp(70px,calc(48px + 4.2vh),96px);--art:clamp(300px,30vw,33vw);--edge:calc(clamp(16px,3vw,50px) + 10px);
+  >.gd-top{position:absolute;inset:0 0 auto;z-index:5;box-sizing:border-box;pointer-events:none;} >.gd-top button{pointer-events:auto;}
+  >.gd-panel{margin:0;grid-template-columns:var(--art) minmax(0,1fr);scroll-padding-top:var(--bar);
+    mask:linear-gradient(#000 0 0) 0 0/var(--art) 100% no-repeat,linear-gradient(transparent calc(var(--bar) - 26px),#000 var(--bar)) 100% 0/calc(100% - var(--art)) 100% no-repeat;}
+  .gd-panel-title{height:100dvh;padding:var(--bar) 20px calc(clamp(20px,5vh,48px) + env(safe-area-inset-bottom,0px)) max(var(--edge),env(safe-area-inset-left,0px));}
+  &::before{inset:0 auto 0 0;width:calc(var(--art)*1.4);background:var(--gd-cover,none) center/cover no-repeat;mask:linear-gradient(90deg,#000 38%,#000a 56%,#0004 72%,#0001 86%,transparent);}
+  &::after{background:linear-gradient(#0b1520c7,transparent calc(var(--bar) + 40px)),linear-gradient(180deg,transparent 45%,#0b1520e6 92%);}
+  .gd-panel-title{background:none;} .gd-panel-title::before{content:none;}
+  .gd-section-list{padding:var(--bar) max(clamp(10px,5vw,96px),env(safe-area-inset-right,0px)) 24px 0;}
+}
+@media(max-width:760px),(max-height:500px){html:root .gd-shell[data-view=section]:has(.gd-panel-title){--bar:58px;--art:clamp(230px,30vw,300px);--edge:16px;}}
+@media(max-width:760px) and (orientation:portrait){
+  html:root .gd-shell[data-view=section]:has(.gd-panel-title){
+    timeline-scope:--gd-list;
+    >.gd-panel{grid-template-columns:minmax(0,1fr);mask:none;scroll-timeline:--gd-list block;}
+    &::before,&::after{content:none;}
+    .gd-panel-title{height:auto;min-height:320px;padding:var(--bar) 22px 12px;overflow:visible;}
+    .gd-panel-title::before{content:"";inset:0 0 -30px;background:linear-gradient(#0b1520c7,transparent 96px),linear-gradient(180deg,transparent 40%,#0b1520b3 78%),var(--gd-cover,none) center/cover no-repeat;mask:linear-gradient(#000 55%,transparent);}
+    .gd-section-list{padding:0 10px 20px;}
+    /* 图滑走以后，这一排要自己垫底，不然和小节的字叠在一起 */
+    >.gd-top::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0b1520 70%,transparent);animation:gd-bar-in linear both;animation-timeline:--gd-list;animation-range:110px 210px;}
+  }
+}
+@keyframes gd-bar-in{from{opacity:0;}}
+@media(min-width:1921px){
+  html:root .gd-section-name{font-size:min(.86vw,28px);}
+  html:root .gd-shell .gd-panel :is(.gd-description-line,.gd-description-label,.gd-description-source,.gd-panel-title p,.gd-section-progress span){font-size:min(.76vw,25px);}
+  html:root .gd-shell :is(.gd-section-progress button,.gd-origin-row [data-gd=origin-stage]){height:min(2vw,64px);font-size:min(.74vw,24px);}
+  html:root .gd-section-list button small{font-size:min(.7vw,23px);}
+}
+
+/* 档案地图自己也画了一排“返回 主界面”，只留顶上这一排，地图铺到顶 */
+html:root .gd-shell[data-view=archive-chapter]{display:flex;flex-direction:column;background:#16191d;}
+html:root .gd-shell[data-view=archive-chapter]>.gd-top{position:absolute;inset:0 0 auto;z-index:3;pointer-events:none;}
+html:root .gd-shell[data-view=archive-chapter]>.gd-top button{pointer-events:auto;}
+html:root .gd-shell[data-view=archive-chapter]:has(.ar-dialog)>.gd-top{visibility:hidden;}
+html:root .ar-stage{flex:1;}
+html:root :is(.ar-BtnBack,.ar-BtnMainUi){display:none;}
+html:root .gr-app h2:focus{outline:none;}
+
+/* ===== 按键：单块 =====
+   每个动作都是同一个零件：图标加字，同样高，同一种字体。返回、主页、右边的工具、周目、总览、资料、N/H 进度都算。 */
+html:root{--key-h:max(44px,min(2.4vw,84px));--key-font:max(15px,min(.8vw,27px));--key-icon:max(20px,min(1.1vw,38px));--key-pad:max(14px,min(.8vw,28px));--key-gap:8px;
+  --key-ink:#f4f6f7;--key-plate:#0b0d10e6;--key-hover:#f4f6f7;--key-hover-ink:#0b0d10;--key-top:20px;--key-side:2.5vw;--key-line:#ffffff2e;
+  --pgr-back-w:calc(var(--key-h)*2.3);--pgr-back-h:calc(var(--key-h) + var(--key-top));}
+html:root #story-reader#story-reader{--key-h:44px;--key-font:15px;--key-icon:21px;--pgr-back-w:102px;--pgr-back-h:52px;}
+html:root .gd-native-nav>:is(.gd-native-keyboard,.gd-native-touch){display:none!important;}
+/* 每个键 */
+html:root :is(#story-reader#story-reader,.gd-shell[data-view]):not(#x) .gd-native-nav:is(*,:hover),html:root .gd-shell[data-view]:not(#x) .gd-top .gd-tool:is(*,:hover:not(:disabled)),html:root .gd-shell .lt-root :is(.lt-tool,.lt-cycle,.lt-overview,.lt-info,.lt-walk,.lt-door,.lt-jump):not(#x),html:root .gd-shell .lt-root .lt-era-styles button:not(#x),html:root .gd-shell:not(#x) :is(.gs-map-header select,.gr-app .gr-compact,.c13-switch,.c13-tools button){
+  position:relative;box-sizing:border-box;align-items:center;justify-content:center;flex:none;gap:var(--key-gap);width:auto;height:var(--key-h);min-width:var(--key-h);min-height:0;margin:0;padding:0 var(--key-pad);
+  border:0;border-radius:0;background:var(--key-plate);box-shadow:none;color:var(--key-ink);font:600 var(--key-font)/1 var(--lab-font);letter-spacing:0;text-shadow:none;filter:none;transition:background .18s,color .18s;}
+html:root :is(.gd-native-nav,.gd-top .gd-tool,.lt-tool,.lt-cycle,.lt-overview,.lt-info,.gr-compact):not(#x,[hidden]){display:inline-flex;}
+html:root .gd-shell .lt-root[data-pass] .lt-info:not(#x){display:none;}
+html:root .gd-shell .lt-era-bar>.lt-search-open:not(#x){margin-left:auto;}
+html:root .key-face{display:flex;align-items:center;justify-content:center;gap:var(--key-gap);height:100%;color:inherit;}
+html:root .key-face b{font:inherit;}
+html:root :is(.gd-native-nav,.gd-shell[data-view] .gd-top .gd-tool,.lt-tool,.lt-overview,.lt-info) svg:not(#x){flex:none;width:var(--key-icon);height:var(--key-icon);filter:none;}
+html:root .gd-shell .lt-root .lt-tool:not(#x)>svg+span+svg{width:.85em;height:.85em;opacity:.75;}
+html:root .gd-shell .lt-root .lt-tool:is(.lt-search-open,.lt-menu-open,.lt-speak-open,.lt-about-open):not(#x){width:var(--key-h);padding:0;}
+html:root .gd-shell .lt-root .lt-walk:not(#x){padding:0;}
+html:root .gd-shell .lt-root .lt-era-all:not(#x){padding-inline:var(--key-pad);}
+@media(hover:hover){
+  html:root .gd-shell[data-view]:not(#x) .gd-top :is(.gd-native-nav,.gd-tool):hover:not(:disabled),html:root .gd-shell .lt-root :is(.lt-tool,.lt-cycle:not([aria-pressed=true]),.lt-overview,.lt-info,.lt-walk,.lt-door,.lt-jump):not(#x):hover:not(:disabled),html:root .gd-shell:not(#x) :is(.gs-map-header select,.gr-app .gr-compact,.c13-switch,.c13-tools button):hover{background:var(--key-hover);color:var(--key-hover-ink);}
+}
+html:root .gd-shell .lt-root :is(.lt-info,.lt-tool)[aria-expanded=true]:not(#x){background:var(--key-hover);color:var(--key-hover-ink);}
+html:root .gd-shell .lt-root .lt-info[aria-expanded=true]:not(#x) svg{color:inherit;}
+html:root .gd-shell:not(#x) :is(.gd-top button,.lt-root button,.lt-root a,.gs-map-header select,.sd-group):focus-visible{outline:2px solid var(--lab-focus);outline-offset:-3px;}
+/* 顶上一行：每一页的左边、右边、上边都对齐 */
+html:root .gd-shell[data-view]:not(#x) .gd-top.gd-stage-header{box-sizing:border-box;flex-wrap:nowrap;align-items:center;gap:var(--row-gap);min-height:0;padding:var(--key-top) var(--key-side) 0;}
+html:root .gd-shell[data-view]:not(#x) .gd-top .gd-tools{gap:var(--row-gap);margin-block:0;margin-inline:auto 0;}
+html:root .gd-shell[data-view=stage]:not(#x):has(.sd-original) .gd-top .gd-tools{margin-inline:var(--group-gap) auto;}
+html:root .gd-shell .lt-bar:not(#x){top:var(--key-top);left:var(--key-side);right:var(--key-side);}
+html:root .lt-cycles{padding:0;gap:var(--row-gap);border-radius:0;background:none;}
+html:root .lt-tools{gap:var(--row-gap);}
+html:root .gd-shell .lt-era-bar:not(#x){box-sizing:border-box;gap:var(--row-gap);padding:calc(var(--key-top) + env(safe-area-inset-top)) var(--key-side) 0;}
+html:root .gd-shell:not(#x) .lt-era-bar>.pgr-back{align-self:center;}
+html:root .lt-era-bar h2{margin-inline:14px 10px;}
+html:root .lt-era-styles{gap:var(--row-gap);padding:0;border-radius:0;background:none;}
+html:root .lt-root{--lt-cycle:#f4f6f7;--lt-now:#f4f6f7;}
+html:root :is(.lt-head,.lt-plate,.lt-era-bar) h2,html:root .lt-panel-head h4{font-family:var(--lab-title);}
+html:root .gd-shell:not(#x) .gs-map-header{align-items:center;gap:var(--row-gap);}
+/* N、H 进度是同一种键，字母在图标的位置，和左边同一行 */
+html:root .gd-shell:not(#x) .sd-groups{gap:var(--row-gap);font-size:var(--key-font);}
+html:root .gd-shell:not(#x) .sd-groups .sd-group{--ink:#72edff;box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;gap:var(--key-gap);width:auto;max-width:none;height:var(--key-h);min-height:0;padding:0 var(--key-pad);border:0;background:var(--key-plate);box-shadow:none;color:var(--key-ink);font:600 var(--key-font)/1 var(--lab-font);text-shadow:none;}
+html:root .gd-shell:not(#x) .sd-groups .sd-group[data-kind=hidden]{--ink:#d69bfa;}
+html:root .gd-shell:not(#x) .sd-group i{order:-1;min-width:0;color:var(--ink);font:italic 700 1.4em/1 Georgia,serif;}
+html:root .gd-shell:not(#x) .sd-group .sd-name{letter-spacing:0;min-width:0;}
+html:root .gd-shell:not(#x) .sd-group .sd-percent{order:1;margin:0;color:var(--ink);font:600 1em/1 var(--lab-font);font-variant-numeric:tabular-nums;}
+html:root .gd-shell:not(#x) .sd-original .sd-groups{top:var(--key-top);right:var(--key-side);z-index:4;justify-items:end;}
+@media(min-width:1180px) and (min-height:501px){html:root .gd-shell:not(#x) .sd-original .sd-groups:not(:has(.sd-group:nth-child(3))){display:flex;} html:root .gd-shell:not(#x) .sd-original .sd-groups:not(:has(.sd-group~.sd-group)){display:none;}}
+/* 普通、隐藏、补充三个，横着放得下就排一行，不往地图上叠 */
+@media(min-width:820px) and (orientation:landscape){html:root .gd-shell:not(#x) .sd-original .sd-groups:has(>[data-sd-extra]:nth-child(-n+3)):has(.sd-group~.sd-group){display:flex;}}
+/* 地图自己的键排在进度下面，进度有几行就让几行 */
+@media (min-width:761px),(orientation:landscape){html:root .gd-shell:not(#x) .sd-original .sd-actions{top:max(calc(var(--so-u)*(104 + 76*var(--sd-more-routes,0))),calc(var(--key-top) + (1 + var(--sd-more-routes,0))*(var(--key-h) + var(--row-gap)) + 8px));}}
+/* 平板竖着时一行放不下，进度到第二行 */
+@media (min-width:761px) and (max-width:1000px) and (min-height:501px){
+  html:root .gd-shell:not(#x) .sd-original .sd-groups{top:calc(var(--key-top) + var(--key-h) + 8px);}
+  html:root .gd-shell:not(#x) .sd-original .sd-heading:has(.sd-group:nth-child(3)) h2{top:calc(var(--key-top) + 3*(var(--key-h) + var(--row-gap)) + 12px);}
+  html:root .gd-shell:not(#x) .sd-original .sd-heading:has(.sd-group~.sd-group) .sd-actions{top:calc(var(--key-top) + (2 + var(--sd-more-routes,0))*(var(--key-h) + var(--row-gap)) + 16px);}
+}
+/* 竖着看，主线地图和别的页一样，两头顶到边：返回、主页在左，其余在右；进度在第二行左右平分，单出来的一个占满一行 */
+@media (max-width:760px) and (orientation:portrait),(min-width:761px) and (max-width:1000px) and (min-height:501px){
+  html:root .gd-shell[data-view=stage]:not(#x):has(.sd-original) .gd-top .gd-tools{margin-inline:auto 0;}
+  html:root .gd-shell:not(#x) .sd-original .sd-groups:has(.sd-group~.sd-group){display:grid;grid-template-columns:1fr 1fr;justify-items:stretch;inset-inline:var(--key-side);}
+  html:root .gd-shell:not(#x) .sd-original .sd-group:last-child:nth-child(odd){grid-column:1/-1;}
+  html:root .gd-shell:not(#x) .sd-original .sd-group .sd-percent{margin-left:auto;}
+  html:root .gd-shell:not(#x) .sd-original .sd-heading:has(.sd-group:nth-child(3)){--sd-more-routes:1!important;}
+}
+/* 打开一关时，顶上的键和进度一起让开 */
+html:root .gd-shell:not(#x) .sd-original:has(.sd-detail-layer:not([data-leaving])) .sd-groups{visibility:hidden;}
+/* 阅读页的返回没有底板 */
+html:root :is(#story-reader#story-reader):not(#x) .gd-native-nav:is(*,:hover){background:none;}
+
+/* 黑牌的外形 */
+html:root{--row-gap:max(8px,min(.45vw,16px));--group-gap:max(18px,min(1.2vw,40px));--cut-corner:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);--cell:#2b3138;}
+html:root :is(.gd-shell[data-view] .gd-top :is(.gd-native-nav,.gd-tool),.lt-root :is(.lt-tool,.lt-overview,.lt-info,.lt-walk,.lt-door,.lt-jump,.pgr-back),.sd-group,.gr-app .gr-compact,.c13-switch,.c13-tools button):not(#x){clip-path:var(--cut-corner);}
+html:root :is(.gd-shell[data-view] .gd-top :is(.gd-native-nav,.gd-tool),.gd-shell .lt-root :is(.lt-tool:not(.lt-search-open,.lt-menu-open,.lt-speak-open,.lt-about-open),.lt-overview,.lt-info,.pgr-back)):not(#x):not(#x):not(#x):is(*,:hover:not(:disabled)){justify-content:flex-start;padding:0 var(--key-pad) 0 0;}
+html:root :is(.gd-shell[data-view] .gd-top .gd-tool>svg,.gd-shell[data-view] .gd-native-nav .key-face>svg,.lt-root :is(.lt-tool,.lt-overview,.lt-info)>svg:first-child):not(#x){box-sizing:border-box;width:var(--key-h);height:var(--key-h);padding:calc((var(--key-h) - var(--key-icon))/2);background:var(--cell);transition:background .18s;}
+html:root{--key-gap:max(11px,min(.62vw,22px));}
+html:root :is(.gd-tool,.gd-native-nav,.lt-tool,.lt-overview,.lt-info):not(#x):is(:hover,[aria-expanded=true]) svg:not(#x){background:transparent;}
+html:root .lt-cycles,html:root .lt-era-styles{gap:1px;clip-path:var(--cut-corner);}
+html:root .gd-shell .lt-root :is(.lt-cycle,.lt-era-styles button)[aria-pressed=true]:not(#x){background:#f4f6f7;color:#0b0d10;}
+html:root .gd-shell:not(#x) .sd-groups .sd-group{padding:0 var(--key-pad) 0 0;}
+html:root .gd-shell:not(#x) .sd-group i{display:grid;place-items:center;width:var(--key-h);height:100%;background:var(--cell);}
+html:root .gd-shell:not(#x) .sd-group[data-kind=named] i{display:none;}
+html:root .gd-shell:not(#x) .sd-groups .sd-group[data-kind=named]{padding-left:var(--key-pad);}
+html:root .gd-shell:not(#x) .sd-group:is([aria-pressed=true],:hover) i{background:var(--ink);color:#0b0d10;}
+html:root .gd-shell:not(#x) .sd-group[data-kind=named][aria-pressed=true]{background:#f4f6f7;color:#0b0d10;--ink:#0b0d10;}
+
+html:root .gd-shell:not(#x) .gs-map-header select{clip-path:var(--cut-corner);}
+/* 年表还空着时的“从序章读起”，和选中的键同一种白 */
+html:root .gd-shell .lt-root .lt-era-empty button:not(#x){height:var(--key-h);padding:0 calc(var(--key-pad)*1.4);border-radius:0;background:#f4f6f7;color:#0b0d10;clip-path:var(--cut-corner);}
+/* 手机：顶上只留图标，进度放到第二行 */
+@media(max-width:760px),(max-height:500px){
+  html:root{--key-h:44px;--key-font:14px;--key-icon:22px;--key-pad:11px;--key-gap:7px;--key-top:8px;--key-side:10px;--row-gap:6px;--group-gap:8px;}
+  html:root .gd-shell[data-view]:not(#x) .gd-top :is(.gd-native-nav,.gd-tool):is(*,:hover:not(:disabled)){width:var(--key-h);padding:0;justify-content:center;}
+  html:root .gd-shell[data-view] .gd-top :is(.key-face b,.gd-tool span):not(#x){display:none;}
+  html:root .gd-shell .lt-root .lt-tool:not(#x,.lt-era-all){min-width:44px;}
+  html:root .gd-shell .lt-root :is(.lt-overview,.lt-info,.lt-era-open,.lt-map-back,.pgr-back):not(#x):not(#x):not(#x):is(*,:hover:not(:disabled)){width:44px;height:44px;padding:0;}
+  html:root .gd-shell .lt-root :is(.lt-overview,.lt-info,.lt-era-open) span:not(#x):not(#x){display:none;}
+  html:root .gd-shell .lt-root .pgr-back .key-face b:not(#x){display:none;}
+  html:root .gd-shell[data-view] .gd-top :is(.gd-native-nav,.gd-tool):not(#x):not(#x):not(#x):is(*,:hover:not(:disabled)){padding:0;}
+  html:root .gd-shell:not(#x) .gs-map-header{top:calc(var(--key-h) + var(--key-top) + 8px + env(safe-area-inset-top));}
+  html:root :is(.gd-shell[data-view] .gd-top .gd-tool>svg,.gd-shell[data-view] .gd-native-nav .key-face>svg):not(#x){padding:11px;}
+  html:root #story-reader#story-reader{--pgr-back-w:52px;--pgr-back-min:44px;}
+  html:root #story-reader#story-reader:not(#x) .pgr-back.gd-native-nav:is(*,:hover){width:44px;padding:0;}
+  html:root #story-reader#story-reader .pgr-back .key-face b{display:none;}
+  html:root #story-reader#story-reader .sr-page[data-mode=novel] .sr-bar{padding-inline:4px;}
+}
+/* 平板竖着和窄窗口：目录顶上一整排放不下所有的字，去别处的几个只留图标 */
+@media(max-width:1023px){
+  html:root .gd-shell .lt-root :is(.lt-map-back,.lt-map-open,.lt-guide-open):not(#x):not(#x):not(#x):not(#x):is(*,:hover){width:var(--key-h);padding:0;}
+  html:root .gd-shell .lt-root :is(.lt-map-back,.lt-map-open,.lt-guide-open)>span:not(#x):not(#x){display:none;}
+}
+@media(min-width:640px) and (max-height:500px){
+  html:root .gd-shell:not(#x) .sd-original .sd-groups:not(:has(.sd-group:nth-child(3))):has(.sd-group~.sd-group){display:flex;}
+  html:root .gd-shell:not(#x) .sd-original .sd-heading:not(:has(.sd-group:nth-child(3))) .sd-actions{top:calc(var(--key-top) + var(--key-h) + 8px);}
+}
+@media(max-width:760px) and (orientation:portrait){
+  html:root .gd-shell .lt-root .lt-cycle:not(#x){padding-inline:10px;}
+  html:root .gd-shell .lt-root .lt-map-back+.lt-cycles .lt-cycle:not(#x){padding-inline:3px;}
+  html:root .gd-shell:not(#x) .sd-original .sd-groups{top:calc(var(--key-h) + var(--key-top) + 10px);}
+  html:root .gd-shell:not(#x) .sd-original .sd-heading:has(.sd-group:nth-child(3)) h2{top:calc(var(--key-top) + 3*(var(--key-h) + var(--row-gap)) + 12px);}
+}
+
+/* ===== 面板：目录的菜单、资料，全站的弹窗，阅读页的抽屉 ===== */
+html:root .lt-search{border:1px solid var(--lab-line);border-radius:var(--lab-round);background:var(--lab-bg);box-shadow:var(--lab-shadow);color:var(--lab-ink);}
+html:root .gd-shell .lt-root .lt-search:not(#x) input[type=search]{border:1px solid var(--lab-line);border-radius:calc(var(--lab-round)*.75);background:var(--lab-raise);color:var(--lab-ink);}
+html:root .gd-shell .lt-root :is(.lt-result,.lt-menu-item,.lt-row):not(#x){border-radius:calc(var(--lab-round)*.75);}
+html:root .gd-shell .lt-root :is(.lt-result,.lt-menu-item):not(#x):hover{background:var(--lab-lift);}
+html:root .gd-shell .lt-root .lt-row:not(#x){border-color:var(--lab-line);background:var(--lab-raise);}
+html:root .gd-shell .lt-root .lt-row:not(#x):hover{border-color:var(--lab-soft);background:var(--lab-lift);}
+html:root .lt-drawer{background:color-mix(in srgb,var(--lab-bg) 95%,transparent);border-radius:var(--lab-round);}
+@media(max-width:760px) and (orientation:portrait){html:root .lt-drawer{border-radius:var(--lab-round) var(--lab-round) 0 0;background:var(--lab-bg);}}
+/* 地图上的“补充剧情”：同一种面板，里面是小节列表 */
+html:root .sd-extras-layer{background:color-mix(in srgb,var(--lab-shade) 45%,transparent);}
+html:root .sd-extras{--quiet-ink:var(--lab-ink);--quiet-soft:var(--lab-soft);--quiet-now:var(--lab-now);border:1px solid var(--lab-line);border-radius:var(--lab-round);background:var(--lab-bg);box-shadow:var(--lab-shadow);color:var(--lab-ink);}
+html:root .sd-extras h3{color:var(--lab-ink);font:600 20px/1.3 var(--lab-title);}
+html:root .sd-extras .sd-extras-note{color:var(--lab-soft);font-size:14.5px;}
+/* 每行的字和标题对齐，指到时的底多出一点。线单独画，行的圆角不会把它带弯 */
+html:root .sd-extras .gd-section-list{padding:0;margin-inline:-12px;}
+html:root .sd-extras .gd-section-list>*{position:relative;box-shadow:none;}
+html:root .sd-extras .gd-section-list>:not(.gd-places)::before{content:"";position:absolute;inset:0 12px auto;height:1px;background:var(--lab-line);}
+html:root .gd-shell .sd-extras .gd-section-list .gd-pair>button.gd-half{position:relative;border-inline-start:0;}
+html:root .sd-extras .gd-half::before{content:"";position:absolute;inset:0 auto 0 0;width:1px;background:var(--lab-line);}
+html:root .sd-extras :is(.gd-description-line,.gd-description-label,.gd-description-source,.gd-description-language){color:var(--lab-soft);font-size:14.5px;}
+html:root .gd-shell .sd-extras .gd-section-list button[data-gd=section]:is(:hover,[aria-current=page]){background:var(--lab-lift);color:var(--lab-ink);}
+@media(max-width:760px) and (orientation:portrait){html:root .sd-extras{border-width:1px 0 0;border-radius:var(--lab-round) var(--lab-round) 0 0;}}
+@media(max-height:500px) and (orientation:landscape){html:root .sd-extras{border-width:0 0 0 1px;border-radius:0;}}
+html:root .gd-shell .sd-extras .sd-close{font-size:22px;}
+/* 关面板的 × 到处一样：44 见方，贴右上 */
+html:root :is(.gd-shell .lt-root .lt-close,.gd-shell .sd-extras .sd-close,.gd-shell .sd-screen .sd-close,.gd-shell .sd-supplement .sd-close,#story-reader#story-reader .sr-drawer header .sr-close,body[data-theme] #dialog #dialogClose#dialogClose):not(#x){
+  display:grid;place-items:center;flex:none;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:0;border-radius:var(--lab-key-round);background:none;color:var(--lab-soft);line-height:1;}
+html:root :is(.gd-shell .lt-root .lt-close,.gd-shell .sd-extras .sd-close,#story-reader#story-reader .sr-drawer header .sr-close,body[data-theme] #dialog #dialogClose#dialogClose):not(#x):hover{background:var(--lab-lift);color:var(--lab-ink);}
+html:root .gd-shell .sd-detail:not(#x) .sd-close{color:#223240;font-size:26px;}
+html:root .gd-shell .sd-detail:not(#x) .sd-close:hover{background:#1c2f3e1f;}
+html:root :is(.gd-shell .lt-root .lt-close,.gd-shell .sd-extras .sd-close,#story-reader#story-reader .sr-drawer header .sr-close,body[data-theme] #dialog #dialogClose#dialogClose):not(#x){background:var(--cell);clip-path:var(--cut-corner);color:#fff;}
+html:root :is(.gd-shell .lt-root .lt-close,.gd-shell .sd-extras .sd-close,#story-reader#story-reader .sr-drawer header .sr-close,body[data-theme] #dialog #dialogClose#dialogClose):not(#x):hover{background:#f4f6f7;color:#0b0d10;}
+#story-reader#story-reader .sr-close svg{display:none;}
+html:root #story-reader#story-reader .sr-close svg{display:block;}
+html:root .sr-close span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+
+/* 弹窗：书签、备份、人物资料等。阅读页和目录里同一种。 */
+html:root body[data-theme] #dialog[data-archive-panel]{
+  --bg:var(--lab-bg);  --ink:var(--lab-ink);--muted:var(--lab-soft);--card:var(--lab-bg);--paper:var(--lab-bg);--sheet:var(--lab-lift);--soft:var(--lab-lift);--line:var(--lab-line);--keyline:var(--lab-line);--accent:var(--lab-now);--signal:var(--lab-line);--gold:var(--lab-warm);
+  --ui-background:var(--lab-bg);--ui-foreground:var(--lab-ink);--ui-card:var(--lab-bg);--ui-card-foreground:var(--lab-ink);--ui-popover:var(--lab-bg);--ui-popover-foreground:var(--lab-ink);
+  --ui-primary:var(--lab-now);--ui-primary-foreground:var(--lab-on-now);--ui-secondary:var(--lab-raise);--ui-secondary-foreground:var(--lab-ink);--ui-muted:var(--lab-raise);--ui-muted-foreground:var(--lab-soft);
+  --ui-accent:var(--lab-lift);--ui-accent-foreground:var(--lab-ink);--ui-border:var(--lab-line);--ui-input:var(--lab-line);--ui-ring:var(--lab-focus);color-scheme:dark;}
+html:root body[data-theme] #dialog[data-archive-panel] [data-slot=dialog-content]{border:1px solid var(--lab-line);border-radius:var(--lab-round);background:var(--lab-bg);color:var(--lab-ink);box-shadow:var(--lab-shadow);}
+html:root body[data-theme] #dialog[data-archive-panel] .dialoghead{background:none;border-bottom:1px solid var(--lab-line);letter-spacing:0;color:var(--lab-ink);}
+html:root body[data-theme] #dialog[data-archive-panel] .dialoghead h2{font-family:var(--lab-title);}
+html:root body[data-theme] #dialog[data-archive-panel]:not(#x) :is(input,textarea,[data-slot=button],[data-slot=select-trigger]){border-radius:calc(var(--lab-round)*.75);}
+html:root body[data-theme] #dialog[data-archive-panel]:not(#x) :is(input:not([type=checkbox],[type=radio]),textarea){background:var(--lab-raise);color:var(--lab-ink);}
+
+/* ===== 阅读页 ===== */
+html:root :is(#story-reader.story-reader,#dialog .bm-page){
+  --pgr-graphite:var(--lab-bg);--pgr-obsidian:color-mix(in srgb,var(--lab-bg) 82%,#000);--pgr-surface:var(--lab-raise);--pgr-surface-hi:var(--lab-lift);
+  --pgr-crimson:var(--lab-now);--pgr-crimson-hi:color-mix(in srgb,var(--lab-now) 86%,#fff);--pgr-signal:var(--lab-now);--pgr-rose:var(--lab-now);
+  --sr-fg:var(--lab-ink);--sr-mute:var(--lab-soft);--sr-accent:var(--lab-now);--sr-line:var(--lab-line);}
+html:root #story-reader.story-reader{--pgr-chamfer:none;}
+html:root #story-reader#story-reader button:focus-visible{outline-color:var(--lab-focus);}
+html:root #story-reader#story-reader .sr-drawer{border-top:0;}
+html:root #story-reader#story-reader .sr-drawer header h3{font-family:var(--lab-title);}
+html:root #story-reader#story-reader .sr-drawer header h3::before, html:root #story-reader#story-reader .sr-part-slash{content:none;display:none;}
+html:root #story-reader#story-reader :is(button[aria-pressed=true],button[aria-current=step]):not(.sr-pin,.vn-dock-keys button,.sr-answer,.rv button,.so button){color:var(--lab-ink);background:color-mix(in srgb,var(--lab-now) 20%,transparent);box-shadow:inset 0 -2px var(--lab-now);}
+html:root #story-reader#story-reader .sr-print button{border-radius:calc(var(--lab-round)*.75);}
+html:root #story-reader#story-reader .sr-print button[aria-pressed=true]{background:var(--lab-now);border-color:var(--lab-now);color:var(--lab-on-now);box-shadow:none;}
+/* 小说顶栏和底栏：主要动作只有一种样子 */
+html:root #story-reader#story-reader .sr-page[data-mode=novel] :is(.sr-bar .sr-mode,.sr-book-controls .sr-listen):not(:disabled){
+  padding:0 16px;border-radius:var(--lab-key-round);background:var(--lab-now);color:var(--lab-on-now);box-shadow:none;letter-spacing:0;font-weight:600;}
+html:root #story-reader#story-reader .sr-page[data-mode=novel] :is(.sr-bar .sr-mode,.sr-book-controls .sr-listen):not(:disabled):hover{background:color-mix(in srgb,var(--lab-now) 84%,#fff);color:var(--lab-on-now);}
+html:root #story-reader#story-reader .sr-page[data-mode=novel] .sr-bar button:not(.pgr-back){border-radius:var(--lab-key-round);}
+html:root #story-reader#story-reader .sr-page[data-mode=novel] .sr-bar .sr-part{border-radius:0;}
+html:root #story-reader#story-reader .sr-page[data-mode=novel] .sr-bar{padding-inline:calc(12px + env(safe-area-inset-left)) calc(8px + env(safe-area-inset-right));min-height:52px;box-sizing:border-box;}
+html:root #story-reader#story-reader .sr-float-full{border:0;border-radius:var(--lab-key-round);background:color-mix(in srgb,var(--lab-bg) 88%,transparent);color:var(--lab-ink);}
+html:root #story-reader#story-reader .sr-book-banner{border-left:0;border-radius:var(--lab-round);background:var(--lab-bg);}
+html:root #story-reader#story-reader .sr-book-banner{clip-path:none;}
+/* 小说顶上铺这一节的第一张场景图（--book-scene，StoryBook.tsx 给），往下淡进纸里，标题牌压在图的下半。左边已经有画面的那种看法不放。 */
+html:root #story-reader#story-reader .sr-paper[data-scene]:not([data-look=picture]):not(#x):not(#x){--scene-top:clamp(170px,34vh,320px);
+  & .sr-book-scroll{position:relative;}
+  & .sr-book-scroll::before{content:"";position:absolute;inset:0 0 auto;height:calc(var(--scene-top) + 80px);background:var(--book-scene) center/cover no-repeat;mask:linear-gradient(#000 50%,transparent);pointer-events:none;}
+  & .sr-book{position:relative;padding-top:var(--scene-top);}
+  & .sr-book-banner{padding:14px 18px;border:0;border-radius:var(--u-panel-round,var(--lab-round));background:color-mix(in srgb,var(--page) 86%,transparent);color:var(--ink);box-shadow:none;}
+  & .sr-book-banner :is(h2,small,.sr-book-name){background:none;color:var(--ink);}
+  & .sr-book-banner-code{background:none;border-color:color-mix(in srgb,currentColor 25%,transparent);color:inherit;}
+}
+/* 浅色纸上，标题牌的强调色用这种纸自己的笔迹色。细线另有自己的红，见 ui-lab.css。 */
+html:root:not([data-sys=c]) #story-reader#story-reader .sr-paper[data-scene]:not([data-look=picture],[data-dark]):not(#x):not(#x) .sr-book-banner{--pgr-signal:var(--bookmark);
+  & .sr-book-code{color:var(--bookmark);}
+}
+html:root #story-reader#story-reader .sr-page[data-mode=novel] :is(.sr-bar .sr-mode,.sr-book-controls .sr-listen){clip-path:var(--cut-corner);}
+/* 沉浸式：图标那一排保持用户选的样子，只换开着时的颜色和左上角的返回 */
+html:root #story-reader#story-reader [data-vn] .vn-client-actions button:not(.pgr-back)[aria-pressed=true]{background:none;box-shadow:none;color:var(--lab-now);}
+html:root #story-reader#story-reader:not(#x) .vn-client-actions .pgr-back:is(*,:hover){position:absolute;top:calc(env(safe-area-inset-top) + 2px);left:calc(env(safe-area-inset-left) + 8px);background:none;}
+html:root #story-reader .vn-client-actions .pgr-back::before{content:none;}
+
+html:root #story-reader#story-reader:not(#x) .sr-bar .pgr-back:is(*,:hover){background:none;padding-inline:6px 10px;min-width:var(--pgr-back-min,90px);}
+html:root #story-reader .vn-client-actions .pgr-back .key-face{filter:drop-shadow(0 0 2px #000c) drop-shadow(0 1px 3px #000a);}
+
+/* ===== 角色剧情页：和小节列表一样改成深色 ===== */
+html:root .gd-shell[data-view=roles]{background:#0b1520;}
+html:root .gd-shell[data-view=roles]::before{filter:brightness(.42) saturate(.8);}
+html:root .gd-shell[data-view=roles]::after{background:linear-gradient(180deg,#0b1520cc,#0b1520a6 40%,#0b1520d9);}
+html:root .gd-shell[data-view=roles]::after{background:linear-gradient(180deg,#0b0d10d9,#0b0d10a6 40%,#0b0d10e6);}
+html:root .gr-app{color:var(--lab-ink);}
+html:root .gr-app :is(.gr-bar h2,.gr-force-heading h3,.gr-cover-layer h3){color:#fff;font-family:var(--lab-title);}
+html:root .gr-app :is(.gr-bar,.gr-force-heading){border-bottom-color:var(--lab-line);}
+html:root .gr-app :is(.gr-forces,.gr-cover-layer){border-color:var(--lab-line);background:var(--lab-bg);}
+html:root .gd-shell .gr-app :is(.gr-force,.gr-character):not(#x){border-color:var(--lab-line);background:var(--lab-raise);color:var(--lab-ink);}
+html:root .gd-shell .gr-app :is(.gr-force,.gr-character):not(#x):hover{background:var(--lab-lift);}
+html:root .gd-shell .gr-app :is(.gr-force[aria-pressed=true],.gr-character[aria-current=true]):not(#x){border-color:var(--lab-now);background:var(--lab-lift);}
+html:root .gr-force img{filter:brightness(0) invert(1);}
+html:root .gr-app :is(.gr-story-head,.gr-force-note,.gr-empty){background:var(--lab-raise);color:var(--lab-ink);}
+html:root .gd-shell .gr-app :is(.gr-compact,.gr-force-close):not(#x){height:44px;padding:0 15px;border:0;border-radius:var(--lab-key-round);background:#0a141ed9;color:var(--lab-ink);}
+html:root .gd-shell .gr-app :is(.gr-compact,.gr-force-close):not(#x):hover{background:var(--lab-lift);}
+
+/* ===== 小节列表里的一行、进度和换页 ===== */
+/* 战前、战后并成一行：左边名字和说明，右边两个键 */
+:is(.gd-shell,.sr-directory) .gd-section-list .gd-pair{display:grid;grid-template-columns:minmax(0,1fr) auto auto;}
+:is(.gd-shell,.sr-directory) .gd-section-list .gd-pair>button[data-gd=section]{border-bottom:0;}
+.gd-section-list>.gd-pair{border-bottom:1px solid #cdd4dd;}
+html:root .gd-section-list>.gd-pair{border-bottom:0;}
+:is(.gd-shell,.sr-directory) .gd-section-list .gd-pair>button.gd-half{width:auto;min-width:104px;justify-content:center;flex-direction:column;gap:3px;text-align:center;border-inline-start:1px solid #7f93a644;}
+:is(.gd-shell,.sr-directory) .gd-section-list .gd-half small:empty{display:none;}
+.gd-part{margin-inline-start:.7em;padding:2px 7px;border-radius:min(var(--u-key-round,4px),8px);background:#7f93a62e;font-size:.78em;font-style:normal;font-weight:500;vertical-align:.08em;}
+/* 这一节写到的地方，点了去世界地图 */
+.gd-section-list .gd-places{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0;padding:0 12px 10px;color:var(--quiet-soft);font-size:14px;}
+html:root .gd-section-list>.gd-places{box-shadow:none;}
+.gd-places svg{flex:none;}
+.gd-places a{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;background:#ffffff14;color:var(--quiet-ink);text-decoration:none;}
+.gd-places a:hover{background:#f4f6f7;color:#0b0d10;}
+.gd-places a:focus-visible{outline:2px solid #67d9ff;outline-offset:-2px;}
+@media(pointer:coarse){.gd-places a{min-height:44px;}}
+/* 读到哪里 */
+:is(.gd-shell,.sr-directory) .gd-section-list .gd-mark{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+:is(.gd-shell,.sr-directory) .gd-section-list .gd-mark:not(:empty)::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor;}
+:is(.gd-shell,.sr-directory) .gd-section-list [data-read=end] .gd-mark::before{background:currentColor;}
+:is(.gd-shell,.sr-directory) .gd-section-list [data-read=here]>.gd-mark{color:#8a5200;font-weight:600;}
+:is(.gd-shell,.sr-directory) .gd-section-list [data-read=here]>.gd-mark::before{background:currentColor;border-color:transparent;}
+html:root :is(.gd-shell,.sr-directory) .gd-section-list [data-read=here]>.gd-mark{color:var(--lab-warm);}
+html:root :is(.gd-shell,.sr-directory) .gd-section-list button[data-gd=section][data-read=end]:not([aria-current]) .gd-section-name{opacity:.72;}
+/* 0% 不写 */
+html:root #story-reader .sr-part em[data-zero]{display:none;}
+/* 换页淡入，按下有回弹 */
+html:root :is(.gd-panel,.gr-app,.lt-search,.lt-menu){animation:look-in .26s cubic-bezier(.2,.7,.2,1) both;}
+html:root #story-reader .sr-page[data-mode=novel]{animation:look-fade .3s both;}
+html:root #dialog[data-archive-panel] [data-slot=dialog-content]{animation:look-in .22s cubic-bezier(.2,.7,.2,1) both;}
+html:root :is(.gd-tool,.gd-native-nav,.lt-tool,.lt-cycle,.lt-info,.lt-overview,.lt-close,.sr-close,.sr-mode,.sr-listen,#dialogClose,.gr-compact){transition:background .2s,color .2s,scale .22s cubic-bezier(.2,1.7,.4,1);}
+html:root :is(.gd-tool,.gd-native-nav,.lt-tool,.lt-cycle,.lt-info,.lt-overview,.lt-close,.sr-close,.sr-mode,.sr-listen,#dialogClose,.gr-compact):active:not(:disabled){scale:.94;transition-duration:.05s;}
+@keyframes look-in{from{opacity:0;transform:translateY(8px);}}

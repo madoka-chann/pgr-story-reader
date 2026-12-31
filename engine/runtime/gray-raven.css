@@ -1,0 +1,239 @@
+body[data-theme=pgr] { --paper:var(--card); }
+body[data-theme=pgr] .rail button{color:#e0e7eb;background:transparent;border-color:transparent;border-radius:var(--u-key-round,1px)}
+body[data-theme=pgr] .rail nav button[aria-current],body[data-theme=pgr] .rail button:hover{background:#394652;color:white;box-shadow:inset 3px 0 #e98578}
+body[data-theme=pgr] .brand{padding:0}.rail .brand small{letter-spacing:.12em}
+.monogram img{width:100%;height:100%;object-fit:contain;filter:brightness(0) invert(1)}
+body[data-theme=pgr] .monogram{font-size:0;width:38px;height:34px;border-radius:0;border:none;box-shadow:none;background:transparent}
+body[data-theme=pgr] .chapter-meta{color:var(--accent);font-weight:650;letter-spacing:.14em}
+/* 灰鸦 draws its controls with sharper corners; the shadcn components read these radius tokens. */
+body[data-theme=pgr]{--radius-sm:2px;--radius-md:2px;--radius-lg:2px;--radius-xl:3px}
+body[data-theme=pgr] #dialog [data-slot=dialog-content],body[data-theme=pgr] dialog{border-top:3px solid var(--accent);border-radius:var(--u-panel-round,3px)}
+.pgr-speaker-avatar{height:2em;width:2em;border-radius:var(--u-pic-round,3px);object-fit:cover;vertical-align:middle;background:#48515d22;margin-inline-end:.45em}
+.pgr-source-lang{display:inline-block;color:var(--muted);font:500 .72em/1.5 system-ui;margin-inline-end:.6em}
+.pgr-key-row{display:flex;justify-content:space-between;align-items:center;padding:.6em 0;border-bottom:1px solid var(--line)}
+.pgr-key-row button{min-width:6em}
+#reading .options,.rs-stage .rs-stage-choices{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:0;width:100%;counter-reset:reply}
+#reading .options{grid-column:2/-1}
+#reading .options button,.rs-stage .rs-stage-option{counter-increment:reply;display:grid;grid-template-columns:2.2em 1fr 1.25em;align-content:center;align-items:center;column-gap:.45em;text-align:start;width:100%;min-height:40px;border:0;border-block-end:1px solid var(--line);border-radius:0;padding:.55em .8em;background:transparent;color:inherit}
+.rs-stage .rs-stage-option{border-color:var(--rs-rule)}
+#reading .options button:before,.rs-stage .rs-stage-option:before{content:counter(reply,decimal-leading-zero);grid-row:1/span 2;color:inherit;opacity:.65;font:500 .75em/1.6 monospace}
+#reading .options button:after,.rs-stage .rs-stage-option:after{content:"→";grid-area:1/3/3/4;justify-self:end}
+#reading .options button[aria-pressed=true]:after,.rs-stage .rs-stage-option[aria-pressed=true]:after{content:"✓"}
+#reading .options button>span,.rs-stage .rs-stage-option>span,#reading .options button>small,.rs-stage .rs-stage-option>small{grid-column:2}
+#reading .options button:hover,#reading .options button:focus-visible,.rs-stage .rs-stage-option:hover,.rs-stage .rs-stage-option:focus-visible{background:#8093a423;outline-offset:-2px}
+#reading .pgr-choice-row>.cell,#reading .pgr-choice-row>.reveal{display:none}
+.pgr-choices-title{font:600 .8rem/1.5 system-ui;letter-spacing:.06em;margin:.4em 0;color:inherit;opacity:.78}
+body.pgr-cinema{overflow:hidden}
+.rs-stage-theater{--rs-paper:#18212b;--rs-card:#232e39;--rs-rule:#4b5964;--rs-muted:#b9c6cf;--rs-ink:#f5f6f7;--rs-accent:#eaaa9c}
+/* One blue-black for every stage surface; the template's own defaults are green-black. */
+.rs-stage .rs-stage-art{background:#111a22;color:#d5dee5}
+.rs-stage .rs-stage-art .rs-stage-video{background:#0d141b}
+.rs-stage .rs-stage-caption{background:#18212bb8;color:#f5f6f7}
+.rs-stage .rs-stage-load-note{background:#18212bd9}
+.rs-stage-theater .rs-stage-body{background:#111a22}
+.rs-stage-theater .rs-stage-speech{background:linear-gradient(0deg,#111a22f5 0%,#111a22f0 73%,#111a2203 100%)}
+.rs-theater-viewer{background:#111a22;color:#f5f6f7;border-color:#4b5964}
+.rs-theater-viewer::backdrop{background:#0a1016e8}
+.rs-theater-viewer>button:not([data-slot]){color:#f5f6f7;background:#232e39;border-color:#4b5964}
+/* The name starts where the line starts and is large enough to read over a portrait; the line number follows it. */
+.rs-stage-theater .rs-stage-speaker{font-size:15px;font-weight:600}
+.rs-stage-theater .rs-stage-credit .rs-stage-number{order:1}
+.rs-stage-theater .rs-stage-credit .rs-stage-mark{order:2}
+.rs-stage-theater .rs-stage-speech .rs-stage-speaker{text-shadow:0 1px 2px #0b1118,0 0 8px #0b1118}
+.pgr-immersive.rs-stage{position:fixed;inset:0;height:100dvh;width:100%;max-width:none;z-index:54;display:flex;flex-direction:column;overflow:hidden;border:0;border-radius:0;background:#111a22}
+.pgr-immersive .rs-stage-toolbar,.pgr-immersive .rs-stage-nav,.pgr-immersive .rs-stage-panel{flex:none}
+.pgr-immersive .rs-stage-toolbar{justify-content:flex-start;gap:4px 12px}
+.pgr-immersive .rs-stage-body{flex:1;min-height:0;width:100%;overflow:hidden}
+.pgr-immersive.rs-stage-theater .rs-stage-body>.rs-stage-art{height:100%;min-height:0;max-height:none;margin:0;aspect-ratio:auto}
+/* Scroll playback keeps its line list on screen: the 16:9 scene takes the height the list leaves instead of all of it. */
+.pgr-immersive.rs-stage-theater .rs-stage-body:has(.rs-stage-track-panel){display:flex;flex-direction:column}
+.pgr-immersive.rs-stage-theater .rs-stage-body:has(.rs-stage-track-panel)>.rs-stage-art{flex:1 1 0;align-self:center;width:auto;height:auto;max-width:calc(100% * var(--rs-stage-scale));aspect-ratio:16/9}
+.pgr-immersive.rs-stage-theater .rs-stage-body>.rs-stage-track-panel{flex:none}
+.pgr-immersive.rs-stage-theater .rs-stage-speech{max-height:50%;width:min(100%,105rem);padding-inline:clamp(14px,6vw,100px);padding-top:24px;background:linear-gradient(0deg,#101923fb 76%,#101923cb 92%,transparent)}
+.pgr-immersive .rs-stage-panel{max-height:32dvh;overflow:auto}
+.pgr-immersive .rs-stage-nav{padding-bottom:max(7px,env(safe-area-inset-bottom))}
+.pgr-immersive .rs-stage-toolbar .rs-stage-preload:empty{display:none}
+.pgr-immersive .rs-stage-art:has(.rs-stage-video)~.rs-stage-speech{align-self:end;grid-area:1/1;pointer-events:none;position:relative}
+.pgr-immersive .rs-stage-art:has(.rs-stage-video)~.rs-stage-speech button{pointer-events:auto}
+@media(max-width:760px){.pgr-immersive .rs-stage-toolbar{display:flex;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:thin;min-height:44px}.pgr-immersive .rs-stage-toolset{flex:none}.pgr-immersive .rs-stage-speech{max-height:60%}.pgr-immersive .rs-stage-toolbar button{white-space:nowrap}}
+/* 逐句 dialogue box drawn like the game (UiMovie.prefab on a 1920x1080 canvas): a black mask over the lower
+   half of the scene, a heavy white name with the voice mark, a rule, white text. The mask stops are the three
+   stacked Commonbg layers of the prefab, composited. */
+.rs-stage-theater{--talk-shade:linear-gradient(to top,rgb(0 0 0/.97) 0%,rgb(0 0 0/.94) 18%,rgb(0 0 0/.9) 38%,rgb(0 0 0/.86) 44%,rgb(0 0 0/.8) 52%,rgb(0 0 0/.68) 60%,rgb(0 0 0/.53) 66%,rgb(0 0 0/.35) 74%,rgb(0 0 0/.21) 82%,rgb(0 0 0/.1) 88%,rgb(0 0 0/.02) 96%,transparent)}
+.rs-stage-theater .rs-stage-body:has(> .rs-stage-speech)::after{content:"";grid-area:1/1;align-self:end;z-index:1;height:50%;pointer-events:none;background:var(--talk-shade)}
+.rs-stage-theater .rs-stage-body:has(.rs-stage-video)::after{display:none}
+.rs-stage.rs-stage-theater .rs-stage-speech{background:none;min-height:24%;padding:18px 16px 44px;font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif}
+.rs-stage.rs-stage-theater .rs-stage-body:has(.rs-stage-video) > .rs-stage-speech{background:linear-gradient(0deg,#111a22f5 0%,#111a22f0 73%,#111a2203 100%)}
+/* Text block of the game: 359-1715 of 1920. */
+@media(min-width:700px){.rs-stage.rs-stage-theater .rs-stage-speech{padding:20px 10.7% 28px 18.7%}}
+.rs-stage-theater .rs-stage-speech .rs-stage-credit{margin:0 0 .5em;padding-bottom:.35em;border-bottom:1px solid rgb(255 255 255/.28)}
+.rs-stage-theater .rs-stage-speech .rs-stage-speaker{color:#fff;font-size:var(--rs-stage-size);font-weight:800;line-height:1.3;text-shadow:none}
+.rs-stage-theater .rs-stage-speech .rs-stage-dialogue p{font-family:inherit}
+.rs-stage-theater .rs-stage-speech .rs-stage-primary{color:#fff;font-weight:600;line-height:1.5}
+.rs-stage-theater .rs-stage-speech .rs-stage-secondary{color:#d3dae0;font-weight:500;line-height:1.5}
+#reading .rs-stage-speech .rs-stage-dialogue > :lang(ja){font-family:"Yu Gothic Medium","Yu Gothic",YuGothic,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif}
+/* 全屏 in a portrait window: the whole 16:9 scene on top instead of a tall crop of it, the text underneath.
+   In 滚动 the list takes the height the scene leaves. */
+@media (orientation:portrait){
+  .pgr-immersive.rs-stage-theater .rs-stage-body:has(> .rs-stage-speech){display:flex;flex-direction:column;overflow-y:auto}
+  .pgr-immersive.rs-stage-theater .rs-stage-body:has(> .rs-stage-speech)::after{display:none}
+  .pgr-immersive.rs-stage-theater .rs-stage-body:has(> .rs-stage-speech) > .rs-stage-art{flex:none;width:100%;height:auto;aspect-ratio:16/9}
+  .pgr-immersive.rs-stage-theater .rs-stage-body:has(> .rs-stage-speech) > .rs-stage-speech{flex:none;width:100%;min-height:0;max-height:none;overflow:visible;padding:16px 16px 48px;background:#111a22;pointer-events:auto}
+  .pgr-immersive.rs-stage-theater .rs-stage-body:has(.rs-stage-track-panel) > .rs-stage-art{flex:none;width:100%;max-width:none}
+  .pgr-immersive.rs-stage-theater .rs-stage-body > .rs-stage-track-panel{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+  .pgr-immersive.rs-stage-theater .rs-stage-track-panel > .rs-stage-track{flex:1 1 0;min-height:0;height:auto}
+  .pgr-immersive.rs-stage-theater .rs-stage-track-panel > .rs-stage-track::after{height:calc(100% - 24px)}
+}
+/* 全屏 in a short landscape window (a phone held sideways). 滚动: scene on the left, list on the right. */
+@media (orientation:landscape) and (max-height:540px){
+  .pgr-immersive.rs-stage-theater .rs-stage-body:has(.rs-stage-track-panel){display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);grid-template-rows:minmax(0,1fr)}
+  .pgr-immersive.rs-stage-theater .rs-stage-body:has(.rs-stage-track-panel) > .rs-stage-art{align-self:center;width:100%;max-width:none;height:auto}
+  .pgr-immersive.rs-stage-theater .rs-stage-body > .rs-stage-track-panel{width:auto;min-height:0;margin:0;display:flex;flex-direction:column;border-top:0;border-inline-start:1px solid var(--rs-rule)}
+  .pgr-immersive.rs-stage-theater .rs-stage-track-panel > .rs-stage-track{flex:1 1 0;min-height:0;height:auto}
+  .pgr-immersive.rs-stage-theater .rs-stage-track-panel > .rs-stage-track::after{height:calc(100% - 24px)}
+}
+/* 全屏 逐句: 上一句, a round translucent button at the left of the dialogue box, opposite the next-line arrow. */
+.pgr-stage-back{display:none}
+.rs-stage.pgr-immersive .rs-stage-speech > .pgr-stage-back{display:grid;place-items:center;position:absolute;z-index:2;left:max(2.4%,env(safe-area-inset-left));bottom:8px;width:36px;height:36px;min-height:0;margin:0;padding:0;border:1px solid rgb(255 255 255/.34);border-radius:50%;background:rgb(8 12 17/.38);color:#fff;cursor:pointer;pointer-events:auto}
+.rs-stage .pgr-stage-back::before{content:"";width:17px;height:17px;background:currentColor;-webkit-mask:var(--pgr-back-icon) center/contain no-repeat;mask:var(--pgr-back-icon) center/contain no-repeat;--pgr-back-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M163.06,40.61a8,8,0,0,0-8.72,1.73l-80,80a8,8,0,0,0,0,11.32l80,80A8,8,0,0,0,168,208V48A8,8,0,0,0,163.06,40.61ZM152,188.69,91.31,128,152,67.31Z'/%3E%3C/svg%3E")}
+.rs-stage .pgr-stage-back:disabled{opacity:.34;cursor:default}
+@media(hover:hover){.rs-stage .pgr-stage-back:not(:disabled):hover{background:rgb(8 12 17/.64);border-color:rgb(255 255 255/.6)}}
+@media(pointer:coarse){.rs-stage.pgr-immersive .rs-stage-speech > .pgr-stage-back{width:44px;height:44px;bottom:2px}}
+/* The toolbar is put away there (reader-toolbar.css); 菜单 brings it back, and a tip says so on entry. */
+.pgr-stage-menu,.pgr-stage-tip,.pgr-rotate-tip{display:none}
+@media (orientation:landscape) and (max-height:540px){
+  .rs-stage.pgr-immersive > .pgr-stage-menu{display:block;position:absolute;z-index:65;top:max(8px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));min-height:32px;padding:3px 12px;border:1px solid rgb(255 255 255/.32);border-radius:var(--u-panel-round,2px);background:rgb(8 12 17/.42);color:#fff;font:500 13px/1.5 system-ui,sans-serif;cursor:pointer}
+  .rs-stage.pgr-immersive[data-pgr-menu=open] > .pgr-stage-menu{display:none}
+  .rs-stage.pgr-immersive[data-pgr-tip=show]:not([data-pgr-menu=open]) > .pgr-stage-tip{display:block;position:absolute;z-index:65;top:max(10px,env(safe-area-inset-top));right:calc(max(10px,env(safe-area-inset-right)) + 4.8rem);padding:4px 10px;border-radius:var(--u-panel-round,3px);background:rgb(8 12 17/.78);color:#fff;font:500 12px/1.6 system-ui,sans-serif;pointer-events:none;animation:pgr-stage-tip 3.2s both}
+}
+@media (orientation:landscape) and (max-height:540px) and (pointer:coarse){.rs-stage.pgr-immersive > .pgr-stage-menu{min-height:40px;padding-inline:14px}}
+@keyframes pgr-stage-tip{0%{opacity:0}8%,80%{opacity:1}100%{opacity:0}}
+/* Portrait phone in 逐句: a line under the dialogue offers the landscape, game-like view. */
+@media (orientation:portrait) and (pointer:coarse){
+  .rs-stage.pgr-immersive:has(.rs-stage-speech) > .pgr-rotate-tip{order:9;flex:none;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px max(8px,env(safe-area-inset-bottom));border-top:1px solid var(--rs-rule);background:#111a22;color:var(--rs-muted);font:500 13px/1.5 system-ui,sans-serif}
+  .rs-stage .pgr-rotate-tip button{min-height:36px;padding:4px 12px;border:1px solid var(--rs-rule);border-radius:var(--u-key-round,3px);background:transparent;color:var(--rs-ink);font:inherit}
+  .rs-stage .pgr-rotate-tip button:last-child{border-color:transparent;color:var(--rs-muted);padding-inline:8px}
+}
+/* While 全屏 fills the page, the page keeps a stretch to scroll under the fixed stage (reader-controls.js,
+   runway): the rest of the page is folded away and the stretch stands in for it. */
+body.pgr-cinema.pgr-runway{overflow:visible}
+body.pgr-runway > #reading{height:0;min-height:0;overflow:hidden}
+body.pgr-runway::after{content:"";display:block;height:calc(100lvh + var(--pgr-runway,0px))}
+html:has(> body.pgr-runway){color-scheme:dark;overscroll-behavior:none}
+/* 叠加: scroll playback over the full scene, laid out like 逐句: the same mask and text block, with the list
+   scrolling in the lower part. The current line is at its top, later lines dimmed below it, earlier ones
+   fading out above. The page scrolls it, so the list itself takes no pointer; only its buttons do. */
+@media (orientation:landscape){
+  .rs-stage.pgr-immersive.rs-stage-theater[data-pgr-track=overlay] .rs-stage-body:has(.rs-stage-track-panel){display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+  .rs-stage.pgr-immersive.rs-stage-theater[data-pgr-track=overlay] .rs-stage-body:has(.rs-stage-track-panel) > .rs-stage-art{grid-area:1/1;align-self:stretch;flex:none;width:100%;max-width:none;height:100%;aspect-ratio:auto}
+  .rs-stage.pgr-immersive.rs-stage-theater[data-pgr-track=overlay] .rs-stage-body:has(.rs-stage-track-panel)::after{content:"";grid-area:1/1;align-self:end;z-index:1;height:50%;pointer-events:none;background:var(--talk-shade)}
+  .rs-stage.pgr-immersive.rs-stage-theater[data-pgr-track=overlay] .rs-stage-body > .rs-stage-track-panel{grid-area:1/1;align-self:end;z-index:2;display:flex;flex-direction:column;width:100%;height:46%;min-height:0;margin:0;border:0;background:none;pointer-events:none}
+  /* A container name of its own: the list layouts written for pgr-track do not apply to these rows. */
+  .rs-stage.pgr-immersive.rs-stage-theater[data-pgr-track=overlay] .rs-stage-track-panel > .rs-stage-track{container-name:pgr-overlay;flex:1 1 0;min-height:0;height:auto;overflow:hidden;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right));pointer-events:none;font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 22px,#000 80%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 22px,#000 80%,transparent)}
+  .rs-stage.pgr-immersive.rs-stage-theater[data-pgr-track=overlay] .rs-stage-track-panel > .rs-stage-track::after{height:calc(100% - 24px)}
+  .rs-stage.pgr-immersive.rs-stage-theater[data-pgr-track=overlay] .rs-stage-track :is(button,a,[role=button]){pointer-events:auto}
+  .rs-stage.pgr-immersive.rs-stage-theater[data-pgr-track=overlay] :is(.rs-stage-track-marker,.rs-theater-seek){display:none}
+  .rs-stage.pgr-immersive.rs-stage-theater[data-pgr-track=overlay] .rs-stage-track-row{position:relative;min-height:0;padding:0 var(--track-mark-room) .8em 0;border:0;opacity:.42}
+  .rs-stage.pgr-immersive.rs-stage-theater[data-pgr-track=overlay] .rs-stage-track-row[aria-current]{opacity:1}
+  .rs-stage.pgr-immersive.rs-stage-theater[data-pgr-track=overlay] .rs-stage-track-row > .rs-stage-credit{margin:0 0 .2em}
+  .rs-stage.pgr-immersive.rs-stage-theater[data-pgr-track=overlay] .rs-stage-track-row .rs-stage-mark{position:absolute;inset:0 0 auto auto;margin:0}
+  .rs-stage.pgr-immersive.rs-stage-theater[data-pgr-track=overlay] .rs-stage-track-row[data-same-speaker=true] > .rs-stage-credit{margin:0;min-height:0;height:0}
+  .rs-stage.pgr-immersive.rs-stage-theater[data-pgr-track=overlay] .rs-stage-track-row[data-same-speaker=true] :is(.rs-stage-speaker,.rs-stage-number){display:none}
+  .rs-stage.pgr-immersive.rs-stage-theater[data-pgr-track=overlay] .rs-stage-track-row .rs-stage-speaker{color:#fff;font-size:var(--rs-stage-size);font-weight:800;line-height:1.3}
+  .rs-stage.pgr-immersive.rs-stage-theater[data-pgr-track=overlay] .rs-stage-track-row .rs-stage-dialogue p{font-family:inherit}
+  .rs-stage.pgr-immersive.rs-stage-theater[data-pgr-track=overlay] .rs-stage-track-row .rs-stage-primary{color:#fff;font-weight:600;line-height:1.5}
+  .rs-stage.pgr-immersive.rs-stage-theater[data-pgr-track=overlay] .rs-stage-track-row .rs-stage-secondary{color:#d3dae0;font-weight:500;line-height:1.5}
+}
+@media (orientation:landscape) and (min-width:700px){
+  .rs-stage.pgr-immersive.rs-stage-theater[data-pgr-track=overlay] .rs-stage-track-panel > .rs-stage-track{padding-inline:18.7% 10.7%}
+}
+/* A phone whose browser keeps its bars (reader-controls.js): once, on entering 全屏 by a tap, how to put them
+   away, and the way to be rid of them. */
+.pgr-chrome-tip{display:none}
+.rs-stage.pgr-immersive[data-pgr-chrome-tip=show] > .pgr-chrome-tip{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;position:absolute;z-index:65;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));top:60px;width:fit-content;max-width:calc(100% - 20px);margin-inline:auto;padding:6px 10px;border-radius:var(--u-panel-round,3px);background:rgb(8 12 17/.84);color:#fff;font:500 12px/1.6 system-ui,sans-serif}
+.rs-stage .pgr-chrome-tip button{min-height:32px;padding:2px 10px;border:1px solid rgb(255 255 255/.4);border-radius:var(--u-key-round,3px);background:transparent;color:#fff;font:inherit}
+@media (orientation:landscape) and (max-height:540px){
+  .rs-stage.pgr-immersive[data-pgr-chrome-tip=show] > .pgr-chrome-tip{top:max(8px,env(safe-area-inset-top));right:auto;margin-inline:0;max-width:calc(100% - 9rem)}
+  .rs-stage.pgr-immersive[data-pgr-chrome-tip=show][data-pgr-tip=show] > .pgr-chrome-tip{top:calc(max(8px,env(safe-area-inset-top)) + 40px)}
+}
+.pgr-home-steps{margin:.8em 0;padding-inline-start:1.4em;line-height:1.9}
+.pgr-home-steps svg{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.25em;fill:currentColor;}
+.pgr-home-note{color:var(--muted);font-size:.9em}
+/* 全屏 runs to the edges of the screen (viewport-fit=cover while it is on, reader-controls.js): the scene goes
+   under the notch and the rounded corners, the text and the controls keep clear of them. */
+.rs-stage.pgr-immersive .rs-stage-speech > .pgr-next-arrow{right:max(2.4%,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom))}
+.rs-stage.pgr-immersive .rs-stage-speech > .pgr-stage-back{bottom:max(8px,env(safe-area-inset-bottom))}
+@media (max-width:699.98px){
+  .rs-stage.pgr-immersive.rs-stage-theater .rs-stage-speech{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+}
+@media (orientation:landscape){
+  .rs-stage.pgr-immersive.rs-stage-theater .rs-stage-speech{padding-bottom:max(28px,calc(env(safe-area-inset-bottom) + 14px))}
+  .rs-stage.pgr-immersive.rs-stage-theater:not([data-pgr-track=overlay]) .rs-stage-track-panel{padding-right:env(safe-area-inset-right)}
+  #reading > .rs-stage.pgr-immersive > .ss-bar{padding-inline:max(5px,env(safe-area-inset-left)) max(5px,env(safe-area-inset-right))}
+}
+
+/* Match the inset of the dialogue rule, including when the panel is capped
+   at 105rem but the scene continues to grow. */
+.rs-stage-theater .rs-stage-body:has(> .rs-stage-speech){container-type:inline-size}
+.rs-stage-theater .rs-stage-body:has(> .rs-stage-speech)::after{opacity:var(--dialog-alpha,1)}
+@keyframes pgr-dialog-out{to{opacity:0}}
+.rs-stage-theater .rs-stage-body.dialog-leaving > .rs-stage-speech,
+.rs-stage-theater .rs-stage-body.dialog-leaving::after{animation:pgr-dialog-out .25s ease-in forwards}
+.rs-stage.rs-stage-theater .rs-stage-speech{
+  --dialog-left:max(16px,env(safe-area-inset-left));
+  --dialog-right:max(16px,env(safe-area-inset-right));
+  --corner-bottom:max(8px,env(safe-area-inset-bottom));
+  --next-width:clamp(28px,2.5vw,42px);
+}
+@media(min-width:700px) and (orientation:landscape){
+  .rs-stage.rs-stage-theater .rs-stage-speech{--dialog-left:18.7cqw;--dialog-right:10.7cqw}
+}
+#reading .rs-stage.rs-stage-theater .rs-stage-speech > .pgr-stage-back{left:var(--dialog-left);bottom:var(--corner-bottom)}
+#reading .rs-stage.rs-stage-theater .rs-stage-speech > .pgr-next-arrow{
+  width:var(--next-width);right:var(--dialog-right);bottom:var(--corner-bottom);
+}
+#reading .rs-stage.rs-stage-theater .rs-stage-speech:has(> :is(.pgr-stage-back,.pgr-next-arrow)){
+  padding-bottom:calc(var(--corner-bottom) + 26px + var(--next-width) * 1.06);
+}
+@media(pointer:coarse){
+  #reading .rs-stage.rs-stage-theater .rs-stage-speech:has(> :is(.pgr-stage-back,.pgr-next-arrow)){
+    padding-bottom:calc(var(--corner-bottom) + 48px);
+  }
+}
+@media(min-width:700px) and (orientation:landscape) and (max-height:540px){
+  #reading .rs-stage.rs-stage-theater .rs-stage-speech{--dialog-left:max(env(safe-area-inset-left),calc(18.7cqw - 44px - 4cqw));--dialog-right:max(env(safe-area-inset-right),calc(10.7cqw - var(--next-width) - 4cqw))}
+  #reading .rs-stage.rs-stage-theater .rs-stage-speech:has(> :is(.pgr-stage-back,.pgr-next-arrow)){padding-bottom:24px}
+}
+#reading .ss-panel .rs-theater-font{flex-wrap:wrap;gap:3px}
+#reading .ss-panel .rs-theater-font button{padding-inline:6px}
+/* The reply context keeps the normal dialogue metrics, without controls.
+   A timed animation can temporarily own the stage over a normal text cue. */
+#reading .rs-stage.rs-stage-theater .rs-stage-speech[data-prose=false]:not(:has(> .rs-stage-choices)){
+  padding-bottom:max(16px,env(safe-area-inset-bottom));
+}
+#reading .rs-stage.rs-stage-theater .rs-stage-speech[data-prose=false] :is(.rs-stage-mark,.pgr-stage-back,.pgr-next-arrow),
+#reading .rs-stage-theater .rs-stage-body:has([data-story-special][data-playing],.pgr-film,.rs-stage-video) > .rs-stage-speech :is(.rs-stage-mark,.pgr-stage-back,.pgr-next-arrow){
+  display:none;
+}
+#reading .rs-stage-theater .rs-stage-body:has([data-story-special="601"][data-playing])::after{display:none}
+/* Preserve the speaker baseline when a choice repeats the previous line. */
+#reading .rs-stage.rs-stage-theater .rs-stage-speech[data-prose=false]:has(> .rs-stage-choices) .rs-stage-mark{
+  display:inline-flex;visibility:hidden;pointer-events:none;
+}
+/* The voice wave sits in the byline row, right after the name or at the start of a nameless row.
+   Its transparent margin may spill over the row, so a line with sound is no taller than one without. */
+.rs-stage-credit > [data-native-voice-wave]{flex:0 1 80px;width:80px;min-width:18px;height:auto;aspect-ratio:116/42;margin-block:-8px;pointer-events:none}
+/* A full-screen caption has no byline row: a smaller wave stands on top of the text, inside the panel's padding. */
+.rs-stage-speech[data-story-panel]:not([data-story-panel="708"]) .rs-stage-credit > [data-native-voice-wave]{flex-basis:44px;width:44px;align-self:flex-end;margin-block:0}
+.pgr-phonetic{ruby-position:over;ruby-align:center}
+.pgr-phonetic rt{font-size:.58em;line-height:1;font-weight:inherit}
+.pgr-mark-u{text-decoration:underline 1px;text-underline-offset:.3em}
+.pgr-mark-ud{text-decoration:underline dashed 1px;text-underline-offset:.3em}
+.pgr-mark-s{text-decoration:line-through}
+.pgr-mark-o{--near:calc(var(--wide) * .7);text-shadow:var(--wide) 0 var(--ink),calc(-1 * var(--wide)) 0 var(--ink),0 var(--wide) var(--ink),0 calc(-1 * var(--wide)) var(--ink),var(--near) var(--near) var(--ink),calc(-1 * var(--near)) var(--near) var(--ink),var(--near) calc(-1 * var(--near)) var(--ink),calc(-1 * var(--near)) calc(-1 * var(--near)) var(--ink)}
+.pgr-phonetic-pending rt{opacity:0}
+.pgr-phonetic rt{transition:opacity .12s ease-out}
+.pgr-phonetic-pending rt{transition:none}
+.rs-stage-theater .rs-stage-speech:not([data-story-panel]) .rs-stage-dialogue > :is(.rs-stage-primary,.rs-stage-secondary):has(.pgr-phonetic){
+  padding-block-start:.24em;
+}

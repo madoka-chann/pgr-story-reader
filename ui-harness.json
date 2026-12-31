@@ -1,0 +1,1516 @@
+{
+  "name": "剧情站",
+  "url": "http://127.0.0.1:8788/",
+  "branch": "node scripts/serve.cjs --dev --port {port}",
+  "parts": "src/components/ui",
+  "partsSaid": "docs/ui-lab-parts",
+  "commit": "style(lab)",
+  "source": [
+    "src",
+    "engine/runtime"
+  ],
+  "pages": {
+    "home": {
+      "name": "目录",
+      "path": "/",
+      "ready": ".lt-search-open",
+      "gone": ".sfd-box"
+    },
+    "search": {
+      "name": "搜索",
+      "path": "/",
+      "steps": [
+        {
+          "click": ".lt-search-open"
+        }
+      ],
+      "ready": ".sfd-person,.sfd-place",
+      "over": ".sfd-box",
+      "close": ".sfd-close"
+    },
+    "info": {
+      "name": "章节资料",
+      "path": "/",
+      "steps": [
+        {
+          "click": ".lt-info"
+        }
+      ],
+      "ready": ".lt-drawer:not(.lt-closed)",
+      "over": ".lt-drawer",
+      "close": ".lt-drawer .lt-close",
+      "gone": ".sfd-box"
+    },
+    "about": {
+      "name": "关于",
+      "path": "/",
+      "steps": [
+        {
+          "click": ".lt-about-open,.lt-menu-open"
+        },
+        {
+          "click": "[data-gd=about]"
+        }
+      ],
+      "ready": ".lt-page[data-page=about]",
+      "over": ".lt-page[data-page=about]",
+      "close": ".lt-page .lt-close"
+    },
+    "cast": {
+      "name": "配音老师",
+      "path": "/",
+      "steps": [
+        {
+          "click": ".lt-about-open,.lt-menu-open"
+        },
+        {
+          "click": "[data-gd=about]"
+        },
+        {
+          "click": ".lt-about .so-cast-key"
+        }
+      ],
+      "ready": ".lt-about .so-cast",
+      "over": ".lt-page[data-page=about]",
+      "close": ".lt-page .lt-close"
+    },
+    "language": {
+      "name": "语言",
+      "path": "/",
+      "steps": [
+        {
+          "click": ".lt-speak-open,.lt-menu-open"
+        },
+        {
+          "click": "[data-gd=language]"
+        }
+      ],
+      "ready": ".lt-page[data-page=language]",
+      "over": ".lt-page[data-page=language]",
+      "close": ".lt-page .lt-close"
+    },
+    "install": {
+      "name": "安装为应用",
+      "path": "/",
+      "steps": [
+        {
+          "click": ".lt-menu-open"
+        },
+        {
+          "click": "[data-gd=install]"
+        }
+      ],
+      "ready": ".lt-install .tt",
+      "over": ".lt-install .tt"
+    },
+    "news": {
+      "name": "公告",
+      "path": "/",
+      "steps": [
+        {
+          "click": ".lt-menu-open"
+        },
+        {
+          "click": "[data-gd=news]"
+        }
+      ],
+      "ready": ".pgr-news[open]",
+      "over": ".pgr-news",
+      "close": ".pgr-news .pn-close"
+    },
+    "guide": {
+      "name": "阅读指南带路",
+      "path": "/",
+      "steps": [
+        {
+          "click": ".lt-guide-open,.lt-menu-open"
+        },
+        {
+          "click": "[data-gd=reading-guide]"
+        }
+      ],
+      "ready": ".lt-tour",
+      "over": ".lt-tour",
+      "close": ".lt-tour-skip"
+    },
+    "years": {
+      "name": "年表",
+      "path": "/?view=timeline",
+      "ready": ".lt-era-bar"
+    },
+    "map": {
+      "name": "关卡地图",
+      "path": "/book/pgr-1010",
+      "ready": ".sd-node",
+      "gone": ".sd-extras"
+    },
+    "extras": {
+      "name": "关卡地图：补充剧情",
+      "path": "/book/pgr-1010",
+      "steps": [
+        {
+          "click": "[data-sd-extra]"
+        }
+      ],
+      "ready": ".sd-extras",
+      "over": ".sd-extras",
+      "close": ".sd-extras .sd-close"
+    },
+    "section": {
+      "name": "小节列表",
+      "path": "/book/pgr-1010?view=section"
+    },
+    "novel": {
+      "name": "小说",
+      "path": "/movie/ZX02301BA?mode=novel",
+      "ready": ".sr-book-banner",
+      "gone": ".sr-drawer"
+    },
+    "sectionEnd": {
+      "name": "小节回顾",
+      "path": "/movie/ZX02301BA?mode=novel&line=a246",
+      "ready": ".sr-next",
+      "gone": ".sr-drawer"
+    },
+    "chapterEnd": {
+      "name": "章末回顾",
+      "path": "/movie/ZX00112EA?mode=novel&line=a106",
+      "ready": ".sr-ending-next,.se",
+      "gone": ".sr-drawer"
+    },
+    "options": {
+      "name": "阅读选项",
+      "path": "/movie/ZX02301BA?mode=novel",
+      "steps": [
+        {
+          "click": ".sr-gear"
+        }
+      ],
+      "ready": ".sr-drawer",
+      "over": ".sr-drawer",
+      "close": ".sr-close"
+    },
+    "feedback": {
+      "name": "BUG反馈",
+      "path": "/movie/ZX02301BA?mode=novel",
+      "steps": [
+        {
+          "click": ".sr-gear"
+        },
+        {
+          "click": ".so-actions [data-act=feedback]"
+        }
+      ],
+      "ready": "dialog.sr-feedback[open]",
+      "over": "dialog.sr-feedback",
+      "close": "dialog.sr-feedback .sfb-close"
+    },
+    "film": {
+      "name": "小说里的影片",
+      "path": "/movie/ZX04315BA?mode=novel&line=battle-10290115-film-10118",
+      "ready": ".pgr-film-big",
+      "gone": ".sr-drawer"
+    },
+    "filmScreen": {
+      "name": "沉浸式里的影片",
+      "path": "/movie/ZX04315BA?mode=immersive&line=battle-10290115-film-10118",
+      "ready": ".pgr-film-screen .pgr-film-tools",
+      "wide": true
+    },
+    "scene": {
+      "name": "沉浸式",
+      "path": "/movie/ZX02301BA?mode=immersive",
+      "ready": ".vn-client-actions button",
+      "gone": ".sr-drawer",
+      "wide": true
+    },
+    "turnPhone": {
+      "name": "请把手机横过来",
+      "path": "/movie/ZX02301BA?mode=immersive",
+      "ready": ".tt[data-kind=turn],.vn-client-actions button"
+    },
+    "barsTour": {
+      "name": "添加到桌面、收起浏览器的栏",
+      "path": "/movie/ZX02301BA?mode=immersive",
+      "steps": [
+        {
+          "click": ".vn-client-actions button[title=设置]"
+        },
+        {
+          "click": ".so-actions [data-act=app]"
+        }
+      ],
+      "ready": ".tt[data-kind=tour]",
+      "over": ".tt[data-kind=tour]",
+      "wide": true
+    },
+    "person": {
+      "name": "人物资料",
+      "path": "/movie/ZX00101BA?mode=immersive&line=a5",
+      "steps": [
+        {
+          "click": ".rs-stage-speaker"
+        }
+      ],
+      "ready": ".pp-card",
+      "over": "#dialog [data-slot=dialog-content]",
+      "close": "#dialogClose",
+      "wide": true
+    },
+    "personFiles": {
+      "name": "搜索：人物档案",
+      "path": "/",
+      "steps": [
+        {
+          "click": ".lt-search-open"
+        },
+        {
+          "click": ".sfd-person"
+        },
+        {
+          "click": ".sfd-tabs button[data-id=file]"
+        }
+      ],
+      "ready": ".pp-files",
+      "over": ".sfd-box",
+      "close": ".sfd-close"
+    },
+    "optionsWords": {
+      "name": "阅读选项：文字",
+      "path": "/movie/ZX02301BA?mode=novel",
+      "extra": true,
+      "steps": [
+        {
+          "click": ".sr-gear"
+        },
+        {
+          "click": ".so-tabs button:nth-child(3)"
+        }
+      ],
+      "ready": ".sr-drawer",
+      "over": ".sr-drawer",
+      "close": ".sr-close"
+    },
+    "optionsPicture": {
+      "name": "阅读选项：画面",
+      "path": "/movie/ZX02301BA?mode=novel",
+      "extra": true,
+      "steps": [
+        {
+          "click": ".sr-gear"
+        },
+        {
+          "click": ".so-tabs button:nth-child(4)"
+        }
+      ],
+      "ready": ".sr-drawer",
+      "over": ".sr-drawer",
+      "close": ".sr-close"
+    },
+    "optionsSound": {
+      "name": "阅读选项：声音",
+      "path": "/movie/ZX02301BA?mode=novel",
+      "extra": true,
+      "steps": [
+        {
+          "click": ".sr-gear"
+        },
+        {
+          "click": ".so-tabs button:nth-child(5)"
+        }
+      ],
+      "ready": ".sr-drawer",
+      "over": ".sr-drawer",
+      "close": ".sr-close"
+    },
+    "found": {
+      "name": "搜索：搜到的",
+      "path": "/",
+      "extra": true,
+      "steps": [
+        {
+          "click": ".lt-search-open"
+        },
+        {
+          "type": [
+            ".sfd-input",
+            "露西亚"
+          ]
+        }
+      ],
+      "ready": "button.sfd-line",
+      "over": ".sfd-box",
+      "close": ".sfd-close"
+    },
+    "lines": {
+      "name": "搜索：台词",
+      "path": "/",
+      "extra": true,
+      "steps": [
+        {
+          "click": ".lt-search-open"
+        },
+        {
+          "type": [
+            ".sfd-input",
+            "露西亚"
+          ]
+        },
+        {
+          "click": ".sfd-tabs button:nth-child(5)"
+        }
+      ],
+      "ready": "button.sfd-line",
+      "over": ".sfd-box",
+      "close": ".sfd-close"
+    },
+    "filter": {
+      "name": "搜索：筛选",
+      "path": "/",
+      "extra": true,
+      "steps": [
+        {
+          "click": ".lt-search-open"
+        },
+        {
+          "click": ".sfd-filter"
+        }
+      ],
+      "ready": ".sfd-sheet",
+      "over": ".sfd-sheet",
+      "close": ".sfd-close"
+    }
+  },
+  "components": {
+    "tool": {
+      "name": "Toolbar button 工具键",
+      "at": ".gd-tool,.gd-native-nav,.lt-tool,.lt-overview,.lt-info,.pgr-back,.sr-gear,.sr-bar-actions button,.sr-book-controls button,.sr-listener button,.sfd-filter,.sfd-tools button,.so-more,.vn-client-actions button,.sr-float-full,.lt-era-go",
+      "from": "claude"
+    },
+    "tabs": {
+      "name": "Tabs 分类",
+      "at": ".so-tabs,.sfd-tabs,.pp-tabs,.lt-cycles,.lt-era-styles,[role=tablist]",
+      "from": "claude"
+    },
+    "toggle": {
+      "name": "Switch 开关",
+      "at": ".so-toggle,[role=switch],input[type=checkbox]",
+      "from": "claude"
+    },
+    "slider": {
+      "name": "Slider 滑块",
+      "at": ".so-slide,input[type=range],[role=slider]",
+      "from": "claude"
+    },
+    "pick": {
+      "name": "Segmented control 几选一",
+      "at": ".so-pick",
+      "from": "claude"
+    },
+    "step": {
+      "name": "Stepper 加减",
+      "at": ".so-step",
+      "from": "claude"
+    },
+    "papers": {
+      "name": "Swatch 纸色",
+      "at": ".so-papers",
+      "from": "claude"
+    },
+    "row": {
+      "name": "Setting row 一行设置",
+      "at": ".so-row",
+      "from": "claude"
+    },
+    "field": {
+      "name": "Search field 搜索框",
+      "at": ".sfd-field,input:not([type=checkbox],[type=radio],[type=range],[type=submit],[type=hidden]),textarea",
+      "from": "claude"
+    },
+    "person": {
+      "name": "Avatar 人物头像",
+      "at": ".sfd-person,.lt-person",
+      "from": "claude"
+    },
+    "spot": {
+      "name": "Image card 地点图",
+      "at": ".sfd-place,.sfd-tile",
+      "from": "claude"
+    },
+    "line": {
+      "name": "Dialogue line 一句台词",
+      "at": "button.sfd-line",
+      "from": "claude"
+    },
+    "heading": {
+      "name": "Section heading 小节标题",
+      "at": ".sfd-part,.sfd-sec",
+      "from": "claude"
+    },
+    "close": {
+      "name": "Close button 关闭键",
+      "at": ".sfd-close,.sr-close,.lt-close,#dialogClose,.sd-extras .sd-close",
+      "from": "claude"
+    },
+    "scrub": {
+      "name": "Scrubber 进度条",
+      "at": ".lt-scrub",
+      "from": "claude"
+    },
+    "notice": {
+      "name": "Toast 提示条",
+      "at": ".pgr-notice",
+      "from": "claude"
+    },
+    "first": {
+      "name": "Coach mark 第一次来的提示",
+      "at": ".lt-first",
+      "box": true,
+      "from": "claude"
+    },
+    "panel": {
+      "name": "Panel 面板",
+      "at": ".sfd-box,.sfd-sheet,.sr-drawer,.gd-more,.lt-page,.lt-drawer,.sd-extras",
+      "box": true,
+      "from": "claude"
+    },
+    "plate": {
+      "name": "Banner 章节牌",
+      "at": ".sr-book-banner",
+      "box": true,
+      "from": "claude"
+    },
+    "recap": {
+      "name": "Closing summary 章末和小节的回顾",
+      "at": ".sr-ending,.se",
+      "box": true,
+      "from": "claude"
+    },
+    "next": {
+      "name": "Next cover 小说末尾的下一节",
+      "at": ".sr-next",
+      "from": "claude"
+    },
+    "chapter": {
+      "name": "Chapter card 章节卡片",
+      "at": ".lt-card",
+      "from": "claude"
+    },
+    "event": {
+      "name": "Timeline event 年表里的一件事",
+      "at": ".lt-era-cell,.lt-era-card",
+      "from": "claude"
+    },
+    "section": {
+      "name": "List item 小节的一行",
+      "at": ".gd-section-list button[data-gd=section]",
+      "from": "claude"
+    },
+    "spotlink": {
+      "name": "Map link 去地图的入口",
+      "at": ".lt-spot",
+      "from": "claude"
+    },
+    "button": {
+      "name": "Button 按钮",
+      "at": "button,[role=button],input[type=submit]"
+    },
+    "select": {
+      "name": "Select 下拉选择",
+      "at": "select,[role=combobox]"
+    },
+    "nav": {
+      "name": "Navigation 导航",
+      "at": "nav",
+      "box": true
+    },
+    "dialog": {
+      "name": "Dialog 弹窗",
+      "at": "dialog,[role=dialog]",
+      "box": true
+    }
+  },
+  "settings": [
+    [
+      "选中和开着",
+      {
+        "accent": {
+          "name": "强调色",
+          "note": "选中的、开着的、滑块拉到的地方，还有“开始读”这类主要的键。一套只有这一种。",
+          "type": "color"
+        },
+        "on-accent": {
+          "name": "强调色上的字",
+          "note": "写在强调色上面的字和图标。",
+          "type": "color"
+        }
+      }
+    ],
+    [
+      "按钮",
+      {
+        "key": {
+          "name": "按钮的底",
+          "note": "全站顶上和地图上的键。调成全透明就没有底板。",
+          "type": "color"
+        },
+        "key-ink": {
+          "name": "按钮的字",
+          "note": "键上的字和图标。",
+          "type": "color"
+        },
+        "key-hover": {
+          "name": "指到时的底",
+          "note": "鼠标指到或展开着的键。",
+          "type": "color"
+        },
+        "key-round": {
+          "name": "按钮圆角",
+          "note": "拉到最右就是两头圆的键。",
+          "type": "size",
+          "min": 0,
+          "max": 30,
+          "unit": "px",
+          "step": 1
+        },
+        "cut": {
+          "name": "右下斜切",
+          "note": "键的右下角切掉多少。有斜切时没有外面的影子。",
+          "type": "size",
+          "min": 0,
+          "max": 18,
+          "unit": "px",
+          "step": 1,
+          "phone": false
+        },
+        "gap": {
+          "name": "按钮之间的空",
+          "note": "顶上和小说底栏的几个键隔多远。",
+          "type": "size",
+          "min": 0,
+          "max": 20,
+          "unit": "px",
+          "step": 1
+        },
+        "blur": {
+          "name": "毛玻璃",
+          "note": "键和面板后面的画糊多少。底色是半透明时才看得出来。",
+          "type": "size",
+          "min": 0,
+          "max": 30,
+          "unit": "px",
+          "step": 1
+        }
+      }
+    ],
+    [
+      "面板和弹窗",
+      {
+        "panel": {
+          "name": "面板的底",
+          "note": "搜索、更多、章节资料、阅读选项、弹窗、提示条和竖屏地图的条。",
+          "type": "color"
+        },
+        "ink": {
+          "name": "面板上的字",
+          "note": "标题和正文。",
+          "type": "color"
+        },
+        "soft": {
+          "name": "次要的字",
+          "note": "说明、数量、没选中的分类。",
+          "type": "color"
+        },
+        "raise": {
+          "name": "面板里的块",
+          "note": "一行一行的结果、卡片、输入框。",
+          "type": "color"
+        },
+        "lift": {
+          "name": "指到时的块",
+          "note": "鼠标指到的那一行。",
+          "type": "color"
+        },
+        "line": {
+          "name": "分隔线",
+          "note": "行和行之间的线。",
+          "type": "color"
+        },
+        "panel-round": {
+          "name": "面板圆角",
+          "note": "搜索、弹窗、提示条的角。",
+          "type": "size",
+          "min": 0,
+          "max": 32,
+          "unit": "px",
+          "step": 1
+        },
+        "face": {
+          "name": "头像的大小",
+          "note": "搜索里的头像。电脑上自动小一档。",
+          "type": "size",
+          "min": 40,
+          "max": 84,
+          "unit": "px",
+          "step": 1
+        }
+      }
+    ],
+    [
+      "开关和滑块",
+      {
+        "off": {
+          "page": [
+            "optionsSound",
+            "optionsPicture",
+            "filter"
+          ],
+          "name": "关着的颜色",
+          "note": "关着的开关、滑块没拉到的那段。",
+          "type": "color"
+        },
+        "box": {
+          "name": "外框的底",
+          "note": "几选一、加减这一条的底。",
+          "type": "color"
+        },
+        "box-round": {
+          "name": "外框圆角",
+          "note": "几选一、加减、恢复默认。",
+          "type": "size",
+          "min": 0,
+          "max": 22,
+          "unit": "px",
+          "step": 1,
+          "phone": false
+        },
+        "knob": {
+          "page": [
+            "optionsSound",
+            "optionsPicture",
+            "filter"
+          ],
+          "name": "圆钮的大小",
+          "note": "开关和滑块用同一颗钮。",
+          "type": "size",
+          "min": 14,
+          "max": 32,
+          "unit": "px",
+          "step": 1,
+          "phone": false
+        },
+        "rail": {
+          "page": "optionsSound",
+          "name": "滑轨的粗细",
+          "note": "滑块的线。细线那一套的下划线也是这么粗。",
+          "type": "size",
+          "min": 2,
+          "max": 12,
+          "unit": "px",
+          "step": 1,
+          "phone": false
+        }
+      }
+    ],
+    [
+      "间距",
+      {
+        "side": {
+          "name": "离边多远",
+          "note": "内容离左右两边的空。搜索、筛选、选章节和资料弹窗用同一个数，电脑上自动再宽一点。",
+          "type": "size",
+          "min": 6,
+          "max": 40,
+          "unit": "px",
+          "step": 1
+        },
+        "part": {
+          "name": "一块和一块之间",
+          "note": "“说话最多的人”和“常见的地点”这样两块隔多远。",
+          "type": "size",
+          "min": 6,
+          "max": 60,
+          "unit": "px",
+          "step": 1
+        },
+        "head": {
+          "name": "标题和内容之间",
+          "note": "小标题下面的空。",
+          "type": "size",
+          "min": 0,
+          "max": 30,
+          "unit": "px",
+          "step": 1
+        },
+        "cell": {
+          "name": "图和图之间",
+          "note": "头像、地点图、章节图互相隔多远。",
+          "type": "size",
+          "min": 2,
+          "max": 30,
+          "unit": "px",
+          "step": 1
+        },
+        "row": {
+          "page": "found",
+          "name": "每行上下的空",
+          "note": "一章、一句台词这样一行一行的，每行上下各留多少。",
+          "type": "size",
+          "min": 2,
+          "max": 24,
+          "unit": "px",
+          "step": 1
+        }
+      }
+    ],
+    [
+      "图片",
+      {
+        "cols": {
+          "name": "图片大小",
+          "note": "搜索里的地点图，还有换成“画面”以后的章节。这是电脑上的，手机竖着和横过来各有一个。",
+          "type": "count",
+          "min": 2,
+          "max": 6,
+          "steps": {
+            "2": "特大",
+            "3": "大",
+            "4": "中",
+            "5": "小",
+            "6": "最小"
+          }
+        },
+        "pic-round": {
+          "name": "图的圆角",
+          "note": "没单独调过，就跟着面板圆角走。",
+          "type": "size",
+          "min": 0,
+          "max": 32,
+          "unit": "px",
+          "step": 1
+        },
+        "cap-size": {
+          "name": "名字的大小",
+          "note": "图的名字。电脑上的地点图自动小一号。",
+          "type": "size",
+          "min": 12,
+          "max": 20,
+          "unit": "px",
+          "step": 1
+        },
+        "cap-gap": {
+          "name": "名字离图多远",
+          "note": "名字压在图上时，是离图底边多远。",
+          "type": "size",
+          "min": 0,
+          "max": 16,
+          "unit": "px",
+          "step": 1,
+          "phone": false
+        }
+      }
+    ],
+    [
+      "动画",
+      {
+        "show": {
+          "name": "打开要多久",
+          "note": "搜索、更多、筛选、阅读选项、章节资料和弹窗打开的时间，单位毫秒。1000 毫秒是一秒。",
+          "type": "time",
+          "min": 0,
+          "max": 600,
+          "unit": "ms",
+          "step": 10
+        },
+        "hide": {
+          "name": "收起要多久",
+          "note": "同一批面板收起的时间。比打开短一点，不耽误接着点。",
+          "type": "time",
+          "min": 0,
+          "max": 600,
+          "unit": "ms",
+          "step": 10
+        },
+        "slide": {
+          "name": "滑动的距离",
+          "note": "从边上出来的面板滑多远。中间的窗口只滑三分之一。调成 0 就只剩淡入。",
+          "type": "size",
+          "min": 0,
+          "max": 80,
+          "unit": "px",
+          "step": 1
+        },
+        "tap": {
+          "name": "切换要多久",
+          "note": "开关、分类、几选一换过去，和按钮变色、按下去的时间。",
+          "type": "time",
+          "min": 0,
+          "max": 400,
+          "unit": "ms",
+          "step": 10,
+          "phone": false
+        }
+      }
+    ],
+    [
+      "目录的塔",
+      {
+        "tower-shade": {
+          "name": "塔的明暗",
+          "note": "塔受光的一面和背光的一面差多少，楼层之间暗多少。100 是现在用的，0 是以前那种平的光。",
+          "type": "size",
+          "min": 0,
+          "max": 130,
+          "unit": "",
+          "step": 5,
+          "page": "home"
+        }
+      }
+    ],
+    [
+      "目录的生命树",
+      {
+        "tree-pace": {
+          "name": "转多少",
+          "note": "换一章，生命树转多少。100 和封面转得一样多，0 是不转。选了 A、B、C 才有用。",
+          "type": "size",
+          "min": 0,
+          "max": 200,
+          "unit": "",
+          "step": 5
+        }
+      },
+      {
+        "page": "home"
+      }
+    ],
+    [
+      "只管手机：竖着拿",
+      {
+        "cols-up": {
+          "name": "竖着，图片大小",
+          "note": "竖着拿时的地点图。横着滑的时候，管每张多宽。",
+          "type": "count",
+          "min": 1,
+          "max": 4,
+          "steps": {
+            "1": "大",
+            "2": "中",
+            "3": "小",
+            "4": "最小"
+          }
+        }
+      },
+      {
+        "phone": true
+      }
+    ],
+    [
+      "只管手机：目录的螺旋",
+      {
+        "coil-shrink": {
+          "name": "封面缩小的快慢",
+          "note": "选了 A 或 B 才有用。100 是这一版原来的快慢，越大，后面的封面缩得越急。",
+          "type": "size",
+          "min": 40,
+          "max": 200,
+          "unit": "",
+          "step": 5
+        },
+        "coil-gap": {
+          "name": "封面之间的距离",
+          "note": "沿着线，一张和下一张隔多远。100 是这一版原来的。",
+          "type": "size",
+          "min": 60,
+          "max": 160,
+          "unit": "",
+          "step": 5
+        },
+        "coil-high": {
+          "name": "螺旋的高度",
+          "note": "一圈往上走多高。100 是这一版原来的。",
+          "type": "size",
+          "min": 50,
+          "max": 140,
+          "unit": "",
+          "step": 5
+        },
+        "coil-wide": {
+          "name": "螺旋的宽度",
+          "note": "一圈有多大。调大会转到屏幕外面。100 是这一版原来的。",
+          "type": "size",
+          "min": 50,
+          "max": 150,
+          "unit": "",
+          "step": 5
+        },
+        "coil-near": {
+          "name": "贴近塔的快慢",
+          "note": "越往后的封面离塔越近。越大收得越快，0 是一直离塔一样远。",
+          "type": "size",
+          "min": 0,
+          "max": 200,
+          "unit": "",
+          "step": 5
+        },
+        "coil-lean": {
+          "name": "俯看的角度",
+          "note": "越大越像从上往下看，后半圈抬得越高，前后分得越开。0 是平视。",
+          "type": "size",
+          "min": 0,
+          "max": 250,
+          "unit": "",
+          "step": 5
+        },
+        "coil-open": {
+          "name": "几章以内展开成封面",
+          "note": "再远的只是线上的一小段亮条，拖近了才展开成封面。",
+          "type": "size",
+          "min": 2,
+          "max": 12,
+          "unit": "",
+          "step": 1
+        },
+        "coil-far": {
+          "name": "线延伸到后面几章",
+          "note": "线往后伸多远。越大伸得越远，9 章大约是一圈。",
+          "type": "size",
+          "min": 4,
+          "max": 14,
+          "unit": "",
+          "step": 1
+        }
+      },
+      {
+        "phone": true,
+        "page": "home"
+      }
+    ],
+    [
+      "只管手机：横过来",
+      {
+        "cols-flat": {
+          "name": "横着，图片大小",
+          "note": "横过来时的地点图。横着滑的时候，管每张多宽。",
+          "type": "count",
+          "min": 2,
+          "max": 6,
+          "steps": {
+            "2": "特大",
+            "3": "大",
+            "4": "中",
+            "5": "小",
+            "6": "最小"
+          }
+        },
+        "col": {
+          "name": "左边一栏的宽",
+          "note": "横过来、搜索摆在左边时才有这一栏。",
+          "type": "size",
+          "min": 180,
+          "max": 300,
+          "unit": "px",
+          "step": 1,
+          "phone": false
+        }
+      },
+      {
+        "phone": "flat"
+      }
+    ],
+    [
+      "只管手机：手指点的地方",
+      {
+        "filter": {
+          "name": "筛选键的高矮",
+          "note": "不小于 44，手指才点得准。",
+          "type": "size",
+          "min": 44,
+          "max": 64,
+          "unit": "px",
+          "step": 1,
+          "phone": false
+        },
+        "tab": {
+          "name": "分类每格的高矮",
+          "note": "全部、章节、人物、地点、台词。也不小于 44。",
+          "type": "size",
+          "min": 44,
+          "max": 64,
+          "unit": "px",
+          "step": 1,
+          "phone": false
+        },
+        "tab-gap": {
+          "name": "分类之间的空",
+          "note": "一格和一格隔多远。",
+          "type": "size",
+          "min": 0,
+          "max": 20,
+          "unit": "px",
+          "step": 1,
+          "phone": false
+        }
+      },
+      {
+        "phone": true
+      }
+    ]
+  ],
+  "together": {
+    "all-round": {
+      "name": "圆角",
+      "note": "按钮、面板、外框和图的角一起变。数写的是面板的。本来就是正圆的不变。",
+      "min": 0,
+      "max": 32,
+      "of": [
+        "panel-round",
+        "key-round",
+        "box-round",
+        "pic-round"
+      ],
+      "levels": {
+        "方": {
+          "panel-round": 0,
+          "key-round": 0,
+          "box-round": 0,
+          "pic-round": 0
+        },
+        "微圆": {
+          "panel-round": 6,
+          "key-round": 4,
+          "box-round": 4,
+          "pic-round": 4
+        },
+        "圆": {
+          "panel-round": 14,
+          "key-round": 10,
+          "box-round": 10,
+          "pic-round": 10
+        },
+        "很圆": {
+          "panel-round": 24,
+          "key-round": 22,
+          "box-round": 18,
+          "pic-round": 18
+        }
+      }
+    },
+    "all-space": {
+      "name": "间距",
+      "note": "离边、块和块、标题、图、每行和按钮之间的空一起变。数写的是离边多远。",
+      "min": 6,
+      "max": 40,
+      "of": [
+        "side",
+        "gap",
+        "part",
+        "head",
+        "cell",
+        "row"
+      ],
+      "levels": {
+        "紧": {
+          "side": 12,
+          "gap": 5,
+          "part": 16,
+          "head": 6,
+          "cell": 8,
+          "row": 5
+        },
+        "适中": {
+          "side": 16,
+          "gap": 8,
+          "part": 26,
+          "head": 8,
+          "cell": 12,
+          "row": 8
+        },
+        "松": {
+          "side": 22,
+          "gap": 12,
+          "part": 36,
+          "head": 12,
+          "cell": 18,
+          "row": 12
+        }
+      }
+    },
+    "all-pace": {
+      "name": "动画快慢",
+      "note": "打开、收起和切换一起变。数写的是打开要多久，单位毫秒，越大越慢。",
+      "min": 0,
+      "max": 600,
+      "of": [
+        "show",
+        "hide",
+        "tap"
+      ],
+      "levels": {
+        "快": {
+          "show": 120,
+          "hide": 90,
+          "tap": 90
+        },
+        "适中": {
+          "show": 200,
+          "hide": 160,
+          "tap": 160
+        },
+        "慢": {
+          "show": 340,
+          "hide": 260,
+          "tap": 240
+        }
+      }
+    }
+  },
+  "picks": [
+    "all-round",
+    "all-space",
+    "all-pace",
+    {
+      "name": "图片",
+      "options": {
+        "小": {
+          "cols": 5,
+          "cols-flat": 5,
+          "cols-up": 3
+        },
+        "中": {
+          "cols": 4,
+          "cols-flat": 4,
+          "cols-up": 2
+        },
+        "大": {
+          "cols": 3,
+          "cols-flat": 3,
+          "cols-up": 1
+        }
+      }
+    },
+    {
+      "name": "强调色",
+      "options": {
+        "白": {
+          "accent": "#f4f6f7",
+          "on-accent": "#0b0d10"
+        },
+        "墨": {
+          "accent": "#1f2428",
+          "on-accent": "#ffffff"
+        },
+        "红": {
+          "accent": "#ff5a4f",
+          "on-accent": "#ffffff"
+        },
+        "金": {
+          "accent": "#f2c14e",
+          "on-accent": "#221a06"
+        },
+        "绿": {
+          "accent": "#7ed9a4",
+          "on-accent": "#06210f"
+        },
+        "冰蓝": {
+          "accent": "#8fe3ff",
+          "on-accent": "#06212c"
+        },
+        "紫": {
+          "accent": "#b79cff",
+          "on-accent": "#170a33"
+        }
+      }
+    },
+    "key-look",
+    "kit"
+  ],
+  "prefix": "--u-",
+  "choices": {
+    "key-look": [
+      "按钮的样子",
+      {
+        "a": "整块",
+        "b": "没有底板",
+        "c": "玻璃",
+        "d": "白牌"
+      },
+      {
+        "data": "key"
+      }
+    ],
+    "move": [
+      "动作的缓急",
+      {
+        "a": "快进慢停",
+        "b": "两头慢",
+        "c": "到头弹一下",
+        "d": "匀速"
+      }
+    ],
+    "kit": [
+      "开关和滑块的样子",
+      {
+        "a": "圆钮",
+        "b": "方钮",
+        "c": "线和点"
+      },
+      {
+        "page": [
+          "optionsSound",
+          "optionsPicture",
+          "optionsWords",
+          "filter"
+        ]
+      }
+    ],
+    "opt": [
+      "阅读选项的摆法",
+      {
+        "a": "右边一列",
+        "b": "贴边一条",
+        "c": "小窗口",
+        "d": "整页"
+      },
+      {
+        "page": "options"
+      }
+    ],
+    "sea": [
+      "搜索：竖着拿，怎么摆",
+      {
+        "a": "顶上两排",
+        "b": "靠近拇指",
+        "c": "只留一行"
+      },
+      {
+        "page": "search"
+      }
+    ],
+    "sew": [
+      "搜索：横过来，怎么摆",
+      {
+        "a": "并成一排",
+        "b": "左边一栏",
+        "c": "只留一行"
+      },
+      {
+        "page": "search"
+      }
+    ],
+    "cat": [
+      "搜索：分类怎么排",
+      {
+        "a": "挨着排，横着滑",
+        "b": "平分一整行"
+      }
+    ],
+    "hid": [
+      "搜索：往下滑的时候",
+      {
+        "a": "分类一直在",
+        "b": "收起分类，往上滑再出来"
+      },
+      {
+        "page": "search"
+      }
+    ],
+    "per": [
+      "搜索：人物和地点怎么排",
+      {
+        "a": "排成几行",
+        "b": "排一行，横着滑"
+      }
+    ],
+    "act": [
+      "搜索：点一句话，键出在哪",
+      {
+        "a": "这句的下面",
+        "b": "屏幕底边",
+        "c": "这句的上面"
+      }
+    ],
+    "pan": [
+      "搜索：筛选和选章节从哪出来",
+      {
+        "a": "竖着从下，横着从右",
+        "b": "都从下面",
+        "c": "中间的小窗口",
+        "d": "从上面落下"
+      },
+      {
+        "page": "search"
+      }
+    ],
+    "tip": [
+      "搜索：提示条在哪",
+      {
+        "a": "底边",
+        "b": "顶上"
+      },
+      {
+        "page": "search"
+      }
+    ],
+    "fil": [
+      "搜索：筛选键的样子",
+      {
+        "a": "图标和字",
+        "b": "只有图标",
+        "c": "只有字",
+        "d": "垫一块底"
+      }
+    ],
+    "fat": [
+      "搜索：筛选键放哪里",
+      {
+        "a": "靠在尽头",
+        "b": "紧跟分类",
+        "c": "搜索框旁边"
+      }
+    ],
+    "lay": [
+      "竖屏地图的摆法",
+      {
+        "a": "底部一排",
+        "b": "收进菜单",
+        "c": "居中大字",
+        "d": "底部卡片"
+      }
+    ],
+    "shp": [
+      "搜索：图的形状",
+      {
+        "a": "宽",
+        "b": "四比三",
+        "c": "方",
+        "d": "细长"
+      },
+      {
+        "page": "search"
+      }
+    ],
+    "cap": [
+      "搜索：名字放哪",
+      {
+        "a": "图下面",
+        "b": "压在图上",
+        "c": "和图合成一张卡"
+      }
+    ],
+    "coil": [
+      "手机目录的螺旋",
+      {
+        "now": "现在",
+        "a": "A 宽圈",
+        "b": "B 旋转楼梯"
+      },
+      {
+        "page": "home"
+      }
+    ],
+    "tree": [
+      "生命树怎么转",
+      {
+        "now": "现在",
+        "a": "A 整棵一起转",
+        "b": "B 光环各转各的",
+        "c": "C 跟手摆"
+      },
+      {
+        "page": "home"
+      }
+    ],
+    "end": [
+      "章末回顾的样子",
+      {
+        "now": "现在",
+        "a": "A 片尾字幕",
+        "b": "B 两张封面",
+        "c": "C 留一句话"
+      },
+      {
+        "page": "chapterEnd"
+      }
+    ],
+    "sec": [
+      "小节回顾的样子",
+      {
+        "a": "A 带图",
+        "b": "B 只有字",
+        "now": "不要回顾"
+      },
+      {
+        "page": "sectionEnd"
+      }
+    ]
+  },
+  "sets": {
+    "c": {
+      "name": "细线",
+      "note": "没有底板，只有字和线，选中的画一道红线。",
+      "choices": {
+        "key-look": "b",
+        "opt": "c",
+        "kit": "c",
+        "lay": "a",
+        "sea": "b",
+        "sew": "b",
+        "move": "a",
+        "cat": "a",
+        "fil": "a",
+        "fat": "a",
+        "hid": "a",
+        "per": "a",
+        "act": "a",
+        "pan": "a",
+        "tip": "a",
+        "shp": "a",
+        "cap": "b"
+      }
+    }
+  },
+  "roles": {
+    "accent": "accent",
+    "on-accent": "on-accent",
+    "key": "key",
+    "key-ink": "key-ink",
+    "key-hover": "key-hover",
+    "key-round": "key-round",
+    "cut": "cut",
+    "gap": "gap",
+    "blur": "blur",
+    "panel": "panel",
+    "ink": "ink",
+    "soft": "soft",
+    "raise": "raise",
+    "lift": "lift",
+    "line": "line",
+    "panel-round": "panel-round",
+    "face": "face",
+    "off": "off",
+    "box": "box",
+    "box-round": "box-round",
+    "knob": "knob",
+    "rail": "rail",
+    "side": "side",
+    "part": "part",
+    "head": "head",
+    "cell": "cell",
+    "row": "row",
+    "cols": "cols",
+    "pic-round": "pic-round",
+    "cap-size": "cap-size",
+    "cap-gap": "cap-gap",
+    "show": "show",
+    "hide": "hide",
+    "slide": "slide",
+    "tap": "tap",
+    "cols-up": "cols-up",
+    "cols-flat": "cols-flat",
+    "col": "col",
+    "filter": "filter",
+    "tab": "tab",
+    "tab-gap": "tab-gap"
+  }
+}

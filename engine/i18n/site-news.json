@@ -1,0 +1,21 @@
+[
+  {
+    "id": "2026-12-27-video",
+    "date": "2026-12-27",
+    "title": {"zh": "介绍视频", "tw": "介紹影片", "ja": "紹介動画", "ko": "소개 영상", "en": "Intro video"},
+    "text": {
+      "zh": "花了很多时间，终于在7周年之际完成了这个项目，请查收介绍视频，如果能点赞投币就感激不尽了！",
+      "tw": "花了很多時間，終於在7週年之際完成了這個專案，請查收介紹影片，如果能按讚支持就感激不盡了！",
+      "ja": "長い時間をかけて、7周年という節目にようやくこのプロジェクトが完成しました。紹介動画をぜひご覧ください。高評価で応援していただけると、とても嬉しいです！",
+      "ko": "오랜 시간을 들인 끝에 7주년을 맞아 드디어 이 프로젝트를 완성했습니다. 소개 영상을 꼭 확인해 주세요. ‘좋아요’로 응원해 주시면 정말 감사하겠습니다!",
+      "en": "After a lot of work, this project is finally finished, just in time for the 7th anniversary. Please check out the intro video. A like would mean the world to us!"
+    },
+    "links": [
+      {"name": {"zh": "YouTube"}, "url": "https://www.youtube.com/watch?v=TqSdsU_C9TE"},
+      {"name": {"zh": "哔哩哔哩", "tw": "嗶哩嗶哩", "ja": "bilibili", "ko": "bilibili", "en": "Bilibili"}, "url": "https://www.bilibili.com/video/BV1RE2Vz8EoB/"},
+      {"name": {"zh": "Discord 服务器", "tw": "Discord 伺服器", "ja": "Discord サーバー", "ko": "Discord 서버", "en": "Discord server"}, "url": "https://discord.gg/24hawEmBMs"},
+      {"name": {"zh": "找作者", "ja": "作者に連絡", "ko": "제작자에게 연락", "en": "Contact author"}, "url": "https://discord.com/users/591918337727004693"},
+      {"name": {"zh": "QQ 群", "ja": "QQグループ", "ko": "QQ 그룹", "en": "QQ group"}, "copy": "731668751"}
+    ]
+  }
+]

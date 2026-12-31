@@ -1,0 +1,56 @@
+/* 双语对照：第二种语言排在下面，小一号、淡一点。两行说的是同一句，靠得近。 */
+#story-reader .sr-also{display:block;margin-top:.18em;color:var(--aside);font-size:.86em;line-height:1.6;text-indent:inherit;}
+#story-reader .sr-also>b{font-weight:600;}
+#story-reader :is(.sr-book-note,[data-talk]) .sr-also{text-indent:0;}
+#story-reader .sr-answer .sr-also{margin-top:.1em;}
+#story-reader .sr-answer:has(.sr-also){display:grid;grid-auto-flow:row;justify-items:start;text-align:start;}
+.rv .sr-also{display:block;margin-top:.1em;color:#a9b6c0;font-size:.84em;line-height:1.45;}
+.rv .sr-also>b{font-weight:400;}
+/* 西文和韩文不空两格，按词换行，两边不强行对齐。 */
+#story-reader .sr-book p:is(:lang(en),:lang(ko)){text-indent:0;text-align:start;word-break:keep-all;overflow-wrap:break-word;}
+#story-reader .sr-book p:lang(en){hyphens:auto;}
+#story-reader .sr-untold{margin:0 0 1.6em;padding:.55em .8em;border-inline-start:3px solid var(--bookmark);color:var(--aside);font-size:.82em;text-indent:0;text-align:start;}
+:is(#story-reader,.lt-speak) .so-language{display:contents;}
+:is(#story-reader,.lt-speak) .so-language[aria-busy] .so-row{opacity:.6;}
+:is(#story-reader,.lt-speak) .so-note{grid-column:1/-1;margin:2px 0 0;color:var(--lab-soft);font-size:13px;line-height:1.6;}
+/* 够宽时和别的设置一样，名字在左、选项在右。窄面板里“第一语言”加五种语言放不下，两行一起改成名字在上，不要一行换了一行没换。 */
+:is(#story-reader .so-body:has(>.so-language),.lt-speak){container-type:inline-size;}
+:is(#story-reader,.lt-speak) .so-language .so-row[data-wide]{flex-wrap:wrap;column-gap:8px;}
+:is(#story-reader#story-reader#story-reader,.lt-speak) .so-language .so-row[data-wide] .so-label:not(#x){min-width:0;}
+:is(#story-reader#story-reader#story-reader,.lt-speak) .so-language .so-pick button:not(#x){padding-inline:clamp(3px,(100cqi - 300px)/10,13px);}
+@container (max-width:443px){:is(#story-reader#story-reader#story-reader,.lt-speak) .so-language .so-row[data-wide] .so-label:not(#x){flex-basis:100%;}}
+/* 沉浸式也一样上下排，像字幕，不把一行拆成两半。 */
+body[data-library=immersive] .rs-stage-theater .rs-stage-dialogue[data-layout=auto]:has(.rs-stage-secondary){display:block;}
+body[data-library=immersive] .rs-stage-theater .rs-stage-dialogue>.rs-stage-secondary{margin-top:.1em;font-size:.84em;}
+/* 每种语言用自己的字形。同一个汉字，中文、日文、韩文的写法不一样。 */
+:is(#story-reader,#reading,.rv) :lang(zh-CN){--sans:"PingFang SC","Microsoft YaHei UI","Noto Sans CJK SC","Noto Sans SC",sans-serif;--serif:"Songti SC","Noto Serif CJK SC",SimSun,serif;}
+:is(#story-reader,#reading,.rv) :lang(zh-Hant){--sans:"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC","Noto Sans TC",sans-serif;--serif:"Songti TC","Noto Serif CJK TC",PMingLiU,serif;}
+:is(#story-reader,#reading,.rv) :lang(ja){--sans:"Hiragino Sans","Yu Gothic Medium","Yu Gothic","Noto Sans CJK JP","Noto Sans JP",sans-serif;--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;}
+:is(#story-reader,#reading,.rv) :lang(ko){--sans:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",sans-serif;--serif:AppleMyungjo,"Noto Serif CJK KR","Noto Serif KR",Batang,serif;}
+:is(#story-reader,#reading,.rv) :lang(en){--sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;--serif:Georgia,"Times New Roman",serif;}
+html:not(:lang(zh-CN)) #story-reader .sr-paper:not([data-font=hei]) .sr-book{font-family:var(--serif);}
+html:not(:lang(zh-CN)) #story-reader .sr-paper[data-font=hei] .sr-book{font-family:var(--sans);}
+#story-reader .sr-book :is(p,span)[lang]{font-family:var(--serif);}
+#story-reader .sr-paper[data-font=hei] .sr-book :is(p,span)[lang]{font-family:var(--sans);}
+#story-reader .sr-paper[data-font=kai] .sr-book :is(p,span)[lang|=zh]{font-family:"Kaiti SC","STKaiti",KaiTi,"Noto Serif CJK SC",serif;}
+.rv :is(p,span)[lang],#reading .rs-stage-speech .rs-stage-dialogue>[lang],#reading .rs-stage-option>[lang]{font-family:var(--sans);}
+#story-reader .sr-answer[data-asked]:has(.sr-also)::after{margin-left:0;}
+
+/* A text of the game that exists in Chinese only says so. */
+[data-only]::after{content:" · " attr(data-only);font-size:.78em;opacity:.62;white-space:nowrap;}
+
+/* 目录里的“语言”是边上滑出的一条，摆在哪在 game-directory.css；行和选项的样子和阅读选项是同一套（options.css、上面几行、ui-lab.css 里带 .lt-speak 的规则）。 */
+.lt-speak .so-language:has(.so-row~.so-row)>.so-note{display:none;}
+/* 320 宽的手机上加了“更多”一行放不下，就换行。 */
+:is(#story-reader,.lt-speak) .so-language .so-pick{flex:0 1 auto;flex-wrap:wrap;}
+/* “更多”下面的翻译步骤 */
+:is(#story-reader,.lt-speak) .so-abroad{grid-column:1/-1;padding:4px 0 8px;}
+:is(#story-reader .so,.lt-speak) .so-pick button[aria-expanded=true]{background:var(--lab-lift);}
+:is(#story-reader,.lt-speak) .so-steps{margin:0;padding:0 0 0 1.5em;list-style:decimal;font-size:15px;line-height:1.9;}
+
+/* 手机上目录底部的分区名是按两个汉字留的宽度，英文字母多，小一号；阅读选项的页签也小一点。 */
+@media (max-width:760px){
+  html:lang(en) #story-reader .so .so-tabs button:not(#x){font-size:13px;}
+  html:lang(en) .gd-shell .lt-root .lt-region:not(#x){padding-inline:0;font-size:10.8px;letter-spacing:-.03em;}
+  html:lang(en) .gd-shell .lt-root .lt-cycle:not(#x){padding-inline:7px;font-size:13.5px;}
+}

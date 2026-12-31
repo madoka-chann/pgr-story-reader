@@ -1,0 +1,46 @@
+.sd-achievements:has(.pgr-ach-badge){background:none;border:0;}
+.gd-shell .pgr-ach-badge{
+  position:relative;display:inline-flex;align-items:center;gap:.45em;
+  border:0;background:linear-gradient(90deg,#050507d9,#0c0d0fd9 55%,transparent);
+  color:#fff;padding:.24em 2.5em .24em .25em;
+  font-size:clamp(13px,min(1.26vw,2.2vh),24px);line-height:1;
+}
+.pgr-ach-badge img{width:4.6em;height:4.6em;object-fit:contain;background:#0009;}
+.pgr-ach-badge::before,.pgr-ach-badge::after{content:"";position:absolute;width:.55em;height:.55em;border:solid #030303;}
+.pgr-ach-badge::before{left:0;top:0;border-width:2px 0 0 2px;}
+.pgr-ach-badge::after{left:4.5em;bottom:0;border-width:0 2px 2px 0;}
+.pgr-ach-badge>span{display:grid;width:5.35em;}
+.pgr-ach-badge strong{display:flex;gap:.06em;align-items:baseline;padding-left:.06em;border-bottom:1px solid white;color:#087ed7;font:900 2.8em/.98 system-ui,sans-serif;}
+.pgr-ach-badge strong span{font-size:.45em;color:white;font-weight:750;}
+.pgr-ach-badge small{padding-top:.18em;text-align:center;font-size:1em;letter-spacing:.22em;font-weight:600;}
+.pgr-ach-badge .pgr-ach-ready{color:#78e3ff;font-size:.8em;}
+.gd-shell .pgr-ach-badge:hover{filter:brightness(1.2);}
+.gd-shell .pgr-ach-stage-btn{display:inline-flex;align-items:center;gap:.65rem;color:#f6fbff;background:#102537ed;border:1px solid #96adc0;padding:.3rem .72rem;min-height:42px;line-height:1.2;}
+.gd-shell .pgr-ach-stage-btn:hover{color:white;background:#1a4667;}
+dialog.pgr-ach-dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(850px,95vw);max-width:95vw;max-height:92dvh;padding:0;color:#1c2934;background:linear-gradient(118deg,#e2e7ec 0 9%,#fafbfc 9% 85%,#d4dce3 85%);border:1px solid #adb9c3;border-radius:0;box-shadow:0 24px 80px #15273848;}
+.pgr-ach-dialog::backdrop{background:#d0d7ddd9;}
+body[data-theme=pgr] dialog.pgr-ach-dialog{border:1px solid #adb9c3;border-radius:0;}
+.pgr-ach-body{position:relative;padding:clamp(18px,4vw,46px);font-family:system-ui,"Microsoft Yahei",sans-serif;}
+.pgr-ach-body h2{font:600 clamp(24px,3.4vw,36px)/1.2 system-ui,sans-serif;margin:0 40px 22px 0;}
+.pgr-ach-dialog .pgr-ach-close{position:absolute;right:12px;top:7px;font-size:35px;font-weight:300;color:#172531;line-height:1;min-height:44px;min-width:44px;border:0;background:transparent;}
+.pgr-ach-feature{display:flex;align-items:center;gap:clamp(15px,4vw,44px);}
+.pgr-ach-feature>img{width:min(32%,210px);aspect-ratio:1;object-fit:contain;}
+.pgr-ach-copy{flex:1;min-width:0;}
+.pgr-ach-copy h3{display:inline-block;background:#485967;color:white;font-size:clamp(18px,2.4vw,26px);padding:2px 6px;margin:0;}
+.pgr-ach-copy small{display:block;background:#e4e8ec;padding:5px 8px;margin-top:1.6rem;}
+.pgr-ach-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;padding-top:1rem;}
+.pgr-ach-dialog .pgr-ach-action,.pgr-ach-dialog .pgr-ach-primary{border:1px solid #65798a;border-radius:0;background:#e5ebef;color:#183147;min-height:38px;padding:6px 14px;}
+.pgr-ach-dialog .pgr-ach-primary{background:#14354c;color:white;}
+.pgr-ach-status{margin-left:auto;font-size:.86rem;color:#344b5c;}
+.pgr-ach-note{font-size:.9rem;color:#344b5c;}
+.pgr-ach-scroll{overflow:auto;max-height:50dvh;overscroll-behavior:contain;background:#f6f8fa;padding:0 10px;}
+.pgr-ach-stage h3{margin:0;padding:12px 6px 4px;font-size:1rem;color:#283d4b;}
+.pgr-ach-scope{display:block;margin:0 6px 4px;color:#4d6779;}
+.pgr-ach-item{display:flex;justify-content:space-between;gap:10px;padding:8px 6px;border-bottom:1px solid #cdd8df;align-items:flex-start;}
+.pgr-ach-item[data-achieved=true] .pgr-ach-earned{color:#076660;font-weight:600;}
+.pgr-ach-item-copy{display:block;min-width:0;}
+.pgr-ach-item-copy small{margin-left:6px;color:#4d6779;}
+.pgr-ach-item-copy span{display:block;font-size:.9em;color:#334a59;white-space:pre-line;}
+.pgr-ach-dialog button:focus-visible,.pgr-ach-badge:focus-visible,.pgr-ach-stage-btn:focus-visible{outline:2px solid #007bb1;outline-offset:2px;}
+.pgr-ach-dialog[open]{animation:pgr-ach-in .22s ease-out;}@keyframes pgr-ach-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:550px){.pgr-ach-feature{align-items:flex-start;}.pgr-ach-scroll{max-height:46dvh;}.pgr-ach-body{padding:17px 13px;}.pgr-ach-status{margin-left:0;}}

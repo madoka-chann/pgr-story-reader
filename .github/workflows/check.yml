@@ -1,0 +1,58 @@
+# 本机的 .githooks 要每个人自己打开，这里在推送和提 PR 时统一再查一遍。
+# 正式素材不在仓库里，这里只跑不带素材的检查（npm run check 的内容）；npm run check:assets 和浏览器测试要在有素材的电脑上跑。
+name: 检查
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_name != 'main' }}
+
+jobs:
+  check:
+    name: 提交规则和代码检查
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: 文件类型和大小
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || (github.ref_name == 'main' && github.event.before) || 'origin/main' }}
+        run: node scripts/commit-rules.cjs range "$BASE" ${{ github.ref_name == 'main' && '--main' || '' }}
+      - run: npm ci
+        if: ${{ !cancelled() }}
+      - name: 素材、密钥和私人信息
+        if: ${{ !cancelled() }}
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || (github.ref_name == 'main' && github.event.before) || 'origin/main' }}
+        run: npm run check:leaks && node scripts/check-leaks.cjs --range "$BASE"
+      - name: 类型检查
+        if: ${{ !cancelled() }}
+        run: npm run check:types
+      - name: 语音缓存测试
+        if: ${{ !cancelled() }}
+        run: npm run test:voice
+      - name: 提交规则自身的测试
+        if: ${{ !cancelled() }}
+        run: node scripts/test-commit-rules.cjs
+      - name: 仓库规矩
+        if: ${{ !cancelled() }}
+        run: node scripts/repo-rules.cjs ${{ github.ref_name == 'main' && '--main' || '' }} && node scripts/test-repo-rules.cjs
+      - name: 用示例章构建和检查
+        if: ${{ !cancelled() }}
+        run: npm run build -- --sample && npm run test:sample
+      - name: 素材位置
+        if: ${{ !cancelled() }}
+        run: node scripts/test-private-path.cjs

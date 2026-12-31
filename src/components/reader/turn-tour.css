@@ -1,0 +1,3 @@
+/* 沉浸式竖屏防横向撑宽，以及 @khmyznikov/pwa-install 弹窗层级（位于阅读器之上）。 */
+pwa-install{position:relative;z-index:95;}
+@media (orientation:portrait) and (max-width:540px){#reading{overflow-x:clip;}}

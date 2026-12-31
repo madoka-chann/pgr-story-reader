@@ -1,0 +1,20 @@
+.sd-screen .sd-achievements:has(.sd-task-button[data-native-treasure]) {
+  position:absolute;left:var(--mission-left);bottom:var(--mission-bottom);padding:0;margin:0;z-index:2;
+}
+.sd-footer:has(.sd-task-button[data-native-treasure])>.sd-controls {margin-inline-start:auto;}
+.gd-shell .sd-screen .sd-task-button[data-native-treasure],
+.gd-shell .sd-screen .sd-task-button[data-native-treasure]:is(:hover,:active,:focus) {
+  border:0;display:block;position:relative;width:clamp(128px,var(--mission-w),300px);
+  aspect-ratio:var(--mission-ratio);padding:0;margin:0;container-type:inline-size;
+  color:inherit;background:transparent;text-shadow:none;font-weight:400;
+}
+.sd-task-button[data-native-treasure]>span {position:absolute;display:flex;align-items:center;white-space:nowrap;}
+.sd-mission-icon {background:transparent var(--mission-normal) center / 100% 100% no-repeat;}
+.sd-task-button:active .sd-mission-icon {background-image:var(--mission-press);}
+.sd-mission-count,.sd-mission-caption {line-height:1.05;font-size:var(--mission-font);}
+.sd-mission-count small {font-weight:400;}
+.sd-task-button[data-native-treasure]:focus-visible {outline:2px solid #1680a3;outline-offset:3px;}
+@media (max-width:620px),(max-height:470px) {
+  .sd-screen .sd-achievements:has(.sd-task-button[data-native-treasure]) {position:static;}
+  .gd-shell .sd-screen .sd-task-button[data-native-treasure] {width:128px;}
+}

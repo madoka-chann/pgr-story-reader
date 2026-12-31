@@ -1,0 +1,160 @@
+/*
+ * Tailwind for the shadcn/ui components, without Preflight: the reader, the stage and the
+ * game-faithful screens keep their own hand-written CSS and must not be reset. Utilities are
+ * imported outside any cascade layer so they win over the reader's plain element rules
+ * (`button {…}` in reader.css); class-level rules in the reader still win where they target a
+ * control on purpose.
+ */
+@layer theme, base, components;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "./pgr-theme.css";
+
+@source "./";
+
+/* The reader marks dark mode on body (body.dark); the stage surface and immersive theatre are always dark. */
+@custom-variant dark (&:is(.dark *, .pgr-stage-surface *, .pgr-immersive *));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: Inter, "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  --color-ring: var(--ui-ring);
+  --color-input: var(--ui-input);
+  --color-border: var(--ui-border);
+  --color-destructive: var(--ui-destructive);
+  --color-accent-foreground: var(--ui-accent-foreground);
+  --color-accent: var(--ui-accent);
+  --color-muted-foreground: var(--ui-muted-foreground);
+  --color-muted: var(--ui-muted);
+  --color-secondary-foreground: var(--ui-secondary-foreground);
+  --color-secondary: var(--ui-secondary);
+  --color-primary-foreground: var(--ui-primary-foreground);
+  --color-primary: var(--ui-primary);
+  --color-popover-foreground: var(--ui-popover-foreground);
+  --color-popover: var(--ui-popover);
+  --color-card-foreground: var(--ui-card-foreground);
+  --color-card: var(--ui-card);
+  --color-foreground: var(--ui-foreground);
+  --color-background: var(--ui-background);
+}
+
+/* Controls 4px, containers 8px (UI改进方案 §1 圆角). Not inline: a theme can redefine them (gray-raven.css). */
+@theme {
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 8px;
+  --radius-2xl: 8px;
+  --radius-3xl: 8px;
+  --radius-4xl: 8px;
+}
+
+/*
+ * The part of Preflight the components rely on, limited to elements shadcn renders (they all
+ * carry data-slot) and to what the PGRUI helpers build. Zero specificity, so utilities and the
+ * reader's own rules still apply on top.
+ */
+@layer base {
+  /* Only the components' own elements: content that modules put inside a component (the dialog
+     body, a collapsible's content) keeps its normal margins, borders and list markers. */
+  :where([data-slot], [data-pgr-mount] *, [data-pgr-ui]),
+  :where([data-slot], [data-pgr-mount] *, [data-pgr-ui])::before,
+  :where([data-slot], [data-pgr-mount] *, [data-pgr-ui])::after {
+    box-sizing: border-box;
+    border: 0 solid var(--ui-border);
+    outline-color: color-mix(in srgb, var(--ui-ring) 50%, transparent);
+  }
+  :where(button[data-slot], input[data-slot], textarea[data-slot], [data-pgr-mount] button, [data-pgr-mount] input) {
+    margin: 0;
+    padding: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    background-color: transparent;
+    border-radius: 0;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  :where(button[data-slot], [role=button][data-slot]) {
+    cursor: pointer;
+  }
+  :where([data-slot=button] svg, [data-pgr-mount] svg, svg[data-icon]) {
+    display: inline-block;
+    vertical-align: middle;
+  }
+  :where([data-pgr-mount] :is(h1, h2, h3, h4, p, ul, ol)) {
+    margin: 0;
+  }
+  :where([data-pgr-mount] :is(ul, ol)) {
+    padding: 0;
+    list-style: none;
+  }
+}
+
+/* Touch screens: every control reaches 44px (UI改进方案 §1 触控). */
+@media (pointer: coarse) {
+  :where([data-slot=button], [data-slot=select-trigger], [data-slot=toggle], [data-slot=toggle-group-item], [data-slot=tabs-trigger]) {
+    min-height: 44px;
+  }
+  :where([data-slot=button][data-size^=icon], [data-slot=button].pgr-icon) {
+    min-width: 44px;
+  }
+}
+
+/* The page's hidden attribute wins over a component's display utility (Preflight did this). */
+@layer base {
+  :where([data-slot], [data-pgr-ui], pgr-select, pgr-switch, pgr-checkbox, pgr-slider, pgr-radio-group)[hidden] {
+    display: none !important;
+  }
+}
+
+/* <pgr-select> keeps its <option> children as data, like a native select; only the trigger shows. */
+:is(pgr-select, pgr-radio-group, pgr-toggle-group) > :is(option, optgroup) {
+  display: none;
+}
+pgr-select, pgr-switch, pgr-checkbox {
+  display: inline-flex;
+  vertical-align: middle;
+  min-width: 0;
+}
+pgr-slider {
+  display: flex;
+  align-items: center;
+  min-width: 6rem;
+}
+/* Upright: the caller gives the height; the track fills it. */
+pgr-slider[orientation='vertical'] {
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+}
+/* Flipped, Base UI fills from its minimum, which is drawn at the far end. Swap the two colours so
+   the filled part still runs from the start (the top) to the thumb, as on the native control. */
+pgr-slider[inverted] [data-slot='slider-track'] {
+  background-color: var(--ui-primary);
+}
+pgr-slider[inverted] [data-slot='slider-range'] {
+  background-color: var(--ui-muted);
+}pgr-radio-group {
+  display: block;
+}
+/* Closed, the dialog element has no box. Open, it covers the window without taking pointer events
+   (the visible popup is in the top layer), so it is "visible" with the native dialog's extent. */
+pgr-dialog {
+  display: contents;
+}
+pgr-dialog[open] {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 2147481000;
+  pointer-events: none;
+}
+pgr-dialog[open] [data-slot=dialog-content] {
+  pointer-events: auto;
+}
+pgr-mount {
+  display: contents;
+}

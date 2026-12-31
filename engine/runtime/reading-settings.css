@@ -1,0 +1,182 @@
+:root {
+  --pr-drawer-width: clamp(24rem, 31vw, 32rem);
+}
+/* The reading settings use the shared dialog as a drawer on the right. #dialog is <pgr-dialog> (display: contents);
+   its visible box is the popup [data-slot=dialog-content], a manual popover in the top layer whose ::backdrop
+   dims the page. reading-settings.js puts pgr-reading-settings on #dialog while the panel is open. */
+#dialog.pgr-reading-settings [data-slot=dialog-content] {
+  --pr-edge: var(--line);
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: var(--pr-drawer-width);
+  max-width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  color: var(--ink);
+  background: var(--card);
+  border: none;
+  border-inline-start: 1px solid var(--pr-edge);
+  border-radius: 0;
+  box-shadow: -8px 0 28px #11182120;
+  font: 400 15px/1.52 system-ui, "Microsoft YaHei", sans-serif;
+  animation: pr-drawer-in .16s ease-out;
+}
+@keyframes pr-drawer-in { from { opacity: 0; } }
+#dialog.pgr-reading-settings [data-slot=dialog-content]::backdrop { background: #10192346; }
+body[data-theme=pgr] #dialog.pgr-reading-settings [data-slot=dialog-content] {
+  --pr-edge:color-mix(in srgb,var(--ink) 17%,var(--card));
+  background:color-mix(in srgb,var(--ink) 4%,var(--card));
+}
+body[data-theme=pgr] #dialog.pgr-reading-settings .dialoghead {
+  background:#1c2834;color:#fff;border-color:#344452;
+}
+body[data-theme=pgr] #dialog.pgr-reading-settings #dialogClose {color:#e0e9ee}
+body[data-theme=pgr] #dialog.pgr-reading-settings #dialogClose:hover {background:#354655}
+body[data-theme=pgr] .pr-form .pr-legend {
+  border-left:3px solid var(--accent);padding-inline-start:9px;color:var(--ink);font-size:14px;
+}
+@media (min-width: 1180px) {
+  body.pgr-reading-settings-open .shell { margin-inline-end: var(--pr-drawer-width); }
+  #dialog.pgr-reading-settings [data-slot=dialog-content]::backdrop { background: transparent; }
+}
+#dialog.pgr-reading-settings .dialoghead {
+  z-index: 3;
+  align-items: center;
+  min-height: 60px;
+  padding: max(8px, env(safe-area-inset-top)) 16px 8px 22px;
+  background: var(--card);
+  border-bottom: 1px solid var(--pr-edge);
+}
+#dialog.pgr-reading-settings .dialoghead h2 { font: 600 19px/1.35 system-ui, "Microsoft YaHei", sans-serif; }
+#dialog.pgr-reading-settings #dialogClose { min-width: 44px; min-height: 44px; color: var(--muted); }
+#dialog.pgr-reading-settings #dialogBody { padding: 18px 18px max(28px, env(safe-area-inset-bottom)); }
+
+/* Sections: a small muted title over a group of rows that share one bordered card, split by rules. */
+.pr-form { display: grid; gap: 24px; }
+.pr-section { min-width: 0; margin: 0; padding: 0; border: 0; }
+.pr-legend {
+  float: none;
+  padding: 0;
+  margin: 0 0 8px 2px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.pr-row,.pr-form .pr-check {
+  box-sizing: border-box;
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--pr-edge, var(--line));
+}
+.pr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+}
+/* Rows and switch rows that touch form one card: only the first and the last of a run are rounded. */
+.pr-form :is(.pr-row,.pr-check) + :is(.pr-row,.pr-check) { border-top-width: 0; }
+.pr-form :is(.pr-row,.pr-check):not(:is(.pr-row,.pr-check) + *) { border-start-start-radius: min(var(--u-key-round,8px),14px); border-start-end-radius: min(var(--u-key-round,8px),14px); }
+.pr-form :is(.pr-row,.pr-check):not(:has(~ :is(.pr-row,.pr-check):not([hidden]))) { border-end-start-radius: min(var(--u-key-round,8px),14px); border-end-end-radius: min(var(--u-key-round,8px),14px); }
+.pr-label { min-width: 0; font-size: 14px; font-weight: 500; }
+.pr-controls,.pr-options,.pr-stepper { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.pr-controls pgr-select { max-width: 100%; min-width: 0; }
+.pr-form .pr-option { font-weight: 450; }
+/* Selected option: the soft fill and accent text every pressed control of the reader uses. */
+.pr-form [data-slot=button][aria-pressed=true] {
+  color: var(--accent);
+  background: var(--soft);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  font-weight: 650;
+}
+
+/* Font choices are sample cards. */
+.pr-row:has(.pr-fonts) { display: grid; grid-template-columns: minmax(0,1fr); justify-content: stretch; }
+.pr-fonts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; width: 100%; }
+.pr-form .pr-font {
+  min-width: 0;
+  height: auto;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  justify-items: stretch;
+  align-content: start;
+  text-align: center;
+  white-space: normal;
+  gap: 5px;
+  padding: 8px 6px;
+  border-radius: var(--u-pic-round,6px);
+}
+.pr-form .pr-font[aria-pressed=true] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.pr-font .pr-sample { font-size: 21px; line-height: 1.4; text-align:center; }
+.pr-font[data-font=serif] .pr-sample { font-family: Georgia, SimSun, serif; }
+.pr-font[data-font=sans] .pr-sample { font-family: Arial, "Microsoft YaHei", sans-serif; }
+.pr-font[data-font=system] .pr-sample { font-family: system-ui; }
+.pr-name { overflow-wrap: anywhere; font-size: 13.5px; text-align:center; }
+
+/* Numbers: the slider takes the row's width, the number field (and the − / + steppers) follow it. */
+.pr-row:has(.pr-range) { flex-wrap: wrap; }
+.pr-row:has(.pr-range) .pr-controls { flex: 1 1 100%; flex-wrap: nowrap; gap: 14px; }
+.pr-controls .pr-range { flex: 1 1 105px; width: 0; min-width: 0; }
+.pr-stepper { flex-wrap: nowrap; gap: 4px; }
+.pr-form .pr-number { width: 4.6em; padding-inline: 4px; text-align: center; }
+.pr-unit,.pr-help { color: var(--muted); font-size: 13px; }
+.pr-help { margin: .75em 0 0; }
+
+/* Switch rows: the words on the left, the switch on the right; the whole row toggles it. */
+.pr-form .pr-check {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  padding: 8px 14px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.pr-check > pgr-switch { flex: 0 0 auto; }
+.pr-form .pr-section > .pr-action { margin-top: 10px; }
+.pr-form > .pr-back { justify-self: start; margin-inline-start: -6px; }
+.pr-form [hidden] { display: none !important; }
+@media (max-width: 600px) {
+  #dialog.pgr-reading-settings [data-slot=dialog-content] { inset: 0; width: 100%; border: 0; scrollbar-gutter: auto; }
+  #dialog.pgr-reading-settings #dialogBody { padding-inline: max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right)); }
+  #dialog.pgr-reading-settings .dialoghead { padding-inline: max(16px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right)); }
+  .pr-row { padding: 12px; flex-wrap: wrap; }
+}
+@media (pointer: coarse), (max-width: 600px) {
+  .pr-form :is(.pr-option,.pr-action,.pr-step,.pr-number),.pr-form pgr-select [data-slot=select-trigger] { min-height: 44px; }
+  .pr-form .pr-step { min-width: 44px; }
+}
+
+/* A sticky section index keeps type and controls a single tap away. */
+#dialog.pgr-reading-settings .dialoghead {
+  position:sticky;top:0;box-sizing:border-box;
+  height:calc(53px + max(8px,env(safe-area-inset-top)));
+}
+#dialog.pgr-reading-settings #dialogBody {padding-block-start:0}
+#dialog.pgr-reading-settings .pr-jumps {
+  position:sticky;top:calc(53px + max(8px,env(safe-area-inset-top)));z-index:2;
+  display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);
+  margin:0 -8px 16px;padding:4px 0;
+  background:var(--card);border-bottom:1px solid var(--pr-edge);
+}
+#dialog.pgr-reading-settings .pr-jump {
+  padding-inline:0;min-width:0;min-height:40px;font-size:14px;font-weight:550;
+}
+#dialog.pgr-reading-settings .pr-jump:is(:hover,:focus-visible) {color:var(--accent);background:var(--soft)}
+#dialog.pgr-reading-settings .pr-section {scroll-margin-top:calc(120px + env(safe-area-inset-top))}
+#dialog.pgr-reading-settings .pr-section:focus {outline:none}
+#dialog.pgr-reading-settings .pr-section:focus-visible .pr-legend {text-decoration:underline;text-underline-offset:4px}
+@media(pointer:coarse){
+  #dialog.pgr-reading-settings .pr-jump{min-height:44px}
+  #dialog.pgr-reading-settings .pr-number{font-size:16px}
+}

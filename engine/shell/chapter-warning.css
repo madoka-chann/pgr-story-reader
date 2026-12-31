@@ -1,0 +1,31 @@
+.gd-shell .gd-warning { position:fixed; inset:0; margin:auto; padding:0; border:1px solid #aeb8c2; border-radius:0;
+  width:min(830px,94vw); max-width:94vw; max-height:92dvh; overflow:auto; color:#1b252d;
+  background:linear-gradient(120deg,#dae2e9 0 7%,#f9fafb 7% 84%,#e7ecf0 84%); box-shadow:0 20px 64px #12212b50;
+  /* The game panel's palette; the shadcn controls inside read these roles. */
+  --card:#f9fafb; --ink:#1b252d; --muted:#4f5d68; --line:#aeb8c2; --accent:#162f42; --soft:#d6e0e7; }
+.gd-warning::backdrop { background:#ced5dccf; }
+.gd-warning-body {position:relative;padding:clamp(20px,4vw,52px);}
+.gd-warning-body h2 {font-size:clamp(25px,3vw,38px);margin:0;color:#172635;}
+.gd-warning-body p {line-height:1.6;margin:12px 0 18px;}
+.gd-warning .gd-warning-close {position:absolute;right:12px;top:10px;color:#192f40;}
+.gd-warning .gd-warning-close svg {width:24px;height:24px;}
+.gd-warning-cards {display:flex;justify-content:safe center;flex-wrap:wrap;gap:12px;max-height:48dvh;overflow:auto;}
+.gd-warning-card {background:#e7ecf0;color:#202e38;min-width:0;width:min(100%,280px);}
+.gd-warning .gd-warning-chapter {position:relative;display:block;width:100%;border:0;padding:0;text-align:left;background:#142634;color:white;}
+.gd-warning-chapter img {display:block;aspect-ratio:1.87;width:100%;object-fit:cover;}
+.gd-warning-chapter strong {display:block;padding:6px 8px;color:#fff;}
+.gd-warning-progress {position:absolute;top:0;right:0;background:#11202ee6;color:#fff;padding:3px 6px;font-size:12px;}
+.gd-warning-cast-title {display:block;font-size:13px;margin:6px 8px 2px;}
+.gd-warning-cast {display:flex;flex-wrap:wrap;gap:4px;padding:2px 8px 7px;}
+.gd-warning .gd-warning-person {border:1px solid #9aaaba;background:#c7d5de;color:#183242;min-height:38px;min-width:38px;padding:0;}
+.gd-warning-person img {width:38px;height:38px;object-fit:cover;display:block;}
+.gd-warning-actions {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px;}
+.gd-warning-mute {display:flex;align-items:center;gap:8px;cursor:pointer;}
+.gd-warning .gd-warning-continue {padding-inline:24px;}
+@media(pointer:coarse){.gd-warning-mute{min-height:44px;}}
+.gd-shell .gd-section-progress {display:flex;align-items:center;flex-wrap:wrap;gap:12px;}
+.gd-shell .gd-section-progress button {color:white;border:1px solid #c9d1d8;background:#20313bd9;padding:4px 10px;font-size:13px;}
+.gd-shell .gd-early {margin:0 6px;color:#fff;background:transparent;border:1px solid #91a1ad;padding:3px 8px;font-size:13px;}
+@media(max-width:600px){.gd-warning-cards{max-height:52dvh;}.gd-warning-body{padding:18px 14px;}.gd-warning-actions{font-size:14px;}}
+@media(max-width:600px){.gd-top:has([data-gd="return-warning"]){flex-wrap:wrap;}}
+

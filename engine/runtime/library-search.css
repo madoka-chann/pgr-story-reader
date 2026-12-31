@@ -1,0 +1,18 @@
+.ls-result small{display:block;font-size:.82rem}
+.ls-status{font-size:.85rem;margin:1rem 0 .5rem;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.5}
+.ls-result small{color:var(--muted)}
+/* 顺着一个人读。外框和其余的样子在 story-find.css。 */
+.ls-status:empty{margin:0}
+.sf-thread h3{margin:.6rem 0 0;font-size:1.3rem}
+.sf-thread .ls-status{margin-top:.3rem}
+.sf-lead{display:flex;flex-wrap:wrap;gap:.6rem;margin:.9rem 0}
+.sf-lead [data-variant=link]{padding-inline:0;font-size:.85rem}
+.sf-lead p{margin:0}
+.sf-lead [data-slot=button]{min-height:44px;text-align:start}
+.sf-chapters{list-style:none;margin:.4rem 0 0;padding:0;border-top:1px solid var(--line)}
+.sf-chapter .sf-go{grid-area:1/2/span 2;color:var(--accent)}
+.sf-chapter[data-state=read] > span{color:var(--muted)}
+.sf-chapter[aria-current=true] > small:not(.sf-go){color:var(--accent)}
+@media(pointer:coarse){
+  .sf-thread [data-slot=button]{min-height:44px;min-width:44px}
+}

@@ -1,0 +1,41 @@
+/* The prompt shares the picture's grid cell, below all wrapped controls. */
+.rs-stage-illustrated .rs-stage-floating{
+  z-index:63;
+  --pgr-safe-left:env(safe-area-inset-left,0px);--pgr-safe-right:env(safe-area-inset-right,0px);
+  --pgr-safe-bottom:env(safe-area-inset-bottom,0px);--pgr-safe-top:env(safe-area-inset-top,0px);
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;
+}
+.rs-stage-illustrated .rs-stage-floating>.rs-stage-art{grid-area:2/1}
+.rs-stage-illustrated .rs-stage-floating>.pgr-sound-prompt{
+  grid-area:2/1;position:relative;inset:auto;transform:none;place-self:start center;
+  margin:.35rem 0;max-width:calc(100% - .7rem);z-index:9;
+}
+/* The tool row carries the stage surface palette (pgr-stage-surface, illustrated-reading.js); its buttons are
+   shadcn ghost buttons. */
+.rs-stage-illustrated .rs-stage-float-tools{
+  grid-area:1/1;flex-wrap:wrap;justify-content:flex-start;background:var(--card);color:var(--ink);padding:3px;gap:2px;
+}
+.rs-stage-illustrated .rs-stage-float-tools [data-slot=button]{
+  touch-action:manipulation;margin:0;color:var(--ink);font:500 12px/1.4 system-ui,sans-serif;white-space:nowrap;
+}
+.rs-stage-illustrated .rs-stage-float-tools [data-slot=button][aria-pressed=true]{color:var(--accent);background:var(--soft);font-weight:650}
+.rs-stage-illustrated .rs-stage-float-tools .rs-stage-btn:not([data-slot]){
+  touch-action:manipulation;background:#2c3b49;color:#f4f7fa;border:1px solid #617382;padding:2px 5px;min-height:26px;
+}
+.rs-stage-illustrated .rs-stage-float-tools .rs-stage-btn:not([data-slot]):is(:hover,:focus-visible){
+  color:white;background:#405666;border-color:#9bb7ca;
+}
+.rs-stage-illustrated .pgr-floating-viewer .rs-theater-preview>.rs-stage-art{width:100%;height:min(80dvh,65vw);aspect-ratio:16/9}
+/* The enlarged scene's close button: a shadcn secondary button in the stage palette (theater-parity.css styles
+   the viewer's own native button). */
+.rs-theater-viewer.pgr-floating-viewer>button[data-slot]{
+  display:flex;margin:0 0 6px auto;color:var(--ink);background:var(--ui-secondary);border-color:transparent;
+}
+.rs-theater-viewer.pgr-floating-viewer>button[data-slot]:hover{background:color-mix(in srgb,var(--ink) 16%,var(--card))}
+
+/* The movement and size handles own their pointer capture. */
+.rs-stage-illustrated .rs-stage-float-tools>button:nth-child(-n+2){touch-action:none;cursor:move}
+
+.rs-stage-illustrated .rs-stage-floating:not([data-positioned]){visibility:hidden}
+/* 观看演出 under an illustrated line (illustrated-parity.js). */
+.rs-stage-illustrated .rs-stage-row>.ip-performance{margin:.3rem 0 .2rem}

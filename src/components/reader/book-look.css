@@ -1,0 +1,35 @@
+/* 小说正文的样子（排版设置里选）：一边画一边字，像聊天。 */
+.sb-picture { position: relative; overflow: hidden; background: #06090c; }
+.sr-paper[data-look=picture] .sr-inline-art { display: none; }
+
+.sr-paper[data-look=picture] { grid-template-columns: minmax(0, 58%) minmax(0, 1fr); }
+.sr-paper[data-look=picture] .sb-picture { grid-column: 1; grid-row: 1; align-self: center; margin-left: max(clamp(10px, 2vw, 36px), env(safe-area-inset-left)); aspect-ratio: 16/9; max-height: calc(100dvh - 120px); box-shadow: 0 10px 34px #0000002e; }
+.sr-paper[data-look=picture] .sr-book-scroll { grid-column: 2; grid-row: 1; }
+.sr-paper[data-look=picture] .sr-book { width: min(34em, 100% - 3.4rem); }
+.sr-paper[data-look=picture] .sr-read-progress { grid-column: 1/-1; }
+@media (max-aspect-ratio: 1/1) {
+  .sr-paper[data-look=picture] { grid-template: auto minmax(0, 1fr) 2px / 100%; padding-top: calc(56px + env(safe-area-inset-top)); }
+  .sr-paper[data-look=picture] .sb-picture { grid-column: 1; margin: 0; width: 100%; box-shadow: none; }
+  .sr-paper[data-look=picture] .sr-book-scroll { grid-column: 1; grid-row: 2; }
+  .sr-paper[data-look=picture] .sr-book { width: min(40em, 100% - 2.5rem); padding-top: 1.2em; }
+  .sr-paper[data-look=picture] .sr-read-progress { grid-row: 3; }
+}
+
+.sr-paper[data-look=chat] .sr-book { width: min(46rem, 100% - 1.8rem); font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+.sr-paper[data-look=chat] .sr-book [data-talk] > p { text-indent: 0; text-align: left; margin: 0; }
+.sr-paper[data-look=chat] [data-talk=aside] > p { margin: 1.3em auto !important; width: fit-content; max-width: 34em; padding-inline: 1em; color: var(--aside); font-size: .9em; }
+.sr-paper[data-look=chat] [data-talk=them], .sr-paper[data-look=chat] [data-talk=mine] { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 0 .7rem; margin-top: 1em; justify-items: start; }
+.sr-paper[data-look=chat] [data-talk][data-same] { margin-top: .35em; }
+.sr-paper[data-look=chat] .sb-face { grid-row: 1/span 2; width: 46px; height: 46px; display: grid; place-items: center; overflow: hidden; border-radius: 50%; background: var(--rule); color: var(--ink); font-size: 1rem; }
+.sr-paper[data-look=chat] .sb-face img { width: 100%; height: 100%; margin: 0; aspect-ratio: 1; object-fit: cover; background: none; }
+.sr-paper[data-look=chat] .sb-name { color: var(--aside); font-size: .82rem; line-height: 1.5; }
+.sr-paper[data-look=chat] :is([data-talk=them], [data-talk=mine]) > p { grid-column: 2; max-width: min(100%, 32em); padding: .5em .85em; background: color-mix(in srgb, var(--ink) 8%, var(--page)); border-radius: min(var(--u-key-round,3px),8px) var(--u-panel-round,14px) var(--u-panel-round,14px); }
+.sr-paper[data-look=chat] [data-same] > p { border-radius: var(--u-panel-round,14px) !important; }
+.sr-paper[data-look=chat] :is([data-talk=them], [data-talk=mine]) > :not(p, .sb-face, .sb-name) { grid-column: 1/-1; justify-self: stretch; }
+.sr-paper[data-look=chat] [data-talk=mine] { grid-template-columns: minmax(0, 1fr) 46px; justify-items: end; }
+.sr-paper[data-look=chat] [data-talk=mine] .sb-face { grid-column: 2; }
+.sr-paper[data-look=chat] [data-talk=mine] .sb-name { grid-column: 1; grid-row: 1; }
+.sr-paper[data-look=chat] [data-talk=mine] > p { grid-column: 1; background: color-mix(in srgb, var(--bookmark) 22%, var(--page)); border-radius: var(--u-panel-round,14px) min(var(--u-key-round,3px),8px) var(--u-panel-round,14px) var(--u-panel-round,14px); color: var(--ink) !important; }
+.sr-paper[data-look=chat] .sr-inline-art { width: min(100%, 30rem); margin: 1.2em auto; }
+#story-reader .sr-paper[data-look=chat] .sr-answers:not([data-answered]) .sr-answer, #story-reader .sr-paper[data-look=chat] .sr-answer[aria-pressed=true] { padding: .5em .85em; background: color-mix(in srgb, var(--bookmark) 22%, var(--page)); border-radius: var(--u-panel-round,14px) min(var(--u-key-round,3px),8px) var(--u-panel-round,14px) var(--u-panel-round,14px); box-shadow: none; }
+@media (max-width: 36rem) { .sr-paper[data-look=chat] .sr-book { max-width: none; } }

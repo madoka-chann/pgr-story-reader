@@ -1,0 +1,5 @@
+.rt-favorite-sync{margin:12px 0;}
+.rt-sync-body p{font-size:13px;line-height:1.5;color:var(--muted,#58685f);margin:8px 0;overflow-wrap:anywhere;}
+.rt-sync-body p:first-child{margin-top:0;}
+.rt-sync-body .rt-sync-notice:not(:empty){padding:6px 10px;border-radius:var(--ui-radius,4px);background:var(--soft);color:var(--ink);}
+.rt-sync-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px;}

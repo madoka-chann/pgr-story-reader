@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The outline of clients/shared/icon.cjs. The outer 21 units are the launcher's margin. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="142" android:viewportHeight="142">
+    <group android:translateX="21" android:translateY="19">
+        <path android:fillColor="#D9E2EA" android:pathData="M14,30L47,38L47,78L14,70Z" />
+        <path android:fillColor="#B4C2CF" android:pathData="M86,30L53,38L53,78L86,70Z" />
+        <path android:fillColor="#C8483F" android:pathData="M62,28L72,25.6L72,56L67,51L62,58.4Z" />
+    </group>
+</vector>

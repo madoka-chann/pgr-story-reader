@@ -1,0 +1,192 @@
+/* Archive navigation: a narrow, quiet rail beside the reading surface. */
+body {
+  --library-rail-width:68px;
+  --library-rail-ink:var(--muted);
+  --library-rail-bg:color-mix(in srgb,var(--card) 97%,var(--ink));
+  --library-rail-rule:color-mix(in srgb,var(--card) 84%,var(--ink));
+  --library-rail-active:var(--accent);
+}
+body[data-theme=pgr] {
+  --library-rail-ink:#536170;
+  --library-rail-active:var(--accent);
+}
+body.dark[data-theme=pgr] {
+  --library-rail-ink:#b9c5d0;
+  --library-rail-active:var(--accent);
+}
+body:not(.focus) .shell {
+  grid-template-columns:var(--library-rail-width) minmax(0,1fr);
+  grid-template-rows:auto 1fr;
+}
+.reader-masthead {
+  grid-column:1/-1;
+  display:flex;
+  align-items:center;
+  min-block-size:44px;
+  padding:0 17px;
+  background:var(--card);
+  border-bottom:1px solid var(--library-rail-rule);
+}
+body[data-theme=pgr] .reader-masthead button.brand { color:#f5f7fa; }
+body[data-theme=pgr] .reader-masthead button.brand:focus-visible { outline-color:#ffa99b;outline-offset:-2px; }
+body[data-theme=pgr] .reader-masthead .monogram img { filter:brightness(0) invert(1);opacity:.95; }
+.reader-masthead button.brand {
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:9px;
+  min-height:42px;
+  margin:0;
+  padding:0 3px;
+  background:none;
+  border:0;
+  border-radius:0;
+  color:var(--ink);
+}
+.reader-masthead .brand>span:last-child { display:flex;align-items:center;gap:14px; }
+.reader-masthead .brand strong { font:600 17px/1.25 system-ui,"Microsoft YaHei",sans-serif;letter-spacing:.08em; }
+.reader-masthead .brand small {
+  color:inherit;opacity:.76;border-inline-start:1px solid currentColor;padding-inline-start:14px;
+  font:500 10px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.16em;
+}
+body .reader-masthead .brand .monogram {
+  width:25px;height:25px;display:grid;place-items:center;
+  background:none;color:var(--library-rail-ink);border:0;border-radius:0;box-shadow:none;
+}
+body .reader-masthead .monogram img {
+  width:100%;height:100%;object-fit:contain;filter:brightness(0);opacity:.74;
+}
+body.dark .reader-masthead .monogram img { filter:brightness(0) invert(1);opacity:.88; }
+body:not(.focus) .shell>.rail {
+  grid-column:1;grid-row:2;
+  position:sticky;top:0;align-self:start;
+  display:flex;flex-flow:column nowrap;align-items:stretch;
+  height:100dvh;max-height:100dvh;min-block-size:0;
+  overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  padding:9px 5px max(8px,env(safe-area-inset-bottom));
+  background:var(--library-rail-bg);color:var(--library-rail-ink);
+  border:0;border-right:1px solid var(--library-rail-rule);box-shadow:none;
+}
+body:not(.focus) .shell { background:linear-gradient(to right,var(--library-rail-bg) calc(var(--library-rail-width) - 1px),var(--library-rail-rule) calc(var(--library-rail-width) - 1px) var(--library-rail-width),transparent var(--library-rail-width)); }
+body:not(.focus) .shell>main { grid-column:2;grid-row:2;min-width:0; }
+.focus .reader-masthead { display:none; }
+/* "第 N 章 / M 章" counts scripts, not chapters (a stage split into two scripts counts twice), so it is left out. */
+#chapterMeta { display:none; }
+/* Reading on a wide screen: the breadcrumb row stays at the top, and once the heading has scrolled under it
+   the section title joins the breadcrumb (reader-rail.js). The reading toolbar sticks below it. On a phone
+   the row scrolls away with the heading and only the toolbar stays. */
+.pgr-crumb-title { display:none; }
+body.rt-reading main > .top {
+  min-height:46px;padding-block:2px;gap:8px;
+  padding-inline:max(clamp(12px,3.6vw,58px),calc((100% - var(--measure) - 80px) / 2 + clamp(12px,3.6vw,58px)));
+  border-color:var(--library-rail-rule);
+}
+.top > div:first-child { display:flex;align-items:center;min-width:0; }
+.top .utilities,.top #backToResults { flex:none; }
+.top #breadcrumb { display:block;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+.top #breadcrumb:hover { color:var(--accent); }
+@media (min-width:761px) {
+  body.rt-reading:not(.focus,.pgr-cinema) main > .top { position:sticky;top:0;z-index:40;background:var(--bg); }
+  body.rt-reading:not(.focus,.pgr-cinema) main:has(#reading > .rs-stage-illustrated) > .top { background:var(--card); }
+  body.rt-reading .pgr-crumb-title {
+    display:block;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    color:var(--ink);font:inherit;font-size:13px;opacity:0;transform:translateY(.8em);pointer-events:none;
+    transition:opacity .2s ease,transform .2s ease;
+  }
+  .pgr-crumb-title::before { content:"/";margin-inline:.9em;color:var(--muted); }
+  body[data-pgr-heading=away] .pgr-crumb-title { opacity:1;transform:none; }
+}
+/* 全屏 in 图文 is the reader's focus view: the rail, this row and the heading are put away, leaving the toolbar,
+   the text and on-demand line navigation in 播放 (reader-controls.js). */
+.top #focusButton { display:none; }
+.focus main > .top,.focus .chapter-head { display:none; }
+body.focus .page,body.focus .page:has(#reading > .rs-stage-illustrated) { padding-block-start:0; }
+/* Where the breadcrumb row is not stuck, nothing sits above the toolbar. */
+body:is(.focus,.pgr-cinema) { --pgr-top-h:0px; }
+@media (max-width:760px) { body { --pgr-top-h:0px; } }
+.shell>.rail nav { display:flex;flex-direction:column;align-items:stretch;gap:3px; }
+body .shell>.rail :is(nav,.import-nav),
+body.rt-reading .shell>.rail nav :is([data-action=directory],[data-action=search]) { display:flex; }
+body .shell>.rail button {
+  position:relative;display:flex;flex:0 0 auto;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;min-width:0;min-height:58px;padding:5px 2px;
+  font:500 12px/1.3 system-ui,"Microsoft YaHei",sans-serif;text-align:center;white-space:nowrap;
+  color:var(--library-rail-ink);background:transparent;
+  border:0;border-radius:0;box-shadow:none;
+}
+body .shell>.rail nav button:is(:hover,:focus-visible),
+body .shell>.rail .import-nav:is(:hover,:focus-visible) {
+  color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,var(--library-rail-bg));
+}
+body .shell>.rail button:focus-visible {
+  z-index:1;outline:2px solid var(--library-rail-active);outline-offset:-2px;
+}
+body .shell>.rail button[data-action][aria-current=page] {
+  color:var(--library-rail-active);background:color-mix(in srgb,var(--accent) 8%,var(--library-rail-bg));box-shadow:none;font-weight:650;
+}
+body .shell>.rail button[data-action][aria-current=page]::before {
+  content:"";position:absolute;inset:3px auto 3px 0;width:3px;background:var(--library-rail-active);
+}
+.shell>.rail nav :is([data-action=directory],[data-action=search]) { margin-bottom:12px; }
+.shell>.rail nav :is([data-action=directory],[data-action=search])::after {
+  content:"";position:absolute;left:25%;right:25%;height:1px;bottom:-7px;background:var(--library-rail-rule);
+}
+body .shell>.rail .import-nav { margin:3px 0 0; }
+.shell>.rail button i {
+  display:block;width:22px;height:22px;flex:none;overflow:hidden;
+  font-size:0;color:inherit;background:currentColor;
+  -webkit-mask:var(--rail-icon) center/contain no-repeat;
+  mask:var(--rail-icon) center/contain no-repeat;
+}
+.shell>.rail i.rail-game-icon { mask:none;-webkit-mask:none;background:none; }
+.shell>.rail .rail-game-icon img {
+  display:block;width:100%;height:100%;object-fit:contain;
+  filter:brightness(0);opacity:.58;
+}
+body.dark .shell>.rail .rail-game-icon img { filter:brightness(0) invert(1);opacity:.75; }
+body .shell>.rail button:is([aria-current=page],:hover,:focus-visible) .rail-game-icon img { opacity:.87; }
+@media(forced-colors:active) {
+  .shell>.rail .rail-game-icon img { filter:none;forced-color-adjust:none; }
+}
+.shell>.rail [data-action=report] { --rail-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2216%22%20height%3D%2217%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M9%204V2.5h6V4M8%2016v-3m4%203V9m4%207v-5%22%2F%3E%3C%2Fsvg%3E"); }
+.shell>.rail [data-action=import] { --rail-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%207.5V5a1%201%200%200%201%201-1h5l2%202h8a2%202%200%200%201%202%202v11a1%201%200%200%201-1%201H4a1%201%200%200%201-1-1V7.5ZM12%2010v6m-3-3h6%22%2F%3E%3C%2Fsvg%3E"); }
+@media (max-height:650px) and (min-width:601px) {
+  body .shell>.rail button { min-height:46px;gap:2px; }
+}
+@media(max-width:850px) {
+  body.rt-reading main > .top { padding-inline:16px; }
+}
+@media(max-width:600px) {
+  body.rt-reading main > .top { padding:0 12px;min-height:44px; }
+  .top #backToResults { padding-inline:5px; }
+  body:not(.focus) .shell { display:block;background:none; }
+  .reader-masthead { min-height:38px;padding-inline:max(10px,env(safe-area-inset-left)); }
+  .reader-masthead .brand strong { font-size:15px; }
+  .reader-masthead .brand small { font-size:9px;letter-spacing:.09em;padding-inline-start:9px; }
+  .reader-masthead .brand>span:last-child { gap:9px; }
+  .reader-masthead button.brand { min-height:38px; }
+  body:not(.focus) .shell>.rail {
+    position:relative;display:flex;flex-flow:row nowrap;align-items:stretch;gap:3px;
+    max-height:none;height:auto;width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+    padding:2px max(4px,env(safe-area-inset-right)) 2px max(4px,env(safe-area-inset-left));
+    border-right:0;border-bottom:1px solid var(--library-rail-rule);overscroll-behavior-x:contain;
+  }
+  .shell>.rail nav { flex:1 0 auto;flex-direction:row;justify-content:space-evenly;gap:2px; }
+  body .shell>.rail button {
+    min-width:44px;min-height:48px;padding:2px 4px;gap:2px;font-size:11px;
+  }
+  body .shell>.rail button i { width:19px;height:19px; }
+  .shell>.rail nav :is([data-action=directory],[data-action=search]) { margin-bottom:0; }
+  .shell>.rail nav :is([data-action=directory],[data-action=search])::after { content:none; }
+  body .shell>.rail .import-nav { margin:0; }
+  body .shell>.rail button[data-action][aria-current=page]::before { inset:auto 7px -1px;width:auto;height:2px; }
+}
+@media(max-width:410px) {
+  .rail-caption-extra { display:none; }
+  body:not(.focus) .shell>.rail { gap:0;padding-inline:0; }
+  .shell>.rail nav { gap:0; }
+  body .shell>.rail button { min-width:40px;flex:1 0 40px;padding-inline:1px; }
+  body .shell>.rail .import-nav { flex:0 0 max(40px,12.5%); }
+}
+/* The rail's Lucide icons (report, import, and any the game art does not cover) match the picture size. */
+.shell>.rail button svg[data-icon] { width:22px;height:22px;flex:none;stroke-width:1.7; }

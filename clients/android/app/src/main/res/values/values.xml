@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">战双剧情文库</string>
+    <string name="client_menu">客户端设置</string>
+    <color name="night">#111720</color>
+    <style name="Reader" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/night</item>
+        <item name="android:colorBackground">@color/night</item>
+        <item name="android:statusBarColor">@color/night</item>
+        <item name="android:navigationBarColor">@color/night</item>
+        <item name="android:colorAccent">#9DACFF</item>
+        <item name="android:alertDialogTheme">@style/Reader.Dialog</item>
+    </style>
+    <style name="Reader.Dialog" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorBackground">#1B2430</item>
+        <item name="android:colorAccent">#9DACFF</item>
+    </style>
+</resources>

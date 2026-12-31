@@ -1,0 +1,715 @@
+/* The client action bar shares the stage. The novel owns its own scrolling column. */
+#story-reader[hidden]{display:none!important}
+#story-reader{z-index:92;isolation:isolate;text-align:left}
+#story-reader :is(button,input,select){font-family:inherit}
+#story-reader button{font-synthesis:none}
+#story-reader button:focus-visible{outline:2px solid var(--sr-accent);outline-offset:-2px}
+#story-reader .sr-drawer{overscroll-behavior:contain}
+#story-reader .sr-dismiss{background:rgba(0,0,0,.59);border:0;border-radius:0}
+#story-reader .sr-dismiss[data-preview]{background:transparent}
+body[data-reader-drawer]:not(#x) .pgr-sound-prompt{visibility:hidden}
+#story-reader .sr-content[inert] *{pointer-events:none}
+/* 沉浸式在没有全屏的 iPhone 上留着一段页面可滚（reader-controls.js 的 runway），往上滑能收起浏览器的栏。 */
+body[data-library]:not(.pgr-runway){overflow:hidden!important}
+body[data-library]{overscroll-behavior:none}
+body[data-library=novel]>#reading{display:none!important}
+/* 沉浸式直接由 #reading 承接舞台，保持深底色，进场淡入时也不会闪出浅底。 */
+body[data-library=immersive]:not(#x){background:#111a22}
+body[data-library=immersive] #story-reader{pointer-events:none;background:none}
+body[data-library=immersive] #story-reader :is(button,input,a,select,.sr-drawer,.sr-toast,dialog.sr-feedback){pointer-events:auto}
+body[data-library=immersive] #story-reader .sr-content[inert] *{pointer-events:none}
+body[data-library=immersive] .rs-stage-theater:is(.pgr-immersive,.rs-stage) > :is(.rs-stage-toolbar,.rs-stage-nav,.pgr-stage-menu,.pgr-stage-tip,.pgr-rotate-tip,.pgr-prev-line){display:none!important}
+body[data-library=immersive] .rs-stage-theater .rs-stage-mark,
+body[data-library=immersive] .rs-stage-theater .rs-stage-step-back{display:none!important}
+body[data-library=immersive] .rs-stage-body .rs-stage-speech{--library-speaker-size:var(--rs-stage-size)}
+body[data-library=immersive] .rs-stage-body .rs-stage-speech .rs-stage-speaker{font-size:var(--library-speaker-size)}
+/* Keep the dialogue rule and text baseline aligned when the narrator has no visible name. */
+body[data-library=immersive] .rs-stage-body .rs-stage-speech:not([data-story-panel]) > .rs-stage-credit:has(> .pgr-narration-name){
+  box-sizing:border-box;min-block-size:calc(var(--library-speaker-size) * 1.3 + .35em + 1px)
+}
+body[data-library=immersive] .rs-stage-body .rs-stage-dialogue {zoom:var(--library-size,1)}
+body[data-library=immersive][data-clean=true] .rs-stage-body :is(.rs-stage-speech,.pgr-dialogue-avatar-layer,.pgr-actor-info){visibility:hidden}
+body[data-library=immersive][data-contrast=true] .rs-stage-body .rs-stage-speech{color:white;background-color:#04080be6}
+@media (orientation:landscape){
+body[data-library=immersive][data-framing=wide] .rs-stage-theater .rs-stage-body>.rs-stage-art:not(:has(.pgr-film)){
+  width:min(100vw,177.7778dvh)!important;height:min(56.25vw,100dvh)!important;
+  align-self:center;position:absolute;inset:0;margin:auto!important
+}
+}
+body[data-library=immersive][data-reader-paused][data-reader-paused] .rs-stage-body *{animation-play-state:paused!important}
+#story-reader .library-reveal{position:absolute;inset:0;z-index:10;display:block;width:100%;height:100%;border:none;background:transparent}
+#story-reader .library-paused{position:fixed;z-index:9;inset:0;width:100%;height:100%;background:#04090c60;display:flex;align-items:center;justify-content:center;gap:.5em;font-size:1.25rem}
+#story-reader .library-paused svg{width:1.25em;height:1.25em}
+#story-reader .library-still{position:relative;overflow:hidden;aspect-ratio:16/9;background:#070a0d;isolation:isolate;width:100%;height:auto}
+#story-reader .library-still img{max-width:none;max-height:none}
+#story-reader .library-find label{display:grid;gap:.4rem}
+#story-reader .library-find input{font:inherit;min-height:46px;background:#080f14;color:var(--sr-fg);padding:.6rem;border:1px solid var(--sr-line);width:100%}
+#story-reader .library-find .sr-directory button{
+  display:grid;text-align:start;gap:.3rem;white-space:normal;overflow-wrap:anywhere;border:none;border-radius:0;width:100%;
+  background:none;padding:.8rem .5rem
+}
+#story-reader .library-find .sr-directory button:hover{background:#fff1}
+#story-reader .sr-book-scroll{overscroll-behavior:contain}
+#story-reader .sr-book button{white-space:normal}
+html[data-visitor] .langs,html[data-visitor] .rt-language,html[data-visitor] .pgr-source-lang{display:none!important}
+@media (max-width:560px){
+  #story-reader .sr-drawer{max-width:100vw}
+}
+
+#story-reader .sr-listener select { background:#14232b;color:#f3f9fb;min-width:4.5em }
+#story-reader :is(.vn-client-actions,.sr-bar,.sr-drawer header) button:not(:disabled):is(:hover,:active){color:#b5ebf4}
+#story-reader :is(.sr-bar,.sr-book-controls){background:#141c22}
+@media (orientation:portrait) {
+  body[data-library=immersive] .rs-stage.pgr-immersive .rs-stage-body:has(> .rs-stage-speech) {
+    padding-top:calc(62px + env(safe-area-inset-top));box-sizing:border-box;
+    justify-content:safe center;background:#0e161e
+  }
+  body[data-library=immersive] .rs-stage.pgr-immersive .rs-stage-body:has(> .rs-stage-speech) > .rs-stage-art {
+    margin:0;width:100%;max-width:none;flex-shrink:0
+  }
+  body[data-library=immersive] .rs-stage.pgr-immersive .rs-stage-body:has(> .rs-stage-speech):not(:has(video)){justify-content:flex-start}
+  /* 原比例的画面矮，往下放一点，位置也固定。 */
+  body[data-library=immersive]:not([data-upright=fill]) .rs-stage.pgr-immersive .rs-stage-body:has(> .rs-stage-speech) > .rs-stage-art:not(:has(video)){margin-top:max(0px,(100dvh - 62px - 56.25vw - 13rem)/3)}
+  /* 几个人、只有背景或整张画都一样高，换一句时画面和文字不跳。要看整张 16:9，画幅选“原比例”。 */
+  body[data-library=immersive][data-upright=fill] .rs-stage.pgr-immersive .rs-stage-body:has(> .rs-stage-speech) > .rs-stage-art:not(:has(video)){
+    height:min(65dvh,142vw,100dvh - 62px - 13rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));aspect-ratio:auto
+  }
+  /* 出选项时画面让出地方，几个选项都留在屏幕里。 */
+  body[data-library=immersive] .rs-stage.pgr-immersive .rs-stage-body:has(> .rs-stage-speech > .rs-stage-choices) > .rs-stage-art:not(:has(video)){flex-shrink:1;min-height:min(56.25vw,30dvh)}
+  body[data-library=immersive] .rs-stage.pgr-immersive .rs-stage-body:has(> .rs-stage-speech) > .rs-stage-speech {
+    --library-speaker-size:1.25rem;
+    padding:18px max(22px,env(safe-area-inset-right)) calc(56px + env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));
+    min-height:min(25dvh,13rem);background:linear-gradient(#16212c,#0e161e);font-size:1.06rem
+  }
+  body[data-library=immersive] .rs-stage-body .rs-stage-speech .rs-stage-dialogue{line-height:1.75}
+  body[data-library=immersive] .rs-stage-body .rs-stage-speech .pgr-stage-back{left:22px;bottom:max(8px,env(safe-area-inset-bottom))}
+}
+
+html[data-visitor] .modebar .langs[hidden]{display:none!important}
+
+/* The full-screen film has its own controls. Keep inline video below the reading dock. */
+@media (orientation:landscape) {
+  body[data-library=immersive]:not([data-clean=true]) #reading .rs-stage-theater
+  .rs-stage-body:has(> .rs-stage-art > .pgr-film) {
+    padding-block-start:calc(max(64px,9.5dvh) + env(safe-area-inset-top));
+    box-sizing:border-box
+  }
+}
+
+#story-reader .library-film { overflow:hidden; margin-block:.8em; background:#080d13; color:#f4f7fa }
+#story-reader .library-film>.pgr-film video { position:static; display:block; width:100%; height:auto; max-height:66dvh; aspect-ratio:2/1; object-fit:contain }
+
+/* ===== PGR (战双帕弥什) Tactical Design System ===== */
+#story-reader.story-reader {
+  --pgr-graphite: #121923;
+  --pgr-obsidian: #0d131b;
+  --pgr-surface: #18212d;
+  --pgr-surface-hi: #212d3d;
+  --pgr-crimson: #b02337;
+  --pgr-crimson-hi: #c92a41;
+  --pgr-signal: #ff4258;
+  --pgr-rose: #ff8e9b;
+  --pgr-chamfer: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+  --sr-fg: #f4f7fb;
+  --sr-mute: #9eb0c4;
+  --sr-accent: #ff8e9b;
+  --sr-line: rgba(166, 186, 220, 0.22);
+  background: var(--pgr-obsidian);
+}
+#story-reader button:focus-visible,
+#story-reader .sr-book-scroll:focus-visible {
+  outline: 2px solid var(--pgr-signal);
+  outline-offset: -2px;
+}
+#story-reader :is(button[aria-pressed="true"], button[aria-current="step"]) {
+  color: #fff;
+  background: rgba(176, 35, 55, 0.26);
+  box-shadow: inset 0 -2px var(--pgr-signal);
+}
+
+/* Novel Top Bar */
+#story-reader .sr-page[data-mode="novel"] .sr-bar {
+  position: relative;
+  background: var(--pgr-graphite);
+  border-bottom: 1px solid var(--sr-line);
+  gap: clamp(4px, 0.8vw, 12px);
+  padding-block: env(safe-area-inset-top) 0;
+  padding-inline-start: env(safe-area-inset-left);
+  text-shadow: none;
+  box-shadow: 0 2px 12px rgba(6, 10, 16, 0.3);
+}
+#story-reader .sr-page[data-mode="novel"] .sr-bar button {
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: var(--u-key-round,2px);
+  color: #dce5ef;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+#story-reader .sr-page[data-mode="novel"] .sr-bar button:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+#story-reader .sr-page[data-mode="novel"] .sr-bar .sr-part {
+  border-left: 1px solid rgba(166, 186, 220, 0.22);
+  padding: 2px 12px 2px clamp(12px, 1.4vw, 22px);
+  border-radius: 0;
+}
+#story-reader .sr-page[data-mode="novel"] .sr-part small {
+  color: var(--sr-mute);
+  gap: 0.48em;
+  margin-bottom: 1px;
+  font-size: 0.74rem;
+}
+#story-reader .sr-part-slash {
+  color: var(--pgr-signal);
+  font-family: var(--raven-mono, Consolas, monospace);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  flex: none;
+}
+#story-reader .sr-page[data-mode="novel"] .sr-part small em {
+  color: var(--pgr-rose);
+  font-weight: 600;
+}
+#story-reader .sr-page[data-mode="novel"] .sr-part strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  font-weight: 600;
+  font-size: 0.96rem;
+  color: #fcfdff;
+  letter-spacing: 0.02em;
+}
+#story-reader .sr-part-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#story-reader .sr-part-chev {
+  flex: none;
+  color: var(--sr-mute);
+}
+#story-reader .sr-bar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+#story-reader .sr-page[data-mode="novel"] .sr-bar .sr-mode {
+  padding: 0 14px;
+  min-height: 44px;
+  background: var(--pgr-crimson);
+  color: #fcfdff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  border-radius: 0;
+  clip-path: var(--pgr-chamfer);
+  box-shadow: inset 3px 0 rgba(255, 173, 186, 0.55);
+}
+#story-reader .sr-page[data-mode="novel"] .sr-bar .sr-mode:hover {
+  background: var(--pgr-crimson-hi);
+  color: #fff;
+}
+#story-reader .sr-bar-progress {
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 2px;
+  background: rgba(166, 186, 220, 0.1);
+  pointer-events: none;
+}
+#story-reader .sr-bar-progress > i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--pgr-crimson), var(--pgr-signal));
+  transition: width 0.2s ease;
+}
+
+/* Novel Section Header Banner (PGR Graphite + Crimson Accent) */
+#story-reader .sr-book .sr-book-banner {
+  position: relative;
+  margin: 0 0 1.6em;
+  padding: 1.15em 1.35em 1.2em 1.45em;
+  border: 0;
+  border-left: 3px solid var(--pgr-signal);
+  background:
+    radial-gradient(circle at 1px 1px, rgba(201, 213, 228, 0.09) 1px, transparent 0) 0 0 / 16px 16px,
+    linear-gradient(115deg, #121923 0%, #192434 65%, #231823 100%);
+  color: #fcfdff;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+  box-shadow: 0 6px 20px rgba(9, 14, 22, 0.18);
+}
+#story-reader .sr-book-banner-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-bottom: 0.42em;
+}
+#story-reader .sr-book-banner-dash {
+  display: inline-block;
+  width: 16px;
+  height: 2px;
+  background: var(--pgr-signal);
+  flex: none;
+}
+#story-reader .sr-book .sr-book-banner small {
+  color: #c9d5e4;
+  font-family: var(--raven-face, "Bahnschrift", "Microsoft YaHei UI", sans-serif);
+  font-size: 0.78em;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+#story-reader .sr-book-banner-code {
+  margin-left: auto;
+  padding: 2px 8px;
+  background: rgba(11, 16, 23, 0.65);
+  border: 1px solid rgba(166, 186, 220, 0.2);
+  color: #d6e0ec;
+  font-family: var(--raven-mono, Consolas, monospace);
+  font-size: 0.68em;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+#story-reader .sr-book-banner-code i {
+  font-style: normal;
+  color: var(--pgr-signal);
+  margin-right: 0.45em;
+  letter-spacing: -0.05em;
+}
+#story-reader .sr-book .sr-book-banner h2 {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15em 0.42em;
+  font-family: var(--raven-face, "Bahnschrift", "Microsoft YaHei UI", sans-serif);
+  font-size: 1.55em;
+  font-weight: 700;
+  line-height: 1.24;
+  color: #fcfdff;
+  letter-spacing: 0.02em;
+}
+#story-reader .sr-book-code {
+  color: var(--pgr-signal);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+#story-reader .sr-book-name {
+  color: #fcfdff;
+}
+
+/* Novel Bottom Control Bar & Listener */
+#story-reader .sr-page[data-mode="novel"] .sr-book-controls {
+  background: var(--pgr-graphite);
+  border-top: 1px solid var(--sr-line);
+  gap: clamp(2px, 0.5vw, 8px);
+}
+#story-reader .sr-page[data-mode="novel"] .sr-book-controls button {
+  border-radius: var(--u-key-round,2px);
+  color: #dce5ef;
+}
+#story-reader .sr-page[data-mode="novel"] .sr-book-controls button:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #fff;
+}
+#story-reader .sr-page[data-mode="novel"] .sr-listen {
+  background: var(--pgr-crimson);
+  color: #fcfdff;
+  border-radius: 0;
+  clip-path: var(--pgr-chamfer);
+  box-shadow: inset 3px 0 rgba(255, 173, 186, 0.55);
+  font-weight: 600;
+  font-size: 0.96rem;
+  letter-spacing: 0.05em;
+}
+#story-reader .sr-page[data-mode="novel"] button.sr-listen:not(:disabled):hover {
+  background: var(--pgr-crimson-hi);
+  color: #fff;
+}
+#story-reader .sr-page[data-mode="novel"] button.sr-listen:focus-visible {
+  outline: 2px solid #ffadba;
+  outline-offset: -3px;
+}
+#story-reader .sr-read-progress span {
+  background: var(--pgr-crimson);
+}
+#story-reader .sr-listener {
+  background: var(--pgr-graphite);
+  border-top: 1px solid var(--sr-line);
+  color: var(--sr-fg);
+}
+#story-reader .sr-listener-details span svg {
+  color: var(--pgr-signal);
+}
+#story-reader .sr-listener-details button[aria-pressed] {
+  color: var(--pgr-rose);
+}
+#story-reader .sr-listener select {
+  background: var(--pgr-surface);
+  color: #fcfdff;
+  border: 1px solid var(--sr-line);
+  border-radius: var(--u-box-round,2px);
+}
+#story-reader .sr-listener button {
+  border-radius: var(--u-key-round,2px);
+}
+#story-reader .sr-listener button:enabled:hover {
+  background: var(--pgr-surface-hi);
+}
+
+/* Drawers, Settings, Directory, Paper Picker & Scene Review */
+#story-reader .sr-drawer {
+  background: var(--pgr-graphite);
+  border-left: 1px solid var(--sr-line);
+  border-top: 3px solid var(--pgr-crimson);
+  box-shadow: -12px 0 36px rgba(5, 9, 15, 0.45);
+  color-scheme: dark;
+  scrollbar-color: rgba(166, 186, 220, 0.34) transparent;
+}
+#story-reader .sr-drawer > .sr-drawer-body {
+  padding-inline-end: 0.75rem;
+  scrollbar-gutter: stable;
+  scrollbar-color: rgba(166, 186, 220, 0.34) transparent;
+}
+#story-reader .sr-drawer-nav {
+  padding: 0.45rem 0 0.2rem;
+  border-bottom: 1px solid rgba(166, 186, 220, 0.14);
+}
+#story-reader .sr-drawer-nav button {
+  display: inline-flex; align-items: center; gap: 0.3em;
+  min-height: 40px;
+  padding: 0.25rem 0.5rem 0.25rem 0;
+  color: var(--pgr-rose);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+#story-reader .sr-drawer-nav button:hover {
+  color: #fff;
+  background: transparent;
+}
+#story-reader .sr-drawer header {
+  border-bottom: 1px solid var(--sr-line);
+  padding-block: 0.65rem;
+}
+#story-reader .sr-drawer header h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  color: #fcfdff;
+  letter-spacing: 0.03em;
+}
+#story-reader .sr-drawer header h3::before {
+  content: "//";
+  color: var(--pgr-signal);
+  font-family: var(--raven-mono, Consolas, monospace);
+  font-weight: 700;
+  font-size: 0.85em;
+  letter-spacing: -0.06em;
+}
+#story-reader .sr-drawer header button {
+  color: var(--sr-mute);
+  border-radius: var(--u-key-round,2px);
+}
+#story-reader .sr-drawer header button:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+#story-reader .sr-drawer input {
+  accent-color: var(--pgr-signal);
+}
+#story-reader .sr-print button {
+  background: var(--pgr-surface);
+  border: 1px solid rgba(166, 186, 220, 0.16);
+  border-radius: var(--u-key-round,2px);
+}
+#story-reader .sr-print button:not(:disabled):hover {
+  background: var(--pgr-surface-hi);
+  border-color: rgba(166, 186, 220, 0.34);
+}
+#story-reader .sr-print button[aria-pressed="true"] {
+  background: var(--pgr-crimson);
+  border-color: var(--pgr-signal);
+  color: #fcfdff;
+  box-shadow: none;
+}
+#story-reader .library-find input {
+  background: var(--pgr-obsidian);
+  border: 1px solid rgba(166, 186, 220, 0.28);
+  border-radius: var(--u-box-round,2px);
+}
+#story-reader .library-find input:focus {
+  outline: none;
+  border-color: var(--pgr-signal);
+}
+#story-reader .sr-pack button {
+  background: var(--pgr-surface-hi);
+  border: 1px solid rgba(166, 186, 220, 0.26);
+  border-radius: var(--u-key-round,2px);
+}
+#story-reader .sr-resume-badge {
+  background: rgba(176, 35, 55, 0.22);
+  color: var(--pgr-rose);
+}
+
+/* Grouped Menu, Shortcuts, Confirmations & Folding Advanced Settings */
+#story-reader .sr-confirm-row {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.55rem 0.4rem;
+}
+#story-reader .sr-confirm-row button {
+  flex: 1;
+  justify-content: center;
+  border: 1px solid var(--sr-line);
+  border-radius: min(var(--u-key-round,2px),14px);
+  padding: 0.6rem 0.5rem;
+}
+#story-reader .sr-confirm-row .sr-danger {
+  background: var(--pgr-crimson);
+  border-color: var(--pgr-signal);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* 沉浸式收起界面以后，全屏时右下角留一个退出全屏。小说里没有，全屏在阅读选项里，或按 F。 */
+#story-reader .sr-float-clean {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 11;
+}
+/* 提示放在底部工具栏和听书栏上方。窄屏上听书栏有两行，再高一点。 */
+body[data-library="novel"] .pgr-notices { --notice-low: 76px; }
+@media (max-width: 55rem) and (min-height: 501px), (max-width: 585px) {
+  body[data-library="novel"][data-reader-listener] .pgr-notices { --notice-low: 116px; }
+}
+#story-reader .sr-float-full {
+  min-height: 44px;
+  min-width: 44px;
+  background: rgba(18, 25, 35, 0.82);
+  color: #fcfdff;
+  border: 1px solid rgba(166, 186, 220, 0.34);
+  border-radius: 0;
+  clip-path: var(--pgr-chamfer);
+  opacity: 0.78;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(5, 10, 16, 0.32);
+  transition: opacity 0.16s ease, background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+#story-reader .sr-float-full {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+}
+#story-reader .sr-float-full svg {
+  transition: transform 0.16s ease;
+}
+#story-reader .sr-float-full:is(:hover, :focus-visible) {
+  opacity: 1;
+  background: rgba(24, 34, 49, 0.96);
+  border-color: var(--pgr-rose);
+  color: #fff;
+}
+#story-reader .sr-float-full:is(:hover, :focus-visible) svg {
+  transform: scale(1.08);
+}
+#story-reader .sr-float-full[aria-pressed="true"] {
+  opacity: 0.96;
+  background: rgba(176, 35, 55, 0.9);
+  border-color: var(--pgr-signal);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(176, 35, 55, 0.34);
+}
+#story-reader .sr-paper[data-dark="true"] .sr-book-scroll {
+  color-scheme: dark;
+}
+#story-reader .sr-paper[data-flush] .sr-book [data-row] > p:not(.sr-book-note) {
+  text-wrap: pretty;
+}
+#story-reader .sr-page[data-mode="novel"]:not([data-clean="true"]) .sr-read-progress {
+  opacity: 0;
+}
+#story-reader .sr-toast {
+  background: rgba(18, 25, 35, 0.94);
+  border: 1px solid rgba(166, 186, 220, 0.28);
+  border-left: 3px solid var(--pgr-signal);
+  border-radius: 0;
+}
+#story-reader :is(.vn-client-actions, .sr-bar, .sr-drawer header) button:not(:disabled):is(:hover, :active) {
+  color: #fff;
+}
+#story-reader .sr-log-row .sr-listen {
+  color: var(--pgr-rose);
+  border-color: rgba(255, 142, 155, 0.35);
+  border-radius: min(var(--u-key-round,2px),8px);
+}
+
+@media (max-width: 34rem) {
+  #story-reader .sr-page[data-mode="novel"] .sr-bar {
+    padding-inline-end: max(6px, env(safe-area-inset-right));
+    gap: 2px;
+  }
+  #story-reader .sr-page[data-mode="novel"] .sr-bar .sr-part {
+    padding-inline: 4px 2px;
+  }
+  /* 窄屏先让章名露出来，返回只留按键。 */
+  #story-reader#story-reader .sr-bar .pgr-back {
+    width: 46px;
+    overflow: hidden;
+  }
+  #story-reader#story-reader .sr-bar .pgr-back .gd-native-touch {
+    inset-inline-end: auto;
+    width: var(--pgr-back-w);
+  }
+  #story-reader#story-reader .sr-bar .pgr-back .gd-native-label {
+    display: none;
+  }
+  #story-reader .sr-page[data-mode="novel"] .sr-bar .sr-mode {
+    padding: 0 10px;
+    font-size: 0.8rem;
+  }
+  #story-reader .sr-page[data-mode="novel"] .sr-book-controls {
+    justify-content: space-between;
+    padding-inline: max(6px, env(safe-area-inset-left)) max(6px, env(safe-area-inset-right));
+    gap: 2px;
+  }
+  #story-reader .sr-page[data-mode="novel"] .sr-book-controls button {
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 6px;
+  }
+  #story-reader .sr-book .sr-book-banner {
+    padding: 0.9em 1em;
+  }
+  #story-reader .sr-book-banner-code {
+    display: none;
+  }
+}
+
+/* 书签：正文里的笔迹 */
+#story-reader .sr-pen {
+  color: inherit;
+  /* 行内的下边距不改变行高，只让笔迹离开字脚。 */
+  padding-bottom: 0.16em;
+  /* 上层是铅笔线，下层是两端略斜的荧光笔。换行时一笔接着一笔。 */
+  background:
+    var(--pencil) 0 100% / 100% 6px no-repeat,
+    linear-gradient(112deg, transparent 0.12em, var(--pen, color-mix(in srgb, var(--bookmark) 14%, transparent)) 0.3em calc(100% - 0.3em), transparent calc(100% - 0.12em)) 0 calc(100% - 3px) / 100% 0.56em no-repeat;
+}
+/* 当前段的底色和笔迹叠在一起会压暗字，底色用浅一些的。 */
+#story-reader .sr-paper[data-look=picture] .sr-book [aria-current="true"] > p:has(> .sr-pen) {
+  background: color-mix(in srgb, var(--bookmark) 10%, transparent);
+  outline-color: color-mix(in srgb, var(--bookmark) 10%, transparent);
+}
+#story-reader .sr-pen[data-fresh] {
+  animation: sr-pen-stroke 0.3s cubic-bezier(0.3, 0, 0.2, 1);
+}
+@keyframes sr-pen-stroke {
+  from { background-size: 0 6px, 0 0.56em; }
+}
+
+/* 沉浸式顶栏：所有设备都是一排图标，不带边框。文字仍在，给读屏软件、鼠标提示和测试用。
+   底色画在 ::before，和图标一起变淡；变淡的时机见 ReadingDock.tsx。 */
+#story-reader [data-vn] .vn-client-actions {
+  --dock-key: clamp(44px, 5.4dvh, 64px);
+  gap: 0;
+  /* 左边留给返回键；窗口很窄时图标一起缩，不压到它。 */
+  padding: env(safe-area-inset-top) max(6px, env(safe-area-inset-right)) 0 calc(env(safe-area-inset-left) + var(--pgr-back-w));
+}
+#story-reader [data-vn] .vn-dock-keys {
+  display: flex;
+  min-width: 0;
+}
+#story-reader [data-vn] .vn-client-actions button:not(.pgr-back) {
+  flex: 0 1 calc(var(--dock-key) + 2px);
+  justify-content: center;
+  width: calc(var(--dock-key) + 2px);
+  min-width: 0;
+  height: var(--dock-key);
+  padding: 0;
+  gap: 0;
+  font-size: 0;
+  border: 0;
+  background: none;
+  opacity: 0.9;
+  transition: opacity 0.4s ease, background 0.15s ease;
+}
+#story-reader [data-vn] .vn-client-actions button:not(.pgr-back) svg {
+  width: calc(var(--dock-key) * 0.455);
+  height: calc(var(--dock-key) * 0.455);
+  filter: drop-shadow(0 0 2px #000c) drop-shadow(0 1px 3px #000a);
+}
+/* 倍速键写的是数，不是图标，大小跟着图标走。 */
+#story-reader [data-vn] .vn-client-actions button.vn-rate:not(.pgr-back) {
+  font-size: calc(var(--dock-key) * 0.32);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 2px #000c, 0 1px 3px #000a;
+}
+@media (hover: hover) {
+  #story-reader [data-vn] .vn-client-actions button:not(.pgr-back, :disabled):hover {
+    background: #ffffff24;
+    opacity: 1;
+  }
+}
+#story-reader [data-vn] .vn-client-actions button:not(.pgr-back)[aria-pressed="true"] {
+  color: #ff8e9b;
+}
+#story-reader [data-vn] .vn-client-actions button:not(.pgr-back):disabled {
+  opacity: 0.35;
+}
+/* 停下不碰一会儿就变淡；开着的“自动”“快进”“书签”和键盘选中的一直清楚。 */
+#story-reader .vn-client-actions .pgr-back {
+  transition: opacity 0.4s ease;
+}
+#story-reader [data-vn][data-strong="false"] .vn-client-actions[data-calm] button:not(.pgr-back, :focus-visible, [aria-pressed="true"]) {
+  opacity: 0.25;
+}
+#story-reader [data-vn][data-strong="false"] .vn-client-actions[data-calm] .pgr-back:not(:focus-visible) {
+  opacity: 0.5;
+}
+#story-reader [data-vn] .vn-client-actions::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: calc(var(--dock-key) * 2.1 + env(safe-area-inset-top));
+  background: linear-gradient(#05090dc7, #05090d8c 34%, #05090d38 68%, transparent);
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+#story-reader [data-vn][data-strong="false"] .vn-client-actions[data-calm]::before {
+  opacity: 0.2;
+}
+/* “上一句”已经在顶栏里，不再放圆形返回。 */
+body[data-library=immersive] #reading .rs-stage.rs-stage-theater .rs-stage-speech > .pgr-stage-back {
+  display: none;
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  /* 对白框固定留三行：人名、横线和第一行永远在同一处，短句下面留空，点回应时也不动。
+     全库一万句里不到三句超过三行，只有那时才往上长。 */
+  body[data-library=immersive] #reading .rs-stage.rs-stage-theater .rs-stage-body:not(:has(.pgr-film, .rs-stage-video)) > .rs-stage-speech:not([data-story-panel]) {
+    --line-foot: max(10px, env(safe-area-inset-bottom));
+    max-height: 62%;
+    min-height: calc(14px + var(--library-speaker-size) * 1.3 + 1px + 13px * .85 + var(--rs-stage-size) * 4.5 * var(--library-size, 1) + var(--line-foot));
+    padding-block: 14px var(--line-foot);
+  }
+  body[data-library=immersive] .rs-stage-body > .rs-stage-speech:not([data-story-panel]) .rs-stage-credit {
+    box-sizing: border-box;
+    min-block-size: calc(var(--library-speaker-size) * 1.3 + 1px + .35em);
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 699.98px) {
+  body[data-library=immersive] #reading .rs-stage.rs-stage-theater .rs-stage-body:not(:has(.pgr-film, .rs-stage-video)) > .rs-stage-speech:not([data-story-panel]) {
+    --dialog-left: max(28px, env(safe-area-inset-left));
+    --dialog-right: max(12px, env(safe-area-inset-right));
+    padding-inline: var(--dialog-left) calc(var(--dialog-right) + 42px);
+  }
+}
+/* 书签按下后，图标的淡底填满。 */
+#story-reader :is(.sr-pin, .vn-client-actions button)[aria-pressed="true"] svg path:first-child {
+  opacity: 0.85;
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN" data-visitor="true" data-api="/api/v1/"
+      data-movie-assets="{{movieAssets}}" data-special-assets="{{specialAssets}}" data-scene-assets="{{sceneAssets}}" data-edge="{{edge}}" data-worker="{{worker}}"
+      data-directory-src="{{directory}}" data-languages="{{languages}}" data-texts="{{texts}}" {{look}}>
+<head>
+  <base href="/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111720">
+  <!-- The site is dark already. The Dark Reader extension would paint the corner marks of a cover solid, over the picture. -->
+  <meta name="darkreader-lock">
+  <title>{{title}}</title>
+  <meta property="og:title" content="{{title}}">
+  <meta name="description" content="按章节浏览战双帕弥什的主线、支线与角色剧情，支持简体中文小说与逐句阅读、剧情演出和进度续读。">
+  <link rel="icon" href="data:,">
+  <link rel="manifest" href="/app.webmanifest">
+  <link rel="apple-touch-icon" href="/app-icon-192.png">
+  <meta name="apple-mobile-web-app-title" content="战双阅读器">
+  <script src="{{screen}}"></script>
+  <script src="{{language}}"></script>
+  <link rel="preload" href="{{catalog}}" as="fetch" crossorigin>
+  {{preload}}
+  <script type="application/json" id="published-library">{{library}}</script>
+  {{styles}}
+  {{scripts}}
+</head>
+<body data-theme="pgr" data-pgr-view="loading">
+  <section id="pgr-home" role="main" aria-label="剧情目录"><p role="status">正在打开文库…</p></section>
+  <section id="reading" aria-labelledby="name-reading"></section>
+  <pgr-dialog id="dialog"></pgr-dialog>
+  <noscript>请启用 JavaScript 以使用阅读器。</noscript>
+  <div id="story-reader" hidden></div>
+  <!-- The names of the frames around the story. Chrome translates an aria-label and from then on skips everything inside
+       that element, so a new line of the story would stay in English. Frames whose text changes take their name from here. -->
+  <div hidden><span id="name-reading">阅读正文</span><span id="name-stage">剧场阅读器</span><span id="name-novel">小说正文</span><span id="name-section"></span></div>
+</body>
+</html>

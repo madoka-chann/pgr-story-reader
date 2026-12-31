@@ -1,0 +1,30 @@
+/* 小说里的回应：选之前和选之后都是靠右的小卡片。选中的在上面，没选的缩小排在下面。 */
+#story-reader .sr-answers { display: grid; justify-items: end; gap: .7em; }
+#story-reader .sr-answers[data-answered] { gap: .1em; }
+#story-reader .sr-answers .sr-answer {
+  box-sizing: border-box; width: fit-content; max-width: min(100%, 34em); min-height: 44px; padding: .55em 1em; border: 0; border-radius: 0; transform-origin: 100% 0;
+  background: color-mix(in srgb, var(--page) 80%, #fff); box-shadow: 0 1px 2px #0003, 0 4px 10px #0000001c;
+  color: var(--ink); font: inherit; font-size: .95em; line-height: 1.6; text-align: left; transition: background-color .25s, box-shadow .25s, color .2s;
+}
+#story-reader .sr-paper[data-dark] .sr-answer { background: color-mix(in srgb, var(--page) 86%, #fff); }
+#story-reader .sr-answers[data-answered] .sr-answer[aria-pressed=true] { order: -1; }
+#story-reader .sr-answers[data-answered] .sr-answer[aria-pressed=false] {
+  display: inline-flex; align-items: center; gap: .5em; padding: .2em 1em; background: none; box-shadow: none; color: var(--aside); font-size: .8em;
+}
+#story-reader .sr-answers .sr-answer svg { flex: none; opacity: .8; }
+#story-reader .sr-answers .sr-answer:focus-visible { outline: 2px solid var(--bookmark); outline-offset: 2px; }
+#story-reader .sr-answers .sr-answer[data-asked]::after { content: attr(data-asked); margin-left: .8em; color: var(--aside); font-size: .8em; }
+@media (hover: hover) {
+  #story-reader .sr-answers:not([data-answered]) .sr-answer:hover { color: var(--bookmark); box-shadow: 0 1px 2px #0003, 0 8px 20px #00000030; }
+  #story-reader .sr-answers[data-answered] .sr-answer[aria-pressed=false]:hover { color: var(--bookmark); }
+}
+
+/* 换了一句，后面的字跟着变：原来的淡出去，新的接着显出来（useGlide.ts）。 */
+.sr-book-ghost { position: absolute; z-index: 2; overflow: hidden; pointer-events: none; }
+/* 对应的回话亮一下，看得出滑到了哪里。 */
+.sr-book [data-answered][data-row] { position: relative; isolation: isolate; }
+.sr-paper:not([data-look=picture]) .sr-book [data-answered][data-row]::after, .sr-book [data-answered][data-row]:not([aria-current])::after { content: ""; position: absolute; z-index: -1; inset: -.35em -.8em; pointer-events: none; border-left: 3px solid var(--bookmark); background: color-mix(in srgb, var(--bookmark) 16%, transparent); animation: sr-here 2.6s ease-in both; }
+@keyframes sr-here { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
+/* 开着“当前句”底色时，就让那块底色先深后浅，不再叠一层。 */
+.sr-paper[data-look=picture] .sr-book [data-answered][aria-current=true] > p { animation: sr-lit 2.6s ease-in; }
+@keyframes sr-lit { 0%, 45% { background-color: color-mix(in srgb, var(--bookmark) 32%, var(--page)); outline-color: color-mix(in srgb, var(--bookmark) 32%, var(--page)); } }

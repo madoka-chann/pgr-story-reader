@@ -1,0 +1,72 @@
+/* 公告（site-news.mjs）。弹窗和公告板是同一个框，在哪一页都能开，所以不挂在目录下面。打开和收起的动作在 ui-lab.css。 */
+html:root dialog.pgr-news:not(#x){box-sizing:border-box;width:min(456px,100% - 32px);max-width:none;height:fit-content;max-height:min(620px,100dvh - 32px);margin:auto;padding:0;border:1px solid var(--u-line);overflow:hidden;color-scheme:dark;border-radius:var(--u-panel-round);background:rgb(from var(--u-panel) r g b/max(alpha,.96));color:var(--u-ink);box-shadow:var(--lab-shadow);font:400 15px/1.7 var(--lab-font);letter-spacing:0;text-align:start;}
+/* 旧浏览器不认 rgb(from …)，不补这一条底就是透的 */
+@supports not (color:rgb(from red r g b)){html:root dialog.pgr-news:not(#x){background:var(--u-panel);}}
+html:root dialog.pgr-news:is([open],[data-leaving]):not(#x){display:flex;flex-direction:column;}
+dialog.pgr-news::backdrop{background:#05070a99;} /* 规矩例外：和“关于”后面压暗的一样 */
+.pgr-news :is(h2,h3,p){margin:0;padding:0;color:inherit;font-family:inherit;letter-spacing:0;overflow-wrap:anywhere;}
+.pgr-news header{flex:none;display:flex;align-items:center;justify-content:space-between;margin:0;padding:var(--u-gap) var(--u-cell) var(--u-gap) calc(var(--u-side) * 2);border-bottom:1px solid var(--u-line);}
+.pgr-news h2{font-size:13px;font-weight:600;line-height:1.4;letter-spacing:.1em;color:var(--u-soft);}
+html:root .pgr-news h2:not(#x):not(#x):is(*,:focus,:focus-visible){outline:0;box-shadow:none;}
+.pgr-news .pn-list{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--u-off) transparent;padding:20px calc(var(--u-side) * 2) 22px;}
+.pgr-news .pn-list[data-more]{mask-image:linear-gradient(#000 calc(100% - 56px),transparent);}
+.pgr-news article + article{margin-top:20px;padding-top:20px;border-top:1px solid var(--u-line);}
+.pgr-news time{display:block;color:var(--u-off);font-size:12px;line-height:1.4;letter-spacing:.04em;font-variant-numeric:tabular-nums;}
+.pgr-news h3{margin-top:4px;font-size:21px;font-weight:600;line-height:1.35;letter-spacing:-.01em;text-wrap:balance;}
+.pgr-news article p{margin-top:10px;color:var(--u-soft);font-size:15px;line-height:1.75;white-space:pre-line;}
+/* 细线网格：外框一圈细线，内部 1px 分隔，无底色 */
+.pgr-news .pn-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:20px;border:1px solid var(--u-line);border-radius:var(--u-box-round);overflow:hidden;}
+html:root .pgr-news .pn-links a:not(#x){min-width:0;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:var(--u-cell);min-height:46px;padding:0 14px;color:var(--u-ink);font:500 14px/1.3 var(--lab-font);text-decoration:none;overflow-wrap:anywhere;border-bottom:1px solid var(--u-line);box-shadow:none;transition:background var(--tap),color var(--tap);}
+.pgr-news .pn-links > a:nth-child(odd){border-right:1px solid var(--u-line);}
+.pgr-news .pn-links > :last-child{border-bottom:0;}
+.pgr-news .pn-links > a:nth-last-child(2):nth-child(odd){border-bottom:0;}
+.pgr-news .pn-links svg{flex:none;width:15px;height:15px;color:var(--u-off);transition:color var(--tap),transform var(--tap);}
+.pgr-news .pn-links a:hover svg{color:var(--u-ink);transform:translate(1px,-1px);}
+.pgr-news .pn-keys{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--u-cell);padding:var(--u-side) calc(var(--u-side) * 2);border-top:1px solid var(--u-line);}
+html:root .pgr-news button:not(#x):not(#x){display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:0;padding:0 var(--u-side);border:0;border-radius:var(--u-key-round);background:none;color:var(--u-soft);font:500 14px/1.3 var(--lab-font);letter-spacing:0;cursor:pointer;box-shadow:none;transition:background var(--tap),color var(--tap);}
+html:root .pgr-news button.pn-main:not(#x):not(#x){min-width:88px;padding:0 18px;border-radius:0;color:var(--u-ink);font-weight:600;box-shadow:inset 0 -2px var(--u-accent);}
+/* 复制号码：网格内占满一行 */
+html:root .pgr-news button.pn-copy:not(#x):not(#x){grid-column:1/-1;justify-content:flex-start;gap:var(--u-cell);min-height:46px;padding:0 14px;border-radius:0;border-bottom:1px solid var(--u-line);color:var(--u-ink);text-align:start;}
+html:root .pgr-news .pn-links > button.pn-copy:last-child:not(#x):not(#x){border-bottom:0;}
+/* 最近更新：底栏左侧轻量入口，和右侧“知道了”同排对齐 */
+html:root .pgr-news button.pn-more:not(#x):not(#x){flex:0 1 auto;margin-inline-end:auto;justify-content:flex-start;gap:6px;padding:0 10px 0 4px;color:var(--u-soft);text-align:start;}
+.pgr-news :is(.pn-copy,.pn-more) small{color:var(--u-off);font-size:13px;font-weight:400;font-variant-numeric:tabular-nums;}
+.pgr-news .pn-copy small{margin-inline-start:auto;color:var(--u-soft);letter-spacing:.03em;}
+.pgr-news .pn-copy svg{flex:none;width:15px;height:15px;color:var(--u-off);transition:color var(--tap);}
+.pgr-news .pn-copy:hover svg{color:var(--u-ink);}
+.pgr-news .pn-more svg{flex:none;width:14px;height:14px;color:var(--u-off);transition:color var(--tap),transform var(--tap);}
+.pgr-news .pn-more:hover svg{color:var(--u-ink);transform:translateX(2px);}
+html:root .pgr-news button.pn-close:not(#x):not(#x){width:44px;height:44px;padding:0;border-radius:var(--u-key-round);color:var(--u-soft);box-shadow:none;}
+html:root .pgr-news :is(button,.pn-links a):not(#x):not(#x):hover{background:var(--u-lift);color:var(--u-ink);}
+.pgr-news :is(button,a,.pn-list):focus-visible{outline:2px solid var(--u-ink);outline-offset:-2px;}
+.pgr-news .pn-close svg path:first-child{display:none;}
+/* 更新记录：一天一条，下面分新增、改进、修复 */
+.pgr-news .pn-day h3{margin-top:0;font-size:15px;font-variant-numeric:tabular-nums;}
+.pgr-news .pn-day section{display:grid;grid-template-columns:3.4em minmax(0,1fr);margin-top:10px;}
+html:lang(en) .pgr-news .pn-day section{grid-template-columns:5em minmax(0,1fr);}
+.pgr-news .pn-day h4{margin:0;padding:2px 0 0;color:var(--u-off);font:600 12px/1.6 var(--lab-font);letter-spacing:.04em;}
+.pgr-news .pn-day ul{display:grid;gap:var(--u-head);margin:0;padding:0;list-style:none;}
+.pgr-news .pn-day li{margin:0;padding:0;color:var(--u-soft);font-size:14px;line-height:1.65;overflow-wrap:anywhere;}
+@media(max-height:480px){
+  html:root dialog.pgr-news:not(#x){width:min(720px,100% - 32px);max-height:calc(100dvh - 16px);}
+  .pgr-news .pn-list{padding:14px calc(var(--u-side) * 2) 16px;}
+  .pgr-news .pn-links{margin-top:12px;}
+  .pgr-news .pn-keys{padding:var(--u-cell) calc(var(--u-side) * 2);}
+}
+@media(max-height:480px) and (min-width:700px){
+  .pgr-news .pn-links{grid-template-columns:repeat(4,minmax(0,1fr));}
+  .pgr-news .pn-links > a{border-right:1px solid var(--u-line);}
+  .pgr-news .pn-links > a:nth-child(4n){border-right:0;}
+}
+/* 最窄的手机放不下两栏 */
+@media(max-width:340px){
+  .pgr-news .pn-links{grid-template-columns:minmax(0,1fr);}
+  .pgr-news .pn-links > a:nth-child(odd){border-right:0;}
+  .pgr-news .pn-links > a:nth-last-child(2):nth-child(odd){border-bottom:1px solid var(--u-line);}
+}
+
+/* 没看过的小红点：菜单键的右上角，和菜单里“公告”那一行 */
+.lt-menu-open[data-news]{position:relative;}
+.lt-menu-open[data-news]::after,.lt-menu-item[data-news] b::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--u-accent);}
+.lt-menu-open[data-news]::after{position:absolute;top:8px;right:8px;}
+.lt-menu-item[data-news] b::after{display:inline-block;margin-inline-start:8px;vertical-align:.35em;}

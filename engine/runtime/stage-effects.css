@@ -1,0 +1,41 @@
+.sd-native-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.sd-layers { container-type: size; }
+/* The blend belongs on the stacking context, so light reaches the map underneath. */
+.sd-native-fx.sd-fx-light { mix-blend-mode: screen; mix-blend-mode: plus-lighter; }
+.sd-source-timeline { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.sd-layers:has(>.sd-source-timeline) > .sd-native-fx {z-index:1;}
+.sd-native-fx.sd-fx-front { z-index: 1; }
+.sd-screen:has(>.sd-fx-front) :is(.sd-heading,.sd-footer) { z-index: 2; }
+.sd-native-fx canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sd-node > .sd-native-before {pointer-events:none;}
+
+.sd-native-fx i {
+  position: absolute;
+  display: block;
+  aspect-ratio: 1;
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+
+.sd-native-fx > [data-effect-bg] {
+  position: absolute;
+  inset: 0;
+}
+
+.sd-native-arrow {
+  display: block;
+  width: clamp(26px, 4.2vw, 81px);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 3px #162a39);
+}
+
+
+.sd-stage-guidance {position:absolute;inset:0;z-index:2;pointer-events:none;overflow:visible;}
+.sd-stage-guidance img {position:absolute;left:50%;max-width:none;max-height:none;object-fit:fill;pointer-events:none;}

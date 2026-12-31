@@ -1,0 +1,26 @@
+/* The homepage owns a real landmark. Reader tools still use their normal dialogs. */
+body[data-pgr-view="loading"],body[data-pgr-view="home"] { margin:0; overflow:hidden; background:#18212c; }
+body[data-pgr-view="loading"]>#reading, body[data-pgr-view="home"]>#reading,
+#pgr-home[hidden] { display:none !important; }
+#pgr-home {
+  position:fixed; inset:0;
+  background:#18212c; color:#f4f6fa; overflow:hidden;
+}
+/* Into a story and back out of it (home.js): one picture between the stage and the page, the rest cross-fades. */
+::view-transition { pointer-events:none; }
+::view-transition-group(pgr-picture) { animation-duration:.43s; animation-timing-function:cubic-bezier(.3,0,.1,1); }
+::view-transition-image-pair(pgr-picture) { overflow:clip; }
+::view-transition-old(pgr-picture),::view-transition-new(pgr-picture) { width:100%; height:100%; object-fit:cover; animation-duration:.43s; animation-timing-function:cubic-bezier(.5,0,.5,1); }
+::view-transition-old(root),::view-transition-new(root) { animation-duration:.26s; }
+/* The map under it is already itself. */
+:root:active-view-transition #pgr-home .sd-bg { transition:none; }
+#pgr-home:not(:has(.gd-shell)) {
+  display:flex; gap:16px; padding:24px; box-sizing:border-box; align-items:center;
+  justify-content:center; flex-wrap:wrap; align-content:center;
+}
+#pgr-home > p:not(.pgr-home-status) { margin:0; font-size:16px; line-height:1.6; }
+#pgr-home .pgr-home-status {
+  position:absolute; inset:50% auto auto 50%; transform:translate(-50%,-50%);
+  margin:0; padding:10px 18px; color:#fff; background:#18212cf2; font-size:16px;
+  pointer-events:none; white-space:nowrap; z-index:3;
+}

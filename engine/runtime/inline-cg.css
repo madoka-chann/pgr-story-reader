@@ -1,0 +1,17 @@
+.rs-stage-illustrated .rs-stage-row .pgr-inline-cg {
+  display: block;
+  width: fit-content;
+  max-width: min(100%, 72rem);
+  margin: .6rem auto 1rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.rs-stage-illustrated .pgr-inline-cg img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 74vh;
+  object-fit: contain;
+}

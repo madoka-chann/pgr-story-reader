@@ -1,0 +1,13 @@
+/* The pictures of stage-moments.js. Everything but the ways out of chapter 33 is decoration behind the stages. */
+.sm-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+/* 42: colour goes in layers. Only the background is inside .sd-layers. */
+.sm-senses{--sm-lost:0;filter:saturate(calc(1 - var(--sm-lost))) contrast(calc(1 - .2*var(--sm-lost)));transition:filter .9s ease;}
+/* 21: the title stands beside itself until the last stage has been read. The letters keep their own colour. */
+.sd-screen[data-moment="21"]{--sm-echo:0px;}
+.sd-screen[data-moment="21"] .sd-heading h2{position:relative;width:max-content;max-width:100%;text-shadow:calc(var(--sm-echo)*-1) 0 #ff2b52,calc(var(--sm-echo)*.8) calc(var(--sm-echo)*.12) #35c9e6b8,0 1px 9px #24344a9c;}
+/* 33: the endings nobody stayed in. */
+.gd-shell .sm-branch{position:absolute;transform:translate(-50%,-50%);display:grid;gap:3px;min-height:58px;align-content:center;padding:7px 22px 8px 18px;white-space:nowrap;text-align:left;font-size:18px;line-height:1.25;color:#dfe2ec;background:linear-gradient(90deg,#0b0d16f2,#11131edb 72%,#11131eb8);border:0;box-shadow:inset 2px 0 #8d90a6,inset 0 1px #8d90a65c,inset 0 -1px #8d90a62e;cursor:pointer;}
+.sm-branch::before{content:"";position:absolute;left:-5px;top:50%;width:11px;height:11px;transform:translateY(-50%) rotate(45deg);background:#0b0d16;border:1px solid #a9acc0;}
+.sm-branch small{font-size:13px;color:#aeb3c6;}
+.gd-shell .sm-branch:is(:hover,:focus-visible){color:#fff;background:#1c2033;box-shadow:inset 2px 0 #dfe4ff,inset 0 1px #c5cbee80,inset 0 -1px #c5cbee80;}
+@media(max-width:620px),(max-height:470px){.gd-shell .sm-branch{font-size:13px;min-height:44px;padding:4px 10px 5px 11px;}.sm-branch small{font-size:11px;}}

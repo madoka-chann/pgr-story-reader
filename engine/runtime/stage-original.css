@@ -1,0 +1,111 @@
+/* Chapter maps as the client lays them out: the map takes the whole screen and the frame lies over it.
+   --so-u is one unit of the client's 1920×1080 canvas. */
+.gd-shell[data-view=stage]:has(.sd-original){background:#111;}
+.sd-screen.sd-original{display:block;overflow:hidden;}
+.sd-original .sd-layers::after{content:none;}
+.sd-original .sd-rail{position:absolute;inset:0;}
+.sd-original[data-so-view=drag] .sd-rail{overflow:auto;touch-action:pan-x pan-y pinch-zoom;}
+.sd-original[data-so-view=drag] .sd-board{height:auto;}
+.sd-original .sd-map-part{font-family:"PGR FontTh","Microsoft YaHei UI",sans-serif;}
+.so-shade{position:absolute;top:0;height:100%;z-index:2;pointer-events:none;object-fit:fill;max-width:none;}
+.so-bars{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;}
+.so-part{position:absolute;display:block;transform:translate(-50%,-50%);max-width:none;max-height:none;object-fit:fill;pointer-events:none;}
+
+.gd-shell .sd-original .sd-node.so-tile{border:0;background:none;box-shadow:none;}
+.sd-original .so-tile:is(:hover,:focus,[aria-expanded=true],[aria-current]){outline:0;}
+/* The client's own frame of a chosen stage, with a thin dark line outside it for the light maps. */
+.gd-shell .sd-original .sd-node.so-tile:is(:focus-visible,[aria-current]){outline:1px solid #0b1620;outline-offset:0;box-shadow:none;}
+.so-text{display:flex;flex-direction:column;white-space:pre;font-weight:400;}
+.so-chosen{position:absolute;inset:0;border:2px solid #44bbfc;pointer-events:none;opacity:0;}
+.so-tile:is(:focus-visible,[aria-expanded=true],[aria-current])>.so-chosen{opacity:1;}
+.sd-original .so-tile .sd-member-count{z-index:1;}
+
+/* The banner is larger than what can be pressed; it stands over the lines. */
+.gd-shell .sd-original .so-again{z-index:1;}
+.so-again:hover .so-part{filter:brightness(.75);}
+
+/* What flickers over the banner. */
+.so-again .so-spark{inset:auto;left:50%;top:50%;width:calc(var(--so-u)*720);height:calc(var(--so-u)*420);transform:translate(-50%,-50%);z-index:auto;}
+
+/* The frame: name on the left, the current route in the corner, tasks and achievements below. */
+.sd-original .sd-heading,.sd-original .sd-footer{position:absolute;inset:0;z-index:2;display:block;padding:0;min-height:0;pointer-events:none;}
+.sd-original :is(.sd-heading,.sd-footer)>*{pointer-events:auto;}
+.sd-original .sd-heading h2{
+  position:absolute;left:calc(var(--so-u)*128);top:calc(var(--so-u)*194);max-width:calc(100% - var(--so-u)*256);pointer-events:none;
+  font:400 calc(var(--so-u)*70)/1 "PGR FontZh","Microsoft YaHei UI",sans-serif;word-spacing:calc(var(--so-u)*5);color:#fff;
+  text-shadow:calc(var(--so-u)*5) calc(var(--so-u)*3) 0 #00000045;
+}
+.sd-original[data-stage-system=modern] .sd-heading h2{left:calc(var(--so-u)*121);top:calc(var(--so-u)*153);}
+/* 21: the picture behind the map moves the lettering, not its place. */
+.sd-screen.sd-original[data-moment] .sd-heading h2{position:absolute;}
+.sd-original.sd-light .sd-heading h2{color:#000;text-shadow:none;}
+.sd-original .sd-groups{position:absolute;right:0;top:calc(var(--so-u)*20);display:grid;gap:calc(var(--so-u)*6);font-size:calc(var(--so-u)*36);}
+.gd-shell .sd-original .sd-groups .sd-group{width:calc(var(--so-u)*670);min-height:calc(var(--so-u)*70);padding:0 calc(var(--so-u)*62) 0 0;opacity:1;
+  background:linear-gradient(90deg,transparent,#000 34%);font-family:"PGR FontZh","Microsoft YaHei UI",sans-serif;font-weight:400;text-shadow:none;}
+.gd-shell .sd-original .sd-group .sd-percent{font-family:"PGR SuDuText","PGR FontZh",Consolas,monospace;font-weight:400;letter-spacing:0;}
+.sd-original .sd-actions{position:absolute;right:calc(var(--so-u)*30);top:calc(var(--so-u)*(104 + 76*var(--sd-more-routes,0)));}
+.gd-shell .sd-original .sd-task-button,.gd-shell .sd-original .pgr-ach-badge,.gd-shell:has(.sd-original) .gd-native-label{font-family:"PGR FontZh","Microsoft YaHei UI",sans-serif;font-weight:400;}
+.sd-original .sd-mission-count{font-family:"PGR FontTh","Microsoft YaHei UI",sans-serif;}
+.sd-original .sd-achievements:not(:empty){background:none;border:0;}
+.sd-original .sd-footer>.sd-achievements:has(.pgr-ach-badge){position:absolute;left:calc(var(--so-u)*18);bottom:calc(var(--so-u)*22);}
+.sd-original .pgr-ach-badge{font-size:calc(var(--so-u)*25);}
+.gd-shell .sd-original .pgr-ach-badge{background:none;}
+/* The client folds the routes behind the current one; here all of them stay in sight, with the rest below. */
+.sd-original .sd-groups:not(:has(.sd-group~.sd-group)){display:none;}
+/* The ways on to the next chapter and the stories beside it. */
+.so-jumps{position:absolute;display:flex;}
+.gd-shell .so-jumps .so-jump{position:relative;flex:none;min-width:0;min-height:0;padding:0;border:0;background:none;cursor:pointer;}
+.so-jump:is(:hover,:active){filter:brightness(.745);}
+.so-jump:focus-visible{outline:2px solid #56caff;outline-offset:-3px;}
+.sd-original .sd-footer:has(.so-jumps) .sd-controls{bottom:calc(var(--so-u)*180);}
+/* The site's own scroll handle stays out of the picture until it is wanted. A finger drags the map itself. */
+.sd-original .sd-controls{position:absolute;right:calc(var(--so-u)*40);bottom:calc(var(--so-u)*28);opacity:0;transition:opacity .2s;}
+.sd-original .sd-controls:is(:hover,:focus-within){opacity:1;}
+@media(pointer:coarse){.sd-original .sd-controls{display:none;}}
+
+/* The client leaves the map bright beside the open card of a stage. */
+.sd-original .sd-detail-layer:has(.sd-drawer){background:none;}
+
+/* The card's lettering in the client's fonts and sizes: 60 or 50 for the name, 32 for the text, 34, 32 or 24 on the button. */
+.sd-original .sd-detail[data-native-detail] .sd-detail-copy h3{font-family:"PGR FontTh","PGR FontZh","Microsoft YaHei UI",sans-serif;font-weight:400;}
+.sd-original .sd-detail[data-native-detail] .sd-play{font-family:"PGR FontZh","Microsoft YaHei UI",sans-serif;font-weight:400;}
+@media(min-width:760px) and (min-height:500px){
+  .sd-original .sd-detail[data-native-detail] .sd-detail-copy h3{font-size:calc(max(18px,var(--nd-font))*var(--nd-fit,1));}
+  .sd-original .sd-detail[data-native-detail] :is(.nd-body,.nd-body p,.nd-body .gd-description-line){font-size:max(14px,calc(var(--so-u)*32));}
+  .gd-shell .sd-original .sd-detail[data-native-detail] .sd-play{font-size:max(14px,calc(var(--so-u)*34));}
+  .gd-shell .sd-original .sd-detail[data-native-detail].nd-modern .sd-play{font-size:max(14px,calc(var(--so-u)*32));}
+  .gd-shell .sd-original .sd-detail[data-native-detail].nd-classic.nd-story .sd-play{font-size:max(14px,calc(var(--so-u)*24));}
+  .gd-shell .sd-original .sd-detail[data-native-detail] .sd-play-actions.nd-grid .sd-play{font-size:max(14px,calc(var(--so-u)*22));}
+}
+
+/* The site's tools stand beside the game's two buttons, where the client leaves the bar empty. */
+.gd-shell[data-view=stage]:has(.sd-original)>.gd-top{pointer-events:none;}
+.gd-shell[data-view=stage]:has(.sd-original)>.gd-top button{pointer-events:auto;}
+@media(orientation:landscape){.gd-shell:has(.sd-original) .gd-stage-header .gd-tools{margin-inline:10px auto;}}
+
+/* Upright there is no original; the same parts are stacked at a size that can be read and pressed. */
+@media(orientation:portrait){
+  .sd-original .sd-heading h2,.sd-original[data-stage-system=modern] .sd-heading h2{left:16px;top:calc(118px + 40px*var(--sd-more-routes,0));max-width:calc(100% - 32px);font-size:clamp(28px,calc(var(--so-u)*70),50px);}
+  .sd-original .sd-groups{top:74px;gap:4px;font-size:15px;}
+  .gd-shell .sd-original .sd-groups .sd-group{width:236px;min-height:36px;padding-right:16px;}
+  .sd-original .sd-actions{right:8px;top:calc(166px + 40px*var(--sd-more-routes,0));}
+  .sd-original .so-jumps{flex-direction:column;align-items:flex-end;right:8px!important;bottom:10px!important;}
+  .so-jumps .so-jump{margin-left:0!important;}
+  .sd-original .pgr-ach-badge{font-size:15px;}
+  .sd-screen.sd-original .sd-footer>.sd-achievements:not(:empty){position:absolute;left:12px;bottom:14px;}
+}
+@media(max-height:470px){
+  .sd-screen.sd-original .sd-footer>.sd-achievements:not(:empty){position:absolute;left:calc(var(--so-u)*40);bottom:calc(var(--so-u)*30);}
+}
+@media(max-width:620px) and (orientation:portrait){
+  .sd-original:has(.sd-detail-layer:not([data-leaving]) .sd-drawer) .sd-rail{bottom:var(--sd-sheet,46%);}
+  .sd-original:has(.sd-detail-layer:not([data-leaving]) .sd-drawer) .so-bars{display:none;}
+}
+
+/* A name in another language stands in one line of its own size and breaks where it must. */
+.so-named{font-family:"Microsoft YaHei UI",sans-serif;white-space:normal;text-align:center;overflow-wrap:break-word;line-height:1.1;}
+.so-strip .so-named{white-space:nowrap;text-align:start;text-shadow:0 0 3px #000,0 1px 4px #000c;}
+/* The client's fonts hold only the signs of the Chinese names; the rest would come from another font, letter by letter. */
+html:not([lang="zh-CN"]) .gd-shell .sd-original :is(.sd-heading h2,.sd-map-part,.sd-groups .sd-group,.sd-task-button,.pgr-ach-badge,.sd-detail[data-native-detail] .sd-play),
+html:not([lang="zh-CN"]) .gd-shell:has(.sd-original) .gd-native-label{font-family:"Microsoft YaHei UI",sans-serif;}
+html:not([lang="zh-CN"]) .sd-original .sd-detail[data-native-detail] .sd-detail-copy h3{font-family:"Microsoft YaHei UI",sans-serif;font-weight:700;}

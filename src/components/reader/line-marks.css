@@ -1,0 +1,113 @@
+/* 读者自己指定书签加在哪一句：选中文字的小条、页边图标、“选一句”和回顾里的书签。 */
+#story-reader .sr-mark-bar {
+  background: var(--pgr-graphite);
+  color: var(--sr-fg);
+  font: 1rem/1.5 "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  text-align: start;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#story-reader .sr-mark-bar p { margin: 0; min-width: 0; font-size: .95rem; overflow-wrap: anywhere; }
+#story-reader .sr-mark-bar small { display: block; font-size: .8125rem; color: var(--sr-mute); }
+/* 按键跟着文字走，一排放不下就换到下一排。 */
+#story-reader .sr-mark-bar > div { display: flex; flex-wrap: wrap; gap: 6px; }
+#story-reader .sr-mark-bar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding-inline: 1rem;
+  border-radius: 0;
+  background: var(--pgr-surface-hi);
+  color: var(--sr-fg);
+  white-space: nowrap;
+  clip-path: var(--pgr-chamfer);
+}
+#story-reader .sr-mark-bar .sr-mark-add { background: var(--pgr-crimson); color: #fcfdff; font-weight: 600; }
+#story-reader .sr-mark-bar .sr-mark-add svg { width: 1.1em; height: 1.1em; }
+#story-reader .sr-mark-bar button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+@media (hover: hover) {
+  #story-reader .sr-mark-bar button:hover { background: #2c3a4d; color: #fff; }
+  #story-reader .sr-mark-bar .sr-mark-add:hover { background: var(--pgr-crimson-hi); }
+}
+
+/* 贴着选区。阴影画在外层，切角才不会把它裁掉。 */
+#story-reader .sr-mark-float { z-index: 12; filter: drop-shadow(0 6px 14px rgba(5, 10, 16, .34)); }
+#story-reader .sr-mark-float[data-anchor-hidden] { visibility: hidden; }
+#story-reader .sr-mark-float .sr-mark-bar {
+  display: grid;
+  gap: 8px;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 10px 12px 12px;
+  outline: none;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+}
+#story-reader .sr-mark-float p { max-width: 26.5rem; }
+#story-reader .sr-mark-float button { flex: 1 0 auto; }
+
+/* 屏幕下方：盖在底部工具栏上，听书时停在播放栏上面。 */
+#story-reader .sr-mark-dock {
+  grid-area: 3 / 1;
+  align-self: end;
+  z-index: 12;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 24px;
+  min-height: 57px;
+  padding: 6px max(14px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  border-top: 1px solid var(--sr-line);
+}
+#story-reader [data-listening] .sr-mark-dock { grid-row: 2; padding-bottom: 6px; }
+@media (max-width: 55rem) { #story-reader .sr-mark-dock > p { flex: 1; } }
+/* 手机竖着：说明在上，按键占满下面一排。 */
+@media (max-width: 35rem) {
+  #story-reader .sr-mark-dock > p { flex: 1 0 100%; }
+  #story-reader .sr-mark-dock > div { flex: 1; }
+  #story-reader .sr-mark-dock button { flex: 1 0 auto; padding-inline: .75rem; }
+}
+
+/* “选一句”时只说给读屏听。 */
+#story-reader .sr-mark-said { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 选中的底色跟着纸色走，字色不变。 */
+#story-reader .sr-book ::selection { background: color-mix(in srgb, var(--bookmark) 30%, transparent); color: inherit; }
+/* 将要加书签的整句。 */
+#story-reader .sr-book [data-target] > :is(p, button) {
+  outline: 1px dashed var(--bookmark);
+  outline-offset: 5px;
+}
+#story-reader .sr-book-scroll[data-picking] { user-select: none; -webkit-user-select: none; }
+#story-reader .sr-book-scroll[data-picking] .sr-book [data-row] > p { cursor: pointer; }
+@media (hover: hover) {
+  #story-reader .sr-book-scroll[data-picking] .sr-book [data-row] > :is(p, button):hover {
+    outline: 1px dashed var(--bookmark);
+    outline-offset: 5px;
+  }
+}
+
+/* 页边的书签跟着正文一起滚动。 */
+#story-reader .sr-book-scroll { position: relative; }
+#story-reader .sr-margin-mark {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--aside);
+}
+#story-reader .sr-margin-mark:is(:hover, [data-marked]) { color: var(--bookmark); }
+#story-reader .sr-margin-mark[data-marked] path { fill: currentColor; }
+
+/* 听书时小条停在播放栏上面，提示再往上让。 */
+body[data-library="novel"][data-reader-listening][data-reader-dock][data-reader-dock] .pgr-notices { --notice-low: 180px; }
+/* 手机竖着小条有两三排，提示也让开。 */
+@media (max-width: 35rem) {
+  body[data-library="novel"][data-reader-dock] .pgr-notices { --notice-low: 146px; }
+  body[data-library="novel"][data-reader-listening][data-reader-dock][data-reader-dock] .pgr-notices { --notice-low: 230px; }
+}

@@ -1,0 +1,784 @@
+/* 样片的开关和各版样子，见 ui-lab.mjs。用户 2026-12-26 从四套里选定“细线”，网站一直穿着它；工作台自己的样子留着。 */
+.ul-lab{position:fixed;z-index:2147483000;left:0;top:42%;translate:0 -50%;font:14px/1.5 "Microsoft YaHei UI",system-ui,sans-serif;color:#eaf5fb;color-scheme:dark;letter-spacing:0;}
+.ul-lab button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:6px;background:#1b2b3a;min-height:36px;padding:0 12px;}
+html body .ul-lab button:not(#x,.ul-open,[aria-pressed=true]):hover{background:#2a4055;color:#eaf5fb;}
+html body .ul-lab button:is(.ul-open,[aria-pressed=true]):not(#x):hover{background:#ffc766;color:#1b1204;}
+.ul-lab button:focus-visible{outline:2px solid #67d9ff;outline-offset:1px;}
+.ul-lab .ul-open{position:absolute;left:0;top:50%;translate:0 -50%;writing-mode:vertical-rl;white-space:nowrap;min-height:0;padding:12px 5px;border-radius:0 7px 7px 0;background:#f7b84b;color:#1b1204;font-weight:600;letter-spacing:.15em;box-shadow:0 2px 10px #0008;}
+.ul-panel{margin-left:34px;width:min(300px,calc(100vw - 46px));max-height:80dvh;overflow:auto;box-sizing:border-box;padding:12px 14px;border-radius:9px;background:#0a141e;box-shadow:0 0 0 1px #47617a,0 12px 40px #000b;}
+.ul-panel[hidden]{display:none;}
+.ul-panel h3{margin:12px 0 6px;font-size:15px;font-weight:600;color:#fff;}
+.ul-panel p,.ul-panel small{display:block;margin:0;color:#a9bccb;font-size:13px;}
+.ul-panel small{margin-top:6px;}
+.ul-row{display:flex;flex-wrap:wrap;gap:6px;}
+.ul-row button[aria-pressed=true]{background:#f7b84b;color:#1b1204;font-weight:600;}
+/* 自己调 */
+.ul-try{position:relative;height:84px;margin-bottom:8px;overflow:hidden;border-radius:6px;background:#050b11;}
+.ul-try-card{position:absolute;inset:14px 14px 0 45%;display:grid;place-items:center;border-radius:6px 6px 0 0;background:#dfe9f0;color:#0f1a24;font-size:14px;animation:ul-come var(--go) both,ul-go var(--out) calc(var(--u-show) + .7s) forwards;}
+.ul-try-knob{position:absolute;left:18px;top:32px;width:44px;height:20px;border-radius:10px;background:#47617a;transition:background var(--tap);} .ul-try-knob::before{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:translate var(--tap);}
+.ul-try-knob[data-on]{background:#f7b84b;} .ul-try-knob[data-on]::before{translate:24px;}
+.ul-side{display:none;} .ul-lab:is([hidden],[data-held]),.ul-lab [hidden]{display:none!important;} .ul-place{margin-top:8px;}
+.ul-tune[hidden]{display:none;}
+/* 手机分区：只管手机的都在这一块里。写着“跟电脑”的是还没单独调过 */
+.ul-hand{margin:4px 0 14px;padding:8px 10px 10px;border:1px solid #6d89a3;border-radius:10px;background:#18304a;} .ul-hand h4{margin:0;font-size:15px;font-weight:600;color:#fff;} .ul-panel .ul-hand>small{margin:2px 0 6px;font-size:12px;}
+.ul-of[data-own] .ul-name::after{content:"单独调过";margin-left:8px;color:#f7b84b;font-size:11px;}
+.ul-lab .ul-of .ul-again:disabled{opacity:1;color:#a9bccb;font-size:11px;white-space:nowrap;cursor:default;}
+:is(.ul-tune,.ub-under) details{margin-top:8px;padding:0 10px;border:1px solid #47617a;border-radius:8px;background:#0e1c29;} :is(.ul-tune,.ub-under) details[open]{padding-bottom:6px;} :is(.ul-tune,.ub-under) details[open]>summary{margin-bottom:6px;border-bottom:1px solid #47617a;}
+:is(.ul-tune,.ub-under) summary{display:flex;align-items:center;justify-content:space-between;min-height:40px;cursor:pointer;font-weight:600;list-style:none;}
+:is(.ul-tune,.ub-under) summary::-webkit-details-marker{display:none;}
+:is(.ul-tune,.ub-under) summary[data-many]::before{content:attr(data-many);order:1;margin:0 10px 0 auto;color:#f7b84b;font-size:12px;font-weight:400;} :is(.ul-tune,.ub-under) summary::after{order:2;content:"";width:7px;height:7px;margin-right:4px;border:solid #a9bccb;border-width:0 1.5px 1.5px 0;rotate:45deg;translate:0 -2px;}
+:is(.ul-tune,.ub-under) details[open]>summary::after{rotate:225deg;translate:0 2px;}
+.ul-line{display:grid;grid-template-columns:36px minmax(0,1fr) 34px 44px;align-items:center;gap:0 8px;padding:4px 0 10px;}
+.ul-line .ul-name{grid-column:1/-1;font-size:14px;color:#eaf5fb;} .ul-line small{grid-column:1/-1;margin:0;font-size:12px;line-height:1.45;}
+.ul-lab .ul-line input[type=color]:not(#x):not(#x){appearance:none;box-sizing:border-box;width:36px;height:30px;padding:0;border:1px solid #6d89a3;border-radius:5px;background:none;cursor:pointer;}
+.ul-line input[type=color]::-webkit-color-swatch-wrapper{padding:0;} .ul-line input[type=color]::-webkit-color-swatch{border:0;border-radius:4px;} .ul-line input[type=color]::-moz-color-swatch{border:0;border-radius:4px;}
+.ul-line input[type=range]{width:100%;min-width:0;height:32px;margin:0;accent-color:#f7b84b;} .ul-line>.ul-name+input[type=range]{grid-column:1/3;}
+.ul-line output{font-size:12px;text-align:right;color:#a9bccb;font-variant-numeric:tabular-nums;}
+.ul-lab .ul-line .ul-again{min-height:28px;padding:0;background:none;font-size:12px;color:#f7b84b;}
+.ul-line .ul-name::before{content:"";display:none;width:6px;height:6px;margin-right:6px;border-radius:50%;background:#f7b84b;vertical-align:2px;} .ul-line[data-own] .ul-name::before{display:inline-block;}
+.ul-line input[type=number]{box-sizing:border-box;width:100%;height:28px;padding:0 2px;border:1px solid #2c4256;border-radius:5px;background:#050b11;color:#eaf5fb;font:12px/1 "Microsoft YaHei UI",system-ui,sans-serif;text-align:center;appearance:textfield;} .ul-line input[type=number]::-webkit-inner-spin-button{display:none;}
+.ul-part{grid-template-columns:minmax(0,1fr) 44px;} .ul-part .ul-name{grid-column:1;} .ul-part .ul-row{grid-column:1/-1;} .ul-part .ul-row{margin-top:6px;}
+:is(.ul-tune,.ub-under) textarea{box-sizing:border-box;width:100%;margin:8px 0;padding:8px;border:1px solid #47617a;border-radius:6px;background:#050b11;color:#eaf5fb;font:12px/1.5 Consolas,monospace;resize:vertical;}
+:is(.ul-tune,.ub-under) details>.ul-row{margin:8px 0;}
+.ul-said:empty{display:none;} .ul-said{color:#ffd591!important;} .ul-lab .ul-said button{min-height:0;margin-left:6px;padding:0 6px;background:none;color:#f7b84b;text-decoration:underline;}
+/* 手机竖着：靠在下面半屏，上面留着看效果；要看下面时挪上去 */
+@media(max-width:620px) and (orientation:portrait){
+  .ul-lab:has(>.ul-panel:not([hidden])){top:0;bottom:0;right:0;translate:none;pointer-events:none;} .ul-lab>*{pointer-events:auto;}
+  .ul-lab .ul-open{top:42%;}
+  .ul-panel{position:absolute;inset:auto 0 0;width:auto;margin:0;max-height:46dvh;padding:12px 16px max(12px,env(safe-area-inset-bottom));border-radius:12px 12px 0 0;overscroll-behavior:contain;}
+  .ul-lab[data-up] .ul-panel{inset:0 0 auto;border-radius:0 0 12px 12px;padding-top:max(12px,env(safe-area-inset-top));} .ul-lab[data-up] .ul-open{top:62%;}
+  .ul-side{display:inline-block;} .ul-panel>p{display:none;}
+}
+@media(pointer:coarse){.ul-lab button{min-height:44px;}.ul-lab .ul-open{min-height:0;padding:12px 3px;font-size:12px;}}
+
+/* ===== 按钮 =====
+   全站的键和阅读选项里的块读同一组变量。下面先是五个变量各版的值，再是哪里用它们。 */
+html:root[data-key]{--k-ink:#f4f6f7;--k-soft:#b0b8bf;--k-cell:transparent;--k-on:#f4f6f7;--k-on-ink:#0b0d10;--k-clip:none;--k-shade:none;--k-text:none;--k-blur:none;--k-gap:0px;}
+html:root[data-key=a]{--k-plate:#171c21e6;--k-lift:#323a43;--k-round:8px;--k-row:#1c2127;}
+html:root[data-key=b]{--k-plate:transparent;--k-lift:#ffffff24;--k-round:4px;--k-text:0 0 2px #000c,0 1px 6px #000a;--k-row:transparent;--k-on:transparent;--k-on-ink:#fff;}
+html:root[data-key=c]{--k-plate:#12181d80;--k-lift:#5b6670b8;--k-round:999px;--k-shade:inset 0 0 0 1px #ffffff30;--k-blur:blur(16px) saturate(1.3);--k-row:#ffffff14;}
+html:root[data-key=d]{--k-plate:#f4f6f7;--k-ink:#0b0d10;--k-soft:#56616b;--k-lift:#d3dae0;--k-round:0;--k-row:#1a1f24;--k-on:#0b0d10;--k-on-ink:#fff;--k-clip:polygon(0 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%);}
+html:root[data-key]{--cell:var(--k-cell);--cut-corner:var(--k-clip);--key-plate:var(--k-plate);--key-ink:var(--k-ink);--key-hover:var(--k-lift);--key-hover-ink:var(--k-ink);--key-gap:8px;}
+html:root[data-key] :is(.gd-shell[data-view] .gd-top :is(.gd-native-nav,.gd-tool),.gd-shell .lt-root :is(.lt-tool,.lt-overview,.lt-info,.lt-walk,.lt-door,.lt-jump,.pgr-back,.lt-cycles,.lt-era-styles),.sd-groups .sd-group,.gr-app .gr-compact,.pt-page .pt-key):not(#x):not(#x):not(#x):not(#x){
+  border-radius:var(--k-round);background:var(--k-plate);color:var(--k-ink);clip-path:var(--k-clip);box-shadow:var(--k-shade);text-shadow:var(--k-text);backdrop-filter:var(--k-blur);}
+html:root[data-key] :is(.gd-shell[data-view] .gd-top :is(.gd-native-nav,.gd-tool),.gd-shell .lt-root :is(.lt-tool,.lt-overview,.lt-info,.lt-walk,.lt-door,.lt-jump,.pgr-back),.sd-groups .sd-group,.gr-app .gr-compact,.pt-page .pt-key):not(#x):not(#x):not(#x):not(#x):is(:hover:not(:disabled),[aria-expanded=true],[aria-pressed=true]){background:var(--k-lift);color:var(--k-ink);}
+/* 图标不再占一格，和字靠在一起 */
+@media(min-width:761px) and (min-height:501px){
+  html:root[data-key] :is(.gd-shell[data-view] .gd-top :is(.gd-native-nav,.gd-tool),.gd-shell .lt-root :is(.lt-tool:not(.lt-search-open,.lt-menu-open),.lt-overview,.lt-info,.pgr-back),.sd-groups .sd-group):not(#x):not(#x):not(#x):not(#x):is(*,:hover:not(:disabled)){padding:0 var(--key-pad);}
+  html:root[data-key] :is(.gd-shell[data-view] .gd-top .gd-tool>svg,.gd-shell[data-view] .gd-native-nav .key-face>svg,.lt-root :is(.lt-tool:not(.lt-search-open,.lt-menu-open),.lt-overview,.lt-info)>svg:first-child):not(#x):not(#x){width:var(--key-icon);height:var(--key-icon);padding:0;}
+  html:root[data-key] .gd-shell:not(#x) .sd-group i:not(#x){width:auto;}
+}
+html:root[data-key] :is(.gd-tool,.gd-native-nav,.lt-tool,.lt-overview,.lt-info) svg:not(#x):not(#x),html:root[data-key] .gd-shell:not(#x) .sd-group i:not(#x){background:none;}
+html:root[data-key=b] :is(.gd-tool,.gd-native-nav,.lt-tool,.lt-overview,.lt-info,.lt-cycle) svg:not(#x){filter:drop-shadow(0 1px 3px #000c)!important;}
+/* 几个连在一起的：一周目、二周目、番外；年表的四种样子 */
+html:root[data-key] .gd-shell .lt-root :is(.lt-cycle,.lt-era-styles button):not(#x):not(#x){background:none;color:var(--k-ink);clip-path:none;border-radius:var(--k-round);text-shadow:inherit;}
+html:root[data-key] .gd-shell .lt-root :is(.lt-cycle,.lt-era-styles button):not(#x):not(#x):hover{background:var(--k-lift);}
+html:root[data-key] .gd-shell .lt-root :is(.lt-cycle,.lt-era-styles button)[aria-pressed=true]:not(#x):not(#x){background:var(--k-on);color:var(--k-on-ink);text-shadow:none;}
+html:root[data-key=b] .gd-shell .lt-root :is(.lt-cycle,.lt-era-styles button)[aria-pressed=true]:not(#x):not(#x){box-shadow:inset 0 -3px var(--sys-on,#fff);border-radius:0;text-shadow:var(--k-text);}
+/* 年表的四种样子收成菜单时：它浮在内容上面，要有不透明的底，字都从左边起 */
+@container (width <= 1000px){
+  html:root[data-key] .gd-shell .lt-root .lt-era-styles:not(#x):not(#x):not(#x):not(#x):not(#x){gap:2px;padding:6px;border:1px solid var(--u-line);border-radius:var(--u-panel-round);background:var(--u-panel);clip-path:none;box-shadow:0 18px 40px #000a;text-shadow:none;}
+  html:root[data-key] .gd-shell .lt-root .lt-era-styles button:not(#x):not(#x):not(#x){height:auto;min-height:56px;padding:6px 12px;justify-content:start;justify-items:start;line-height:1.35;text-shadow:none;}
+  html:root[data-key] .gd-shell .lt-root .lt-era-styles small:not(#x){color:var(--u-soft);}
+}
+html:root[data-key=d] .gd-shell .lt-root .lt-cycle:not(#x):not(#x) svg{color:inherit;}
+/* 没有底板时，顶上一条压暗，浅色地图上也看得清 */
+html:root[data-key=b] .gd-shell[data-view]:not([data-view=stage]) .gd-top::before,html:root[data-key=b] .gd-shell .lt-bar:not(#x)::before{content:"";position:absolute;z-index:-1;inset:calc(var(--key-top)*-1) -50vw auto;height:calc(var(--key-h) + var(--key-top)*2 + 40px);background:linear-gradient(#0b0d10d9 30%,transparent);pointer-events:none;}
+html:root[data-key=b] .gd-shell[data-view]:not([data-view=stage]) .gd-top{z-index:5;}
+html:root[data-key=b] .gd-shell .sd-original::after{content:"";position:absolute;z-index:1;inset:0 0 auto;height:calc(var(--key-h) + var(--key-top)*2 + 40px);background:linear-gradient(#0b0d10d9 30%,transparent);pointer-events:none;}
+/* N、H 的字母和百分比 */
+html:root[data-key] .gd-shell:not(#x):not(#x) .sd-groups .sd-group:not(#x){--ink:#72edff;} html:root[data-key] .gd-shell:not(#x):not(#x) .sd-groups .sd-group[data-kind=hidden]:not(#x){--ink:#d69bfa;}
+html:root[data-key=d] .gd-shell:not(#x):not(#x) .sd-groups .sd-group:not(#x){--ink:#08738a;} html:root[data-key=d] .gd-shell:not(#x):not(#x) .sd-groups .sd-group[data-kind=hidden]:not(#x){--ink:#8138b8;}
+html:root[data-key] .gd-shell:not(#x):not(#x) .sd-group:is([aria-pressed=true],:hover,*) i:not(#x){color:var(--ink);}
+html:root[data-key] #story-reader#story-reader .gd-native-nav:not(#x):not(#x):not(#x):is(*,:hover){background:none;color:#f4f6f7;clip-path:none;box-shadow:none;}
+/* 阅读页顶上和底下的几个键，听书时的也是：同一种底、圆角、高矮和间距 */
+html:root[data-key] #story-reader#story-reader :is(.sr-bar-actions,.sr-book-controls,.sr-listener) button:not(#x){border-radius:var(--k-round);clip-path:var(--k-clip);background:var(--k-plate);color:var(--k-ink);box-shadow:var(--k-shade);font-weight:600;letter-spacing:0;}
+html:root[data-key] #story-reader#story-reader :is(.sr-bar-actions,.sr-book-controls,.sr-listener) button:not(#x):is(:hover:not(:disabled),[aria-pressed=true]){background:var(--k-lift);color:var(--k-ink);}
+html:root[data-key] #story-reader#story-reader :is(.sr-bar-actions,.sr-book-controls,.sr-listener-actions){gap:min(var(--key-gap),calc((100vw - 312px)/5));}
+/* 底栏：听小说、查找、排版、夜间只留图标，上一节、下一节还是字。手机上图标靠左、翻节靠右，宽的屏幕排在中间 */
+html:root[data-key] #story-reader#story-reader :is(.sr-book-controls,.sr-listener) button:not(#x){position:relative;box-sizing:border-box;flex:none;min-width:var(--key-h);height:var(--key-h);min-height:44px;margin:0;padding:0 12px;font-size:min(var(--key-font),.875rem);text-shadow:none;}
+html:root[data-key] #story-reader#story-reader button:is(.sr-key,.sr-book-controls .sr-listen,.sr-bar-actions .sr-pin,.sr-bar-actions .sr-gear):not(#x){width:var(--key-h);padding:0;}
+html:root[data-key] #story-reader#story-reader :is(.sr-book-controls,.sr-listener) .sr-key-word{display:none;} html:root[data-key] #story-reader#story-reader :is(.sr-book-controls,.sr-listener) .sr-key-icon{position:absolute;inset:0;display:grid;place-items:center;} html:root[data-key] #story-reader#story-reader :is(.sr-book-controls,.sr-listener) .sr-key-icon svg{display:block;pointer-events:auto;}
+html:root[data-key] #story-reader#story-reader :is(.sr-book-controls,.sr-listener) button:not(#x)[data-on]:is(*,:hover){background:var(--sys-on);color:var(--sys-on-ink);} html:root[data-key] #story-reader#story-reader :is(.sr-book-controls,.sr-listener) [data-on] svg path:first-child{opacity:.4;}
+html:root[data-key=b] #story-reader#story-reader :is(.sr-book-controls,.sr-listener) button:not(#x)[data-on]:is(*,:hover){background:none;color:var(--k-ink);border-radius:0;box-shadow:inset 0 calc(var(--u-rail)*-1) var(--sys-on);}
+html:root[data-key] #story-reader#story-reader .sr-page[data-mode=novel] .sr-book-controls{justify-content:center;padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right));} html:root[data-key] #story-reader#story-reader .sr-book-controls .sr-key+button:not(.sr-key,#x){margin-left:calc(var(--key-gap)*2);}
+/* 听书时：耳机亮着，还在原来的位置，再点一下就退出 */
+html:root[data-key] #story-reader#story-reader .sr-listener{gap:6px clamp(8px,1.8vw,1.5rem);padding-block:.36rem calc(.36rem + env(safe-area-inset-bottom));padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right));} html:root[data-key] #story-reader#story-reader .sr-listener .sr-key{order:-1;} html:root[data-key] #story-reader#story-reader .sr-listener-details span svg{display:none;}
+html:root[data-key] #story-reader#story-reader .sr-listener-details{gap:8px;} html:root[data-key] #story-reader#story-reader .sr-listener-details label{color:var(--lab-soft);gap:6px;font-size:.875rem;} 
+/* 语速、定时停和旁边的键一个样子：同样的底、圆角、高矮和字 */
+html:root[data-key] #story-reader#story-reader .sr-listener-details select:not(#x){box-sizing:border-box;height:var(--key-h);min-height:44px;min-width:0;padding:0 6px 0 10px;border:0;border-radius:min(var(--k-round),22px);clip-path:var(--k-clip);background:var(--k-plate);color:var(--k-ink);box-shadow:var(--k-shade);font-size:min(var(--key-font),.875rem);font-weight:600;}
+html:root[data-key] #story-reader#story-reader .sr-listener-details select:not(#x):hover{background:var(--k-lift);} html:root[data-key] #story-reader#story-reader .sr-listener-details option{background:var(--lab-bg);color:var(--lab-ink);}
+@media(max-width:40rem){html:root[data-key] #story-reader#story-reader :is(.sr-book-controls,.sr-listener) button:not(.sr-key,.sr-listen,#x){padding:0 8px;} html:root[data-key] #story-reader#story-reader .sr-book-controls .sr-key+button:not(.sr-key,#x),html:root[data-key] #story-reader#story-reader .sr-listener-actions button:nth-child(1):not(#x){margin-left:auto;}}
+/* 这一节有地图时多一个键：间距按七个算，窄手机上翻节的两个字键收窄两边 */
+html:root[data-key] #story-reader#story-reader .sr-book-controls:has(.sr-map){gap:min(var(--key-gap),calc((100vw - 352px)/6));}
+@media(max-width:25rem){html:root[data-key] #story-reader#story-reader .sr-book-controls:has(.sr-map){gap:min(var(--key-gap),calc((100vw - 328px)/6));} html:root[data-key] #story-reader#story-reader .sr-book-controls:has(.sr-map) button:not(.sr-key,.sr-listen,#x){padding:0 2px;}}
+
+/* 阅读选项里的块 */
+html:root[data-key] :is(#story-reader .sr-drawer[data-options],.lt-about,.lt-speak){--so-plate:var(--k-row);--so-cell:#2b3138;--so-round:var(--k-round);--so-on:var(--k-on);--so-on-ink:var(--k-on-ink);}
+html:root[data-key] :is(#story-reader#story-reader .so,.lt-about,.lt-speak) :is(.so-tabs button,.so-actions button,.so-go,.so-row,.so-more summary,.so-reset):not(#x){border-radius:min(var(--k-round),22px);clip-path:none;}
+html:root[data-key] :is(#story-reader#story-reader .so,.lt-about) :is(.so-tabs button,.so-actions button,.so-go)>svg:not(#x){background:none;}
+html:root[data-key] :is(#story-reader#story-reader .so,.lt-speak) :is(.so-pick,.so-step,.so-toggle i):not(#x){border-radius:min(var(--k-round),22px);overflow:hidden;}
+html:root[data-key=b] #story-reader#story-reader .so :is(.so-actions button,.so-tabs button,.so-go):not(#x):hover{background:var(--k-lift);color:inherit;}
+html:root[data-key=b] :is(#story-reader .sr-drawer[data-options],.lt-speak){--so-cell:transparent;}
+html:root[data-key=b] :is(#story-reader#story-reader .so,.lt-speak) :is(.so-pick button,.so-tabs button)[aria-pressed=true]:not(#x){background:none;color:inherit;box-shadow:inset 0 -3px currentColor;border-radius:0;}
+html:root[data-key=b] :is(#story-reader,.lt-speak) .so-toggle[aria-checked=true] i{background:none;color:inherit;box-shadow:inset 0 -3px currentColor;}
+html:root[data-key=b] :is(#story-reader,.lt-speak) .so-row{box-shadow:inset 0 -1px var(--lab-line);}
+html:root[data-key=d] :is(#story-reader#story-reader .so,.lt-about) :is(.so-actions button,.so-go,.so-tabs button):not(#x){background:#f4f6f7;color:#0b0d10;}
+html:root[data-key=d] :is(#story-reader#story-reader .so,.lt-about) :is(.so-actions button,.so-go,.so-tabs button):not(#x):hover{background:#d3dae0;}
+html:root[data-key=d] :is(#story-reader#story-reader .so,.lt-about) :is(.so-actions,.so-go) :is(kbd,small):not(#x){color:#56616b;}
+html:root[data-key=d] :is(#story-reader#story-reader .so,.lt-speak) :is(.so-pick button,.so-step button,.so-step output,.so-toggle i,.so-reset):not(#x){background:#dfe4e8;color:#0b0d10;}
+html:root[data-key=d] :is(#story-reader#story-reader .so,.lt-speak) :is(.so-pick button[aria-pressed=true],.so-toggle[aria-checked=true] i):not(#x){background:#0b0d10;color:#fff;box-shadow:inset 0 0 0 2px #f4f6f7;}
+html:root[data-key=d] #story-reader#story-reader .so-tabs button[aria-pressed=true]:not(#x):is(*,:hover){background:#0b0d10;color:#fff;box-shadow:inset 0 0 0 2px #f4f6f7;}
+
+/* ===== 阅读选项 =====
+   四版共用的：每项一行，不再是一块一块的牌；开关是能拨的开关；几选一是一条分段。 */
+.so-try{display:none;}
+html[data-opt] :is(#story-reader#story-reader .sr-drawer[data-options],.lt-root dialog.lt-page){--so-round:var(--k-round,6px);--so-seg:#2a3037;--so-pane:#14181c;}
+html[data-opt] :is(#story-reader#story-reader .sr-drawer[data-options],.lt-speak){font-size:15px;}
+html[data-opt] #story-reader#story-reader .sr-drawer[data-options]{border:0;background:var(--so-pane);max-height:none;grid-template-rows:auto minmax(0,1fr);}
+html[data-opt] #story-reader#story-reader .sr-drawer[data-options] header:not(#x){position:static;display:flex;align-items:center;justify-content:space-between;min-height:0;}
+html[data-opt] #story-reader#story-reader .sr-drawer[data-options] header h3{position:static;width:auto;height:auto;margin:0;clip-path:none;font:600 18px/1.3 var(--lab-font);color:var(--lab-ink);}
+html[data-opt] #story-reader#story-reader .sr-drawer[data-options] header h3::before{content:none;}
+html[data-opt] #story-reader#story-reader .sr-drawer[data-options] header button:not(#x):not(#x):not(#x):not(#x){background:none;clip-path:none;color:var(--lab-ink);border-radius:min(var(--so-round),22px);}
+html[data-opt] #story-reader#story-reader .sr-drawer[data-options] header button:not(#x):not(#x):not(#x):not(#x):not(#x):is(*,:hover) :is(svg,span){background:none;color:inherit;}
+html[data-opt] :is(#story-reader#story-reader .sr-drawer[data-options] header button,.lt-root dialog.lt-page .lt-page-head button):not(#x):not(#x):not(#x):not(#x):not(#x):hover{background:color-mix(in srgb,var(--lab-ink) 14%,transparent);}
+html[data-opt] #story-reader#story-reader .so{grid-template-columns:minmax(0,1fr);gap:0;padding:0;}
+html[data-opt] #story-reader#story-reader .so-tabs{margin-right:0;}
+html[data-opt] #story-reader#story-reader .so-body{min-height:0;margin:0;gap:0;}
+html[data-opt] :is(#story-reader#story-reader .so,.lt-speak) .so-row:not(#x){min-height:56px;padding:6px 0;align-items:center;background:none;clip-path:none;border-radius:0;box-shadow:inset 0 -1px color-mix(in srgb,var(--lab-ink) 9%,transparent);}
+html[data-opt] :is(#story-reader#story-reader .so,.lt-speak) .so-row:not(#x) .so-label{padding:0;}
+html[data-opt] :is(#story-reader#story-reader .so,.lt-speak) :is(.so-pick,.so-step):not(#x){gap:0;padding:3px;border-radius:min(var(--so-round),22px);background:var(--so-seg);}
+html[data-opt] :is(#story-reader#story-reader .so,.lt-speak) :is(.so-pick,.so-step) button:not(#x){min-width:44px;min-height:38px;padding:0 13px;border-radius:min(calc(var(--so-round) - 1px),20px);background:none;color:var(--lab-ink);box-shadow:none;clip-path:none;}
+html[data-opt] #story-reader#story-reader .so .so-step output{background:none;color:var(--lab-ink);}
+html[data-opt] :is(#story-reader#story-reader .so,.lt-speak) .so-pick button[aria-pressed=true]:not(#x){background:var(--so-sel,#f4f6f7);color:var(--so-sel-ink,#0b0d10);}
+html[data-opt] #story-reader#story-reader .so .so-pick[aria-label=字体] button:nth-child(1){font-family:SimSun,"Songti SC",serif;}
+html[data-opt] #story-reader#story-reader .so .so-pick[aria-label=字体] button:nth-child(3){font-family:KaiTi,"Kaiti SC",serif;}
+html[data-opt] :is(#story-reader#story-reader .so,.lt-speak) .so-toggle i:not(#x){position:relative;width:48px;height:28px;border-radius:14px;background:#4a545e;font-size:0;box-shadow:none;}
+html[data-opt] :is(#story-reader#story-reader .so,.lt-speak) .so-toggle i:not(#x)::before{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:translate .18s;}
+html[data-opt] :is(#story-reader#story-reader .so,.lt-speak) .so-toggle[aria-checked=true] i:not(#x){background:var(--so-live,#2f9d6b);}
+html[data-opt] :is(#story-reader#story-reader .so,.lt-speak) .so-toggle[aria-checked=true] i:not(#x)::before{translate:20px;}
+html[data-opt][data-key=d] :is(#story-reader#story-reader,.lt-speak) .so-toggle[aria-checked=true] i:not(#x),html[data-opt][data-key=b] :is(#story-reader#story-reader,.lt-speak) .so-toggle[aria-checked=true] i:not(#x){box-shadow:none;}
+html[data-opt] :is(#story-reader#story-reader .so,.lt-speak) .so-toggle:not(#x):hover,html[data-opt] #story-reader#story-reader .so .so-link:not(#x):hover{background:color-mix(in srgb,var(--lab-ink) 5%,transparent);}
+html[data-opt] #story-reader#story-reader .so .so-slide input{--so-on:var(--so-knob,#f4f6f7);background:linear-gradient(90deg,var(--so-on) calc(var(--at)*100%),var(--so-rail,#525c65) 0) center/100% 4px no-repeat;}
+html[data-opt] #story-reader#story-reader .so .so-slide input::-webkit-slider-thumb{width:20px;height:20px;border-radius:50%;background:var(--so-knob,#f4f6f7);box-shadow:0 1px 4px #0008;}
+html[data-opt] #story-reader#story-reader .so .so-slide input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--so-knob,#f4f6f7);box-shadow:0 1px 4px #0008;}
+html[data-opt] #story-reader#story-reader .so .so-slide output{width:48px;background:none;justify-items:end;}
+html[data-opt] #story-reader#story-reader .so .so-row[data-wide]:has(.so-papers):not(#x){display:block;padding:12px 0;}
+html[data-opt] #story-reader#story-reader .so .so-papers{grid-template-columns:repeat(auto-fill,36px);justify-content:space-between;gap:10px 8px;margin-top:10px;}
+html[data-opt] #story-reader#story-reader .so .so-papers :is(button,label):not(#x){width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1px #8886;}
+html[data-opt] #story-reader#story-reader .so .so-papers :is([aria-pressed=true],[data-on]):not(#x){box-shadow:0 0 0 2px var(--so-pane),0 0 0 4px var(--so-knob,#f4f6f7);}
+html[data-opt] #story-reader#story-reader .so .so-papers label span{padding:0;background:none;font-size:11px;text-shadow:0 0 3px #000;}
+html[data-opt] #story-reader#story-reader .so .so-more[open]{gap:0;}
+html[data-opt] #story-reader#story-reader .so .so-more summary:not(#x){height:52px;padding:0 6px 0 0;background:none;clip-path:none;box-shadow:inset 0 -1px color-mix(in srgb,var(--lab-ink) 9%,transparent);border-radius:0;}
+html[data-opt] #story-reader#story-reader .so .so-reset:not(#x){height:44px;margin:12px 0;border-radius:min(var(--so-round),22px);background:var(--so-seg);color:var(--lab-ink);clip-path:none;}
+html[data-opt] #story-reader#story-reader .so .so-body:is([data-part=now],[data-part=about]){padding-top:14px;}
+html[data-opt] #story-reader#story-reader .so .so-tabs button>svg:not(#x){width:auto;height:21px;padding:0;background:none;}
+
+/* 甲：右边一列 */
+html[data-opt=a] #story-reader#story-reader .sr-drawer[data-options]{--w:min(400px,54vw);inset:0 0 0 auto;width:var(--w);box-shadow:-18px 0 50px #0006;}
+html[data-opt=a] #story-reader#story-reader .sr-drawer[data-options] header:not(#x){padding:12px 12px 4px 22px;}
+html[data-opt=a] #story-reader#story-reader .so{grid-template-rows:auto minmax(0,1fr);}
+html[data-opt=a] #story-reader#story-reader .so-tabs{display:flex;gap:0;padding:0 12px;box-shadow:inset 0 -1px color-mix(in srgb,var(--lab-ink) 14%,transparent);}
+html[data-opt=a] #story-reader#story-reader .so .so-tabs button:not(#x){flex:1;justify-content:center;min-width:0;height:46px;padding:0;background:none;color:var(--lab-soft);clip-path:none;border-radius:0;box-shadow:none;}
+html[data-opt=a] #story-reader#story-reader .so .so-tabs button:not(#x) svg{display:none;}
+html[data-opt=a] #story-reader#story-reader .so .so-tabs button:not(#x):hover{color:var(--lab-ink);}
+html[data-opt=a] #story-reader#story-reader .so .so-tabs button[aria-pressed=true]:not(#x){color:var(--lab-ink);box-shadow:inset 0 -3px var(--lab-ink);}
+html[data-opt=a] #story-reader#story-reader .so-body{grid-template-columns:minmax(0,1fr);padding:4px 22px max(20px,env(safe-area-inset-bottom));}
+html[data-opt=a] #story-reader#story-reader .so-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+html[data-opt=a] #story-reader#story-reader .so .so-actions button:not(#x){position:relative;flex-direction:column;justify-content:center;gap:9px;height:84px;padding:0 4px;text-align:center;border-radius:min(var(--so-round),16px);clip-path:none;font-size:14px;}
+html[data-opt=a] #story-reader#story-reader .so .so-actions button:not(#x)>svg{width:26px;height:26px;padding:0;background:none;}
+html[data-opt=a] #story-reader#story-reader .so .so-actions span{flex:none;max-width:100%;}
+html[data-opt=a] #story-reader#story-reader .so .so-actions kbd{position:absolute;top:8px;right:9px;}
+
+/* 乙：贴边一条。小说在下，沉浸式在上，不挡对白 */
+html[data-opt=b] #story-reader#story-reader .sr-drawer[data-options]{--so-pane:#101418f2;inset:auto 0 0;width:auto;height:auto;grid-template-rows:minmax(0,1fr);backdrop-filter:blur(18px);box-shadow:0 -10px 40px #0007;}
+html[data-opt=b] #story-reader#story-reader:has([data-vn]) .sr-drawer[data-options]{inset:0 0 auto;}
+html[data-opt=b] #story-reader#story-reader .sr-drawer[data-options] header:not(#x){position:absolute;bottom:max(9px,env(safe-area-inset-bottom));top:auto;right:14px;padding:0;}
+html[data-opt=b] #story-reader#story-reader:has([data-vn]) .sr-drawer[data-options] header:not(#x){top:calc(9px + env(safe-area-inset-top));bottom:auto;}
+html[data-opt=b] #story-reader#story-reader .sr-drawer[data-options] header h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+html[data-opt=b] #story-reader#story-reader .so{grid-template-rows:minmax(0,1fr) auto;}
+html[data-opt=b] #story-reader#story-reader:has([data-vn]) .so{grid-template-rows:auto minmax(0,1fr);padding-top:env(safe-area-inset-top);}
+html[data-opt=b] #story-reader#story-reader .so-tabs{order:2;display:flex;justify-content:center;gap:4px;padding:5px 64px max(5px,env(safe-area-inset-bottom));box-shadow:inset 0 1px color-mix(in srgb,var(--lab-ink) 11%,transparent);}
+html[data-opt=b] #story-reader#story-reader:has([data-vn]) .so-tabs{order:0;padding-bottom:5px;box-shadow:inset 0 -1px color-mix(in srgb,var(--lab-ink) 11%,transparent);}
+html[data-opt=b] #story-reader#story-reader .so .so-tabs button:not(#x){flex-direction:column;justify-content:center;gap:4px;width:84px;min-width:0;height:52px;min-height:0;padding:0;background:none;color:var(--lab-soft);clip-path:none;box-shadow:none;font-size:13px;}
+html[data-opt=b] #story-reader#story-reader .so .so-tabs button:not(#x) svg{display:block;}
+html[data-opt=b] #story-reader#story-reader .so .so-tabs button:not(#x):is(:hover,[aria-pressed=true]){color:var(--lab-ink);background:none;}
+html[data-opt=b] #story-reader#story-reader .so .so-tabs button[aria-pressed=true]:not(#x){background:color-mix(in srgb,var(--lab-ink) 12%,transparent);border-radius:min(var(--so-round),16px);}
+html[data-opt=b] #story-reader#story-reader .so-body:not([data-part=about]){display:flex;align-items:center;justify-content:safe center;gap:10px 28px;height:108px;box-sizing:border-box;padding:0 24px;overflow:auto hidden;}
+html[data-opt=b] #story-reader#story-reader .so-body[data-part=about]{max-height:40dvh;width:min(960px,100%);margin:0 auto;box-sizing:border-box;padding:16px 20px;}
+html[data-opt=b] #story-reader#story-reader .so .so-row:not(#x){flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;width:auto;height:92px;min-height:0;padding:0;box-shadow:none;}
+html[data-opt=b] #story-reader#story-reader .so .so-row[data-wide]:not(#x):not(#x){display:flex;padding:0;}
+html[data-opt=b] #story-reader#story-reader .so .so-label{flex:none;align-self:center;min-width:0;width:auto;color:var(--lab-soft);font-size:14px;white-space:nowrap;}
+html[data-opt=b] #story-reader#story-reader .so .so-label small{display:none;}
+html[data-opt=b] #story-reader#story-reader .so .so-toggle i:not(#x){margin-block:8px;}
+html[data-opt=b] #story-reader#story-reader .so .so-slide:not(#x){display:grid;grid-template-columns:auto auto;gap:0 8px;}
+html[data-opt=b] #story-reader#story-reader .so .so-slide input{grid-column:1/-1;width:150px;}
+html[data-opt=b] #story-reader#story-reader .so .so-slide .so-label{justify-self:start;} html[data-opt=b] #story-reader#story-reader .so .so-slide input{grid-row:2;height:44px;} html[data-opt=b] #story-reader#story-reader .so .so-slide output{width:auto;font-size:14px;}
+html[data-opt=b] #story-reader#story-reader .so .so-papers{display:flex;flex:none;gap:9px;margin:0;}
+html[data-opt=b] #story-reader#story-reader .so .so-papers :is(button,label):not(#x){flex:none;}
+html[data-opt=b] #story-reader#story-reader .so .so-more{flex:none;}
+html[data-opt=b] #story-reader#story-reader .so .so-more[open]{display:contents;}
+html[data-opt=b] #story-reader#story-reader .so .so-more summary:not(#x){height:44px;gap:10px;padding:0 16px;background:var(--so-seg);border-radius:min(var(--so-round),22px);box-shadow:none;white-space:nowrap;}
+html[data-opt=b] #story-reader#story-reader .so .so-more summary::after{rotate:-45deg;translate:0;}
+html[data-opt=b] #story-reader#story-reader .so .so-reset:not(#x){flex:none;width:auto;padding:0 16px;}
+html[data-opt=b] #story-reader#story-reader .so .so-actions{display:flex;gap:6px;margin-inline:auto;}
+html[data-opt=b] #story-reader#story-reader .so .so-actions button:not(#x){flex:none;flex-direction:column;justify-content:center;gap:8px;width:112px;height:80px;padding:0 6px;font-size:14px;text-align:center;border-radius:min(var(--so-round),16px);clip-path:none;}
+html[data-opt=b]:not([data-key=d]) #story-reader#story-reader .so .so-actions button:not(#x):not(:hover){background:none;}
+html[data-opt=b] #story-reader#story-reader .so .so-actions button:not(#x)>svg{width:26px;height:26px;padding:0;background:none;}
+html[data-opt=b] #story-reader#story-reader .so .so-actions span{flex:none;} html[data-opt=b] #story-reader#story-reader .so .so-actions :is(kbd,.so-keys){display:none;}
+
+/* 丙：小窗口。浅色纸配浅色卡片，深色纸和沉浸式配深色 */
+html[data-opt=c] #story-reader#story-reader .sr-drawer[data-options]{--so-pane:#22272d;inset:64px 18px auto auto;width:376px;height:auto;max-height:min(640px,calc(100dvh - 84px));border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px #ffffff1f,0 24px 70px #0009;}
+html[data-opt=c] #story-reader#story-reader:has(.sr-paper:not([data-dark])) .sr-drawer[data-options]{--so-pane:#fdfcfa;--lab-ink:#1f2428;--lab-soft:#626b73;--lab-line:#dcdfe1;--so-seg:#eceeef;--so-sel:#fff;--so-sel-ink:#1f2428;--so-knob:#1f2428;--so-rail:#cfd4d8;--so-plate:#f1f2f2;--so-on:#1f2428;--so-on-ink:#fff;color-scheme:light;scrollbar-color:#b4babf transparent;box-shadow:0 0 0 1px #0000001a,0 24px 70px #0005;}
+html[data-opt=c] #story-reader#story-reader .sr-drawer[data-options] header:not(#x){padding:10px 8px 2px 20px;}
+html[data-opt=c] #story-reader#story-reader .so{grid-template-rows:auto minmax(0,1fr);}
+html[data-opt=c] #story-reader#story-reader .so-tabs{--star-gap:clamp(4px,100cqi - 284px,20px);container-type:inline-size;display:flex;gap:0;margin:4px 20px 6px;padding:3px;border-radius:12px;background:var(--so-seg);}
+html[data-opt=c] #story-reader#story-reader .so .so-tabs button:not(#x){flex:1 0 44px;justify-content:center;gap:0;min-width:44px;height:38px;min-height:0;padding:0;background:none;color:var(--lab-ink);clip-path:none;border-radius:9px;box-shadow:none;}
+html[data-opt=c] #story-reader#story-reader .so .so-tabs button:not(#x) svg{display:block;}
+html[data-opt=c] #story-reader#story-reader .so .so-tabs button:not([aria-pressed=true],#x) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+/* 选中的跟着文字变宽，别的让出地方；还放不下时，字换到看不见的第二行，只剩图标 */
+html[data-opt=c] #story-reader#story-reader .so .so-tabs button[aria-pressed=true]:not(#x)>svg:not(#x){height:38px;padding-block:8.5px;} html[data-opt=c] #story-reader#story-reader .so .so-tabs button[aria-pressed=true]:not(#x) span{height:38px;line-height:38px;}
+html[data-opt=c] #story-reader#story-reader .so .so-tabs button[aria-pressed=true]:not(#x){flex:1.7 1 max-content;align-content:start;flex-wrap:wrap;overflow:hidden;white-space:nowrap;padding-inline:4px;gap:0 8px;background:var(--so-sel,#f4f6f7);color:var(--so-sel-ink,#0b0d10);box-shadow:0 1px 3px #0003;}
+/* 日、韩、英的“常用”字长，窄的时候先收图标和字之间的空 */
+html[data-opt=c]:not(:lang(zh)) #story-reader#story-reader .so-tabs{--star-gap:clamp(4px,100cqi - 316px,20px);} html[data-opt=c]:lang(ko) #story-reader#story-reader .so-tabs:not(#x){--star-gap:clamp(4px,100cqi - 321px,20px);}
+/* “常用”和下面那几行同一种：图标、字、字号、左边都对齐（用户 2026-12-26 决定）；没选中时图标也不挪地方 */
+html[data-opt=c] #story-reader#story-reader .so .so-tabs button:first-child:not(#x){justify-content:flex-start;padding-left:0;gap:0 var(--star-gap);font-weight:inherit!important;} html[data-opt=c] #story-reader#story-reader .so .so-tabs button:first-child:not(#x)>svg{margin-left:9px;}
+html[data-opt=c] #story-reader#story-reader .so-body{grid-template-columns:minmax(0,1fr);padding:0 20px max(14px,env(safe-area-inset-bottom));}
+html[data-opt=c] #story-reader#story-reader .so .so-body:is([data-part=now],[data-part=about]){padding-top:6px;}
+html[data-opt=c] :is(#story-reader#story-reader .so,.lt-speak) :is(.so-pick,.so-step):not(#x){border-radius:10px;} html[data-opt=c] :is(#story-reader#story-reader .so,.lt-speak) :is(.so-pick,.so-step) button:not(#x){border-radius:8px;}
+html[data-opt=c] :is(#story-reader#story-reader .so,.lt-speak) .so-row:not(#x),html[data-opt=c] #story-reader#story-reader .so .so-more summary:not(#x){box-shadow:inset 0 -1px color-mix(in srgb,var(--lab-ink) 11%,transparent);}
+html[data-opt=c] #story-reader#story-reader .so-actions{grid-template-columns:minmax(0,1fr);gap:0;}
+html[data-opt=c] #story-reader#story-reader .so .so-actions button:not(#x){height:50px;padding:0 6px 0 2px;background:none;color:inherit;clip-path:none;border-radius:0;box-shadow:inset 0 -1px color-mix(in srgb,var(--lab-ink) 11%,transparent);}
+html[data-opt=c] #story-reader#story-reader .so .so-actions button:not(#x):hover{background:color-mix(in srgb,var(--lab-ink) 7%,transparent);color:inherit;}
+html[data-opt=c] #story-reader#story-reader .so .so-actions button:not(#x)>svg{width:36px;height:22px;padding:0 7px;background:none;}
+html[data-opt=c] #story-reader#story-reader .so .so-actions button:not(#x) :is(kbd,small){color:var(--lab-soft);}
+html[data-opt=c] :is(#story-reader#story-reader .so,.lt-speak) :is(.so-toggle,.so-link):not(#x):hover{background:color-mix(in srgb,var(--lab-ink) 5%,transparent);}
+html[data-opt=c] #story-reader#story-reader .so .so-who li{border-color:var(--lab-line);} html[data-opt=c] #story-reader#story-reader .so .so-who p,html[data-opt=c] #story-reader#story-reader .so .so-keys{color:var(--lab-soft);}
+html[data-opt=c] #story-reader#story-reader .so .so-links .so-go:not(#x){border-radius:12px;background:var(--so-card);color:inherit;} html[data-opt=c] #story-reader#story-reader .so .so-links .so-go:not(#x) :is(svg,small){background:none;color:var(--lab-soft);}
+
+/* 丁：整页。左边分类，右边设置，文字一类上面有试读 */
+html[data-opt=d] #story-reader#story-reader .sr-drawer[data-options]{--so-pane:#0d1115f5;--edge:max(24px,calc(50vw - 520px));inset:0;width:auto;height:auto;backdrop-filter:blur(22px);box-shadow:none;}
+html[data-opt=d] #story-reader#story-reader .sr-drawer[data-options] header:not(#x){padding:clamp(14px,4.4dvh,44px) var(--edge) clamp(8px,2.4dvh,22px);}
+html[data-opt=d] #story-reader#story-reader .sr-drawer[data-options] header h3{font-size:clamp(20px,3.6dvh,30px);}
+html[data-opt=d] #story-reader#story-reader .so{grid-template-columns:176px minmax(0,1fr);gap:clamp(20px,4vw,60px);padding:0 var(--edge);}
+html[data-opt=d] #story-reader#story-reader .so-tabs{gap:2px;}
+html[data-opt=d] #story-reader#story-reader .so .so-tabs button:not(#x){gap:14px;height:56px;padding:0 16px;background:none;color:var(--lab-soft);clip-path:none;box-shadow:none;font-size:17px;}
+html[data-opt=d] #story-reader#story-reader .so .so-tabs button:not(#x) svg{display:block;}
+html[data-opt=d] #story-reader#story-reader .so .so-tabs button:not(#x):hover{color:var(--lab-ink);background:color-mix(in srgb,var(--lab-ink) 6%,transparent);}
+html[data-opt=d] #story-reader#story-reader .so .so-tabs button[aria-pressed=true]:not(#x){color:var(--lab-ink);background:linear-gradient(90deg,color-mix(in srgb,var(--lab-ink) 14%,transparent),transparent);box-shadow:inset 3px 0 var(--lab-ink);border-radius:0;}
+html[data-opt=d] #story-reader#story-reader .so-body{grid-template-columns:minmax(0,1fr);padding:0 14px max(28px,env(safe-area-inset-bottom)) 0;}
+html[data-opt=d] #story-reader#story-reader .so .so-body:is([data-part=now],[data-part=about]){padding-top:0;}
+html[data-opt=d] :is(#story-reader#story-reader .so,.lt-speak) .so-row:not(#x){min-height:62px;font-size:16px;}
+html[data-opt=d] :is(#story-reader#story-reader .so,.lt-speak) .so-pick button:not(#x){min-width:88px;} html[data-opt=d] #story-reader#story-reader .so .so-step button:not(#x){min-width:64px;} html[data-opt=d] #story-reader#story-reader .so .so-slide input{max-width:380px;margin-left:auto;}
+html[data-opt=d] #story-reader#story-reader .so-actions{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;}
+html[data-opt=d] #story-reader#story-reader .so .so-actions button:not(#x){height:64px;padding:0 16px;font-size:16px;clip-path:none;border-radius:min(var(--so-round),20px);}
+html[data-opt=d] #story-reader#story-reader .so .so-actions button:not(#x)>svg{width:26px;height:26px;padding:0;background:none;}
+html[data-opt=d] #story-reader .so-try{display:block;position:sticky;z-index:1;top:0;box-sizing:border-box;height:clamp(84px,19dvh,150px);margin-bottom:6px;padding:14px 22px;overflow:hidden;white-space:pre-line;border-radius:min(var(--so-round),10px);font-family:SimSun,"Songti SC","Noto Serif CJK SC",serif;}
+html[data-opt=d] #story-reader .so-try[data-font=hei]{font-family:"PingFang SC","Microsoft YaHei",sans-serif;} html[data-opt=d] #story-reader .so-try[data-font=kai]{font-family:"Kaiti SC",KaiTi,serif;}
+
+/* 圆角只给一块一块的键，横线和下划线保持平直 */
+html[data-opt][data-key] :is(#story-reader#story-reader .so,.lt-speak) .so-row:not(#x):not(#x),html[data-opt][data-key] #story-reader#story-reader .so .so-more summary:not(#x):not(#x){border-radius:0;}
+html[data-opt=b][data-key] #story-reader#story-reader .so .so-more summary:not(#x):not(#x){border-radius:min(var(--so-round),22px);}
+html[data-key]:is([data-opt=a],[data-opt=d]) #story-reader#story-reader .so .so-tabs button:not(#x):not(#x),html[data-opt=c][data-key] #story-reader#story-reader .so .so-actions button:not(#x):not(#x){border-radius:0;}
+html[data-opt=c][data-key] #story-reader#story-reader .so .so-tabs button:not(#x):not(#x){border-radius:9px;}
+/* 按钮选了白牌或无底板时，阅读选项里的几选一跟着变 */
+html[data-opt][data-key=d] :is(#story-reader#story-reader .sr-drawer[data-options],.lt-root dialog.lt-page):not(#x){--so-seg:#dfe4e8;--so-sel:#0b0d10;--so-sel-ink:#fff;}
+html[data-opt][data-key=d] :is(#story-reader#story-reader .so,.lt-speak) :is(.so-pick,.so-step) :is(button,output):not([aria-pressed=true],#x),html[data-opt][data-key=d] #story-reader#story-reader .so .so-reset:not(#x){background:none;color:#0b0d10;}
+html[data-opt][data-key=d] #story-reader#story-reader .so .so-reset:not(#x){background:#dfe4e8;}
+html[data-opt][data-key=b] :is(#story-reader#story-reader .so,.lt-speak) :is(.so-pick,.so-step):not(#x){background:none;overflow:visible;}
+html[data-opt][data-key=b] :is(#story-reader#story-reader .so,.lt-speak) .so-pick button[aria-pressed=true]:not(#x){background:none;color:var(--lab-ink);box-shadow:inset 0 -3px currentColor;border-radius:0;}
+
+/* 手机横着 */
+@media(max-height:500px){
+  html[data-opt] :is(#story-reader#story-reader .sr-drawer[data-options],.lt-speak){font-size:14px;}
+  html[data-opt] :is(#story-reader#story-reader .so,.lt-speak) .so-row:not(#x){min-height:50px;padding:3px 0;}
+  html[data-opt=a] #story-reader#story-reader .sr-drawer[data-options]{padding-right:env(safe-area-inset-right);}
+  html[data-opt=a] #story-reader#story-reader .sr-drawer[data-options] header:not(#x){position:absolute;z-index:2;top:2px;right:env(safe-area-inset-right);padding:0 4px;} html[data-opt=a] #story-reader#story-reader .sr-drawer[data-options] header h3{display:none;}
+  html[data-opt=a] #story-reader#story-reader .sr-drawer[data-options]{grid-template-rows:minmax(0,1fr);}
+  html[data-opt=a] #story-reader#story-reader .so-tabs{padding:2px 52px 0 8px;} html[data-opt=a] #story-reader#story-reader .so-body{padding-inline:16px;}
+  html[data-opt=a] #story-reader#story-reader .so .so-actions button:not(#x){height:68px;gap:6px;}
+  html[data-opt=b] #story-reader#story-reader .so-body:not([data-part=about]){height:92px;} html[data-opt=b] #story-reader#story-reader .so .so-row:not(#x){height:82px;gap:6px;}
+  html[data-opt=b] #story-reader#story-reader .so .so-tabs button:not(#x){height:46px;}
+  html[data-opt=b] #story-reader#story-reader .so .so-actions button:not(#x){height:72px;width:104px;}
+  html[data-opt=c] #story-reader#story-reader .sr-drawer[data-options]{inset:8px max(8px,env(safe-area-inset-right)) 8px auto;width:min(376px,52vw);max-height:none;border-radius:14px;}
+  html[data-opt=c] #story-reader#story-reader .sr-drawer[data-options] header:not(#x){padding:2px 6px 0 18px;} html[data-opt=c] #story-reader#story-reader .sr-drawer[data-options] header h3{font-size:16px;}
+  html[data-opt=c] #story-reader#story-reader .so-tabs{margin:0 20px 2px;} html[data-opt=c] #story-reader#story-reader .so .so-actions button:not(#x){height:46px;}
+  html[data-opt=d] #story-reader#story-reader .sr-drawer[data-options]{--edge:max(16px,env(safe-area-inset-left),env(safe-area-inset-right));} html[data-opt=d] #story-reader#story-reader .sr-drawer[data-options] header:not(#x){padding-block:4px;}
+  html[data-opt=d] #story-reader#story-reader .so{grid-template-columns:120px minmax(0,1fr);gap:20px;} html[data-opt=d] #story-reader#story-reader .so .so-tabs button:not(#x){height:48px;font-size:15px;padding:0 10px;gap:10px;}
+  html[data-opt=d] :is(#story-reader#story-reader .so,.lt-speak) .so-row:not(#x){min-height:52px;font-size:15px;} html[data-opt=d] :is(#story-reader#story-reader .so,.lt-speak) .so-pick button:not(#x){min-width:64px;} html[data-opt=d] #story-reader#story-reader .so-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;} html[data-opt=d] #story-reader#story-reader .so .so-actions button:not(#x){height:54px;font-size:14px;padding:0 10px;gap:8px;}
+  html[data-opt=d] #story-reader .so-try{height:76px;padding:8px 14px;}
+}
+/* 手机竖着：一列从下面升起来；小窗口从顶上落下来（用户 2026-12-26 决定），高度跟着内容走，换一类时上面那排不动 */
+@media(max-width:620px) and (min-height:501px){
+  html[data-opt]:is([data-opt=a],[data-opt=c]) #story-reader#story-reader .sr-drawer[data-options]{inset:auto 0 0;width:auto;max-height:58dvh;border-radius:18px 18px 0 0;}
+  html[data-opt][data-opt=c] #story-reader#story-reader .sr-drawer[data-options]{inset:0 0 auto;padding-top:env(safe-area-inset-top);}
+  html[data-opt=a] #story-reader#story-reader .sr-drawer[data-options]{border-radius:0;}
+  html[data-opt=a] #story-reader#story-reader .so-body,html[data-opt=c] #story-reader#story-reader .so-body{padding-inline:16px;} html[data-opt=c] #story-reader#story-reader .so-tabs{margin-inline:16px;}
+  html[data-opt] :is(#story-reader#story-reader .so,.lt-speak) .so-pick button:not(#x){padding-inline:9px;}
+  html[data-opt=b] #story-reader#story-reader .so-body:not([data-part=about]){justify-content:start;}
+  html[data-opt=b] #story-reader#story-reader .so-tabs{justify-content:start;padding-inline:6px 56px;} html[data-opt=b] #story-reader#story-reader .so .so-tabs button:not(#x){flex:1;width:auto;}
+  html[data-opt=b] #story-reader#story-reader .sr-drawer[data-options] header:not(#x){right:6px;}
+  html[data-opt=d] #story-reader#story-reader .sr-drawer[data-options]{--edge:16px;} html[data-opt=d] #story-reader#story-reader .so{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:10px;}
+  html[data-opt=d] #story-reader#story-reader .so-tabs{display:flex;margin:0;} html[data-opt=d] #story-reader#story-reader .so .so-tabs button:not(#x){flex:1;justify-content:center;flex-direction:column;gap:5px;height:58px;padding:0;font-size:14px;} html[data-opt=d] #story-reader#story-reader .so .so-tabs button[aria-pressed=true]:not(#x){background:color-mix(in srgb,var(--lab-ink) 11%,transparent);box-shadow:inset 0 -3px var(--lab-ink);}
+  html[data-opt=d] #story-reader#story-reader .so-body{padding-right:0;} html[data-opt=d] :is(#story-reader#story-reader .so,.lt-speak) .so-pick button:not(#x){min-width:52px;} html[data-opt=d] #story-reader#story-reader .so-actions{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+
+/* ===== 竖屏地图的排法 =====
+   只管主线地图竖着看的时候。零件还是原来那些（返回、主页、四个工具、章节名、进度、章节任务、相邻剧情），只换位置和大小。 */
+.gd-top .gd-more{display:none!important;}
+@media(orientation:portrait) and (max-width:1000px){
+html:root[data-lay]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) .gd-shell[data-view=stage]:has(>.sd-original){
+  --on:#fff;--halo:0 1px 6px #000b;--n:#72edff;--h:#d69bfa;--foot:env(safe-area-inset-bottom,0px);--dark:#0d1115;
+  &:has(>.sd-light){--on:#0b0d10;--halo:0 0 5px #fff,0 0 10px #fff;--n:#08738a;--h:#8138b8;}
+  >.gd-top{position:absolute;inset:0;box-sizing:border-box;display:grid;gap:0;padding:0;margin:0;background:none;min-height:0;max-width:none;align-content:stretch;align-items:center;}
+  >.gd-top>.gd-tools{display:contents;}
+  /* 键：没有底板，颜色跟着所在的条 */
+  >.gd-top :is([data-gd=stage-home],.gd-tool):is(*,:hover){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:auto;min-width:0;height:52px;margin:0;padding:0;border:0;border-radius:var(--lab-map-round,8px);background:none;color:#dfe5ea;box-shadow:none;clip-path:none;text-shadow:none;backdrop-filter:none;transition:background var(--tap),color var(--tap),scale var(--tap);}
+  >.gd-top :is([data-gd=stage-home],.gd-tool):hover{color:#fff;background:#ffffff14;}
+  >.gd-top :is([data-gd=stage-home],.gd-tool) svg{width:22px;height:22px;padding:0;background:none;filter:none!important;}
+  >.gd-top [data-gd=stage-home] .key-face{position:static;display:contents;}
+  >.gd-top :is([data-gd=stage-home] .key-face b,.gd-tool span){display:block;font:500 11px/1 var(--lab-font);letter-spacing:0;}
+  >.gd-top [data-gd=back]{justify-self:start;align-self:start;margin:calc(8px + env(safe-area-inset-top,0px)) 0 0 10px;}
+  /* 进度：不再是两块牌子，只是字和一条线 */
+  .sd-groups{display:flex;gap:0;inset:auto;}
+  .sd-groups .sd-group:is(*,:hover,[aria-pressed=true]){--ink:var(--n);flex:1 1 0;min-width:0;height:44px;justify-content:center;gap:6px;padding:0;border-radius:0;background:none;color:var(--on);text-shadow:var(--halo);box-shadow:none;clip-path:none;backdrop-filter:none;font:500 14px/1.2 var(--lab-font);}
+  .sd-groups .sd-group[data-kind=hidden]:is(*,:hover,[aria-pressed=true]){--ink:var(--h);}
+  .sd-groups .sd-group[data-kind=named]:is(*,:hover,[aria-pressed=true]){--ink:var(--on);}
+  .sd-group i{display:none;}
+  .sd-group .sd-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .sd-group .sd-percent{margin:0;color:var(--ink);}
+  .sd-groups:has(.sd-group:nth-child(3)) .sd-group{flex-direction:column;gap:3px;font-size:13px;}
+  .sd-groups .sd-group[aria-pressed=true]{font-weight:700;}
+  .sd-heading{--sd-more-routes:0!important;}
+  .sd-actions{left:0;right:0;max-width:none;margin:0;justify-content:center;pointer-events:none;}
+  .sd-actions>*{pointer-events:auto;}
+  @media(max-width:374px){.sd-footer .pgr-ach-badge{font-size:12.5px;}}
+}
+/* 背景音乐：右上角，和返回对着。下面那排留给去别处的键 */
+html:root[data-lay]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) .gd-shell[data-view=stage]:has(>.sd-original)>.gd-top .gd-music:is(*,:hover){position:absolute;grid-area:1/1/-1/-1;top:calc(8px + env(safe-area-inset-top,0px));right:10px;width:44px;height:44px;margin:0;color:var(--on);z-index:1;visibility:visible;opacity:1;translate:none;background:none;box-shadow:none;
+  >span{display:none;}
+}
+html:root[data-lay=b]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) .gd-shell[data-view=stage]:has(>.sd-original)>.gd-top .gd-music:is(*,:hover){right:58px;}
+/* A 底部导航 */
+html:root[data-lay=a]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) .gd-shell[data-view=stage]:has(>.sd-original){
+  >.gd-top{grid-template:auto 1fr calc(62px + var(--foot))/repeat(5,1fr);}
+  >.gd-top::before{content:"";grid-area:3/1/4/-1;align-self:stretch;background:var(--dark);box-shadow:0 -1px #ffffff1f;pointer-events:auto;}
+  >.gd-top [data-gd=back]{grid-area:1/1/2/-1;}
+  >.gd-top :is([data-gd=stage-home],.gd-tool){grid-row:3;margin-bottom:var(--foot);z-index:1;}
+  >.gd-top .gd-tool span{max-width:100%;font-size:11px;line-height:1.1;text-align:center;text-wrap:balance;white-space:normal;} /* 日文、英文的“角色剧情”长，折成两行 */
+  >.gd-top [data-gd=stage-home]{grid-column:1;} [data-gd=stage-list]{grid-column:2;} [data-gd=search]{grid-column:3;} [data-gd=favorites]{grid-column:4;} [data-gd=roles]{grid-column:5;}
+  .sd-heading h2{left:62px;right:62px;top:calc(8px + env(safe-area-inset-top,0px));max-width:none;height:44px;font-size:21px;line-height:44px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .sd-groups{top:calc(56px + env(safe-area-inset-top,0px));left:20px;right:20px;border-bottom:1px solid color-mix(in srgb,var(--on) 25%,transparent);}
+  .sd-groups .sd-group[aria-pressed=true]{box-shadow:inset 0 -3px var(--ink);}
+  .sd-actions{top:calc(112px + env(safe-area-inset-top,0px));}
+  .sd-footer>.sd-achievements:not(:empty){bottom:calc(76px + var(--foot));}
+  .so-jumps{bottom:calc(72px + var(--foot))!important;}
+}
+/* B 收进菜单 */
+html:root[data-lay=b]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) .gd-shell[data-view=stage]:has(>.sd-original){
+  >.gd-top{grid-template:52px repeat(5,48px) 1fr/1fr 190px;padding-top:env(safe-area-inset-top,0px);}
+  >.gd-top [data-gd=back]{grid-area:1/1;margin-top:8px;}
+  >.gd-top .gd-more:is(*,:hover){display:flex!important;grid-area:1/2;justify-self:end;align-self:start;width:44px;height:44px;margin:8px 10px 0 0;border-radius:0;color:var(--on);}
+  >.gd-top .gd-more:is(*,:hover) span{display:none;}
+  >.gd-top :is([data-gd=stage-home],.gd-tool:not(.gd-more)):is(*,:hover){grid-column:2;flex-direction:row;justify-content:flex-start;gap:14px;height:48px;margin-right:10px;padding-inline:16px;border-radius:0;background:var(--dark);box-shadow:inset 0 -1px #ffffff17;visibility:hidden;opacity:0;translate:0 -8px;transition:opacity var(--out),translate var(--out),visibility var(--u-hide),background var(--tap);}
+  >.gd-top :is([data-gd=stage-home],.gd-tool:not(.gd-more)):hover{background:#262d34;}
+  >.gd-top :is([data-gd=stage-home] .key-face b,.gd-tool span){font-size:15px;}
+  >.gd-top [data-gd=stage-home]{grid-row:2;border-radius:8px 8px 0 0;} [data-gd=stage-list]{grid-row:3;} [data-gd=search]{grid-row:4;} [data-gd=favorites]{grid-row:5;} >.gd-top [data-gd=roles]{grid-row:6;border-radius:0 0 8px 8px;}
+  >.gd-top[data-more]{pointer-events:auto;background:#0b0d1080;}
+  >.gd-top[data-more] :is([data-gd=stage-home],.gd-tool:not(.gd-more)):is(*,:hover){visibility:visible;opacity:1;translate:none;}
+  >.gd-top[data-more] .gd-more:is(*,:hover){background:var(--dark);color:#fff;}
+  .sd-heading h2{left:62px;right:62px;top:calc(8px + env(safe-area-inset-top,0px));max-width:none;height:44px;font-size:21px;line-height:44px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .sd-groups{top:calc(50px + env(safe-area-inset-top,0px));left:0;right:0;justify-content:center;gap:22px;}
+  .sd-groups .sd-group:is(*,:hover,[aria-pressed=true]){flex:0 1 auto;}
+  .sd-groups .sd-group:not([aria-pressed=true]){opacity:.85;}
+  .sd-groups .sd-group[aria-pressed=true] .sd-name{text-decoration:underline 2px;text-underline-offset:5px;overflow:visible;}
+  .sd-actions{top:calc(100px + env(safe-area-inset-top,0px));}
+}
+/* C 居中海报 */
+html:root[data-lay=c]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) .gd-shell[data-view=stage]:has(>.sd-original){
+  >.gd-top{grid-template:1fr 56px/1fr repeat(6,50px) 1fr;padding-bottom:calc(14px + var(--foot));}
+  >.gd-top::before{content:"";grid-area:2/2/3/8;align-self:stretch;margin-inline:-8px;border-radius:var(--lab-round,999px);background:color-mix(in srgb,var(--dark) 88%,transparent);box-shadow:0 6px 24px #0007,inset 0 0 0 1px #ffffff24;backdrop-filter:blur(14px);pointer-events:auto;}
+  >.gd-top :is([data-gd=back],[data-gd=stage-home],.gd-tool):is(*,:hover){display:flex;justify-content:center;grid-row:2;align-self:center;justify-self:center;width:48px;height:48px;margin:0;padding:0;border-radius:50%;background:none;color:#eef2f5;box-shadow:none;clip-path:none;backdrop-filter:none;z-index:1;}
+  >.gd-top [data-gd=back]{grid-column:2;} >.gd-top [data-gd=back] .key-face{position:static;display:contents;} >.gd-top [data-gd=back] .key-face b{display:none;} >.gd-top [data-gd=back] svg{width:22px;height:22px;padding:0;background:none;filter:none!important;}
+  >.gd-top [data-gd=stage-home]{grid-column:3;} [data-gd=stage-list]{grid-column:4;} [data-gd=search]{grid-column:5;} [data-gd=favorites]{grid-column:6;} [data-gd=roles]{grid-column:7;}
+  >.gd-top :is([data-gd=stage-home] .key-face b,.gd-tool span){display:none;}
+  .sd-heading h2{left:16px;right:16px;top:calc(34px + env(safe-area-inset-top,0px));max-width:none;font-size:clamp(30px,9vw,46px);line-height:1.15;text-align:center;}
+  .sd-heading h2::after{content:"";display:block;width:44px;height:3px;margin:12px auto 0;background:var(--sys-on,currentColor);}
+  .sd-groups{top:calc(34px + clamp(30px,9vw,46px)*1.15 + 20px + env(safe-area-inset-top,0px));left:16px;right:16px;justify-content:center;gap:26px;}
+  .sd-groups:has(.sd-group:nth-child(3)){gap:10px;}
+  .sd-groups .sd-group:is(*,:hover,[aria-pressed=true]){flex:0 1 auto;}
+  .sd-groups .sd-group:not([aria-pressed=true]){opacity:.85;}
+  .sd-groups .sd-group[aria-pressed=true] .sd-name{text-decoration:underline 2px;text-underline-offset:5px;overflow:visible;}
+  .sd-actions{top:calc(34px + clamp(30px,9vw,46px)*1.15 + 70px + env(safe-area-inset-top,0px));}
+  .sd-footer>.sd-achievements:not(:empty){bottom:calc(84px + var(--foot));}
+  .so-jumps{bottom:calc(82px + var(--foot))!important;}
+}
+/* D 底部卡片 */
+html:root[data-lay=d]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) .gd-shell[data-view=stage]:has(>.sd-original){
+  --card:calc(184px + var(--foot));--side:max(16px,calc((100vw - 620px)/2));
+  &:is(:has(>.sd-light),*){--on:#fff;--n:#72edff;--h:#d69bfa;}
+  >.gd-top{grid-template:1fr 52px/repeat(6,1fr);padding:0 var(--side) calc(6px + var(--foot));}
+  >.gd-top :is([data-gd=back],[data-gd=stage-home],.gd-tool):is(*,:hover){display:flex;justify-content:center;grid-row:2;align-self:center;justify-self:stretch;width:auto;height:48px;margin:0;padding:0;border-radius:var(--lab-map-round,8px);background:none;color:#dfe5ea;box-shadow:none;clip-path:none;backdrop-filter:none;}
+  >.gd-top [data-gd=back] .key-face{position:static;display:contents;} >.gd-top [data-gd=back] .key-face b{display:none;} >.gd-top [data-gd=back] svg{width:22px;height:22px;padding:0;background:none;filter:none!important;}
+  >.gd-top :is([data-gd=stage-home] .key-face b,.gd-tool span){display:none;}
+  .sd-heading::before{content:"";position:absolute;inset:auto 0 0;height:var(--card);border-radius:var(--lab-round,18px) var(--lab-round,18px) 0 0;background:var(--dark);box-shadow:0 -6px 30px #0006;pointer-events:auto;}
+  .sd-heading h2{left:var(--side);right:calc(var(--side) + 112px);top:auto;bottom:calc(var(--card) - 58px);max-width:none;height:40px;color:#fff!important;text-shadow:none;font-size:24px;line-height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .sd-groups{left:var(--side);right:var(--side);top:auto;bottom:calc(66px + var(--foot));gap:14px;}
+  .sd-groups .sd-group:is(*,:hover,[aria-pressed=true]){color:#fff;text-shadow:none;height:48px;justify-content:space-between;box-shadow:inset 0 -2px #ffffff2b;}
+  .sd-groups:has(.sd-group:nth-child(3)) .sd-group:is(*,:hover,[aria-pressed=true]){justify-content:center;align-items:flex-start;}
+  .sd-groups .sd-group[aria-pressed=true]:is(*,#x){color:#fff;box-shadow:inset 0 -2px var(--ink);}
+  .sd-screen:has(>.sd-extras-layer)>.sd-heading{z-index:2;}
+  .sd-actions{top:calc(12px + env(safe-area-inset-top,0px));}
+  .sd-footer>.sd-achievements:not(:empty){left:auto;right:var(--side);bottom:calc(var(--card) - 60px);}
+  .sd-footer .pgr-ach-badge{font-size:11px;}
+  .sd-footer>.sd-achievements *{color:#fff!important;text-shadow:none;}
+  /* 三张并排，一屏放得下 */
+  .so-jumps{flex-direction:row;zoom:.72;bottom:calc((var(--card) + 10px)/.72)!important;}
+  @media(max-width:374px){.so-jumps{zoom:.7;bottom:calc((var(--card) + 10px)/.7)!important;}}
+}
+}
+
+/* ===== 控件成套 =====
+   开关、滑块、几选一、加减、分类、纸色原来各写各的。这里只有一份规则：
+   · “开着、选中、已拉到”永远是同一个颜色（--on），“关着、没拉到”永远是同一个灰（--off）；
+   · 开关和滑块用同一颗钮，大小、描边一样；开关就是一根很短的滑块；
+   · 外框和里面的块是同一家圆角；右边一律顶到同一条线。
+   阅读选项和手机搜索的“筛选”用的是同一份，别处再有开关、几选一也加进来，不另画。
+   三套只换下面这几个值。 */
+html:root[data-kit][data-opt]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) :is(#story-reader .sr-drawer[data-options],.sfd .sfd-sheet,.lt-speak){
+  --on:var(--u-accent,#f4f6f7);--on-ink:var(--u-on-accent,#0b0d10);--off:var(--u-off,#6f7a84);--box:var(--u-box,#2a3037);--coin:var(--u-knob,26px);--rim:3px;--rail:var(--u-rail,6px);--r:var(--u-box-round,22px);--r-in:max(min(var(--r),2px),calc(var(--r) - 3px));
+  :is(:is(.so,.lt-speak) .so-toggle,.sfd-read) i{position:relative;box-sizing:border-box;width:48px;height:var(--coin);margin:0;border-radius:var(--r-coin);background:var(--off);box-shadow:none;transition:background var(--tap);}
+  :is(:is(.so,.lt-speak) .so-toggle,.sfd-read) i::before{content:"";position:absolute;left:0;top:0;box-sizing:border-box;width:var(--coin-w);height:var(--coin);border:var(--rim) solid var(--off);border-radius:var(--r-coin);background:var(--so-pane);transition:translate var(--tap),border-color var(--tap),background var(--tap);}
+  :is(:is(.so,.lt-speak) .so-toggle[aria-checked=true],.sfd-read[aria-pressed=true]) i{background:var(--on);}
+  :is(:is(.so,.lt-speak) .so-toggle[aria-checked=true],.sfd-read[aria-pressed=true]) i::before{translate:calc(48px - var(--coin-w));border-color:var(--on);}
+  .so .so-slide input{height:44px;background:none;}
+  .so .so-slide input::-webkit-slider-runnable-track{height:var(--rail);border-radius:var(--r-coin);background:linear-gradient(90deg,var(--on) calc(var(--at)*(100% - var(--coin-w)) + var(--coin-w)/2),var(--off) 0);}
+  .so .so-slide input::-moz-range-track{height:var(--rail);border-radius:var(--r-coin);background:linear-gradient(90deg,var(--on) calc(var(--at)*(100% - var(--coin-w)) + var(--coin-w)/2),var(--off) 0);}
+  .so .so-slide input::-webkit-slider-thumb{box-sizing:border-box;width:var(--coin-w);height:var(--coin);margin-top:calc((var(--rail) - var(--coin))/2);border:var(--rim) solid var(--on);border-radius:var(--r-coin);background:var(--so-pane);box-shadow:none;}
+  .so .so-slide input::-moz-range-thumb{box-sizing:border-box;width:var(--coin-w);height:var(--coin);border:var(--rim) solid var(--on);border-radius:var(--r-coin);background:var(--so-pane);box-shadow:none;}
+  :is(:is(.so,.lt-speak) :is(.so-pick,.so-step),.sfd-looks,.sfd-tabs){padding:3px;border-radius:var(--r);background:var(--box);}
+  :is(:is(.so,.lt-speak) :is(.so-pick,.so-step),.sfd-looks,.sfd-tabs) :is(button,output){min-height:38px;border-radius:var(--r-in);background:none;color:var(--lab-ink);box-shadow:none;clip-path:none;font-weight:500;}
+  :is(:is(.so,.lt-speak) :is(.so-pick,.so-step)) button:hover:not(:disabled,[aria-pressed=true]){background:color-mix(in srgb,var(--lab-ink) 9%,transparent);}
+  :is(:is(.so,.lt-speak) .so-pick,.sfd-looks,.sfd-tabs) button[aria-pressed=true],.so .so-tabs button[aria-pressed=true]:is(*,:hover){background:var(--on);color:var(--on-ink);border-radius:var(--r-in);box-shadow:none;font-weight:600;}
+  .so .so-papers :is(button,label){border-radius:var(--r-dot);}
+  .so .so-tabs button:not([aria-pressed=true]):not(:hover){background:none;color:inherit;}
+  .so .so-papers :is([aria-pressed=true],[data-on]){box-shadow:0 0 0 2px var(--so-pane),0 0 0 4px var(--on);}
+  .so .so-reset{border-radius:var(--r);background:var(--box);color:var(--lab-ink);}
+  .so .so-more summary{padding-right:4px;} .so .so-link>svg{display:none;}
+  .so .so-link::after{content:"";flex:none;align-self:center;width:8px;height:8px;margin-right:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;rotate:-45deg;}
+  /* 叉的双层图标里有一块灰底，只有它像个方块 */
+  .sr-close svg path:first-child{display:none;}
+}
+html:root[data-kit]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x){
+  &[data-opt=c] #story-reader .so-tabs{border-radius:var(--r);background:var(--box);}
+  &[data-opt=c] #story-reader .so .so-tabs button{border-radius:var(--r-in);}
+  &[data-opt=d] #story-reader .so .so-papers{padding-inline:4px;}
+  &[data-opt=a] #story-reader .so .so-tabs{gap:4px;padding-top:4px;padding-bottom:4px;padding-left:16px;box-shadow:none;}
+  &[data-opt=a] #story-reader .so .so-tabs button{height:40px;min-height:0;}
+}
+/* 圆：一颗圆钮 */
+html:root[data-kit=a]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) :is(#story-reader .sr-drawer[data-options],.sfd .sfd-sheet,.lt-speak){--coin-w:var(--coin);--r-coin:99px;--r-dot:50%;}
+/* 方：一块方牌，和黑牌按钮一家 */
+html:root[data-kit=b]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) :is(#story-reader .sr-drawer[data-options],.sfd .sfd-sheet,.lt-speak){--coin-w:calc(var(--coin) - 8px);--r-coin:2px;--r-dot:2px;}
+/* 线：一根线加一个点，几选一和分类用同样粗的下划线 */
+html:root[data-kit=c]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) :is(#story-reader .sr-drawer[data-options],.sfd .sfd-sheet,.lt-speak){
+  --coin-w:var(--coin);--r-coin:99px;--r-dot:50%;
+  :is(:is(.so,.lt-speak) .so-toggle,.sfd-read) i{background:linear-gradient(var(--off),var(--off)) center/100% var(--rail) no-repeat;}
+  :is(:is(.so,.lt-speak) .so-toggle,.sfd-read) i::before{background:var(--off);}
+  :is(:is(.so,.lt-speak) .so-toggle[aria-checked=true],.sfd-read[aria-pressed=true]) i{background:linear-gradient(var(--on),var(--on)) center/100% var(--rail) no-repeat;}
+  :is(:is(.so,.lt-speak) .so-toggle[aria-checked=true],.sfd-read[aria-pressed=true]) i::before{background:var(--on);}
+  .so .so-slide input::-webkit-slider-thumb{background:var(--on);}
+  .so .so-slide input::-moz-range-thumb{background:var(--on);}
+  :is(:is(.so,.lt-speak) :is(.so-pick,.so-step),.sfd-looks,.sfd-tabs){padding:0;background:none;}
+  :is(:is(.so,.lt-speak) .so-pick,.sfd-looks,.sfd-tabs) button[aria-pressed=true],.so .so-tabs button[aria-pressed=true]:is(*,:hover){background:none;color:var(--lab-ink);border-radius:0;box-shadow:inset 0 calc(var(--rail)*-1) var(--on);}
+}
+html:root[data-kit=c][data-opt=c]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) #story-reader .so-tabs{background:none;box-shadow:inset 0 -1px color-mix(in srgb,var(--lab-ink) 14%,transparent);padding:0;}
+
+/* ===== 整套 =====
+   “细线”的数值都在这里，每样只写一次；下面和上面的规则只引用，不另写颜色和圆角。
+   名字的意思在 ui-lab-tokens.mjs。小条里的“自己调”改的就是这些；Claude Design 里那份元素库也是从这几行生成的（scripts/ui-lab-design.cjs）。
+   规则：一套只有一种强调色、一种面板底，圆角只有键、面板、控件外框三档。 */
+html:root[data-sys=c]{--u-accent:#ff5a4f;--u-on-accent:#ffffff;--u-key:#ffffff00;--u-key-ink:#f4f6f7;--u-key-hover:#ffffff1f;--u-panel:#0d1115;--u-raise:#ffffff00;--u-lift:#ffffff14;--u-ink:#f4f6f7;--u-soft:#b0b8bf;--u-line:#ffffff2e;--u-off:#6f7a84;--u-box:#2a3037;--u-key-round:3.33px;--u-panel-round:5px;--u-box-round:3.33px;--u-cut:0px;--u-gap:5px;--u-knob:18px;--u-rail:3px;--u-blur:0px;--u-show:200ms;--u-hide:160ms;--u-slide:24px;--u-tap:160ms;--u-side:12px;--u-part:16px;--u-head:6px;--u-cell:8px;--u-row:5px;--u-filter:44px;--u-tab:44px;--u-tab-gap:2px;--u-col:232px;--u-face:68px;--u-cols:4;--u-cols-flat:4;--u-cols-up:2;--u-pic-round:3.33px;--u-cap-size:16px;--u-cap-gap:8px;}
+/* 圆角跟着四个数走：按钮、面板、外框、图。网站自己的样式里写成 var(--u-key-round,6px) 这样，没选设计时用后面那个数，选了就跟着换；新写的也照这样，不写死数字。
+   有意不跟的：头像、单选点、地图上的灯本来就是正圆；开关和滑块的钮跟着“开关和滑块的样子”；地图上游戏原来的图；贴着屏幕边的整块面板，挨着边的角是直的。带 min() 的一行一行、小标签和提示条，太圆会切到字，所以到顶就停。
+   前面只写 data-opt、不写 data-sys 的那些固定圆角是更早的样片，选了哪一套都会被后面盖掉。 */
+html:root[data-sys]{--lab-map-round:min(var(--u-key-round),14px);}
+/* 网站原来是直角、没写圆角的几处 */
+html:root[data-sys] :is(.shell>.rail nav button,.shell .pager button,.reader-designs button):not(#x){border-radius:min(var(--u-key-round),16px);}
+html:root[data-sys] .lt-root .lt-card-art,html:root[data-sys] .lt-root .lt-card-art>img,html:root[data-sys] .lt-root .lt-card-art:is(*,#x)::before,html:root[data-sys] .lt-root .lt-card-art:is(*,#x)::after{border-radius:var(--u-pic-round);}
+html:root[data-sys] .lt-root .lt-small :is(.lt-card-art,.lt-card-art>img),html:root[data-sys] .lt-root .lt-small .lt-card-art:is(*,#x)::before,html:root[data-sys] .lt-root .lt-small .lt-card-art:is(*,#x)::after{border-radius:calc(var(--u-pic-round)/3);}
+html:root[data-sys] #story-reader#story-reader .sr-book footer button{border-radius:var(--u-key-round);clip-path:var(--k-clip);}
+html:root[data-sys] #story-reader#story-reader .so .so-actions button:not(#x):not(#x){border-radius:min(var(--u-key-round),16px);overflow:hidden;}
+html:root[data-sys] #story-reader#story-reader .sr-book-banner-code{border-radius:min(var(--u-key-round),8px);}
+html:root[data-sys] .gd-shell .gd-origin-row{border-radius:min(var(--u-key-round),14px);overflow:hidden;}
+html:root[data-sys][data-key]{--sys-on:var(--u-accent);--sys-on-ink:var(--u-on-accent);--k-plate:var(--u-key);--k-ink:var(--u-key-ink);--k-lift:var(--u-key-hover);--k-round:var(--u-key-round);--lab-key-round:var(--u-key-round);--lab-round:var(--u-panel-round);--key-gap:var(--u-gap);
+  --u-cut-shape:polygon(0 0,100% 0,100% calc(100% - var(--u-cut)),calc(100% - var(--u-cut)) 100%,0 100%);--u-frost:blur(var(--u-blur)) saturate(1.3);}
+/* 有斜切就没有外面的描边和影子；没有斜切时不剪，影子才露得出来 */
+html:root[data-sys][data-key]{--k-clip:none;} html:root[data-sys][data-key][data-cut]{--k-clip:var(--u-cut-shape);}
+html:root[data-sys][data-key]{--k-blur:none;} html:root[data-sys][data-key][data-frost]{--k-blur:var(--u-frost);}
+html:root[data-sys=c][data-key]{--lab-shadow:0 0 0 1px #ffffff2e;}
+html:root[data-sys]{--lab-now:var(--sys-on);--lab-on-now:var(--sys-on-ink);--cut-corner:var(--k-clip);--quiet-now:var(--sys-on);}
+
+/* ===== 动画 =====
+   同一类动作同样快慢：打开 --go，收起 --out，开关和变色 --tap。数是上面的 --u-show、--u-hide、--u-slide、--u-tap，缓急是 data-move。
+   面板从哪边出来就往哪边收：贴边的整块滑进滑出（--go-far、--out-far），中间的窗口从 0.96 倍放大，再滑 --u-slide 的三分之一。演出、地图镜头、年表翻页不归这里管。
+   从页面上拿走的面板由 ui-lab.mjs 放回来收完，那时带 data-leaving。 */
+html:root[data-sys]{--ease:cubic-bezier(.2,.8,.2,1);--ease-out:cubic-bezier(.4,0,1,1);--go:var(--u-show) var(--ease);--out:var(--u-hide) var(--ease-out);--tap:var(--u-tap) var(--ease);
+  /* 整块走一大段的（贴边的面板、工具栏、换页）：路程长，久一点，一点就动、慢慢停。跟着上面两个数一起变。 */
+  --ease-far:cubic-bezier(.32,.72,0,1);--far-in:calc(var(--u-show)*1.7);--far-out:calc(var(--u-hide)*1.7);--go-far:var(--far-in) var(--ease-far);--out-far:var(--far-out) var(--ease-far);}
+html:root[data-move=b]{--ease:cubic-bezier(.45,0,.3,1);--ease-out:cubic-bezier(.45,0,.3,1);} html:root[data-move=c]{--ease:cubic-bezier(.3,1.5,.5,1);} html:root[data-move=d]{--ease:linear;--ease-out:linear;}
+@keyframes ul-come{from{opacity:0;transform:translate(var(--from-x,0px),var(--from-y,var(--u-slide))) scale(var(--from-s,1));}} @keyframes ul-go{to{opacity:0;transform:translate(var(--from-x,0px),var(--from-y,var(--u-slide))) scale(var(--from-s,1));}}
+@keyframes ul-slide{from{transform:translate(var(--from-x),var(--from-y));}} @keyframes ul-slide-out{to{transform:translate(var(--from-x),var(--from-y));}}
+@keyframes ul-show{from{opacity:0;}} @keyframes ul-hide{to{opacity:0;}}
+html:root[data-sys]:not(#x):not(#x):not(#x){
+  & :is(.sfd-box,.lt-search,.lt-first,.sd-extras,dialog.lt-page,dialog.lt-figure,dialog.pgr-news,dialog.sr-feedback,.gd-panel,.gr-app,.pgr-notice){--from-x:0px;--from-y:calc(var(--u-slide)/3);--from-s:.96;animation:ul-come var(--go);} & #dialog [data-slot=dialog-content]{--from-y:calc(var(--u-slide)/3);--from-s:.96;animation:ul-come var(--go);}
+  & .lt-menu{transform-origin:100% 0;} & :is(.gd-panel.gd-panel,.gr-app.gr-app){--from-s:1;} /* 占一整页的不缩放，边上会露出底 */
+  & .sr-drawer{--from-x:100%;--from-y:0px;animation:ul-slide var(--go-far);}
+  & .sfd-index{--from-x:-100%;--from-y:0px;animation:ul-slide var(--go-far);}
+  & :is(.sfd,.rv.sr-drawer,.sr-page[data-mode=novel],dialog.lt-tour){animation:ul-show var(--go);} & .sr-dismiss,& .sd-detail-layer,& .sd-extras-layer{animation:ul-show var(--go-far);} & dialog:is(.lt-page,.lt-figure,.pgr-news,.sr-feedback)::backdrop{animation:ul-show var(--go);}
+  & .so-body{animation:ul-show var(--tap);}
+  /* 阅读选项：一列从右边，一条从它贴着的那边，小窗口和整页按窗口算 */
+  &[data-opt=b] .sr-drawer[data-options]{--from-x:0px;--from-y:100%;} &[data-opt=b] #story-reader:has([data-vn]) .sr-drawer[data-options]{--from-y:-100%;}
+  &:is([data-opt=c],[data-opt=d]) .sr-drawer[data-options]{--from-x:0px;--from-y:calc(var(--u-slide)/3);--from-s:.96;animation:ul-come var(--go);}
+  @media(orientation:landscape) and (max-height:500px){&[data-opt=c] .sr-drawer[data-options]{--from-x:calc(100% + 60px);--from-y:0px;animation:ul-slide var(--go-far);}}
+  @media(max-width:620px) and (min-height:501px){&[data-opt=a] .sr-drawer[data-options]{--from-x:0px;--from-y:100%;} &[data-opt=c] .sr-drawer[data-options]{--from-x:0px;--from-y:-100%;animation:ul-slide var(--go-far);}}
+  @media(max-width:700px){& .sfd-index{--from-x:0px;--from-y:100%;}}
+  & .sfd[data-phone] .sfd-index{--from-x:0px;--from-y:100%;} @media(orientation:landscape) and (max-height:500px){& .sfd[data-phone] .sfd-index{--from-x:100%;--from-y:0px;}}
+  /* 手机上的搜索占满整屏，不滑，只淡入 */
+  & .sfd[data-phone] .sfd-box{--from-y:0px;--from-s:1;}
+  /* 换一类设置，内容从点的那一边进来（Options.tsx 写 --turn） */
+  & .so-body{--from-x:calc(var(--u-slide)*var(--turn,0));--from-y:0px;--from-s:1;animation:ul-come var(--go);}
+  /* 小说换一节：工具栏不动，正文从要去的那一边进来（Reader.tsx 写 --turn）。换成小说或沉浸式，新的一页淡入 */
+  & .sr-page[data-turned]{animation:none;} & .sr-page[data-turned] .sr-book-scroll{--from-x:calc(var(--u-slide)*2*var(--turn,0));--from-y:0px;animation:ul-come var(--go-far);}
+  & .rs-stage.pgr-immersive{animation:ul-show var(--go-far);}
+  /* 点正文收起、放回工具栏：上面的往上走，下面的往下走 */
+  & .sr-page[data-mode=novel] :is(.sr-bar,.sr-controls,.sr-line-voice){transition:transform var(--go-far),visibility 0s;}
+  & .sr-page[data-mode=novel][data-clean=true] :is(.sr-bar,.sr-controls,.sr-line-voice){transition:transform var(--out-far),visibility 0s var(--far-out);transform:translateY(100%);}
+  & .sr-page[data-mode=novel][data-clean=true] .sr-bar{transform:translateY(-100%);} & .sr-page[data-mode=novel][data-clean=true] .sr-line-voice{transform:translateY(calc(100% + 60px));}
+  /* 地图上的关卡详情和补充剧情。竖着从下面，其余从右边；演出自带的那几段动画照放在里面 */
+  & .sd-detail-layer .sd-drawer,& :is(.c13-detail,.gs-map-detail){--from-x:calc(100% + 48px);--from-y:0px;animation:ul-slide var(--go-far)!important;}
+  /* 换看另一关：框已经在那里，只换里面的内容 */
+  & .sd-detail-layer[data-swap]:not([data-leaving]),& .sd-detail-layer[data-swap]:not([data-leaving]) .sd-drawer{animation:none!important;}
+  @media(max-width:620px) and (orientation:portrait){& .sd-detail-layer .sd-drawer{--from-x:0px;--from-y:100%;}}
+  @media(max-width:760px) and (orientation:portrait){& .sd-extras{--from-x:0px;--from-y:100%;animation:ul-slide var(--go-far);}}
+  & :is(.gs-native-detail,.ar-dialog){animation:ul-show var(--go);}
+  /* 收起时那块是重新放回页面的，里面的内容别再淡入一次 */
+  & [data-leaving] .so-body{animation:none;}
+  & [data-leaving]{pointer-events:none;} & :is(.lt-search,.lt-first,dialog.lt-page,dialog.lt-figure,dialog.pgr-news,dialog.sr-feedback)[data-leaving],& .sfd[data-leaving] .sfd-box,& .sd-extras-layer[data-leaving] .sd-extras,& .sd-detail-layer[data-leaving] .sd-dialog{animation:ul-go var(--out) forwards!important;}
+  & :is(.sfd-index,.sr-drawer:not(.rv),.c13-detail,.gs-map-detail)[data-leaving],& .sd-detail-layer[data-leaving] .sd-drawer{animation:ul-slide-out var(--out-far) forwards!important;}
+  &:is([data-opt=c],[data-opt=d]) .sr-drawer[data-options][data-leaving]{animation:ul-go var(--out) forwards!important;}
+  @media(orientation:landscape) and (max-height:500px),(max-width:620px) and (min-height:501px){&[data-opt=c] .sr-drawer[data-options][data-leaving]{animation:ul-slide-out var(--out-far) forwards!important;}}
+  @media(max-width:760px) and (orientation:portrait){& .sd-extras-layer[data-leaving] .sd-extras{animation:ul-slide-out var(--out-far) forwards!important;}}
+  & :is(.sr-dismiss,.sd-detail-layer,.sd-extras-layer)[data-leaving]{animation:ul-hide var(--out-far) forwards;} & :is(.gs-native-detail,.ar-dialog)[data-leaving]{animation:ul-hide var(--out) forwards;}
+  & :is(.sfd,.rv.sr-drawer,dialog.lt-tour)[data-leaving]{animation:ul-hide var(--out) forwards;}
+  & dialog[data-leaving]::backdrop{animation:ul-hide var(--out) forwards;}
+  /* 一直在页面上的几块 */
+  & .lt-drawer{transition:translate var(--go-far),opacity var(--go);} & .lt-drawer.lt-closed{translate:calc(100% + 5cqw) 0;transition:translate var(--out-far),opacity var(--out-far),visibility 0s var(--far-out);}
+  & .lts-side{transition:translate var(--go-far),visibility var(--far-in);} & .lts-side:not(.lts-open){transition:translate var(--out-far),visibility var(--far-out);}
+  & .pgr-notice{transition:opacity min(var(--u-hide),.18s) var(--ease-out),translate min(var(--u-hide),.18s) var(--ease-out);}
+  /* 开关、分类、几选一和按钮 */
+  & :is(.gd-tool,.gd-native-nav,.lt-tool,.lt-cycle,.lt-info,.lt-overview,.lt-close,.sr-close,.sr-bar-actions button,.sr-book-controls button,.sr-listener button,.gr-compact,.so-pick button,.so-step button,.so-tabs button,.so-papers button,.so-link,.sfd-tabs button,.sfd-looks button,.sfd-filter,.sfd-key,.lt-menu-item){transition:background var(--tap),color var(--tap),box-shadow var(--tap),scale var(--tap);}
+  @media(max-width:760px) and (orientation:portrait){& .lt-drawer.lt-closed{translate:0 100%;}}
+}
+.lt-root dialog.lt-page[data-leaving],.lt-root dialog.lt-figure[data-leaving]{display:flex;flex-direction:column;}
+
+/* 面板：搜索、更多、资料、弹窗、提示条，同一种底 */
+html:root[data-sys] :is(.lt-search,.lt-drawer,.lt-first,.sd-extras,.gr-forces,dialog.lt-page,.sfd-box,.pgr-notice):not(#x):not(#x),html:root[data-sys] body[data-find][data-find] [data-slot=select-content]:not(#x):not(#x){--lab-bg:var(--u-panel);--lab-raise:var(--u-raise);--lab-lift:var(--u-lift);--lab-ink:var(--u-ink);--lab-soft:var(--u-soft);--lab-line:var(--u-line);--lab-now:var(--u-accent);--lab-on-now:var(--u-on-accent);--lt-ink:var(--u-ink);--lt-soft:var(--u-soft);--lt-raise:var(--u-raise);--lt-line:var(--u-line);--lt-now:var(--u-accent);color:var(--u-ink);}
+html:root[data-sys=c] :is(.lt-search,.lt-drawer,.lt-first,.sd-extras,.gr-forces,dialog.lt-page,.sfd-box,.pgr-notice):not(#x):not(#x){--lt-now:var(--u-ink);}
+html:root[data-sys][data-frost] :is(.lt-search,.lt-drawer,.lt-first,.sd-extras,.gr-forces,dialog.lt-page,.sfd-box,.pgr-notice):not(#x):not(#x){backdrop-filter:blur(calc(var(--u-blur) + 6px)) saturate(1.3);}
+html:root[data-sys] :is(.lt-search,.lt-drawer,.lt-first,.sd-extras,.gr-forces,dialog.lt-page):not(#x):not(#x){border:0;border-radius:var(--lab-round);background:var(--lab-bg);color:var(--lab-ink);box-shadow:var(--lab-shadow);clip-path:none;}
+@media(max-width:760px) and (orientation:portrait){html:root[data-sys] :is(.lt-drawer,.sd-extras):not(#x):not(#x){border-radius:var(--lab-round) var(--lab-round) 0 0;}}
+html:root[data-sys] .gd-shell .lt-root :is(.lt-result,.lt-menu-item,.lt-row):not(#x):not(#x),html:root[data-sys] .gd-shell .lt-root .lt-search:not(#x):not(#x) input[type=search]{border-radius:min(var(--lab-key-round),14px);}
+/* 细线这套只画下划线的键都不带圆角：内阴影碰上圆角，线的两头会弯，缩放不是整数时两侧还渗出细边 */
+html:root[data-sys=c] .gd-shell .lt-root .lt-row:not(#x):not(#x){border:0;border-radius:0;box-shadow:inset 0 -1px var(--lab-line);}
+/* 关掉的叉到处一样：没有底，圆角跟着键 */
+html:root[data-sys] :is(.gd-shell .lt-root .lt-close,.gd-shell .sd-extras .sd-close,body[data-theme] #dialog #dialogClose#dialogClose):not(#x):not(#x):not(#x){background:none;clip-path:none;border-radius:var(--lab-key-round);color:var(--lab-ink);}
+html:root[data-sys] :is(.gd-shell .lt-root .lt-close,.gd-shell .sd-extras .sd-close,body[data-theme] #dialog #dialogClose#dialogClose):not(#x):not(#x):not(#x):hover{background:var(--lab-lift);color:var(--lab-ink);}
+/* 提示条 */
+html:root[data-sys] .pgr-notice:not(#x){border-radius:min(var(--lab-round),16px);background:var(--lab-bg);color:var(--lab-ink);box-shadow:var(--lab-shadow);}
+html:root[data-sys] .pgr-notice:not(#x) button:is(.pgr-notice-more,.pgr-notice-undo){border-radius:min(var(--lab-key-round),12px);color:var(--lab-ink);}
+html:root[data-sys] .pgr-notice:not(#x) button.pgr-notice-undo{color:var(--lab-now);font-weight:700;}
+html:root[data-sys] .pgr-notice:not(#x) button:is(.pgr-notice-more,.pgr-notice-undo):hover{background:var(--lab-lift);}
+html:root[data-sys] .pgr-notice-time:not(#x){background:var(--lab-now);}
+
+/* 小节列表和角色页：行、小键、封面卡用同样的圆角和选中 */
+html:root[data-sys] :is(.gd-shell,.sr-directory):not(#x) .gd-section-list button[data-gd=section]:not(#x){border-radius:min(var(--lab-key-round),14px);}
+html:root[data-sys] :is(.gd-shell,.sr-directory):not(#x) :is(.gd-section-progress button,.gd-origin-row [data-gd=origin-stage],.gd-places a):not(#x){border-radius:var(--k-round);clip-path:var(--k-clip);background:var(--k-plate);color:var(--k-ink);box-shadow:var(--k-shade);backdrop-filter:var(--k-blur);}
+html:root[data-sys] :is(.gd-shell,.sr-directory):not(#x) :is(.gd-section-progress button,.gd-origin-row [data-gd=origin-stage],.gd-places a):not(#x):hover{background:var(--k-lift);color:var(--k-ink);}
+html:root[data-sys=c] :is(.gd-shell,.sr-directory):not(#x) :is(.gd-section-progress button,.gd-origin-row [data-gd=origin-stage],.gd-places a):not(#x){border-radius:0;box-shadow:inset 0 -1px #ffffff80;}
+html:root[data-sys] .gd-shell .gr-app :is(.gr-force,.gr-character):not(#x):not(#x),html:root[data-sys] .gr-app :is(.gr-story-head,.gr-force-note,.gr-empty,.gr-forces,.gr-cover-layer):not(#x){border-radius:min(var(--lab-round),14px);}
+
+/* 主要的键：开始读、换模式。细线那套不填色，只画线 */
+html:root[data-sys] #story-reader#story-reader .sr-page[data-mode=novel] .sr-bar .sr-mode:not(:disabled,#x){border-radius:var(--k-round);clip-path:var(--k-clip);background:var(--lab-now);color:var(--lab-on-now);box-shadow:none;}
+html:root[data-sys=c] #story-reader#story-reader .sr-page[data-mode=novel] .sr-bar .sr-mode:not(:disabled,#x){background:none;color:var(--lab-ink);border-radius:0;box-shadow:inset 0 -3px var(--sys-on);}
+
+/* 竖屏地图的条、菜单、卡片 */
+@media(orientation:portrait) and (max-width:1000px){
+  html:root[data-key=b][data-lay] .gd-shell .sd-original:not(#x)::after{content:none;}
+  /* 返回键直接压在地图上：浅色地图用深色，和标题一样 */
+  html:root[data-sys][data-lay=a]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) .gd-shell[data-view=stage]:has(>.sd-original)>.gd-top [data-gd=back]:is(*,:hover){color:var(--on);text-shadow:var(--halo);} html:root[data-sys][data-lay=a]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) .gd-shell[data-view=stage]:has(>.sd-original)>.gd-top [data-gd=back] svg{color:inherit;filter:none!important;}
+  /* 条、菜单和卡片上的字，跟着面板的字色 */
+  html:root[data-sys][data-lay]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) .gd-shell[data-view=stage]:has(>.sd-original)>.gd-top :is([data-gd=stage-home],.gd-tool:not(.gd-more)):is(*,:hover),html:root[data-sys]:is([data-lay=c],[data-lay=d]):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) .gd-shell[data-view=stage]:has(>.sd-original)>.gd-top [data-gd=back]:is(*,:hover){color:var(--u-ink);}
+  html:root[data-sys][data-lay]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) .gd-shell[data-view=stage]:has(>.sd-original)>.gd-top :is([data-gd=stage-home],.gd-tool:not(.gd-more)):hover,html:root[data-sys]:is([data-lay=c],[data-lay=d]):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) .gd-shell[data-view=stage]:has(>.sd-original)>.gd-top [data-gd=back]:hover{background-color:color-mix(in srgb,var(--u-ink) 10%,transparent);}
+  html:root[data-sys][data-lay=b]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) .gd-shell[data-view=stage]:has(>.sd-original)>.gd-top :is([data-gd=stage-home],.gd-tool:not(.gd-more)):is(*,:hover){background-color:var(--dark);} html:root[data-sys][data-lay=b]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) .gd-shell[data-view=stage]:has(>.sd-original)>.gd-top :is([data-gd=stage-home],.gd-tool:not(.gd-more)):hover{background-image:linear-gradient(color-mix(in srgb,var(--u-ink) 12%,transparent) 0 0);}
+  html:root[data-sys][data-lay=d]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) .gd-shell[data-view=stage]:has(>.sd-original){
+    &:is(:has(>.sd-light),*){--on:var(--u-ink);}
+    .sd-heading h2,.sd-footer>.sd-achievements *{color:var(--u-ink)!important;}
+    .sd-groups .sd-group:is(*,:hover,[aria-pressed=true]){color:var(--u-ink);box-shadow:inset 0 -2px color-mix(in srgb,var(--u-ink) 16%,transparent);} .sd-groups .sd-group[aria-pressed=true]:is(*,#x){color:var(--u-ink);box-shadow:inset 0 -2px var(--ink);}
+  }
+}
+/* 面板里的小标题、链接、地点 */
+html:root[data-sys] .lt-root :is(.lt-drawer .lt-block h4,.lt-credit a):not(#x){color:var(--lab-ink);}
+html:root[data-sys] .gd-shell .lt-root .lt-spots a:not(#x):not(#x){border-radius:var(--k-round);background:var(--lab-raise);color:var(--lab-ink);}
+html:root[data-sys=c] .gd-shell .lt-root .lt-spots a:not(#x):not(#x){border-radius:0;box-shadow:inset 0 -1px var(--lab-line);}
+html:root[data-sys] .lt-close svg path:first-child{display:none;}
+/* 第一次来的那条、年表空着时的键 */
+html:root[data-sys] .gd-shell .lt-root :is(.lt-first,.lt-era-empty) button:not(#x):not(#x){border-radius:var(--k-round);clip-path:var(--k-clip);}
+html:root[data-sys] .gd-shell .lt-root .lt-first .lt-first-guide:not(#x):not(#x){background:var(--lab-lift);color:var(--lab-ink);}
+html:root[data-sys] .gd-shell .lt-root :is(.lt-first .lt-first-ok,.lt-era-empty button):not(#x):not(#x){background:var(--sys-on);color:var(--sys-on-ink);}
+html:root[data-sys=c] .gd-shell .lt-root :is(.lt-first button,.lt-era-empty button):is(*,.lt-first-ok,.lt-first-guide):not(#x):not(#x):not(#x){background:none;color:var(--u-ink);border-radius:0;box-shadow:inset 0 -1px #ffffff80;}
+html:root[data-sys=c] .gd-shell .lt-root :is(.lt-first-ok,.lt-era-empty button):not(#x):not(#x):not(#x):not(#x){box-shadow:inset 0 -3px var(--sys-on);}
+/* 搜索：分类、列表和画面，选中的和别处一样 */
+html:root[data-sys] .sfd .sfd-bar button:is(.sfd-tabs *,.sfd-looks *)[aria-pressed=true]:not(#x){background:var(--lab-now);color:var(--lab-on-now);}
+html:root[data-sys=c] .sfd .sfd-bar button:is(.sfd-tabs *,.sfd-looks *,.sfd-read,.sfd-marks-key)[aria-pressed=true]:not(#x){background:none;color:var(--lab-ink);border-radius:0;box-shadow:inset 0 -3px var(--sys-on);}
+/* 浮在内容上面的：选章节的单子、一句话的几个键、下拉单子。都用面板的底和圆角，不透，不然会和下面的字叠在一起。
+   “面板里的块”是半透明或全透明的，只能铺在面板上，不能单独当底 */
+html:root[data-sys] :is(.sfd-index,.sfd-tools):not(#x):not(#x),html:root[data-sys] body[data-find][data-find] [data-slot=select-content]:not(#x):not(#x){--float:rgb(from var(--lab-bg) r g b/1);background:linear-gradient(var(--lab-raise),var(--lab-raise)) var(--float);color:var(--lab-ink);box-shadow:0 0 0 1px var(--lab-line),0 8px 30px #0009;}
+@supports not (color:rgb(from red r g b)){html:root[data-sys] :is(.sfd-index,.sfd-tools):not(#x):not(#x),html:root[data-sys] body[data-find][data-find] [data-slot=select-content]:not(#x):not(#x){--float:var(--lab-bg);}}
+html:root[data-sys] .sfd-index:not(#x):not(#x){box-shadow:0 0 0 1px var(--lab-line),0 0 0 100vmax #0009;}
+/* 当前这一章：圆角的几套里竖线会弯，改成和指到时一样的底 */
+html:root[data-sys] .sfd-chap[data-now]:not(#x){box-shadow:none;background:var(--lab-lift);}
+html:root[data-sys] .sfd-tools:not(#x){border-radius:var(--sfd-tile);} html:root[data-sys] .sfd .sfd-tools button:not(#x){border-radius:max(0px,calc(var(--sfd-tile) - 2px));} html:root[data-sys] .sfd .sfd-tools button:not(#x):hover{background:var(--lab-lift);color:var(--lab-ink);}
+html:root[data-sys] body[data-find][data-find] [data-slot=select-content]:not(#x):not(#x){border-radius:min(var(--lab-round),14px);} html:root[data-sys] body[data-find][data-find] [data-slot=select-item]:not(#x){border-radius:max(0px,calc(min(var(--lab-round),14px) - 4px));}
+/* 搜索里的键，和首页那条提示上的一样 */
+html:root[data-sys] .sfd :is(.sfd-key:not(.sfd-quiet),.sfd-chip):not(#x){clip-path:var(--k-clip);}
+html:root[data-sys=c] .sfd :is(.sfd-key:not(.sfd-quiet,.sfd[data-phone] .sfd-strip-ask *),.sfd-chip,.sfd-filter):not(#x){background:none;color:var(--lab-ink);}
+html:root[data-sys=c] .sfd .sfd-key:not(.sfd-quiet,.sfd[data-phone] .sfd-strip-ask *):not(#x){border-radius:0;box-shadow:inset 0 -1px #ffffff80;}
+html:root[data-sys=c] .sfd .sfd-chip:not(#x):not(#x){border-radius:0;box-shadow:inset 0 -3px var(--sys-on);}
+html:root[data-sys] .sfd :is(.sfd-close,.sfd-clear) svg path:first-child{display:none;}
+/* 阅读选项和别的面板同一种底，沉浸式里也是。它常常压在白纸上，再透也留 94%，不然字看不清 */
+html:root[data-sys][data-opt][data-kit]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) :is(#story-reader#story-reader .sr-drawer[data-options],.lt-root dialog.lt-page){--lab-bg:var(--u-panel);--lab-raise:var(--u-raise);--lab-lift:var(--u-lift);--lab-ink:var(--u-ink);--lab-soft:var(--u-soft);--lab-line:var(--u-line);--lab-now:var(--u-accent);--lab-on-now:var(--u-on-accent);--so-pane:rgb(from var(--u-panel) r g b/max(alpha,.94));--so-seg:var(--u-box);--so-plate:var(--u-raise);--so-sel:var(--u-accent);--so-sel-ink:var(--u-on-accent);--on:var(--u-accent);--on-ink:var(--u-on-accent);--off:var(--u-off);--box:var(--u-box);color:var(--u-ink);color-scheme:dark;}
+@supports not (color:rgb(from red r g b)){html:root[data-sys][data-opt][data-kit]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) :is(#story-reader#story-reader .sr-drawer[data-options],.lt-root dialog.lt-page){--so-pane:var(--u-panel);}}
+html:root[data-sys] .lt-root dialog.lt-page:not(#x):not(#x):not(#x){background:var(--so-pane,var(--lab-bg));}
+html:root[data-sys][data-opt=c][data-kit]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) #story-reader#story-reader .sr-drawer[data-options]{border-radius:var(--lab-round);box-shadow:var(--lab-shadow);}
+html:root[data-sys][data-frost][data-opt][data-kit]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) #story-reader#story-reader .sr-drawer[data-options]{backdrop-filter:blur(calc(var(--u-blur) + 6px)) saturate(1.3);}
+/* 从下面升起来的面板，圆角跟着整套 */
+@media(max-width:620px) and (min-height:501px){html:root[data-sys]:is([data-opt=a],[data-opt=c]):not(#x) #story-reader#story-reader .sr-drawer[data-options]{border-radius:var(--lab-round) var(--lab-round) 0 0;} html:root[data-sys][data-opt=c][data-kit]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) #story-reader#story-reader .sr-drawer[data-options]{border-radius:0 0 var(--lab-round) var(--lab-round);}}
+/* 小说的章节牌：只有上下两条线 */
+html:root[data-sys=c] #story-reader#story-reader .sr-book-banner:not(#x),html:root[data-sys=c] #story-reader#story-reader .sr-book-banner:not(#x) :is(h2,small){background:none;color:inherit;box-shadow:none;}
+html:root[data-sys=c] #story-reader#story-reader .sr-book-banner:not(#x){padding-inline:0;border-block:1px solid color-mix(in srgb,currentColor 35%,transparent);}
+html:root[data-sys][data-sys=c] #story-reader#story-reader .sr-book-banner-code:not(#x){background:none;border-color:color-mix(in srgb,currentColor 25%,transparent);color:inherit;}
+@media(orientation:portrait) and (max-width:1000px){
+  html:root[data-sys=c][data-lay]:not(#x) .gd-shell .sd-groups .sd-group[aria-pressed=true] .sd-name{text-decoration-color:var(--sys-on);}
+  html:root[data-sys][data-lay]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) .gd-shell[data-view=stage]:has(>.sd-original)>.gd-top .gd-more:is(*,:hover){border-radius:var(--k-round);clip-path:var(--k-clip);background:var(--k-plate);color:var(--k-ink);box-shadow:var(--k-shade);backdrop-filter:var(--k-blur);}
+}
+html:root[data-sys] .lt-about .so-who p:not(#x){color:var(--lab-soft);}
+/* 细线的章节牌压在纸上，红色加深一点才看得清；深色纸上不用 */
+html:root[data-sys=c] #story-reader#story-reader .sr-paper:not([data-dark]) .sr-book-banner:not(#x){--pgr-signal:#c22f25;}
+html:root[data-sys=c] #story-reader#story-reader .sr-book-banner:not(#x) :is(.sr-book-name,h2,small):not(#x){color:inherit;}
+/* 13 章自己的键、角色页的筛选 */
+html:root[data-sys] .gd-shell:not(#x) :is(.c13-switch,.c13-tools button,.gs-map-header select):not(#x):not(#x){border-radius:var(--k-round);clip-path:var(--k-clip);background:var(--k-plate);color:var(--k-ink);box-shadow:var(--k-shade);text-shadow:var(--k-text);backdrop-filter:var(--k-blur);}
+html:root[data-sys] .gd-shell:not(#x) :is(.c13-switch,.c13-tools button):not(#x):not(#x):hover{background:var(--k-lift);color:var(--k-ink);}
+html:root[data-sys] .gr-app .gr-forces:not(#x) :is(h2,h3,.gr-force){color:var(--lab-ink);}
+html:root[data-sys] .gd-shell .gr-app .gr-force-close:not(#x):not(#x){background:none;color:var(--lab-ink);border-radius:var(--k-round);}
+html:root[data-sys] .gd-shell .gr-app .gr-force[aria-pressed=true]:not(#x):not(#x){border-color:var(--lab-now);}
+html:root[data-sys=c] .gd-shell .gr-app .gr-force:not(#x):not(#x){border-color:transparent transparent var(--lab-line);}
+/* 间距：全站共用的几个数，手机上照写，电脑上按比例换算，和原来的一样 */
+html:root[data-sys] .sfd:not(#x){--sfd-side:var(--u-side);--tight:1;}
+html:root[data-sys] .sfd:not(#x) :is(.sfd-part+.sfd-part,.sfd-actions+.sfd-part,.sfd-part+.sfd-note,.sfd-note+.sfd-part,.sfd-leaf+.sfd-leaf){margin-top:calc(var(--u-part)*var(--tight));}
+html:root[data-sys] .sfd:not(#x) .sfd-head{margin-bottom:calc(var(--u-head)*var(--tight));}
+html:root[data-sys] .sfd:not(#x) .sfd-persons{gap:calc(var(--u-cell)*var(--tight)) calc(var(--u-cell)*var(--tight)/2);}
+html:root[data-sys] .sfd:not(#x) :is(.sfd-places,.sfd-tiles){gap:calc(var(--u-cell)*var(--tight));}
+html:root[data-sys] .sfd:not(#x) button:is(.sfd-chapter,.sfd-scene,.sfd-line:not(.sfd-say *)){padding-block:calc(var(--u-row)*var(--tight));}
+@media(max-width:860px),(max-height:500px){html:root[data-sys=c]{--u-face:69px;}} /* 手机上小一点，电脑按比例换算的不变 */
+/* 只管列表里的头像。画面里的立绘铺满整张卡，不跟着它变 */
+html:root[data-sys] .sfd[data-look=list]:not(#x) .sfd-person .sfd-face{width:min(100%,calc(var(--u-face)*var(--tight)));}
+html:root[data-sys] .sfd:not(#x) .sfd-sheet-in{padding-inline:max(var(--u-side),env(safe-area-inset-left)) max(var(--u-side),env(safe-area-inset-right));}
+html:root[data-sys] .lt-root dialog.lt-page:not(#x) .lt-page-head{padding-left:var(--u-side);} html:root[data-sys] .lt-root dialog.lt-page:not(#x) .lt-page-body:not(.lt-about){padding-inline:var(--u-side);}
+@media(min-width:861px) and (min-height:501px){
+  html:root[data-sys] .sfd:not(#x){--sfd-side:calc(var(--u-side) + 6px);--tight:.75;}
+  html:root[data-sys] .lt-root dialog.lt-page:not(#x) .lt-page-head{padding-left:calc(var(--u-side) + 8px);} html:root[data-sys] .lt-root dialog.lt-page:not(#x) .lt-page-body:not(.lt-about){padding-inline:calc(var(--u-side) + 8px);}
+}
+/* 手机搜索的分类和“筛选”键。只留一行的那种摆法，这颗键兼着说正在找哪一类，样子不换 */
+html:root[data-sys] .sfd[data-phone]:not(#x) .sfd-tabs{gap:var(--u-tab-gap);} html:root[data-sys] .sfd[data-phone]:not(#x) .sfd-tabs button{height:var(--u-tab)!important;}
+html:root[data-sys] .sfd[data-phone]:not(#x) button.sfd-filter{min-width:44px;min-height:var(--u-filter);justify-content:center;}
+html:root[data-sys][data-fil=b] .sfd[data-phone]:not([data-phone=c],#x) .sfd-filter .sfd-word-now,html:root[data-sys][data-fil=c] .sfd[data-phone]:not([data-phone=c],#x) .sfd-filter svg{display:none;}
+html:root[data-sys][data-fil=d] .sfd[data-phone]:not([data-phone=c],#x) button.sfd-filter:not(#x){background:var(--lab-lift);padding-inline:16px;}
+html:root[data-sys][data-fat=b] .sfd[data-phone]:not([data-phone=c],#x) .sfd-bar .sfd-tabs{flex:0 1 auto;}
+@media(orientation:landscape) and (max-height:500px){
+  html:root[data-sys] .sfd[data-phone=b]:not(#x) .sfd-box{--rail:calc(var(--u-col) + env(safe-area-inset-left));}
+  html:root[data-sys] .sfd[data-phone=b]:not(#x) .sfd-bar .sfd-filter{justify-content:flex-start;} html:root[data-sys] .sfd[data-phone=b]:not(#x) .sfd-bar .sfd-tabs{flex:none;}
+  html:root[data-sys][data-fil=d] .sfd[data-phone=b]:not(#x) .sfd-bar .sfd-filter{justify-content:center;}
+  html:root[data-sys][data-fat=b] .sfd[data-phone=b]:not(#x) .sfd-bar .sfd-filter{margin-top:var(--u-tab-gap);}
+  /* 左边一栏窄，搜索框旁边只放得下图标 */
+  html:root[data-sys] .sfd[data-phone=b]:not(#x) .sfd-top>.sfd-filter{padding:0;} html:root[data-sys] .sfd[data-phone=b]:not(#x) .sfd-top>.sfd-filter .sfd-word-now{display:none;} html:root[data-sys] .sfd[data-phone=b]:not(#x) .sfd-top>.sfd-filter svg{display:block;}
+  html:root[data-sys] body[data-find][data-find][data-find-phone=b] .pgr-notices:not(#x){left:calc(50% + (var(--u-col) + env(safe-area-inset-left))/2);max-width:min(560px,calc(100vw - var(--u-col) - 24px - env(safe-area-inset-left)));}
+}
+/* 分类平分一整行 */
+@media not ((orientation:landscape) and (max-height:500px)){html:root[data-sys][data-cat=b] .sfd[data-phone]:not(#x) .sfd-bar .sfd-tabs{flex:1 1 0;} html:root[data-sys][data-cat=b] .sfd[data-phone]:not(#x) .sfd-bar .sfd-tabs button{flex:1 1 0;min-width:44px;justify-content:center;padding:0;}}
+/* 往下滑收起分类：左边一栏的不用收 */
+html:root[data-sys] .sfd[data-phone]:not(#x) .sfd-bar{transition:margin var(--tap),opacity var(--tap),visibility var(--u-tap);}
+@media not ((orientation:landscape) and (max-height:500px)){html:root[data-sys][data-hid=b] .sfd[data-phone][data-tucked]:not(#x) .sfd-bar{margin-block-start:calc(var(--u-tab)*-1 - 2px);opacity:0;visibility:hidden;} html:root[data-sys] .sfd[data-phone]:not([data-phone=b],#x) .sfd-top{position:relative;z-index:1;background:var(--lab-bg);}
+  html:root[data-sys][data-hid=b] .sfd[data-phone=b][data-tucked]:not(#x) .sfd-bar{margin-block:0 calc(var(--u-tab)*-1 - 2px);}}
+/* 人物和地点排一行，横着滑。完整的列表页还是几行 */
+html:root[data-sys][data-per=b] .sfd[data-phone]:not(#x) .sfd-part:has(>.sfd-head .sfd-all)>:is(.sfd-persons,.sfd-places){display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;margin-inline:calc(var(--u-side)*-1);padding-inline:var(--u-side);scroll-padding-inline:var(--u-side);gap:var(--u-cell);}
+html:root[data-sys][data-per=b] .sfd[data-phone]:not(#x) .sfd-part:has(>.sfd-head .sfd-all)>:is(.sfd-persons,.sfd-places)>*{display:grid!important;flex:none;scroll-snap-align:start;} html:root[data-sys][data-per=b] .sfd[data-phone]:not(#x) .sfd-part:has(>.sfd-head .sfd-all)>.sfd-persons>*{width:calc(var(--u-face) + 14px);} html:root[data-sys][data-per=b] .sfd[data-phone]:not(#x) .sfd-part:has(>.sfd-head .sfd-all)>.sfd-places>*{width:min(44%,170px);}
+/* 图片：地点图、“设置阅读进度”的章节图、搜索结果换成“画面”以后的卡片，共用一组。要放在上面“横着滑”两行的后面。 */
+html:root[data-sys] .sfd:not(#x){--pic:16/9;}
+html:root[data-sys][data-shp=b] .sfd:not(#x){--pic:4/3;}
+html:root[data-sys][data-shp=c] .sfd:not(#x){--pic:1;}
+html:root[data-sys][data-shp=d] .sfd:not(#x){--pic:21/9;}
+/* 图片大小，按一行几张算：电脑、横过来、竖着各一个数。横着滑时同一个数管每张多宽，横 4、竖 2 就是原来的宽 */
+@media(min-width:701px) and (min-height:501px){html:root[data-sys] .sfd:not(#x) .sfd-places,html:root[data-sys] .sfd[data-look=cards]:not(#x) .sfd-chapters{grid-template-columns:repeat(var(--u-cols),minmax(0,1fr));}}
+@media(max-height:500px){html:root[data-sys] .sfd:not(#x) .sfd-places,html:root[data-sys] .sfd[data-look=cards]:not(#x) .sfd-chapters{grid-template-columns:repeat(var(--u-cols-flat),minmax(0,1fr));} html:root[data-sys][data-per=b] .sfd[data-phone]:not(#x) .sfd-part:has(>.sfd-head .sfd-all)>.sfd-places>*{width:calc(min(44%,170px)*4/var(--u-cols-flat));}}
+@media(max-width:700px){html:root[data-sys] .sfd:not(#x) .sfd-places,html:root[data-sys] .sfd[data-look=cards]:not(#x) .sfd-chapters{grid-template-columns:repeat(var(--u-cols-up),minmax(0,1fr));} html:root[data-sys][data-per=b] .sfd[data-phone]:not(#x) .sfd-part:has(>.sfd-head .sfd-all)>.sfd-places>*{width:calc(min(44%,170px)*2/var(--u-cols-up));}}
+/* 比例、圆角 */
+html:root[data-sys] .sfd:not(#x) :is(.sfd-place,.sfd-tile)>.sfd-pic,html:root[data-sys] .sfd[data-look=cards]:not(#x) .sfd-chapter>.sfd-pic{aspect-ratio:var(--pic);}
+html:root[data-sys] .sfd:not(#x) :is(.sfd-place,.sfd-tile,.sfd-chapter,.sfd-scene)>.sfd-pic:not(.sfd-again){border-radius:var(--u-pic-round);}
+html:root[data-sys] .sfd[data-look=cards]:not(#x) .sfd-scroll button:is(.sfd-place,.sfd-chapter,.sfd-scene,.sfd-card,.sfd-person){border-radius:var(--u-pic-round);}
+html:root[data-sys] .sfd[data-look=cards]:not(#x) .sfd-scroll .sfd-item>.sfd-pic:not(.sfd-again){border-radius:0;}
+/* 名字的大小，名字和图之间的空。加一减一是原来各处就有的差别 */
+html:root[data-sys] .sfd:not(#x) :is(.sfd-place,.sfd-tile)>b{font-size:var(--u-cap-size);}
+html:root[data-sys] .sfd:not(#x) .sfd-place{gap:var(--u-cap-gap);}
+html:root[data-sys] .sfd:not(#x) .sfd-tile{gap:max(0px,calc(var(--u-cap-gap) - 1px));}
+@media(max-width:700px){html:root[data-sys] .sfd:not(#x) .sfd-tile>b{font-size:calc(var(--u-cap-size) - 1px);}}
+@media(min-width:861px) and (min-height:501px){html:root[data-sys] .sfd:not(#x) .sfd-place>b{font-size:calc(var(--u-cap-size) - 1px);} html:root[data-sys] .sfd:not(#x) .sfd-place{gap:max(0px,calc(var(--u-cap-gap) - 2px));}}
+html:root[data-sys] .sfd[data-look=cards]:not(#x) .sfd-scroll :is(.sfd-place>b,.sfd-chapter .sfd-words>b){font-size:calc(var(--u-cap-size) + 1px);}
+/* 名字放哪只管地点图。“设置阅读进度”的章节图小、名字常有两行，压上去会盖满，名字仍在图下面 */
+/* 名字压在图上。字从渐变变实的地方才开始，图再亮也读得清；图小字多时图跟着长高 */
+html:root[data-sys][data-cap=b] .sfd[data-look=list]:not(#x) .sfd-place{gap:0;}
+html:root[data-sys][data-cap=b] .sfd[data-look=list]:not(#x) .sfd-place>:is(.sfd-pic,b){grid-area:1/1;}
+html:root[data-sys][data-cap=b] .sfd[data-look=list]:not(#x) .sfd-place>.sfd-pic{width:100%;min-height:100%;}
+html:root[data-sys][data-cap=b] .sfd[data-look=list]:not(#x) .sfd-place>b{position:relative;align-self:end;padding:26px 10px calc(var(--u-cap-gap) + 1px);border-radius:0 0 var(--u-pic-round) var(--u-pic-round);background:linear-gradient(transparent,#04080cdb 26px);color:#fff;font-weight:600;text-shadow:0 1px 3px #000;}
+/* 图和名字合成一张卡。选中的框围住整张卡 */
+html:root[data-sys][data-cap=c] .sfd[data-look=list]:not(#x) .sfd-place{gap:0;overflow:hidden;border-radius:var(--u-pic-round);background:var(--lab-lift);}
+html:root[data-sys][data-cap=c] .sfd[data-look=list]:not(#x) .sfd-place>.sfd-pic{border-radius:0;outline:0;}
+html:root[data-sys][data-cap=c] .sfd[data-look=list]:not(#x) .sfd-place>b{padding:var(--u-cap-gap) 10px calc(var(--u-cap-gap) + 2px);}
+html:root[data-sys][data-cap=c] .sfd[data-look=list]:not(#x) .sfd-place:hover:not(:focus-visible){outline:2px solid var(--lab-line);outline-offset:2px;}
+html:root[data-sys][data-cap=c] .sfd[data-look=list]:not(#x) .sfd-place.sfd-on:not(:focus-visible){outline:2px solid var(--lab-now);outline-offset:2px;}
+/* 点一句话以后的几个键 */
+html:root[data-sys][data-act=b] .sfd[data-phone]:not(#x) .sfd-tools:not(#x){position:absolute;z-index:7;inset:auto var(--foot-end,0px) var(--foot,0px) var(--foot-start,0px);width:auto;max-width:none;margin:0;padding:4px max(6px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) 6px;border-radius:0;box-shadow:0 -1px var(--lab-line),0 -10px 24px #0005;}
+html:root[data-sys][data-act=b] .sfd[data-phone]:not(#x) :is(.sfd-row,.sfd-say,.sfd-talk,.sfd-sec,.sfd-leaf,.sfd-scroll,.sfd-flow){position:static;} html:root[data-sys][data-act=b] .sfd[data-phone]:not(#x) .sfd-scroll{padding-bottom:80px;}
+html:root[data-sys][data-act=b] .sfd[data-phone]:not(#x) .sfd-tools button{flex:1 1 auto;justify-content:center;}
+html:root[data-sys][data-act=c] .sfd[data-phone]:not(#x) .sfd-row:not(:has(>.sfd-card)) .sfd-tools:not(#x){position:absolute;inset:auto auto calc(100% + 4px) 0;width:max-content;max-width:calc(100vw - 72px);margin:0;} html:root[data-sys][data-act=c] .sfd[data-phone]:not(#x) .sfd-mine .sfd-tools:not(#x):not(#x){inset-inline:auto 0;} html:root[data-sys][data-act=c] .sfd[data-phone]:not(#x) .sfd-told .sfd-tools:not(#x):not(#x){inset-inline:0;margin-inline:auto;} html:root[data-sys][data-act=c] .sfd[data-phone]:not(#x) .sfd-tools svg{display:none;}
+@media not ((orientation:landscape) and (max-height:500px)){html:root[data-sys] .sfd[data-phone=b]:not(#x){--foot:calc(var(--u-tab) + 55px + env(safe-area-inset-bottom));}}
+@media(orientation:landscape) and (max-height:500px){html:root[data-sys] .sfd[data-phone=b]:not(#x){--foot-start:calc(var(--u-col) + env(safe-area-inset-left));}}
+html:root[data-sys][data-act=b] body[data-find][data-find][data-find-phone][data-find-tools] .pgr-notices:not(#x){margin-bottom:56px;}
+/* 筛选和选章节的面板从哪边出来 */
+html:root[data-sys]:is([data-pan=b],[data-pan=c],[data-pan=d]) .sfd[data-phone]:not(#x){
+  .sfd-sheet{--sheet-from:translateY(100%);align-items:flex-end;justify-content:center;} .sfd-sheet-in{width:min(560px,100%);max-height:86%;border-radius:var(--lab-round) var(--lab-round) 0 0;}
+  .sfd-index:not(#x):not(#x){--from-x:0px;--from-y:100%;inset:auto 0 0;width:min(560px,100%);max-height:86%;margin-inline:auto;border-radius:var(--lab-round) var(--lab-round) 0 0;}
+}
+html:root[data-sys][data-pan=c] .sfd[data-phone]:not(#x){
+  .sfd-sheet{--sheet-from:translateY(calc(var(--u-slide)/3));align-items:center;} .sfd-sheet-in{width:min(420px,100% - 32px);border-radius:var(--lab-round);}
+  .sfd-index:not(#x):not(#x){--from-y:calc(var(--u-slide)/3);inset:0;width:min(420px,100% - 32px);height:fit-content;margin:auto;border-radius:var(--lab-round);}
+}
+html:root[data-sys][data-pan=d] .sfd[data-phone]:not(#x){
+  .sfd-sheet{--sheet-from:translateY(-100%);align-items:flex-start;} .sfd-sheet-in{border-radius:0 0 var(--lab-round) var(--lab-round);}
+  .sfd-index:not(#x):not(#x){--from-y:-100%;inset:0 0 auto;border-radius:0 0 var(--lab-round) var(--lab-round);}
+}
+/* 提示条在顶上：让开搜索框 */
+html:root[data-sys][data-tip=b] body[data-find][data-find][data-find-phone] .pgr-notices:not(#x){inset-block:calc(60px + env(safe-area-inset-top)) auto;} html:root[data-sys][data-tip=b] body[data-find][data-find][data-find-phone=b] .pgr-notices:not(#x){top:calc(12px + env(safe-area-inset-top));}
+/* 横过来的手机上这几颗只留图标 */
+@media(max-height:500px){html:root[data-sys] .gd-shell .lt-root :is(.lt-overview,.lt-info,.lt-era-open) span:not(#x):not(#x){display:none;}}
+@media (max-width:620px),(max-height:500px){html:root[data-sys=c]{--u-part:16px;}}

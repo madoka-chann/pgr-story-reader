@@ -1,0 +1,28 @@
+// 正式素材包里还有几十张从游戏整理出来的表：地图、关卡、成就、特效……示例不带这些，给程序一份空的，对应的功能就不出现。
+"use strict";
+module.exports={
+  "actor-curves.js":["PGRActorCurves",{}],
+  "fx-capture-index.js":["PGRFXCaptureIndex",{files:{},videos:{},spineScenes:[],maxSide:640,scenes:0,programs:[],bytes:0,missing:[]}],
+  "fx-particles-data.js":["PGRParticleIndex",{}],
+  "fx-special-data.js":["PGRSpecialPrograms",{}],
+  "story-guide-data.js":["PGRStoryGuideData",{revisions:{},periods:[],timelines:{old:[],new:[]}}],
+  "game-directory-data.js":["PGRGameDirectoryData",[{id:1,name:"示例",background:"sample-module.webp",cards:[{id:1,book:"sample-harbor",title:"示例章：雾港来信",art:"sample-cover.png",background:"sample-module.webp"}],lines:[]}]],
+  "plot-exhibition-data.js":["PGRPlotExhibitionData",{roles:[],forces:[],characters:{},preCast:{},background:"sample-plot.webp"}],
+  "stage-directory-data.js":["PGRStageDirectoryData",{}],
+  "stage-achievements-data.js":["PGRStageAchievementData",{books:{},main:{}}],
+  "stage-effects-data.js":["PGRStageEffectsData",{effects:{},animations:{},scenes:{},first:"sample-first.webp",embedded:{},masks:{},programs:{},mounts:{},selection:{},drawerPan:{minX:-500,maxX:-300,targetX:-400,duration:.5},particles:{},mapParticleMounts:{},backgroundTimelines:{},timelineProgress:{}}],
+  "stage-native-detail-data.js":["PGRNativeDetailData",{canvas:[1920,1080],views:{},targets:{},navigation:{}}],
+  "stage-treasure-data.js":["PGRStageTreasureData",{prefab:"",template:"Fract",format:"{0}/{1}",styles:{},chapters:{},aliases:{}}],
+  "battle-dialogue-data.js":["PGRBattleDialogue",{version:1,stages:{},movies:{}}],
+  "chapter-gallery-data.js":["PGRChapterGalleryData",{variants:{},meshPlayback:{}}],
+  "chapter-spine-data.js":["PGRChapterSpineData",{book:{ends:[],enter:[],bounds:[],forward:[],back:[]},gold:{stage:[],progress:[],bgStage:[],bgProgress:[]},clips:{}}],
+  "chapter13-data.js":["PGRChapter13Data",{areas:[],intro:[],prelude:[]}],
+  "special-mainline-data.js":["PGRSpecialMainlineData",{}],
+  "custom-mainline-data.js":["PGRCustomMainlineData",{variants:{},garden:{messages:{}},audio:{}}],
+  "@PGRSpines":["PGRSpines",{schema:1,roles:{}}],
+  "@PGRVideo":["PGRVideo",{stats:{},videoIds:{},stages:{},readingStages:{},storyAnchors:{},reviewVideoNodes:{}}],
+  "@PGRStorySpecialData":["PGRStorySpecialData",{textures:{},staff:{},duration:0,tracks:{}}],
+  "@PGRAvatars":["PGRAvatars",{}],
+  directory:[["PGRSideExhibitionData",{groups:[],timings:{enter:333,open:650,close:500},gesture:{chapter:{},geometry:{},side:{},clips:{}},effect:{lifetime:1000,count:1,rgb:[1,1,1]},bookMaps:{},trustMaps:{},detailTemplates:{},supplementalRoutes:{}}],
+    ["PGRArchiveStageData",{books:{},layout:{},text:{}}]],
+};

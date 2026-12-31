@@ -1,0 +1,18 @@
+.rs-stage .rs-stage-preload {display:flex;flex-wrap:wrap;align-items:flex-start;gap:7px}
+/* The summaries are shadcn Buttons (PGRUI.asButton); the details stay native popovers. */
+.mp-player>summary,.mp-preload>summary{list-style:none}
+.mp-player>summary::-webkit-details-marker,.mp-preload>summary::-webkit-details-marker{display:none}
+.mp-route{display:inline-flex;align-items:center;gap:5px;font-size:.86em;color:var(--ink,#24302c)}
+.mp-route pgr-select{max-width:160px}
+.mp-player,.mp-preload{position:relative;color:var(--ink,#24302c)}
+.mp-card{display:grid;gap:9px;position:absolute;top:calc(100% + 4px);left:0;z-index:12;min-width:225px;max-width:min(325px,83vw);width:max-content;padding:13px 15px;border-radius:8px;border:1px solid var(--line,#bfc4bb);background:var(--card,#fffdf8);box-shadow:0 6px 18px #101c1525;font-size:.89em}
+.mp-card p,.mp-errors{margin:0}
+.mp-card fieldset{display:flex;flex-wrap:wrap;gap:6px 10px;margin:0;padding:5px 8px 8px;border:1px solid var(--line,#c6c6ba);border-radius:4px}
+.mp-card fieldset legend,.mp-status,.mp-progress{font-size:.9em;color:var(--muted,#5c665f)}
+.mp-volume,.mp-hint{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.mp-slider{width:min(135px,33vw);min-width:0}
+.mp-level{font-variant-numeric:tabular-nums}
+.mp-hint{font-size:.85em}
+.mp-hint[hidden],.mp-progress:empty{display:none}
+.mp-errors{max-height:7em;overflow:auto;color:var(--muted,#5c665f);padding-left:1.3em}
+@media(max-width:760px){.mp-card{position:static;min-width:0;width:auto;max-width:100%;box-shadow:none;margin-top:5px}.mp-player[open],.mp-preload[open]{flex-basis:100%}.rs-stage .rs-stage-preload{flex:1 1 100%}}

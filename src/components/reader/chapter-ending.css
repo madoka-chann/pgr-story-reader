@@ -1,0 +1,364 @@
+/* 章末页与换章时的章名。小说里跟随纸色，沉浸式里用石墨底。 */
+#story-reader .sr-ending {
+  width: min(44rem, 100% - 2 * var(--book-pad, 6%));
+  margin: 0 auto;
+  padding-bottom: calc(60px + env(safe-area-inset-bottom));
+  color: var(--ink);
+  outline: none;
+}
+#story-reader .sr-ending-picture {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+}
+#story-reader .sr-ending-body {
+  display: grid;
+  gap: 1.9rem;
+  padding: 1.6rem 0 2.4rem;
+}
+#story-reader .sr-ending h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .1em .42em;
+  margin: 0;
+  font-family: var(--raven-face, "Bahnschrift", "Microsoft YaHei UI", sans-serif);
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.24;
+  text-wrap: balance;
+}
+#story-reader .sr-ending-code {
+  color: var(--bookmark);
+  font-style: italic;
+  font-variant-numeric: tabular-nums;
+}
+#story-reader .sr-ending :is(header p, h3, cite, .sr-ending-saved > p) {
+  color: var(--aside);
+  font-size: .9rem;
+}
+#story-reader .sr-ending header p { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1rem; min-height: 44px; margin: 0; }
+#story-reader .sr-ending header button { min-height: 44px; padding: 0; color: inherit; font-size: inherit; text-decoration: underline; text-underline-offset: .3em; }
+#story-reader .sr-ending header button:hover { color: var(--ink); }
+#story-reader .sr-ending h3 { margin: 0 0 .7rem; font-weight: 600; }
+#story-reader .sr-ending ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .9rem 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#story-reader .sr-ending li {
+  display: grid;
+  align-content: start;
+  gap: .35rem;
+  width: 4.1rem;
+  font-size: .82rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+#story-reader .sr-ending li img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  background: #212d3d;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+}
+#story-reader .sr-ending-cast p { margin: 0; }
+#story-reader .sr-ending ul + p { margin-top: .9rem; }
+#story-reader .sr-ending blockquote { margin: 0; }
+#story-reader .sr-ending blockquote + blockquote { margin-top: 1.1rem; }
+#story-reader .sr-ending blockquote p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin: 0;
+  max-width: 34em;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+#story-reader .sr-ending cite { display: block; margin-top: .2rem; font-style: normal; }
+#story-reader .sr-ending-saved > p { margin: 1rem 0 0; }
+
+#story-reader .sr-ending-follow {
+  justify-self: start;
+  min-height: 48px;
+  max-width: 100%;
+  padding: .5rem 1.1rem;
+  border: 1px solid var(--aside);
+  background: color-mix(in srgb, var(--bookmark) 6%, transparent);
+  color: var(--ink);
+  font-size: .95rem;
+  line-height: 1.5;
+  text-align: start;
+  white-space: normal;
+  text-wrap: balance;
+}
+@media (hover: hover) { #story-reader .sr-ending-follow:hover { border-color: var(--bookmark); } }
+
+/* 小节的回顾：和章末页一样，字小一号，后面紧跟下一节的封面。 */
+#story-reader .sr-ending[data-section] { margin-top: 1.5rem; padding-bottom: 0; }
+#story-reader .sr-ending[data-section] h2 { font-size: clamp(1.3rem, 1.1rem + .9vw, 1.7rem); }
+#story-reader .sr-ending[data-section] .sr-ending-body { gap: 1.5rem; padding-bottom: 1rem; }
+
+/* 下一章只露出封面的上沿，其余在页面之外。 */
+#story-reader .sr-ending-next {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 104px;
+  padding: 1rem 1.3rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: #121923;
+  color: #fcfdff;
+  font-size: 1.08rem;
+  font-weight: 600;
+  text-align: start;
+  clip-path: polygon(18px 0, 100% 0, 100% 100%, 0 100%, 0 18px);
+}
+#story-reader .sr-ending-next img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  transition: scale .5s cubic-bezier(.16, 1, .3, 1);
+}
+#story-reader .sr-ending-next::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0d131be6, #0d131b8c 55%, transparent);
+}
+#story-reader .sr-ending-next span {
+  position: relative;
+  z-index: 1;
+  max-width: 34em;
+  text-shadow: 0 1px 6px #0009;
+  text-wrap: balance;
+}
+#story-reader .sr-ending-next[aria-busy] span { opacity: .6; }
+#story-reader .sr-ending-next:focus-visible { outline: 2px solid #ffadba; outline-offset: -4px; }
+@media (hover: hover) { #story-reader .sr-ending-next:hover img { scale: 1.03; } }
+
+/* 小说末尾的下一节：和顶上的场景图对着，从纸里浮出来，铺满整个底部。字让开底下的按键条。规矩例外：字压在图上，浅色纸和深色纸都一样，所以固定用白字和深底。 */
+#story-reader .sr-paper:has(.sr-next) .sr-book { padding-bottom: 5rem; }
+#story-reader .sr-next-end { position: relative; }
+/* 战斗台词：和正文一样宽，收起时只有一行。 */
+#story-reader .sr-battle:empty { display: none; }
+#story-reader :not(.sr-book) > .sr-battle { width: min(44rem, 100% - 2 * var(--book-pad, 6%)); margin: 0 auto 2rem; }
+#story-reader .sr-battle { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+#story-reader .sr-battle summary { min-height: 44px; }
+#story-reader .sr-book > .sr-battle { margin-bottom: 1.6rem; text-indent: 0; }
+#story-reader .sr-next {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  width: 100%;
+  height: var(--next-high, clamp(270px, 52vh, 440px));
+  margin: 0;
+  padding: 0 max(var(--next-side, clamp(20px, 5vw, 64px)), env(safe-area-inset-right)) calc(78px + env(safe-area-inset-bottom)) max(var(--next-side, clamp(20px, 5vw, 64px)), env(safe-area-inset-left));
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  clip-path: none;
+  color: #fcfdff;
+  text-align: start;
+  cursor: pointer;
+  mask: linear-gradient(transparent, #000 46%);
+}
+/* 压暗的一层。淡进纸里的是整块，图放大时边上也不露硬线。 */
+#story-reader .sr-next::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 38%, #0d131bb8 74%, #0d131be6);
+  z-index: 1;
+}
+#story-reader .sr-next img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: none;
+  object-fit: cover;
+  object-position: 50% 30%;
+  transition: scale .5s cubic-bezier(.16, 1, .3, 1);
+}
+#story-reader .sr-next-words { position: relative; z-index: 2; flex: 1; min-width: 0; display: grid; gap: .3rem; text-shadow: 0 1px 8px #000a; }
+#story-reader .sr-next-words small { font-size: .95rem; color: #dbe4ee; }
+#story-reader .sr-next-words strong { font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.3rem); font-weight: 700; line-height: 1.25; text-wrap: balance; overflow-wrap: anywhere; }
+#story-reader .sr-next-code { margin-inline-end: .45em; font-variant-numeric: tabular-nums; }
+#story-reader .sr-next > svg { position: relative; z-index: 2; flex: none; margin-bottom: .35rem; filter: drop-shadow(0 1px 6px #000a); transition: translate .25s cubic-bezier(.16, 1, .3, 1); }
+#story-reader .sr-next:focus-visible { outline: 2px solid #ffadba; outline-offset: -4px; }
+@media (hover: hover) { #story-reader .sr-next:hover img { scale: 1.03; } #story-reader .sr-next:hover > svg { translate: 5px 0; } }
+#story-reader .sr-next-stay {
+  position: absolute;
+  z-index: 3;
+  bottom: calc(var(--next-high, clamp(270px, 52vh, 440px)) * .66);
+  left: 50%;
+  translate: -50% 100%;
+  min-height: 44px;
+  max-width: calc(100% - 32px);
+  padding: .4rem 1.2rem;
+  border: 0;
+  border-radius: var(--u-key-round, 6px);
+  background: #0d131be6;
+  color: #fcfdff;
+  font-size: .95rem;
+}
+
+/* 一章没有下一节时，末尾的按钮。 */
+#story-reader .sr-book footer button {
+  min-height: 48px;
+  max-width: 100%;
+  padding: .5rem 1.4rem;
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--bookmark) 6%, transparent);
+  color: var(--ink);
+  font-size: .95rem;
+  line-height: 1.5;
+  white-space: normal;
+  clip-path: var(--pgr-chamfer);
+}
+@media (hover: hover) { #story-reader .sr-book footer button:hover { border-color: var(--bookmark); color: var(--bookmark); } }
+
+/* 沉浸式：画在后面，文字从下方亮出来。 */
+#story-reader .sr-ending[data-screen] {
+  --ink: #f4f7fb; --aside: #b4c3d3; --bookmark: #ff6b7c;
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #0d131b;
+  pointer-events: auto;
+  cursor: pointer;
+  animation: sr-ending-in .7s cubic-bezier(.16, 1, .3, 1);
+}
+@keyframes sr-ending-in { from { opacity: .25; } }
+#story-reader .sr-ending[data-screen] .sr-ending-picture {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  aspect-ratio: auto;
+  clip-path: none;
+  mask-image: linear-gradient(#000 34%, #0004 82%, #0002);
+}
+#story-reader .sr-ending[data-screen] .sr-ending-body {
+  position: relative;
+  gap: 1.4rem 3rem;
+  align-items: start;
+  margin-top: auto;
+  padding: 10rem max(clamp(22px, 5vw, 76px), env(safe-area-inset-right)) 1.6rem max(clamp(22px, 5vw, 76px), env(safe-area-inset-left));
+  background: linear-gradient(transparent, #0d131b59 4rem, #0d131bd9 11rem);
+}
+@media (orientation: landscape) {
+  #story-reader .sr-ending[data-screen] .sr-ending-body:has(.sr-ending-saved) { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  #story-reader .sr-ending[data-screen] .sr-ending-saved { grid-area: 1 / 2 / span 2; }
+}
+#story-reader .sr-ending[data-screen] .sr-ending-next {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  flex: none;
+  min-height: calc(92px + env(safe-area-inset-bottom));
+  padding-inline: max(clamp(22px, 5vw, 76px), env(safe-area-inset-left));
+}
+#story-reader .sr-ending-more {
+  position: sticky;
+  bottom: calc(92px + env(safe-area-inset-bottom));
+  z-index: 1;
+  flex: none;
+  height: 76px;
+  margin-top: -76px;
+  padding: 32px 0 0;
+  border: 0;
+  background: linear-gradient(transparent, #0d131bf2 58%);
+  color: var(--aside);
+  font-size: .9rem;
+}
+#story-reader .sr-ending[data-screen][data-plain] .sr-ending-body { margin-block: auto; padding-top: 2rem; background: none; }
+@media (orientation: portrait) {
+  #story-reader .sr-ending[data-screen] .sr-ending-picture {
+    position: static;
+    flex: none;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    margin-top: env(safe-area-inset-top);
+    mask-image: none;
+  }
+  #story-reader .sr-ending[data-screen] .sr-ending-body {
+    gap: 1.05rem;
+    margin-block: 0 auto;
+    padding-block: 1.1rem;
+    background: none;
+  }
+}
+
+/* 换章先报章名。 */
+#story-reader .sr-chapter-card {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  align-content: end;
+  padding: 2rem max(clamp(26px, 8vw, 120px), env(safe-area-inset-right)) calc(clamp(2.6rem, 11vh, 6rem) + env(safe-area-inset-bottom)) max(clamp(26px, 8vw, 120px), env(safe-area-inset-left));
+  background: #0d131b;
+  color: #fcfdff;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: opacity .26s ease;
+}
+#story-reader .sr-chapter-card[data-gone] { opacity: 0; pointer-events: none; }
+#story-reader .sr-chapter-card > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  opacity: .5;
+}
+/* 字落在压暗的下方，不压在画里的人脸上。 */
+#story-reader .sr-chapter-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(transparent 34%, #0d131bd9 66%, #0d131b 88%);
+}
+#story-reader .sr-chapter-card > div { position: relative; z-index: 1; text-shadow: 0 2px 14px #0009; }
+#story-reader .sr-chapter-card h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .1em .42em;
+  margin: 0 0 .7rem;
+  font-family: var(--raven-face, "Bahnschrift", "Microsoft YaHei UI", sans-serif);
+  font-size: clamp(2rem, 1.3rem + 3.4vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+  animation: sr-card-name .9s cubic-bezier(.16, 1, .3, 1);
+}
+@keyframes sr-card-name { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% -5% -10% 0); } }
+#story-reader .sr-chapter-card .sr-ending-code { color: #ff6b7c; }
+#story-reader .sr-chapter-card p { margin: .2rem 0; color: #c9d5e4; }
+#story-reader :is(.sr-ending, .sr-chapter-card) ::selection { background: #b02337; color: #fff; }

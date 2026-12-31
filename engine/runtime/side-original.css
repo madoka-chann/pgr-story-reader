@@ -1,0 +1,47 @@
+/* Event, interlude and character maps as the client lays them out: the map takes the whole screen and the site's
+   own controls lie over it. --so-u is one unit of the client's 1920×1080 canvas. */
+.gd-shell[data-view=side-map]:has(>.gs-original){display:flex;flex-direction:column;background:#111;}
+.gd-shell[data-view=side-map]:has(>.gs-original)>.gd-top{position:absolute;inset:0 0 auto;z-index:3;background:linear-gradient(#0c141c48,transparent);pointer-events:none;}
+.gd-shell[data-view=side-map]:has(>.gs-original)>.gd-top button{pointer-events:auto;}
+/* An open card lies over the bar as well, with its close button. */
+.gd-shell[data-view=side-map]:has(>.gs-original :is(.gs-native-detail,.gs-map-detail))>.gd-top{z-index:0;visibility:hidden;}
+.gs-native-map.gs-original{flex:1;height:100%;display:block;background:#111 none!important;}
+:is(.go-back,.go-front){position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.go-front{z-index:1;}
+.gs-original .go-cover{left:0!important;top:0!important;width:100%!important;height:100%!important;transform:none!important;object-fit:cover;}
+.gs-original .gs-map-scroll{position:absolute;top:0;height:100%;display:block;overflow:auto;isolation:isolate;scrollbar-width:none;touch-action:pan-x pan-y pinch-zoom;}
+.gs-original .gs-map-scroll::-webkit-scrollbar{display:none;}
+.gs-original[data-go-view=strip] .gs-map-scroll{overflow-y:hidden;}
+.gs-original .gs-map-scroll:focus-visible{outline:2px solid #56caff;outline-offset:-4px;box-shadow:inset 0 0 0 6px #0b1620;}
+.gs-original .go-held{cursor:grabbing;user-select:none;}
+.gs-original .gs-map-board{position:relative;margin:0;overflow:hidden;overflow:clip;}
+.go-link{position:absolute;height:max(1px,calc(var(--so-u)*2));background:#e9f4ff;box-shadow:0 0 calc(var(--so-u)*7) #9fd4ff;transform-origin:0 50%;}
+.gs-original .go-stage{position:absolute;transform:translate(-50%,-50%);padding:0;border:0;background:none;color:#fff;cursor:pointer;min-width:0;min-height:0;}
+.gs-original .go-stage:hover .so-part{filter:brightness(.88);}
+/* The frame lies around the picture of the stage (side-original.js): a light line with a thin dark one outside it. */
+.gs-original .go-stage:is(:focus-visible,[aria-current]){outline:0;}
+.go-ring{position:absolute;pointer-events:none;}
+.go-ring::after{content:"";position:absolute;inset:-4px;border:2px solid #44bbfc;outline:1px solid #0b1620;}
+.go-stage:not(:focus-visible,[aria-current])>.go-ring,.go-ring:not([style]){visibility:hidden;}
+/* The name of a stage where the client prints none: the site's own, under the tile. */
+.go-name{position:absolute;left:50%;top:calc(100% + var(--so-u)*10);transform:translateX(-50%);width:max-content;max-width:calc(var(--so-u)*270);
+  font:400 max(11px,calc(var(--so-u)*24))/1.25 "PGR Side FontZh","Microsoft YaHei UI",sans-serif;color:#fff;text-shadow:0 0 3px #000e,0 0 5px #000c,0 1px 2px #000e;pointer-events:none;}
+[data-go-light] .go-name{color:#24303c;text-shadow:0 0 3px #fff,0 0 5px #fff,0 0 8px #fff;}
+.gs-original[data-go-light] .gs-map-header h2{color:#24303c;text-shadow:0 0 6px #fff9;}
+
+/* An open card takes the controls of the map away with the bar. */
+.gs-original:has(.gs-native-detail,.gs-map-detail) .gs-map-header :is(button,select){visibility:hidden;}
+.gs-original .gs-map-header{position:absolute;right:calc(var(--so-u)*30);top:calc(var(--so-u)*104);z-index:2;padding:0;background:none;}
+.gs-original .gs-map-header :is(button,select){min-height:32px;font-size:14px;}
+.gs-original .gs-map-header h2{position:fixed;left:calc(var(--so-u)*128);top:calc(var(--so-u)*194);font:400 calc(var(--so-u)*70)/1 "PGR Side FontZh","Microsoft YaHei UI",sans-serif;outline:0;}
+/* The screen prints its own title. */
+.gs-original[data-go-title=true] .gs-map-header h2{width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+@media(orientation:portrait){
+  .gs-original .gs-map-header{right:8px;top:74px;}
+  .gs-original .gs-map-header h2{left:16px;top:118px;font-size:clamp(28px,calc(var(--so-u)*70),50px);}
+}
+/* The client prints no title over the bonds; ours goes above the row, clear of the tiles. */
+.gs-original[data-screen=UiCharacterTowerFetter] .gs-map-header h2{top:max(50px,calc(var(--so-u)*116));font-size:calc(var(--so-u)*56);}
+@media(orientation:portrait){.gs-original[data-screen=UiCharacterTowerFetter] .gs-map-header h2{top:118px;font-size:30px;}}
+/* The lettering of the maps holds only the signs of the Chinese names. */
+html:not([lang="zh-CN"]) .gs-original .gs-map-header h2{font-family:"Microsoft YaHei UI",sans-serif;}

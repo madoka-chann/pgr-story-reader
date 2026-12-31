@@ -1,0 +1,28 @@
+.pg-actions,.pg-entries,.pg-results{display:flex;gap:.55rem;flex-wrap:wrap;margin:.8rem 0}
+.pg-actions button:not([data-slot]),.pg-entries button:not([data-slot]),.pg-results button:not([data-slot]){border:1px solid var(--line,#d8d2c4);border-radius:min(var(--u-key-round,.4rem),14px);padding:.45rem .75rem;background:var(--paper,transparent);color:inherit;cursor:pointer}
+.pg-entries button[aria-current]{border-color:var(--accent,#8d4c2f);font-weight:bold}
+.pg-directory details,.pg-directory summary,#dialogBody>details{margin:.4rem 0}.pg-directory>details>details{margin-left:1rem}.pg-directory summary{cursor:pointer;padding:.32rem 0}
+.pg-results{display:grid}.pg-results button{text-align:left;overflow-wrap:anywhere}.pg-muted{opacity:.78}#dialogBody table{border-collapse:collapse}#dialogBody td{padding:.28rem .6rem;border-bottom:1px solid var(--line,#ccc)}
+#dialogBody input[type=search]{padding:.6rem;min-width:0;max-width:100%;font:inherit}
+#dialogBody > input[type=search]{width:min(100%,32rem)}
+/* Library statistics share one header per column. The figures keep their
+   place even when a long group name takes two lines. */
+#dialogBody:has(> .pg-totals){font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.pg-totals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 10px;padding:16px 12px;background:color-mix(in srgb,var(--ink) 4%,var(--card));border-block:1px solid var(--line)}
+.pg-totals dt{font-size:12px;color:var(--muted)}
+.pg-totals dd{margin:3px 0 0;font:600 clamp(19px,3vw,24px)/1.25 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#dialogBody .pg-coverage{width:100%;font-variant-numeric:tabular-nums}
+#dialogBody .pg-coverage :is(th,td){text-align:right;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+#dialogBody .pg-coverage th:first-child{text-align:left;white-space:normal}
+.pg-coverage thead{background:color-mix(in srgb,var(--ink) 5%,var(--card));font-size:13px;color:var(--muted)}
+.pg-coverage tbody th{font-weight:500}
+.pg-coverage tbody tr:hover{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+@media(max-width:600px){
+  .pg-totals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #dialogBody .pg-coverage :is(th,td){padding:8px 4px;font-size:13px}
+  #dialogBody .pg-coverage thead th{font-size:12px}
+}
+#dialogBody pre{white-space:pre-wrap;overflow-wrap:anywhere}.rs-stage-art:has(.pgr-scene-layers){background:#121418}.rs-stage-art>.rs-stage-illustration{z-index:3}
+.rs-stage-art video{z-index:12}.pg-directory details[open]>summary{font-weight:600}
+.pgr-voice-menu{position:absolute;top:.6rem;right:.6rem;z-index:20;background:#141820da;color:white;padding:.25rem .5rem;font:13px/1.6 system-ui;border-radius:var(--u-panel-round,.3rem)}
+.rs-stage-art.pgr-can-inspect{cursor:pointer}.pgr-scene-layers [data-pgr-actor]:focus-visible{outline:2px solid #eac77b;outline-offset:-4px}

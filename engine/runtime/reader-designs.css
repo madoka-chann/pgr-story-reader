@@ -1,0 +1,499 @@
+/* Reading surfaces only. All designs share the same controls and the same transcript.
+   data-theme identifies the PGR adapter. data-design selects its visual layout. */
+body[data-design] {
+  --design-on:#fff;--design-off:#c9d5e4;--design-active:#ad2238;--design-hover:#ffffff17;
+  --design-focus:#ffadba;--design-border:#a6badc4f;--design-round:2px;
+}
+.reader-masthead .reader-designs {
+  order:2;display:flex;align-items:center;gap:2px;margin-inline-start:auto;
+  padding-inline-end:14px;margin-inline-end:9px;border-right:1px solid var(--design-border)
+}
+.reader-masthead .reader-designs .reader-design {
+  display:inline-flex;gap:6px;align-items:center;justify-content:center;
+  padding:0 11px;height:32px;border:0;min-width:44px;font:600 13px/1 system-ui;
+  border-radius:var(--design-round);color:var(--design-off);background:transparent;box-shadow:none
+}
+.reader-masthead .reader-design svg {width:15px;height:15px}
+.reader-masthead .reader-designs .reader-design:hover {background:var(--design-hover)}
+.reader-masthead .reader-designs .reader-design[aria-pressed=true] {
+  background:var(--design-active);color:var(--design-on)
+}
+.reader-masthead .reader-designs .reader-design:focus-visible,
+.reader-masthead .raven-light:focus-visible {outline:2px solid var(--design-focus);outline-offset:1px}
+@media(max-width:810px){
+  body[data-design] .reader-masthead .brand small{display:none}
+  .reader-masthead .reader-designs{padding-inline-end:6px;margin-inline-end:3px}
+  .reader-masthead .reader-designs .reader-design{padding-inline:8px}
+}
+@media(max-width:600px){
+  body[data-design] .reader-masthead{min-height:46px;padding-inline:max(8px,env(safe-area-inset-left)) max(6px,env(safe-area-inset-right))}
+  body[data-design] .reader-masthead::after{display:none}
+  body[data-design] .reader-masthead .raven-light{height:40px;padding-inline:3px;min-width:38px}
+  body[data-design] .reader-masthead .raven-light span{display:none}
+  .reader-masthead .reader-designs{gap:0;border:0;padding-right:0;margin-right:2px}
+  .reader-masthead .reader-designs .reader-design{height:40px;min-width:44px;padding-inline:4px;font-size:12px}
+}
+@media(max-width:449px){
+  .reader-masthead .reader-designs .reader-design svg{display:none}
+  body[data-design] .reader-masthead .brand{gap:5px}
+  body[data-design] .reader-masthead .brand strong{font-size:14px;letter-spacing:.02em}
+}
+@media(max-width:330px){
+  body[data-design] .reader-masthead .brand .monogram{display:none}
+}
+
+/* Live, local previews. Each diagram uses the brightness in force, without downloading artwork. */
+#dialog .pr-themes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+#dialog .pr-themes .pr-theme {
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;
+  justify-items:center;height:auto;min-width:0;padding:5px 5px 9px;gap:4px;
+  border:1px solid var(--line);border-radius:var(--design-round);
+  background:var(--card);color:var(--ink);font:600 14px/1.35 system-ui;
+}
+#dialog .pr-theme small{font:400 11px/1.35 system-ui;color:var(--muted)}
+#dialog .pr-theme:is(:hover,:focus-visible){border-color:var(--accent)}
+#dialog .pr-theme:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#dialog .pr-theme[aria-pressed=true]{
+  background:var(--soft);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);
+}
+#dialog .pr-theme .design-tick{
+  position:absolute;right:3px;top:3px;color:var(--card);background:var(--accent);
+  border-radius:50%;padding:3px;width:18px;height:18px;stroke-width:3;box-shadow:0 0 0 1px var(--card)
+}
+#dialog .pr-theme[aria-pressed=false] .design-tick{display:none}
+#dialog .pr-theme .design-sample{
+  position:relative;display:block;width:100%;aspect-ratio:1.64;overflow:hidden;
+  border-radius:calc(var(--design-round) * .6);margin-bottom:3px;
+  --sw-paper:#fdfdff;--sw-lines:#abb6c4;--sw-bar:#162235;--sw-ink:#d03148;
+  color:var(--sw-ink);background:
+    linear-gradient(var(--sw-bar) 0 0) top / 100% 11% no-repeat,
+    linear-gradient(var(--sw-ink) 0 0) 0 33% / 9% 14% no-repeat,
+    linear-gradient(var(--sw-bar) 0 0) left / 9% 100% no-repeat,#d7dfe7
+}
+#dialog .design-sample::before,#dialog .design-sample::after{content:"";position:absolute}
+#dialog .design-sample::before{
+  inset:18% 6% 0 15%;background:
+    linear-gradient(113deg,#172538 44%,#556780 44% 51%,#8294ab 51%) top / 100% 36% no-repeat,var(--sw-paper)
+}
+#dialog .design-sample::after{
+  inset:55% 13% 4% 22%;background:
+    linear-gradient(currentColor 0 0) left top / 27% 12% no-repeat,
+    repeating-linear-gradient(transparent 0 18%,var(--sw-lines) 18% 22%) bottom / 100% 92% no-repeat
+}
+#dialog .pr-theme[data-scheme=folio] .design-sample {
+  --sw-paper:#fff9e9;--sw-lines:#b5a990;--sw-ink:#9b3b28;
+  background:linear-gradient(var(--sw-ink) 0 0) 41% 9% / 12% 4% no-repeat,
+    linear-gradient(#b8a589 0 0) center 17% / 90% 1px no-repeat,var(--sw-paper)
+}
+#dialog .pr-theme[data-scheme=folio] .design-sample::before{
+  inset:24% 12% 52%;background:
+    linear-gradient(currentColor 0 0) center 8% / 15% 19% no-repeat,
+    linear-gradient(var(--sw-lines) 0 0) center 70% / 62% 19% no-repeat
+}
+#dialog .pr-theme[data-scheme=folio] .design-sample::after{
+  inset:52% 14% 6%;border-top:1px solid var(--sw-lines);
+  background:repeating-linear-gradient(transparent 0 23%,var(--sw-lines) 23% 27%)
+}
+#dialog .pr-theme[data-scheme=orbit] .design-sample{
+  --sw-paper:#f3fbff;--sw-lines:#86a8cc;--sw-ink:#00abc3;
+  background:linear-gradient(120deg,#071b43,#285b85)
+}
+#dialog .pr-theme[data-scheme=orbit] .design-sample::before{
+  inset:10% 6% 0 17%;border-radius:7px 7px 0 0;background:
+    radial-gradient(ellipse at 74% 30%,transparent 21%,#7eebfa 22%,transparent 24%),
+    linear-gradient(140deg,#15366a,#11abcc) top / 100% 44% no-repeat,var(--sw-paper)
+}
+#dialog .pr-theme[data-scheme=orbit] .design-sample::after{left:24%}
+body.dark #dialog .pr-theme .design-sample {--sw-paper:#1c2837;--sw-lines:#728090;background-color:#354457}
+body.dark #dialog .pr-theme[data-scheme=folio] .design-sample {--sw-paper:#352f28;--sw-lines:#b0a48f;--sw-ink:#e59f7f}
+body.dark #dialog .pr-theme[data-scheme=orbit] .design-sample {--sw-paper:#09223f;--sw-lines:#5a89b6;--sw-ink:#45d8df}
+
+body:is([data-design=folio],[data-design=orbit]) .raven-gap{display:none}
+/* 书简 — printed chapter opener, running head and a horizontal contents strip. */
+body[data-design=folio] {
+  --bg:#eee8dc;--card:#fffbf2;--sheet:#f6f0e4;--ink:#302d25;--muted:#70614f;
+  --line:#cfc2aa;--keyline:#ded3bf;--soft:#f6e5d8;--accent:#983924;--gold:#915a26;
+  --graphite:#483c31;--signal:#ab5235;--raven-shadow:#60482010;
+  --raven-face:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",Georgia,serif;
+  --design-on:var(--card);--design-active:var(--accent);--design-off:var(--muted);
+  --design-border:var(--line);--design-hover:var(--soft);--design-focus:var(--accent);
+  --design-round:3px;--engraving:#ad8a56;--folio-filter:brightness(.32) sepia(.55);
+}
+body.dark[data-design=folio] {
+  --bg:#1b1916;--card:#27231e;--sheet:#302b24;--ink:#f1e5cc;--muted:#cbb89d;
+  --line:#675746;--keyline:#4e4336;--soft:#482e25;--accent:#ffaa87;--gold:#edc08a;
+  --signal:#d18d6a;--graphite:#574236;--engraving:#b59264;--folio-filter:brightness(0) invert(.88) sepia(.4);
+}
+body[data-design=folio] .reader-masthead{
+  background:var(--card);border-bottom:1px solid var(--keyline)
+}
+body[data-design=folio] .reader-masthead::after{height:4px;background:none;border-block:1px solid var(--keyline)}
+body[data-design=folio] .reader-masthead :is(button.brand,.raven-light){color:var(--ink)}
+body[data-design=folio] .reader-masthead .brand strong{font-family:var(--raven-face);font-weight:700}
+body[data-design=folio] .reader-masthead .brand small{color:var(--muted);opacity:1}
+body[data-design=folio] .reader-masthead .raven-light:hover{background:var(--soft)}
+body[data-design=folio] .reader-masthead .monogram img,
+body[data-design=folio] .shell>.rail button .rail-game-icon img{filter:var(--folio-filter)}
+body[data-design=folio]:not(.focus) .shell{
+  background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr;
+}
+body[data-design=folio]:not(.focus) .shell>main{grid-row:3;grid-column:1}
+body[data-design=folio]:not(.focus) .shell>.rail{
+  --library-rail-active:var(--accent);--library-rail-ink:var(--ink);
+  background:var(--sheet);border:0;border-bottom:1px solid var(--line);
+  grid-row:2;grid-column:1;display:flex;flex-direction:row;align-items:center;
+  position:relative;gap:0;overflow:auto hidden;scrollbar-width:none;
+  height:auto;max-height:none;width:100%;padding:0;justify-content:safe center;
+}
+body[data-design=folio] .shell>.rail nav{flex-direction:row;align-items:stretch;gap:0}
+body[data-design=folio] .shell>.rail button[data-action]{
+  margin:0;border-radius:0;min-height:46px;clip-path:none;color:var(--muted);
+}
+body[data-design=folio] .shell>.rail nav button::after {display:none}
+body[data-design=folio] .shell>.rail button[data-action]:is(:hover,:focus-visible){background:var(--soft);color:var(--ink)}
+body[data-design=folio] .shell>.rail button[data-action][aria-current=page]{
+  color:var(--accent);background:transparent;font-weight:700;clip-path:none
+}
+body[data-design=folio] .shell>.rail button[data-action][aria-current=page]::before{
+  inset:auto 12% 1px;width:auto;height:2px;background:var(--accent)
+}
+@media(min-width:601px){
+  body[data-design=folio] .shell>.rail button[data-action]{
+    flex-direction:row;gap:7px;padding-inline:clamp(7px,1.12vw,18px);font-size:13px;min-height:44px;
+  }
+  body[data-design=folio] .shell>.rail button[data-action] :is(i,svg[data-icon]){width:17px;height:17px}
+  body[data-design=folio] .shell>.rail .rail-caption-extra{display:none}
+}
+@media(min-width:1300px){
+  body[data-design=folio]:not(.focus,.pgr-reading-settings-open) .shell{grid-template-rows:auto 1fr}
+  body[data-design=folio]:not(.focus,.pgr-reading-settings-open) .reader-masthead{grid-row:1;min-height:61px}
+  body[data-design=folio]:not(.focus,.pgr-reading-settings-open) .reader-masthead::after {display:none}
+  body[data-design=folio]:not(.focus,.pgr-reading-settings-open) .shell>.rail {
+    grid-row:1;align-self:center;justify-self:center;background:transparent;border:0;width:max-content;
+  }
+  body[data-design=folio]:not(.focus,.pgr-reading-settings-open) .shell>main{grid-row:2}
+  body[data-design=folio] .shell>.rail button[data-action]{padding-inline:12px}
+}
+@media(min-width:1300px) and (max-width:1499px){
+  body[data-design=folio] .reader-masthead .brand small{display:none}
+}
+body[data-design=folio].rt-reading main:has(#reading > .rs-stage-illustrated) {
+  background:linear-gradient(to right,#aa8d5710,transparent 18% 82%,#aa8d5710),var(--bg)
+}
+body[data-design=folio].rt-reading:not(.focus,.pgr-cinema) main:has(#reading > .rs-stage-illustrated)>.top {
+  background:var(--bg);border-bottom:0;color:var(--muted)
+}
+body[data-design=folio].rt-reading .top #breadcrumb::before{
+  width:8px;height:8px;transform:rotate(45deg);background:none;border:1px solid var(--engraving)
+}
+body[data-design=folio].rt-reading:not(.focus) .page:has(#reading > .rs-stage-illustrated){padding-top:2px}
+body[data-design=folio].rt-reading .chapter-head:has(~ #reading > .rs-stage-illustrated){
+  text-align:center;justify-items:center;color:var(--ink);background:var(--card);gap:9px;
+  padding:20px 20px 22px;min-height:156px;border-top:3px double var(--engraving)
+}
+body[data-design=folio].rt-reading .chapter-head:has(~ #reading > .rs-stage-illustrated)::before{
+  background:var(--chapter-art,none) right 50% / 52% auto no-repeat;
+  filter:grayscale(1) sepia(.65);opacity:.23;
+  mask-image:linear-gradient(90deg,transparent 60%,black);
+}
+body[data-design=folio].rt-reading .chapter-head:has(~ #reading > .rs-stage-illustrated)::after{
+  background:linear-gradient(90deg,transparent,var(--engraving) 26% 74%,transparent) center bottom 4px / 88% 1px no-repeat
+}
+body[data-design=folio].rt-reading .chapter-head:has(~ #reading > .rs-stage-illustrated) h1{
+  max-width:95%;font:600 clamp(28px,3vw,46px)/1.22 var(--raven-face);
+  letter-spacing:.035em;color:var(--ink);text-shadow:none;text-indent:0;
+}
+body[data-design=folio] .raven-index{
+  display:flex;align-items:center;justify-content:center;gap:1em;margin-bottom:.6em;
+  font:500 15px/1.25 Georgia,serif;letter-spacing:.15em;color:var(--accent);transform:none;
+}
+body[data-design=folio] .raven-index::before,body[data-design=folio] .raven-index::after {
+  content:"";width:42px;height:5px;border-block:1px solid var(--engraving);opacity:.8;
+}
+body[data-design=folio].rt-reading .chapter-head:has(~ #reading > .rs-stage-illustrated) .byline{
+  color:var(--muted);text-shadow:none;font:500 14px/1.4 var(--raven-face);letter-spacing:.16em
+}
+body[data-design=folio] .raven-file{display:none}
+body[data-design=folio] #reading > .rs-stage-illustrated{
+  box-shadow:1px 1px 0 var(--line),4px 5px 0 var(--sheet),5px 6px 0 var(--line);
+}
+body[data-design=folio] #reading > .rs-stage-illustrated > .ss-bar{
+  border:0;border-bottom:1px solid var(--line);background:var(--card);box-shadow:none;
+}
+body[data-design=folio] #reading .rs-stage-illustrated .ss-bar .ss-primary .segmented button[data-mode][aria-pressed=true]{
+  color:var(--accent);background:var(--soft);box-shadow:inset 0 -2px var(--accent);clip-path:none;
+}
+body[data-design=folio] #reading .pgr-dialogue-language-labels>span::before{
+  background:transparent;transform:rotate(45deg);height:7px;width:7px;border:1px solid var(--engraving)
+}
+body[data-design=folio] #reading .rs-stage-illustrated .rs-stage-transcript > .pgr-section-recap{
+  display:block;text-align:center;text-wrap:balance;padding:.5em 2% .85em;border:0;clip-path:none;
+  border-bottom:1px solid var(--keyline);background:transparent;
+}
+body[data-design=folio] #reading .pgr-section-recap::before{
+  position:static;display:block;width:auto;color:var(--gold);border:0;
+  font:600 14px/1.5 var(--raven-face);margin-bottom:.4em;letter-spacing:.28em;
+}
+body[data-design=folio] #reading .pgr-section-recap::after{display:none}
+body[data-design=folio] #reading .rs-stage-illustrated .rs-stage-row[aria-current=step]{
+  background:linear-gradient(90deg,transparent,var(--sheet) 4% 96%,transparent)
+}
+body[data-design=folio] #reading .rs-stage-illustrated .rs-stage-row[aria-current=step]>.rs-stage-credit::before{
+  background:var(--accent);width:5px;height:5px;transform:rotate(45deg);top:.75em
+}
+body[data-design=folio] #reading .rs-stage-illustrated .rs-stage-nav > button[data-slot]:last-child:not(:disabled){
+  background:var(--soft);color:var(--accent);border:0
+}
+body[data-design=folio] #reading .rs-stage-illustrated .rs-stage-nav > button[data-slot]:not(:disabled):is(:hover,:focus-visible){
+  background:var(--accent);color:var(--card)
+}
+body[data-design=folio] #reading .rs-stage-illustrated .rs-stage-progress [data-slot=slider-thumb]{border-radius:50%}
+body[data-design=folio] #dialog[data-archive-panel] [data-slot=dialog-content]{
+  border-top:3px double var(--engraving);background:var(--card)
+}
+body[data-design=folio] #dialog[data-archive-panel] .dialoghead{
+  background:var(--sheet);border-bottom:1px solid var(--line);color:var(--ink)
+}
+body[data-design=folio] #dialog[data-archive-panel] #dialogClose{
+  color:var(--ink);border-color:var(--line)
+}
+body[data-design=folio] #dialog[data-archive-panel] #dialogClose:hover{background:var(--soft)}
+body[data-design=folio] #dialog .pr-form .pr-legend{border:0;padding:0;color:var(--gold);letter-spacing:.18em}
+body[data-design=folio] #dialog[data-archive-panel] :is(.pr-row,.pr-check){border-inline:0;border-radius:0}
+@media(max-width:760px),(orientation:landscape) and (max-height:540px){
+  body[data-design=folio].rt-reading .chapter-head:has(~ #reading > .rs-stage-illustrated){min-height:104px;padding:13px 10px;gap:6px}
+  body[data-design=folio].rt-reading .chapter-head:has(~ #reading > .rs-stage-illustrated) h1{font-size:clamp(22px,5.6vw,28px)}
+  body[data-design=folio] .raven-index{font-size:12px;margin-bottom:.4em}
+  body[data-design=folio].rt-reading .chapter-head:has(~ #reading > .rs-stage-illustrated) .byline{font-size:12px;letter-spacing:.05em}
+  body[data-design=folio].rt-reading .chapter-head:has(~ #reading > .rs-stage-illustrated)::before{background-size:max(60%,240px) auto}
+}
+
+/* 星轨 — an orbital map with a free-standing navigation dock and a raised reading surface. */
+body[data-design=orbit] {
+  --bg:#e3eef9;--card:#fcfdff;--sheet:#eaf4fd;--ink:#102b48;--muted:#425f7a;
+  --line:#b1c8dd;--keyline:#d2e2ef;--soft:#daf1fe;--accent:#065d9a;--gold:#086c83;
+  --graphite:#134c88;--signal:#44e7f0;--raven-shadow:#2546721c;
+  --design-on:#082947;--design-off:#c8e1fa;--design-active:#8df2f5;--design-focus:#fff;
+  --design-round:11px;--orbit-halo:#4caadc3f;--orbit-active:#045c9b;
+  --orbit-sky:linear-gradient(110deg,#101e3d,#10355a 65%,#114463);
+}
+body.dark[data-design=orbit]{
+  --bg:#071326;--card:#0e2036;--sheet:#152d49;--ink:#e7f2ff;--muted:#a6c2dc;
+  --line:#355371;--keyline:#243e59;--soft:#123f57;--accent:#69e3f5;--gold:#88c5fe;
+  --graphite:#174d7a;--raven-shadow:#00091b4f;--orbit-halo:#0d6e8d44;
+  --orbit-active:#136295;
+}
+body[data-design=orbit] .reader-masthead {
+  min-height:54px;border-bottom:1px solid #7ccbe545;background:var(--orbit-sky)
+}
+body[data-design=orbit] .reader-masthead .brand small{color:#8feeff}
+body[data-design=orbit] .reader-masthead::after {
+  height:16px;margin-inline:24px;
+  background:
+    radial-gradient(circle at 22% 50%,#94e4fc 1.8px,#547eae 2px,transparent 3.8px),
+    radial-gradient(circle at 65% 50%,#a4f5ff 2.4px,#5edfea25 3px 6px,transparent 7px),
+    radial-gradient(circle at 84% 50%,#60b8e3 1.8px,transparent 2.5px),
+    linear-gradient(90deg,transparent,#5badd4aa,transparent) center / 100% 1px no-repeat
+}
+body[data-design=orbit] .reader-designs{border:1px solid #acdafa4d;padding:2px;border-radius:var(--u-panel-round,24px);background:#07183155}
+body[data-design=orbit] .reader-designs .reader-design,
+body[data-design=orbit] .reader-masthead .raven-light{border-radius:var(--u-key-round,24px)}
+body[data-design=orbit]:not(.focus) .shell{
+  background:radial-gradient(ellipse at 0 5%,var(--orbit-halo),transparent 45%),var(--bg)
+}
+body[data-design=orbit]:not(.focus) .shell>.rail{
+  --library-rail-active:#78e9fe;--library-rail-ink:#daecff;--library-rail-rule:#577da3;
+  border:1px solid #6497bc66;background:linear-gradient(165deg,#153e67,#0c213f 68%);
+  box-shadow:0 14px 27px var(--raven-shadow)
+}
+body[data-design=orbit] .shell>.rail button[data-action]{
+  border-radius:var(--u-key-round,14px);clip-path:none;gap:4px;
+}
+body[data-design=orbit] .shell>.rail button[data-action]:is(:hover,:focus-visible) {background:#205784}
+body[data-design=orbit] .shell>.rail button[data-action][aria-current=page] {
+  clip-path:none;color:#06223b;background:linear-gradient(132deg,#b0f9ff,#58dbea);
+  box-shadow:0 3px 14px #31e5ff36;
+}
+body[data-design=orbit] .shell>.rail button[data-action][aria-current=page]::before{display:none}
+body[data-design=orbit] .shell>.rail button[data-action][aria-current=page] .rail-game-icon img{filter:brightness(.2)}
+@media(min-width:601px){
+  body[data-design=orbit]{--library-rail-width:88px}
+  body[data-design=orbit]:not(.focus) .shell>.rail{
+    top:10px;margin:14px 0 12px 14px;padding:6px;max-height:calc(100dvh - 20px);height:auto;
+    border-radius:var(--u-panel-round,22px);scrollbar-width:none;
+  }
+  body[data-design=orbit] .shell>.rail button[data-action] {min-height:57px}
+}
+@media(max-height:600px) and (min-width:601px){
+  body[data-design=orbit] .shell>.rail button[data-action] {min-height:46px}
+}
+body[data-design=orbit].rt-reading main:has(#reading > .rs-stage-illustrated){
+  background:
+    radial-gradient(ellipse at 92% 235px,var(--orbit-halo) 0,transparent 56%),
+    radial-gradient(circle at 10px 15px,#4694d52b .9px,transparent 1.5px) 0 0 / 104px 87px,
+    radial-gradient(circle at 4px 7px,#5baec545 .6px,transparent 1.2px) 0 0 / 65px 103px
+}
+body[data-design=orbit].rt-reading:not(.focus,.pgr-cinema) main:has(#reading > .rs-stage-illustrated)>.top{
+  border:0;background:var(--bg);
+}
+body[data-design=orbit].rt-reading .top #breadcrumb::before{
+  border:2px solid var(--accent);border-radius:50%;background:none;transform:none;
+  box-shadow:0 0 0 3px var(--orbit-halo);height:8px;width:8px
+}
+body[data-design=orbit].rt-reading:not(.focus) .page:has(#reading > .rs-stage-illustrated){padding-top:5px}
+body[data-design=orbit].rt-reading .chapter-head:has(~ #reading > .rs-stage-illustrated){
+  min-height:clamp(168px,13vw,216px);margin-bottom:14px;align-content:center;
+  border-radius:var(--u-panel-round,24px);box-shadow:0 12px 34px var(--raven-shadow);background:#0b1f42;
+}
+body[data-design=orbit].rt-reading .chapter-head:has(~ #reading > .rs-stage-illustrated)::before{
+  background:
+    linear-gradient(102deg,#091a39 2%,#0d3159ed 31%,#124a6d91 55%,#0d2d5538 79%,#092744a3),
+    linear-gradient(to top,#082447d9,transparent 65%),
+    var(--chapter-art,linear-gradient(145deg,#254878,#467fbd)) right 44% / 76% auto no-repeat;
+}
+body[data-design=orbit].rt-reading .chapter-head:has(~ #reading > .rs-stage-illustrated)::after{
+  background:
+    radial-gradient(circle at 93% 32%,white 1px,#67f7ff 2px,transparent 4px),
+    radial-gradient(circle at 66% 75%,white 1px,transparent 2.3px),
+    radial-gradient(circle at 37% 25%,#daedff 1px,transparent 2px),
+    radial-gradient(circle at 55% 30%,#9bf6ff 1px,transparent 2px),
+    radial-gradient(circle at 95% 82%,white 1px,#78ddff 1.5px,transparent 3px),
+    radial-gradient(ellipse 30% 116% at 73% 71%,transparent 72%,#9ceaff55 72.25%,transparent 72.75% 82%,#a6fcff35 82.25%,transparent 82.7%),
+    radial-gradient(ellipse 51% 78% at 76% 117%,#16dfea35 0%,transparent 65%),
+    radial-gradient(circle at 43% 2%,#358fcd4a,transparent 29%);
+}
+body[data-design=orbit].rt-reading .chapter-head:has(~ #reading > .rs-stage-illustrated) h1{
+  font-size:clamp(32px,3.1vw,54px);letter-spacing:.035em;line-height:1.15;
+  text-shadow:0 2px 14px #102039;
+}
+body[data-design=orbit] .raven-index {
+  display:flex;align-items:center;gap:10px;width:fit-content;margin:0 0 12px;
+  color:#a2faff;transform:none;font:600 15px/1.2 var(--raven-mono);letter-spacing:.16em
+}
+body[data-design=orbit] .raven-index::before{
+  content:"";box-sizing:border-box;width:12px;height:12px;
+  border:2px solid #74f5ff;border-radius:50%;box-shadow:0 0 9px #42eef4;
+}
+body[data-design=orbit] .raven-index::after{
+  content:"";width:60px;height:1px;background:linear-gradient(90deg,#89ecfa,transparent)
+}
+body[data-design=orbit].rt-reading .chapter-head:has(~ #reading > .rs-stage-illustrated) .byline{color:#c4eaff}
+body[data-design=orbit] .raven-file{
+  bottom:21px;right:28px;color:#c8f6ff;letter-spacing:.17em;text-shadow:1px 1px 3px #061930
+}
+body[data-design=orbit] .raven-file::before{
+  width:52px;height:7px;background:
+    radial-gradient(circle at 50% 50%,#7affff 2px,transparent 3px) right / 13px 7px
+}
+body[data-design=orbit] #reading > .rs-stage-illustrated {
+  border-radius:var(--u-panel-round,18px);box-shadow:0 12px 28px var(--raven-shadow);
+}
+body[data-design=orbit] #reading > .rs-stage-illustrated > .ss-bar {
+  border-radius:var(--u-panel-round,17px) var(--u-panel-round,17px) 0 0;border-top:0;
+  box-shadow:0 1px 0 var(--keyline);background:var(--card)
+}
+body[data-design=orbit] #reading .rs-stage-illustrated .ss-bar .ss-primary .segmented{
+  border-radius:var(--u-box-round,22px);background:var(--sheet)
+}
+body[data-design=orbit] #reading .rs-stage-illustrated .ss-primary .segmented button[data-mode]{
+  border-radius:var(--u-key-round,22px);clip-path:none
+}
+body[data-design=orbit] #reading .rs-stage-illustrated .ss-bar .ss-primary .segmented button[data-mode][aria-pressed=true] {
+  border-radius:var(--u-key-round,22px);clip-path:none;background:var(--orbit-active);color:#fff;box-shadow:none
+}
+body[data-design=orbit] #reading .rs-stage-illustrated .ss-bar :is(.ss-panel,.mp-player>.mp-card,.rt-languages-popover) {
+  border-radius:var(--u-panel-round,15px);border-top:1px solid var(--line);
+}
+body[data-design=orbit] #reading .pgr-dialogue-language-labels>span::before{
+  border-radius:50%;height:7px;width:7px;transform:none;background:var(--accent);
+  box-shadow:0 0 0 3px var(--soft);
+}
+body[data-design=orbit] #reading .pgr-dialogue-language-labels>.pgr-dialogue-secondary-label::before{background:#7986d6}
+body[data-design=orbit] #reading .rs-stage-illustrated .rs-stage-transcript > .pgr-section-recap {
+  clip-path:none;border-radius:var(--u-panel-round,16px);border:1px solid var(--keyline);
+  background:linear-gradient(110deg,var(--soft),var(--sheet) 57%);
+}
+body[data-design=orbit] #reading .pgr-section-recap::before{color:var(--accent)}
+body[data-design=orbit] #reading .pgr-section-recap::after{display:none}
+body[data-design=orbit] #reading .rs-stage-illustrated .rs-stage-row[aria-current=step]{
+  background:linear-gradient(90deg,var(--soft),transparent)
+}
+body[data-design=orbit] #reading .rs-stage-illustrated .rs-stage-row[aria-current=step]>.rs-stage-credit::before{
+  background:var(--accent);width:4px;top:.3em;border-radius:6px;
+}
+body[data-design=orbit] #reading .rs-stage-illustrated .rs-stage-nav>button[data-slot] {border-radius:var(--u-key-round,22px)}
+body[data-design=orbit] #reading .rs-stage-illustrated .rs-stage-nav>button[data-slot]:last-child:not(:disabled){
+  background:var(--orbit-active);color:#fff;border:0
+}
+body[data-design=orbit] #reading .rs-stage-illustrated .rs-stage-nav>button[data-slot]:not(:disabled):is(:hover,:focus-visible){
+  background:var(--accent);color:var(--card)
+}
+body[data-design=orbit] #reading .rs-stage-illustrated .rs-stage-progress [data-slot=slider-thumb]{border-radius:50%;box-shadow:0 0 0 4px var(--soft)}
+body[data-design=orbit] #dialog[data-archive-panel] [data-slot=dialog-content]{
+  border:1px solid var(--line);border-radius:var(--u-panel-round,18px)
+}
+body[data-design=orbit] #dialog[data-archive-panel=settings] [data-slot=dialog-content] {border-radius:0}
+body[data-design=orbit] #dialog[data-archive-panel] .dialoghead{
+  background:var(--orbit-sky);border-bottom:2px solid var(--signal);
+}
+body[data-design=orbit] #dialog[data-archive-panel] :is(.pr-option,.pr-action,.pr-select,.pr-number,.pr-step,.ls-input-row input,.ls-input-row button,.ls-result){
+  border-radius:var(--u-box-round,10px)
+}
+body[data-design=orbit] #dialog .pr-form .pr-option[aria-pressed=true],
+body[data-design=orbit] #dialog .ls-search>.ls-tabs [aria-pressed=true]{
+  color:var(--accent);border-color:var(--line);background:var(--soft);box-shadow:none;
+}
+body[data-design=orbit] #dialog .pr-form .pr-legend{border:0;padding-left:0}
+body[data-design=orbit] #dialog .pr-form .pr-legend::before{
+  content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 9px 2px 3px;
+  background:var(--accent);box-shadow:0 0 0 3px var(--soft);
+}
+@media(max-width:760px),(orientation:landscape) and (max-height:540px){
+  body[data-design=orbit].rt-reading .chapter-head:has(~ #reading > .rs-stage-illustrated){
+    border-radius:var(--u-panel-round,16px);min-height:117px;margin-bottom:9px;
+  }
+  body[data-design=orbit].rt-reading .chapter-head:has(~ #reading > .rs-stage-illustrated)::before{
+    background-size:auto,auto,auto max(100%,44vw)
+  }
+  body[data-design=orbit].rt-reading .chapter-head:has(~ #reading > .rs-stage-illustrated) h1{font-size:clamp(23px,5.9vw,29px)}
+  body[data-design=orbit] .raven-index{font-size:12px;margin-bottom:6px}
+  body[data-design=orbit] .raven-index::after{width:32px}
+}
+@media(max-width:600px){
+  body[data-design=orbit] .reader-masthead{min-height:50px}
+  body[data-design=orbit] .reader-designs{padding:1px}
+  body[data-design=orbit]:not(.focus) .shell>.rail{
+    border:0;border-radius:0 0 var(--u-panel-round,16px) var(--u-panel-round,16px);box-shadow:none;padding-block:3px;
+  }
+  body[data-design=orbit] .shell>.rail button[data-action]{border-radius:var(--u-key-round,10px);gap:2px}
+}
+@media(orientation:landscape) and (max-height:540px){
+  /* In landscape keep the chapter identification and its actions on one line when they fit. */
+  body[data-design].rt-reading .chapter-head:has(~ #reading > .rs-stage-illustrated){
+    min-height:48px;display:flex;gap:5px 18px;padding:9px 16px;align-items:center;
+  }
+  body[data-design=folio].rt-reading .chapter-head:has(~ #reading > .rs-stage-illustrated){justify-content:center}
+  body[data-design].rt-reading .chapter-head:has(~ #reading > .rs-stage-illustrated) h1{font-size:20px}
+  body[data-design] .raven-index{display:inline;margin:0}
+  body[data-design] .raven-index::before,body[data-design] .raven-index::after{display:none}
+  body[data-design] .raven-gap{display:inline}
+  body[data-design].rt-reading .chapter-head:has(~ #reading > .rs-stage-illustrated) .byline{font-size:12px;letter-spacing:.04em}
+  body[data-design=orbit] .reader-masthead{min-height:46px}
+  body[data-design=orbit] .reader-masthead .reader-design{min-height:38px}
+  body[data-design=orbit].rt-reading .chapter-head:has(~ #reading > .rs-stage-illustrated)::before{background-size:auto,auto,76% auto}
+  body[data-design=folio] #reading .rs-stage-illustrated .rs-stage-transcript > .pgr-section-recap{padding-block-start:0}
+  body[data-design] #reading .rs-stage-illustrated .rs-stage-transcript > .pgr-section-recap {margin-block:6px}
+  body[data-design] #reading .rs-stage-illustrated .rs-stage-transcript > .pgr-section-recap::before {
+    display:inline;position:static;float:inline-start;line-height:1.8;margin:0 .75em 0 0;border:0;width:auto;font-size:13px
+  }
+}
+@media(hover:none){
+  #dialog .pr-theme:not([aria-pressed=true]):hover{border-color:var(--line)}
+}
+@media(forced-colors:active) {
+  .reader-masthead .reader-designs .reader-design[aria-pressed=true],#dialog .pr-theme[aria-pressed=true]{
+    outline:2px solid Highlight;outline-offset:-3px
+  }
+  body[data-design] .shell>.rail button[data-action][aria-current=page]{outline:2px solid Highlight;outline-offset:-3px}
+  body[data-design] .shell>.rail button .rail-game-icon img{filter:none}
+}

@@ -1,0 +1,5 @@
+#!/bin/sh
+rules="$(git rev-parse --show-toplevel)/scripts/commit-rules.cjs"
+# 旧分支上的脚本还没有这道检查，放过。
+grep -q '"pre-push"' "$rules" 2>/dev/null || exit 0
+exec node "$rules" pre-push "$@"

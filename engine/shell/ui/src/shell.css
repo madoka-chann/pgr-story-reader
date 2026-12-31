@@ -1,0 +1,55 @@
+/*
+ * Reader shell pieces drawn as shadcn components where the element itself must stay native
+ * because the reader script and the tests address it directly.
+ */
+
+/* #readerProgress is a native <progress> (reader.js sets .value); drawn as shadcn Progress. */
+progress#readerProgress {
+  appearance: none;
+  -webkit-appearance: none;
+  inline-size: min(12rem, 30vw);
+  block-size: 6px;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ink) 10%, var(--card));
+  color: var(--accent);
+}
+progress#readerProgress::-webkit-progress-bar {
+  background: color-mix(in srgb, var(--ink) 10%, var(--card));
+  border-radius: 999px;
+}
+progress#readerProgress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 999px;
+  transition: inline-size 0.2s ease;
+}
+progress#readerProgress::-moz-progress-bar {
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+/* Selected state of a toggle button built with PGRUI.setPressed: soft fill, accent text, 650.
+   Two attribute selectors outweigh one utility class; a module's own rule for a control is more
+   specific still and wins. */
+[data-slot='button'][aria-pressed='true'] {
+  background-color: var(--soft);
+  color: var(--accent);
+  font-weight: 650;
+}
+
+/* Base UI listens on Control, not on its wider host. Leave the visible rail thin. */
+[data-slot='slider-control'][data-orientation='horizontal'] { min-height: 26px; }
+@media (pointer: coarse) {
+  [data-slot='slider-control'][data-orientation='horizontal'] { min-height: 44px; }
+}
+[data-slot='slider-thumb']:has(input:focus-visible) {
+  outline: 2px solid var(--ui-ring);
+  outline-offset: 3px;
+}
+
+/* The toaster sits above an open dialog's backdrop and keeps the reader's palette. */
+#pgr-toaster [data-sonner-toaster] {
+  z-index: 2147483000;
+  font-family: Inter, "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+}

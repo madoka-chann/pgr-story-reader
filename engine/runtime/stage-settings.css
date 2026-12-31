@@ -1,0 +1,141 @@
+.rs-stage .ss-bar {
+  --ss-bg:#17232f;--ss-face:#243441;--ss-line:#52606a;--ss-text:#eef4f7;
+  --ss-muted:#b4c3cc;--ss-accent:#65d3f6;
+  position:relative;z-index:8;display:block;flex:none;overflow:visible;
+  padding:5px clamp(8px,2vw,24px);color:var(--ss-text);
+  background:linear-gradient(105deg,#283744,#172430 66%);border-bottom:1px solid #53616c;
+  font:500 14px/1.4 system-ui,sans-serif;
+}
+.rs-stage .ss-primary,.ss-primary .ss-navigation,.ss-primary .rs-stage-preload{
+  display:flex;align-items:center;flex-wrap:nowrap;gap:6px;min-width:0;
+}
+.ss-primary{justify-content:flex-end}
+.ss-primary .ss-navigation{margin-right:auto}
+.ss-primary .ss-navigation:empty{display:none}
+.rs-stage .ss-bar :is(button,select,summary):not([data-slot]) {
+  box-sizing:border-box;min-height:34px;max-width:100%;margin:0;padding:5px 10px;
+  border:1px solid var(--ss-line);border-radius:var(--u-box-round,2px);background:var(--ss-face);color:var(--ss-text);
+  font:inherit;line-height:1.32;cursor:pointer;
+}
+.ss-bar :is(button,select,summary):not([data-slot],:disabled):hover{border-color:var(--ss-accent);background:#314756}
+.ss-bar :is(button,select,summary,input):not([data-slot],[aria-hidden]):focus-visible{outline:2px solid var(--ss-accent);outline-offset:1px}
+.rs-stage .ss-bar [aria-pressed=true],.rs-stage .ss-bar summary:is(:hover,:focus-visible),
+.rs-stage .ss-bar .ss-trigger[aria-expanded=true]{border-color:var(--ss-accent);color:#b8ecfc}
+.ss-bar button:not([data-slot]):disabled{opacity:.45}
+.rs-stage .ss-bar .rs-stage-preload{flex:0 0 auto;gap:6px}
+.ss-bar .mp-hint{gap:0}
+.ss-bar .mp-player>summary{list-style:none}
+.ss-bar .mp-player>summary::-webkit-details-marker,.ss-bar .mp-preload>summary::-webkit-details-marker{display:none}
+.ss-bar .mp-player>summary::before{content:'♪';color:var(--ss-accent);margin-right:.4em}
+.ss-bar .ss-trigger::before{content:'⚙';color:var(--ss-accent);margin-right:.4em}
+.ss-bar .mp-hint button:not([data-slot]){border-color:#56818e;color:#c5efff}
+.ss-bar .ss-panel,.ss-bar .mp-player>.mp-card{
+  position:absolute;top:calc(100% + 3px);right:0;left:auto;z-index:10;
+  width:min(360px,calc(100vw - 18px));min-width:0;max-width:100vw;max-height:min(68dvh,540px);
+  overflow:auto;overscroll-behavior:contain;box-sizing:border-box;
+  padding:14px 16px;background:var(--ss-bg);color:var(--ss-text);
+  border:1px solid var(--ss-line);border-top:2px solid var(--ss-accent);
+  border-radius:0;box-shadow:0 12px 25px #060d174d;scrollbar-width:thin;
+}
+.ss-bar .mp-player{position:static}
+.ss-bar .mp-player>.mp-card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ss-bar .mp-player:not([open])>.mp-card{display:none}
+.ss-bar .mp-track,.ss-bar .mp-status,.ss-bar .mp-volume,.ss-bar .mp-mute{grid-column:1/-1}
+.ss-bar .mp-track,.ss-bar .ss-heading strong{font-weight:650;font-size:17px;letter-spacing:.02em}
+.ss-bar .mp-status,.ss-bar .mp-progress{color:var(--ss-muted)}
+.ss-bar .mp-volume{display:grid;grid-template-columns:6em minmax(50px,1fr) 3em;gap:6px;align-items:center}
+.ss-bar .mp-volume pgr-slider{width:100%;min-width:0}
+.ss-bar .mp-level{text-align:right;color:var(--ss-text)}
+.ss-bar .ss-panel{width:min(430px,calc(100vw - 18px))}
+.ss-heading,.ss-tabs,.ss-actions,.ss-fields,.ss-panel .rs-stage-toolset{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ss-heading{justify-content:space-between;flex-wrap:nowrap;margin-bottom:12px}
+.ss-tabs{gap:0;border-bottom:1px solid var(--ss-line);margin-bottom:10px}
+.rs-stage .ss-tabs .ss-tab{flex:1;border:0;border-radius:0;border-bottom:2px solid transparent;background:transparent;min-height:36px;color:var(--ss-muted)}
+.rs-stage .ss-tabs .ss-tab[aria-selected=true]{border-bottom-color:var(--ss-accent);color:var(--ss-text);background:#283948}
+.rs-stage .ss-tabs .ss-tab:not([aria-selected=true]):hover{color:var(--ss-text)}
+.ss-tab-content:not([hidden]){display:grid;gap:10px}
+.ss-panel [hidden],.ss-bar .ss-panel[hidden],.ss-bar .mp-hint[hidden]{display:none!important}
+.ss-panel .rs-stage-toolset,.ss-panel .ss-fields{padding:0;margin:0;border:0}
+.ss-panel .ss-actions:empty,.ss-panel .rs-stage-toolset:empty{display:none}
+.ss-panel .rs-stage-check{color:var(--ss-text);display:inline-flex;align-items:center;gap:8px;padding:5px 4px;cursor:pointer}
+.ss-panel .rs-stage-select,.ss-panel .mp-route{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:1 1 160px;color:var(--ss-muted);white-space:nowrap}
+.ss-panel .mp-route{border:0;background:transparent}
+.ss-panel .mp-preload{color:var(--ss-text)}
+.ss-panel .mp-preload>.mp-card{display:block;background:var(--ss-face);color:var(--ss-text)}
+.ss-panel .mp-preload>summary{width:100%;justify-content:flex-start}
+.ss-panel .mp-preload>.mp-card{position:static;box-shadow:none;width:auto;max-width:none;min-width:0;max-height:none;margin:7px 0 0;padding:9px;border:1px solid var(--ss-line)}
+.ss-panel .mp-preload:not([open])>.mp-card{display:none}
+.ss-panel .mp-preload>.mp-card>*+*{margin-top:7px}
+.ss-panel fieldset{border-color:var(--ss-line)}.ss-panel legend{color:var(--ss-muted)}
+/* The font-size stepper is drawn for the dark stage; inside the panel it takes the panel's own text colours. */
+.ss-panel .rs-theater-font{color:var(--ss-muted)}
+.ss-panel .rs-theater-font output{color:var(--ss-text)}
+@media(max-width:760px){
+  .rs-stage.pgr-immersive .ss-bar,.rs-stage .ss-bar{padding:3px 5px;display:block;overflow:visible;min-height:0}
+  .ss-bar .ss-primary,.ss-primary .ss-navigation,.rs-stage .ss-bar .rs-stage-preload{gap:3px}
+  .rs-stage .ss-primary button,.rs-stage .ss-primary .mp-player>summary{min-height:42px;padding:4px 6px;font-size:13px}
+  .rs-stage .ss-primary .mp-player {flex:0 0 auto}
+  .ss-bar .ss-trigger::before,.ss-bar .mp-player>summary::before{display:none}
+  .ss-bar .mp-player>.mp-card,.ss-bar .ss-panel{right:2px;width:min(430px,calc(100% - 4px));max-height:66dvh;margin:0}
+  .rs-stage .ss-panel :is(button,summary,[data-slot=select-trigger]){min-height:42px}
+  .rs-stage .ss-panel .rs-stage-toolset{flex-wrap:wrap;flex:auto}
+}
+@media(max-width:390px){
+  .rs-stage .ss-bar .ss-primary button,.rs-stage .ss-bar .ss-primary .mp-player>summary {font-size:12px;padding-inline:4px}
+  .ss-primary .ss-navigation button:nth-child(3){max-width:4.5em;overflow:hidden;text-overflow:ellipsis}
+}
+
+/* Keep the two escape routes and tab strip available while the tab itself scrolls. */
+#reading .ss-bar .ss-panel:not([hidden]){
+  display:flex;flex-direction:column;overflow:hidden;
+  padding:8px clamp(10px,2vw,16px) 12px;
+}
+#reading .ss-panel .ss-tab-content:not([hidden]){
+  overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  min-height:0;min-width:0;grid-template-columns:minmax(0,1fr);padding:3px;
+}
+#reading .ss-panel :is(.ss-heading,.ss-tabs){flex:none;margin:0 0 6px}
+#reading .ss-heading .ss-reading {margin-inline-start:auto;color:var(--accent);font-weight:550}
+#reading .ss-bar .ss-heading .ss-dismiss{min-width:40px;min-height:40px}
+#reading .ss-panel .ss-display-options{display:flex;gap:8px}
+#reading .ss-panel :is(.ss-display-options,.ss-native-note):empty {display:none}
+#reading .ss-panel .ss-native-note{width:100%;font-size:13px;color:var(--muted)}
+#reading .ss-panel .ss-fields{gap:8px;min-width:0}
+#reading .ss-panel .ss-switches{
+  width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;
+  border-block:1px solid var(--line);padding-block:4px;
+}
+#reading .ss-panel .rs-stage-check{
+  min-height:40px;font-size:14px;white-space:normal;gap:6px;padding:4px 0;
+}
+#reading .ss-panel .rs-stage-check pgr-switch{flex:none}
+#reading .ss-panel .rs-stage-check:has([aria-label="显示“观看演出”按钮"]){grid-column:1/-1;order:1}
+#reading .ss-panel .rs-theater-font{flex:1 1 100%;justify-content:space-between}
+#reading .ss-panel :is(.ss-scene-actions,.ss-actions){
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+}
+#reading .ss-panel .ss-actions:empty{display:none}
+#reading .ss-panel .ss-scene-actions{justify-content:space-between}
+#reading .ss-panel .ss-scene-actions .rs-stage-toolset {display:contents}
+#reading .ss-panel .ss-scene-actions button{padding-inline:7px;flex:1 1 auto}
+#reading .ss-panel .rs-stage-select{order:-1;flex-basis:100%}
+#reading .ss-panel .rs-stage-select pgr-select{min-width:106px}
+#reading .ss-panel .ss-actions>button{flex:1 1 auto}
+#reading .ss-panel .rs-theater-font button{min-width:40px}
+#reading .ss-panel .rs-theater-font output{min-width:3em;text-align:center}
+body #reading .rs-stage-illustrated .ss-panel .rs-stage-nav {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+  padding:0 0 12px;box-shadow:none;border-top:none;border-bottom:1px solid var(--line);
+}
+#reading .ss-panel .rs-stage-progress{grid-area:1/1/2/-1;gap:12px;min-height:40px;color:var(--ink)}
+#reading .ss-panel .rs-stage-progress pgr-slider{width:auto;flex:1;min-width:0}
+#reading .ss-panel .rs-stage-progress>span{white-space:nowrap;text-align:end}
+@media(pointer:coarse),(max-width:760px) {
+  #reading .ss-panel :is(.ss-tab,.rs-stage-btn,.rs-stage-check,summary,[data-slot=select-trigger]),
+  #reading .ss-bar .ss-heading :is(.ss-reading,.ss-dismiss){min-height:44px}
+  #reading .ss-bar .ss-heading .ss-dismiss{min-width:44px}
+}
+@media(max-height:540px){
+  #reading .ss-bar .ss-panel:not([hidden]){padding-block:2px 6px}
+  #reading .ss-panel :is(.ss-heading,.ss-tabs){margin-bottom:2px}
+}

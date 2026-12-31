@@ -1,0 +1,11 @@
+.pg-guide{max-width:60rem;margin:auto}
+.pg-guide-modes{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.pg-guide p{margin:.8rem 0}
+.pg-guide details{margin:.5rem 0}
+.pg-guide summary{font-weight:600}
+.pg-guide li{padding:.24rem 0}
+.pg-guide li [data-slot=button]{padding-inline:.35rem}
+.pg-guide a{color:var(--accent);text-underline-offset:.2em}
+.pg-guide li small{display:inline-block;color:var(--muted);margin-inline:.35rem}
+.pg-guide h3{font-size:1rem;margin:.6rem 0}
+.pg-guide :is(ul,ol){padding-inline-start:1.7rem}

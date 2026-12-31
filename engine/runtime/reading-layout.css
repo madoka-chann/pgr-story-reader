@@ -1,0 +1,407 @@
+/* Illustrated reading uses one sheet of text across the reading area. */
+main:has(#reading > .rs-stage-illustrated) {
+  background: var(--card);
+}
+.page:has(#reading > .rs-stage-illustrated) { padding-block-start: clamp(14px, 2.5vh, 26px); }
+body.rt-reading .chapter-head {
+  margin-block-end:18px;
+  padding-inline-start:clamp(13px,1.3vw,20px);
+  border-inline-start:3px solid var(--accent);
+  overflow-wrap:anywhere;
+}
+body.rt-reading .chapter-head h1 {
+  margin:0 0 8px;font-size:clamp(25px,2.5vw,40px);line-height:1.28;
+  letter-spacing:.025em;text-wrap:balance;
+}
+body.rt-reading .byline { font-size:13px;line-height:1.5; }
+@media (max-width:600px) {
+  .page:has(#reading > .rs-stage-illustrated) { padding-block-start:14px; }
+  body.rt-reading .chapter-head { margin-block-end:14px;padding-inline-start:10px; }
+  body.rt-reading .chapter-head h1 { margin-bottom:4px; }
+  body.rt-reading .byline { font-size:12px; }
+}
+@media (orientation:landscape) and (max-height:540px) {
+  .page:has(#reading > .rs-stage-illustrated) { padding-block-start:8px; }
+  body.rt-reading .chapter-head { display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;margin-block-end:8px; }
+  body.rt-reading .chapter-head h1 { margin:0;font-size:21px; }
+}
+body[data-theme=pgr] #reading .rs-stage-illustrated .pgr-dialogue-speaker { color:var(--ink); }
+body[data-theme=pgr] #reading .rs-stage-illustrated .pgr-dialogue-byline .pgr-speaker-avatar {
+  border-radius:var(--u-pic-round,1px);outline:1px solid var(--prose-rule);outline-offset:1px;
+}
+body[data-theme=pgr] #reading .rs-stage-illustrated .rs-stage-choices {
+  margin-block:.5em .9em;padding-inline:clamp(8px,1.2vw,18px);box-sizing:border-box;
+}
+body[data-theme=pgr] #reading .rs-stage-illustrated .pgr-choices-title {
+  margin:.9em 0 .45em;color:var(--muted);opacity:1;
+}
+body[data-theme=pgr] #reading .rs-stage-illustrated .rs-stage-option {
+  color:var(--ink);padding-inline:0;border-color:var(--prose-rule);min-height:44px;
+}
+body[data-theme=pgr] #reading .rs-stage-illustrated .rs-stage-option:last-child {border-bottom:0}
+body[data-theme=pgr] #reading .rs-stage-illustrated .rs-stage-option::before {
+  color:var(--accent);opacity:1;font-weight:650;
+}
+body[data-theme=pgr] #reading .rs-stage-illustrated .rs-stage-option:is(:focus-visible,[aria-pressed=true]) {
+  background:var(--soft);color:var(--accent);
+}
+#reading > .rs-stage-illustrated {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  --prose-rule: color-mix(in srgb, var(--ink) 14%, var(--card));
+  --prose-gutter: clamp(24px, 2.2vw, 36px);
+}
+/* A tablet's 44px bookmark target must not cover the last word on a line. */
+@media (min-width:601px) and (any-pointer:coarse) {
+  #reading > .rs-stage-illustrated { --prose-gutter:44px; }
+}
+#reading > .rs-stage-illustrated > .ss-bar { border-block: 0; }
+#reading .rs-stage-illustrated .rs-stage-body.rs-stage-text-only {
+  display: block;
+  padding: 0;
+}
+.rs-stage-illustrated .rs-stage-transcript {
+  container: pgr-transcript / inline-size;
+  min-inline-size: 0;
+  height: clamp(180px, 72dvh, 1000px);
+  max-height: none;
+  background: transparent;
+}
+/* The stage recap ahead of the first line: a centred note in the reading font, not a line of the script. */
+.rs-stage-illustrated .rs-stage-transcript > .pgr-section-recap {
+  margin: .6rem var(--prose-gutter) .9rem;
+  padding: .65em 1em;
+  background: color-mix(in srgb, var(--ink) 4%, var(--card));
+  border-inline: 2px solid var(--prose-rule);
+  color: var(--muted);
+  font: calc(var(--size) * .88)/1.65 var(--font);
+  text-align: center;
+  text-wrap: balance;
+}
+.pgr-section-recap > p { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.pgr-section-recap > p + p { margin-top: .35em; font-size: .9em; }
+/* Page scrolling (reading-layout.js, adopt): the text lies on the page and the page scrolls it. The toolbar
+   sticks above it (reader-toolbar.css). Only a windowed desktop keeps a footer. Plain prose is read at the top of
+   the window. Only the last line needs extra room to reach the floating guide. */
+html[data-pgr-scroll=page] .rs-stage-illustrated .rs-stage-transcript {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  overscroll-behavior: auto;
+}
+.rs-stage-illustrated .rs-stage-transcript > .ip-scroll-space:first-child,
+html[data-pgr-scroll=page] .rs-stage-illustrated .rs-stage-body:not(:has(> .rs-stage-floating)) > .rs-stage-transcript > .ip-scroll-space { display: none; }
+/* The page position is the reading position now, so the page does not scroll behind an open dialog. Its
+   scrollbar goes away with the overflow; the room it took is given back as padding (--pgr-scrollbar,
+   reading-layout.js), so the text does not reflow and the dialog and its backdrop still reach the window's
+   edge. A reserved scrollbar gutter would keep them 15px short of it. The shared dialog (<pgr-dialog>, Base UI)
+   would lock the page with such a gutter; it leaves a page that is already locked alone, and this rule locks it
+   first, the moment the open attribute is set. */
+html[data-pgr-scroll=page]:has(#reading > .rs-stage-illustrated):has(:is(pgr-dialog,dialog)[open]) {
+  overflow: hidden;
+  padding-inline-end: var(--pgr-scrollbar, 0px);
+}
+html[data-pgr-scroll=page] #reading > .rs-stage-illustrated > .rs-stage-nav {
+  position: sticky;
+  bottom: 0;
+  z-index: 60;
+  background: var(--card);
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+html[data-pgr-scroll=page] .rs-stage-illustrated .rs-stage-transcript > .pgr-sound-prompt {
+  top: calc(var(--pgr-port-top, 0px) + .5rem);
+}
+html[data-pgr-scroll=page] .rs-stage-illustrated .ip-reading-guide {
+  position: fixed;
+  top: var(--pgr-guide-top, 50vh) !important;
+  left: var(--pgr-guide-left, 0px) !important;
+}
+#reading .rs-stage-illustrated .rs-stage-row {
+  padding: 0 var(--prose-gutter);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#reading .rs-stage-illustrated .rs-stage-row > .rs-stage-credit {
+  position: absolute;
+  inset: .42em 0 auto;
+  margin: 0;
+  pointer-events: none;
+  justify-content: space-between;
+  z-index: 1;
+}
+.rs-stage-illustrated .rs-stage-credit .rs-stage-mark { pointer-events: auto; }
+.rs-stage-illustrated .rs-stage-row[aria-current=step] > .rs-stage-credit::before {
+  content:"";position:absolute;inset-inline-start:-6px;top:.25em;
+  height:1.15em;width:2px;background:var(--accent);
+}
+@media (hover:hover) {
+  .rs-stage-illustrated .rs-stage-row:not(:hover,:focus-within) .rs-stage-mark:not([aria-pressed=true]) { opacity: 0; }
+}
+.rs-stage-illustrated .rs-stage-credit .rs-stage-number {
+  max-width: var(--prose-gutter);
+  font-size: .65rem;
+  overflow-wrap: anywhere;
+}
+.rs-stage-illustrated .rs-stage-dialogue > :is(.rs-stage-primary,.rs-stage-secondary) {
+  display: grid;
+  grid-template-columns: clamp(3em, 20%, 7.5em) minmax(0, 1fr);
+  align-items: baseline;
+  gap: .7em;
+  min-inline-size: 0;
+  margin: 0;
+  padding-block: .38em .22em;
+  font: var(--size)/var(--leading) var(--font);
+  color: var(--ink);
+  opacity: 1;
+}
+.rs-stage-illustrated [data-same-speaker=true] .rs-stage-dialogue > :is(.rs-stage-primary,.rs-stage-secondary) {
+  padding-block-start: .12em;
+}
+/* Theater scroll list: stage.js marks a line that continues the previous speaker (continuesTrackSpeech).
+   The name is not repeated, the rule between the two lines goes away and the bookmark sits beside the text.
+   Every line stays a direct child of .rs-stage-track; the reading-line position is read from those children. */
+.rs-stage-track { container: pgr-track / inline-size; --track-mark-room: 40px; }
+@media (pointer:coarse) { .rs-stage-track { --track-mark-room: 54px; } }
+/* Narrow list (phones): the name sits above the first line of a run. */
+@container pgr-track (max-width: 699.98px) {
+  .rs-stage-track-row[data-same-speaker=true] {
+    position: relative;
+    display: flow-root;
+    min-height: 0;
+    padding-top: 10px;
+  }
+  .rs-stage-track-row[data-same-speaker=true] > .rs-stage-credit {
+    float: right;
+    width: var(--track-mark-room);
+    margin: 0;
+    justify-content: flex-end;
+  }
+  .rs-stage-track-row[data-same-speaker=true] .rs-stage-speaker { display: none; }
+  /* The line number sits in the gap above a continued line instead of taking a row of its own. */
+  .rs-stage-track-row[data-same-speaker=true] .rs-stage-number {
+    position: absolute;
+    inset: 0 auto auto 4px;
+    font-size: 10px;
+    line-height: 1;
+  }
+  .rs-stage-track-row:has(+ [data-same-speaker=true]) {
+    min-height: 0;
+    padding-bottom: 6px;
+    border-bottom: 0;
+  }
+  /* Side-by-side translation: a labelled line leaves the room the bookmark takes beside a continued line,
+     so both language columns start at the same place on every line. */
+  .rs-stage-track-row:not([data-same-speaker]) > .rs-stage-dialogue[data-layout=columns]:has(> .rs-stage-secondary) {
+    margin-inline-end: var(--track-mark-room);
+  }
+}
+/* Wide list: names form a column on the left, as in the illustrated prose; text has one left edge and the
+   bookmark its own column on the right. Rows stay direct children of the list. */
+@container pgr-track (min-width: 700px) {
+  .rs-stage-track-row {
+    --track-row-top: 10px;
+    position: relative;
+    display: grid;
+    grid-template-columns: clamp(5.5rem, 14cqi, 8.5rem) minmax(0, 1fr);
+    column-gap: 18px;
+    align-items: baseline;
+    min-height: 0;
+    padding: var(--track-row-top) var(--track-mark-room) 14px 4px;
+  }
+  .rs-stage-track-row > .rs-stage-credit {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    margin: 0;
+    justify-content: flex-end;
+    text-align: end;
+  }
+  .rs-stage-track-row > :not(.rs-stage-credit) { grid-column: 2; min-width: 0; }
+  .rs-stage-track-row .rs-stage-speaker { overflow-wrap: anywhere; text-align: end; }
+  .rs-stage-track-row .rs-stage-number { position: absolute; inset: calc(var(--track-row-top) + 8px) auto auto 0; }
+  .rs-stage-track-row .rs-stage-mark { position: absolute; inset: var(--track-row-top) 0 auto auto; margin: 0; }
+  .rs-stage-track-row[data-same-speaker=true] { --track-row-top: 2px; }
+  .rs-stage-track-row[data-same-speaker=true] .rs-stage-speaker { display: none; }
+  .rs-stage-track-row:has(+ [data-same-speaker=true]) { padding-bottom: 4px; border-bottom: 0; }
+  body[data-pgr-line-numbers=always] .rs-stage-track-row > .rs-stage-credit { padding-inline-start: 1.8em; }
+}
+@media (hover:hover) {
+  @container pgr-track (min-width: 700px) {
+    .rs-stage-track-row:not(:hover,:focus-within) .rs-stage-mark:not([aria-pressed=true]) { opacity: 0; }
+  }
+}
+/* Japanese lines use Japanese typefaces: a Chinese Song or Hei face spaces kana loosely and draws kanji in
+   their Chinese forms. The list follows the body-font setting, which the reader keeps in --font. Where the
+   style query is not supported nothing changes. */
+@container style(--font: Georgia,"Songti SC",SimSun,serif) {
+  #reading .rs-stage-dialogue > :lang(ja) {
+    font-family: "Yu Mincho", YuMincho, "Hiragino Mincho ProN", "Noto Serif JP", "Noto Serif CJK JP", "Noto Serif SC", var(--font);
+  }
+}
+@container style(--font: Inter,"Microsoft YaHei",sans-serif) {
+  #reading .rs-stage-dialogue > :lang(ja) {
+    font-family: "Yu Gothic Medium", "Yu Gothic", YuGothic, "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", var(--font);
+  }
+}
+@container style(--font: system-ui,sans-serif) {
+  #reading .rs-stage-dialogue > :lang(ja) {
+    font-family: "Yu Gothic UI", "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", var(--font);
+  }
+}
+.rs-stage-illustrated .pgr-dialogue-byline {
+  grid-column: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: .38em;
+  text-align: end;
+  align-self: baseline;
+  line-height: 1.4;
+  color: var(--muted);
+}
+#reading .rs-stage-illustrated .pgr-dialogue-speaker {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font: 600 .84em/1.45 system-ui, sans-serif;
+  text-align: end;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+#reading .rs-stage-illustrated button.pgr-dialogue-speaker:is(:hover,:focus-visible) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.pgr-dialogue-byline img { flex: none; width: 1.15em; height: 1.15em; align-self: center; margin: 0; }
+.rs-stage-illustrated .pgr-dialogue-text {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  line-break: strict;
+  grid-column: 2;
+  grid-row: 1;
+}
+.rs-stage-illustrated .rs-stage-dialogue > .rs-stage-secondary {
+  color: var(--muted);
+  padding-block-start: .1em;
+}
+.rs-stage-illustrated .pgr-dialogue-languages {
+  container: pgr-language-heading / inline-size;
+  border-block: 1px solid var(--prose-rule);
+  color: var(--muted);
+  font: 500 .8rem/1.5 system-ui, sans-serif;
+}
+.rs-stage-illustrated .pgr-dialogue-language-labels {
+  display: flex;
+  min-height: 32px;
+  align-items: stretch;
+  padding-inline: var(--prose-gutter);
+}
+.pgr-dialogue-language-labels > span { display: flex; align-items: center; padding-inline: .8rem; }
+/* The first label heads the text column, so it starts on that column's edge like the recap and 回应选项. */
+.pgr-dialogue-language-labels > .pgr-dialogue-primary-label { padding-inline-start: 0; }
+.rs-stage-illustrated .rs-stage-dialogue[data-layout=columns]:has(> .rs-stage-secondary),
+.pgr-dialogue-languages[data-layout=columns] .pgr-dialogue-language-labels:has(.pgr-dialogue-secondary-label) {
+  display: grid;
+  grid-template-columns: minmax(0, var(--split)) minmax(0, 1fr);
+  gap: 0;
+}
+.rs-stage-illustrated .rs-stage-dialogue[data-layout=columns]:has(> .rs-stage-secondary) > .rs-stage-primary {
+  padding-inline-end: .85em;
+}
+.rs-stage-illustrated .rs-stage-dialogue[data-layout=columns] > .rs-stage-secondary {
+  padding-block-start: .38em;
+  padding-inline-start: .85em;
+  border-inline-start: 1px solid var(--prose-rule);
+  color: var(--ink);
+}
+.pgr-dialogue-languages[data-layout=columns] .pgr-dialogue-secondary-label { border-inline-start: 1px solid var(--prose-rule); }
+@container pgr-transcript (min-width: 640px) {
+  .rs-stage-illustrated .rs-stage-dialogue[data-layout=auto]:has(> .rs-stage-secondary) {
+    display: grid;
+    grid-template-columns: minmax(0, var(--split)) minmax(0, 1fr);
+    gap: 0;
+  }
+  .rs-stage-illustrated .rs-stage-dialogue[data-layout=auto]:has(> .rs-stage-secondary) > .rs-stage-primary { padding-inline-end: .85em; }
+  .rs-stage-illustrated .rs-stage-dialogue[data-layout=auto] > .rs-stage-secondary {
+    padding-block-start: .38em;
+    padding-inline-start: .85em;
+    border-inline-start: 1px solid var(--prose-rule);
+    color: var(--ink);
+  }
+}
+@container pgr-language-heading (min-width: 640px) {
+  .pgr-dialogue-languages[data-layout=auto] .pgr-dialogue-language-labels:has(.pgr-dialogue-secondary-label) {
+    display: grid;
+    grid-template-columns: minmax(0,var(--split)) minmax(0,1fr);
+  }
+  .pgr-dialogue-languages[data-layout=auto] .pgr-dialogue-secondary-label { border-inline-start: 1px solid var(--prose-rule); }
+}
+@media (max-width:600px) {
+  #reading > .rs-stage-illustrated { --prose-gutter: 24px; }
+  .rs-stage-illustrated .rs-stage-transcript > .pgr-section-recap { padding:.5em .7em;margin-bottom:.55rem; }
+  .rs-stage-illustrated .pgr-dialogue-language-labels { min-height:28px; }
+  #reading .rs-stage-illustrated .rs-stage-credit .pgr-bookmark {
+    min-width: 26px;
+    min-height: 40px;
+    padding-inline: 2px;
+  }
+  .rs-stage-illustrated .rs-stage-dialogue > :is(.rs-stage-primary,.rs-stage-secondary) {
+    grid-template-columns: minmax(0, 22%) minmax(0, 1fr);
+    gap: .45em;
+  }
+}
+/* In stacked bilingual text the translation belongs to the line immediately
+   above it. Let the gap and inset distinguish pairs even in monochrome. */
+@container pgr-transcript (max-width: 639.98px) {
+  .rs-stage-illustrated .rs-stage-dialogue:not([data-layout=columns]) > .rs-stage-secondary {
+    padding-block:0 .3em;margin:0 0 .4em;
+  }
+  .rs-stage-illustrated .rs-stage-dialogue:not([data-layout=columns]) > .rs-stage-secondary .pgr-dialogue-text {
+    border-inline-start:2px solid var(--prose-rule);padding-inline-start:.65em;
+  }
+}
+/* Narrow text column: the name (and portrait) take a line of their own above the text, so the text keeps the
+   full width and short names no longer break in two. Wide columns keep the name in the left column. */
+@container pgr-transcript (max-width: 520px) {
+  .rs-stage-illustrated .rs-stage-dialogue > :is(.rs-stage-primary,.rs-stage-secondary) { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .rs-stage-illustrated .rs-stage-dialogue .pgr-dialogue-byline { flex-direction: row-reverse; justify-content: flex-end; gap: .4em; text-align: start; font-size: .88em; }
+  .rs-stage-illustrated .rs-stage-dialogue .pgr-dialogue-speaker { text-align: start; }
+  .rs-stage-illustrated .rs-stage-dialogue .pgr-dialogue-text { grid-column: 1; grid-row: auto; }
+}
+@container pgr-transcript (max-width: 1040px) {
+  .rs-stage-illustrated .rs-stage-dialogue:is([data-layout=columns],[data-layout=auto]):has(> .rs-stage-secondary) > :is(.rs-stage-primary,.rs-stage-secondary) { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .rs-stage-illustrated .rs-stage-dialogue:is([data-layout=columns],[data-layout=auto]):has(> .rs-stage-secondary) .pgr-dialogue-byline { flex-direction: row-reverse; justify-content: flex-end; gap: .4em; text-align: start; font-size: .88em; }
+  .rs-stage-illustrated .rs-stage-dialogue:is([data-layout=columns],[data-layout=auto]):has(> .rs-stage-secondary) .pgr-dialogue-speaker { text-align: start; }
+  .rs-stage-illustrated .rs-stage-dialogue:is([data-layout=columns],[data-layout=auto]):has(> .rs-stage-secondary) .pgr-dialogue-text { grid-column: 1; grid-row: auto; }
+}
+@container pgr-transcript (min-width: 640px) and (max-width: 1040px) {
+  .rs-stage-illustrated .rs-stage-dialogue:has(> .rs-stage-secondary) > .rs-stage-secondary .pgr-speaker-avatar { display: none; }
+}
+
+/* Use one selection mark and end the branch line before shared dialogue. */
+#reading .rs-stage-illustrated .rs-stage-option[aria-pressed=true] > span::before { content:none; }
+#reading .pgr-replies .pgr-choices-title { display:flex;align-items:center;gap:1em;flex-wrap:wrap; }
+#reading .pgr-reply-label { color:var(--accent);font-variant-numeric:tabular-nums; }
+body[data-theme=pgr] #reading .rs-stage-illustrated .pgr-replies .rs-stage-option { padding-inline:.65em; }
+#reading .pgr-replies .rs-stage-option[aria-pressed=true] { box-shadow:inset 3px 0 var(--accent); }
+#reading .pgr-replies .rs-stage-option[aria-pressed=false]::after { content:'↳'; }
+body[data-theme=pgr] #reading .pgr-replies .rs-stage-option[aria-pressed=false]:is(:hover,:focus-visible) {
+  color:var(--accent);box-shadow:inset 3px 0 currentColor;
+}
+#reading .rs-stage-row[data-reply-from]::before {
+  content:'';position:absolute;inset-block:0;inset-inline-start:calc(var(--prose-gutter) - 7px);
+  border-inline-start:2px solid var(--accent);opacity:.65;pointer-events:none;
+}
+#reading .rs-stage-row.pgr-reply-end::before {
+  inset-block-end:50%;width:6px;border-block-end:2px solid var(--accent);
+}

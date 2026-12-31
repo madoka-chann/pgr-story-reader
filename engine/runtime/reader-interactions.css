@@ -1,0 +1,106 @@
+body[data-pgr-line-numbers=hover] :is(.row .num,.rs-stage-number){opacity:0}
+body[data-pgr-line-numbers=hover] :is(.row,.rs-stage-row,.rs-stage-track-row,.rs-stage-speech):is(:hover,:focus-within) :is(.num,.rs-stage-number){opacity:1}
+.pgr-bookmark svg{display:block;width:1.12em;height:1.12em;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;fill:none}
+.pgr-bookmark[aria-pressed=true] svg{fill:currentColor}
+.rs-stage .pgr-bookmark,#reading .pgr-bookmark{display:inline-grid;place-items:center;min-width:30px;min-height:30px;padding:.25rem}
+.rs-stage-theater .rs-stage-body > .rs-stage-art {
+  -webkit-user-select:none;
+  user-select:none;
+}
+.rs-stage-theater .rs-stage-art :is(figcaption,.pgr-film-status,.rs-stage-load-note) {
+  -webkit-user-select:text;
+  user-select:text;
+}
+.rs-stage-theater .rs-stage-art img {-webkit-user-drag:none}
+/* Focus rings inside the reading area show while the keyboard moves focus (html[data-input=keyboard], set on Tab
+   in reader-interactions.js), not after a tap or click. The stage itself takes focus only to hear the arrow keys. */
+#reading .rs-stage:focus,#reading .rs-stage:focus-visible{outline:none}
+html:not([data-input=keyboard]) #reading :is([data-pgr-actor],.jp-lookup-text,.rs-stage-word,.ip-reading-guide,.rs-stage-track):is(:focus,:focus-visible){outline:none}
+#reading .rs-stage-body{-webkit-tap-highlight-color:transparent}
+.rs-stage-theater.pgr-immersive > .rs-stage-nav,.rs-stage .pgr-track-next{display:none}
+.rs-stage-theater.pgr-immersive .rs-stage-track-row .pgr-track-next{display:block;margin:.65rem 0 0 auto}
+.rs-stage-row .pgr-watch,.rs-stage-track-row .pgr-watch{display:block;width:max-content;max-width:100%;margin:.4rem auto .2rem}
+.rs-stage :is(.rs-stage-row,.rs-stage-track-row) .pgr-watch[data-slot]{display:flex}
+.rs-stage-row .pgr-watch:not([data-slot]),.rs-stage-track-row .pgr-watch:not([data-slot]){padding:.18rem .75rem;border:1px solid var(--rs-rule);border-radius:min(var(--u-key-round,5px),8px);color:var(--rs-accent);background:transparent;font:500 .8rem/1.5 system-ui,sans-serif}
+.rs-stage .pgr-watch:not([data-slot])::before{content:"▷";margin-inline-end:.35em}
+@media(pointer:coarse){.rs-stage .pgr-watch,.rs-stage .pgr-bookmark,#reading .pgr-bookmark{min-height:44px;min-width:44px}}
+/* 逐句: the next-line arrow of the game (StoryIconNext) at the bottom right of the dialogue box. It bobs as it
+   does there: 10 of the 54 sprite pixels down and back each second, on the smoothstep curve of the Timeline. */
+.pgr-next-arrow{display:none}
+.rs-stage-speech > .pgr-next-arrow{display:block;position:absolute;right:2.4%;bottom:10px;width:clamp(28px,3vw,52px);height:auto;pointer-events:none;-webkit-user-drag:none;animation:pgr-next-arrow 1s cubic-bezier(.3333,0,.6667,1) infinite}
+@keyframes pgr-next-arrow{0%,100%{transform:translateY(-18.5%)}50%{transform:translateY(0)}}
+
+/* Step playback only. The scene stays under the reply list. Each index sits
+   in a transparent leading gutter, inside the same keyboard/tap target. */
+#reading .rs-stage-theater .rs-stage-body:has(> .rs-stage-speech > .rs-stage-choices)::after{
+  /* The mask behind the text stays as it was, and the rest of the scene dims. */
+  height:100%;background:var(--talk-shade) bottom/100% 50% no-repeat,#0006;
+}
+#reading .rs-stage-theater .rs-stage-speech:has(> .rs-stage-choices){
+  --reply-size:clamp(16px,max(var(--rs-stage-size),1.53vw),30px);
+  /* Let the scene anchor the floating choices. Keep the ordinary dialogue
+     grid item's dimensions, padding, scroll limit and bottom alignment. */
+  position:static;
+}
+#reading .rs-stage-speech .pgr-reply-context{display:contents}
+#reading .rs-stage-speech .pgr-reply-context:not(:focus-within)>*{opacity:.66}
+#reading .rs-stage-speech .rs-stage-choices{
+  --gutter:2.5em;
+  /* Composite the floating replies separately from the full-scene dimmer. */
+  will-change:transform;
+  position:absolute;z-index:3;top:50%;right:env(safe-area-inset-right,0px);
+  transform:translateY(-50%);margin:0;gap:.35em;padding:0;
+  width:calc(max(37.4%, min(30em, 48%)) + var(--gutter));max-height:86%;
+  overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  font-size:var(--reply-size);min-width:0;pointer-events:auto;
+}
+@media (orientation:landscape){
+  #reading .rs-stage-speech .rs-stage-choices:has(>.rs-stage-option:only-of-type){
+    width:calc(37.4% + var(--gutter));
+  }
+}
+#reading .rs-stage-speech .pgr-choices-title{display:none}
+#reading .rs-stage-speech .rs-stage-option{
+  --paper:white;display:grid;position:relative;
+  grid-template-columns:var(--gutter) minmax(0,1fr);grid-template-rows:auto auto;
+  gap:0;min-width:0;min-height:max(44px,3.35em);height:auto;
+  padding:.6em 1em .6em 0;border:0;border-radius:0;
+  color:#101216;white-space:normal;font:600 1em/1.35 "Segoe UI","Microsoft YaHei",sans-serif;
+  letter-spacing:0;text-shadow:none;
+  background:linear-gradient(to right,transparent var(--gutter),var(--paper) var(--gutter));
+}
+#reading .rs-stage-speech .rs-stage-option::before{
+  content:counter(reply);grid-area:1/1/3/2;justify-self:start;display:grid;place-items:center;
+  width:1.32em;height:1.32em;background:#fffd;color:#222;opacity:1;font:500 .65em/1 system-ui;
+}
+#reading .rs-stage-speech .rs-stage-option::after,
+#reading .rs-stage-speech .rs-stage-option[aria-pressed=true]>span::before{content:none}
+#reading .rs-stage-speech .rs-stage-option>span{
+  grid-area:1/2/2/3;min-width:0;overflow-wrap:anywhere;padding-left:1em;
+}
+#reading .rs-stage-speech .rs-stage-option>small{
+  grid-area:2/2/3/3;color:#404853;font-size:.84em;font-weight:500;min-width:0;
+  overflow-wrap:anywhere;padding-left:1.19em;
+}
+#reading .rs-stage-speech .rs-stage-option:is(:hover,:focus-visible,[aria-pressed=true]){--paper:#e1edfa}
+#reading .rs-stage-speech .rs-stage-option:focus-visible{outline:3px solid #82caff;outline-offset:-3px}
+@media(orientation:landscape) and (max-height:540px){
+  #reading .rs-stage-theater .rs-stage-speech:has(> .rs-stage-choices){--reply-size:clamp(15px,var(--rs-stage-size),19px)}
+  #reading .rs-stage-speech .rs-stage-choices{max-height:calc(100% - 64px)}
+  #reading .rs-stage-speech .rs-stage-option{padding-block:.4em;min-height:44px}
+}
+/* The dialogue keeps room for three rows on phones (library.css), so four replies move up to clear the name. */
+@media(orientation:landscape) and (min-height:340px) and (max-height:540px){
+  #reading .rs-stage-speech .rs-stage-choices{top:calc(50% - 28px)}
+}
+@media(orientation:portrait){
+  #reading .rs-stage-theater .rs-stage-speech:has(> .rs-stage-choices){
+    --reply-size:clamp(16px,var(--rs-stage-size),23px);
+    position:relative;
+  }
+  #reading .rs-stage-speech .rs-stage-choices{
+    position:relative;top:auto;right:auto;transform:none;width:100%;margin:12px 0 0;
+    max-height:none;overflow:visible;--gutter:1.8em;
+  }
+  #reading .rs-stage-speech .rs-stage-option{padding-inline-end:.55em;min-height:44px}
+}

@@ -1,0 +1,47 @@
+# 只提交源码、测试和资源版本说明
+/node_modules/
+/.next*/
+/out/
+/dist/
+/public/
+/private/
+/story-private/
+# 配音包，约 90 GB
+/drama3_*/
+/.venv/
+# 各人工具自己的文件夹
+/.agent/
+/.agents/
+/.claude/
+/.impeccable/
+/.ui-harness/
+/_bmad/
+/_bmad-output/
+/skills-lock.json
+/--*/
+/reports/
+# spec 和 ticket 过程文件
+/.scratch/
+*.tsbuildinfo
+next-env.d.ts
+__pycache__/
+*.py[cod]
+*.zip
+*.7z
+*.rar
+*.log
+.env*
+!.env.example
+.gh_*
+deploy.py
+*.pem
+*.key
+*.pfx
+*.mp4
+*.mp3
+*.bin
+*.webp
+*.png
+*.jpg
+.DS_Store
+Thumbs.db

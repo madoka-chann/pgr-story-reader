@@ -1,0 +1,9 @@
+/* Scope the same control defaults as the site to just the React reader. */
+.story-reader button,.story-reader input,.story-reader select {
+  border:0 solid currentColor;border-radius:0;background:transparent;color:inherit;
+  font:inherit;letter-spacing:inherit;box-shadow:none;text-transform:none;margin:0;
+}
+.story-reader button:not([data-slot]):where(:hover,:active,:focus) {background-color:transparent}
+.story-reader h2,.story-reader h3,.story-reader h4,.story-reader p,.story-reader figure {margin:0}
+.story-reader svg{display:block;flex:none}
+.story-reader :is(input,select){width:auto}

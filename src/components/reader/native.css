@@ -1,0 +1,192 @@
+/* 第 44 章的网页控件。舞台本身不承担正文遮罩。 */
+.sr-page[data-vn] {
+  --vn-width:min(76vw,68rem);
+  --vn-bottom:max(5.4dvh,env(safe-area-inset-bottom),14px);
+  --vn-ink:#f6f7f8;
+  --vn-pad:clamp(20px,2.5vw,42px);
+  --vn-surface:linear-gradient(108deg,rgba(13,15,20,.72),rgba(17,19,25,.57));
+  --vn-line:#fafaff40;
+  --sr-accent:#f6d2b0;
+}
+[data-vn] .sr-content { grid-template-rows:0 minmax(0,1fr) 0; }
+[data-vn] .sr-shading,[data-vn] .sr-overlay::before { display:none; }
+[data-vn] .sr-scene { background:#000; }
+[data-vn] .sr-scene[data-wide] .sr-cast { width:min(177.7778cqh,100%); bottom:0; height:100%; mask-image:none; }
+[data-vn] .sr-overlay {
+  width:var(--vn-width); padding:0; margin-bottom:var(--vn-bottom);
+  max-height:calc(100% - var(--vn-bottom) - 60px); background:none;
+  color:var(--vn-ink); text-shadow:0 1px 4px #000a;
+}
+[data-vn] .sr-overlay:not([data-special=true]) :is(.sr-dialogue,.sr-leaving-line) {
+  min-height:clamp(148px,24.5dvh,246px); position:relative; isolation:isolate;
+  padding:clamp(13px,2dvh,24px) var(--vn-pad) clamp(23px,3.5dvh,40px);
+  background:var(--vn-surface); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+  border-top:1px solid #f5f6ff26; box-shadow:inset 0 1px #05070b1f;
+}
+[data-vn][data-strong=true] { --vn-surface:#07090ef7; }
+[data-vn] .sr-overlay .sr-speaker {
+  min-height:clamp(35px,5.8dvh,54px); flex-wrap:nowrap;
+  color:#fff; border:0; position:relative; padding-bottom:.42em;
+}
+[data-vn] .sr-speaker::after {
+  content:""; position:absolute; height:1px; inset:auto 0 0;
+  background:linear-gradient(90deg,#eaeef3bb 0 2.8em,var(--vn-line) 2.8em,transparent 100%);
+}
+[data-vn] .sr-speaker strong { font-size:clamp(19px,1.85vw,26px); letter-spacing:.075em; font-weight:650; }
+[data-vn] .sr-speaker strong::before,[data-vn] .sr-unvoiced { display:none; }
+[data-vn] .sr-overlay .sr-dialogue p,[data-vn] .sr-leaving-line p {
+  line-height:1.76; letter-spacing:.045em; font-weight:450; margin:.54em 0 0;
+}
+[data-vn] .sr-overlay:not([data-special=true]) .sr-dialogue p { font-size:var(--vn-size,18px)!important; }
+[data-vn] .sr-overlay:not([data-special=true]) [data-narration=true] .sr-speaker,
+[data-vn] .sr-overlay[data-special=true] .sr-speaker:has(strong:empty) { display:none; }
+[data-vn] .sr-overlay:not([data-special=true]) :is(.sr-dialogue,.sr-leaving-line)[data-narration=true] {
+  min-height:clamp(104px,17.5dvh,170px); display:grid; align-content:center;
+}
+[data-vn] .sr-dialogue[data-narration=true] p { margin:0; color:#e9ecf1; }
+[data-vn] .sr-overlay[data-special=true] { margin:0; width:min(90%,72rem); max-height:90%; }
+[data-vn] .sr-overlay[data-special=true] .sr-dialogue { text-shadow:0 1px 4px #000,0 0 14px #000a; }
+[data-vn] .sr-overlay[data-special=true] .sr-speaker::after { display:none; }
+[data-vn] .sr-overlay[data-special=true] .sr-speaker strong { font:500 clamp(15px,2.2dvh,24px)/1.5 "Microsoft Yahei",sans-serif; letter-spacing:.24em; color:#f8f5ec; }
+[data-vn] .sr-overlay .sr-dialogue[data-kind=title] p { margin:0; font-size:clamp(23px,min(4.25vw,7dvh),70px)!important; }
+/* 原脚本的两种整屏排版不同。新版从左上累积，普通整屏按 isCenter 和行距铺排。 */
+[data-vn] .sr-overlay[data-special=true]:has([data-op="FullScreenDialogNew"]) {
+  align-self:start; margin-top:max(15.8dvh,52px); max-height:77%; width:min(64%,114dvh);
+}
+[data-vn] .sr-overlay[data-special=true] .sr-dialogue[data-op^=FullScreenDialog] {
+  padding:0; width:100%; max-width:none; line-height:1.4; text-shadow:0 1px 4px #000,0 0 6px #0008;
+}
+[data-vn] .sr-overlay[data-special=true] .sr-dialogue[data-op^=FullScreenDialog] :is(.sr-screen-past,p) {
+  font-size:clamp(16px,min(1.72vw,3.06dvh),var(--vn-size))!important; line-height:1.4; letter-spacing:.015em;
+}
+[data-vn] [data-op="FullScreenDialogNew"] .sr-screen-past { opacity:.58; }
+[data-vn] [data-op="FullScreenDialog"] .sr-screen-past { opacity:1; }
+[data-vn] .sr-content:has(.sr-overlay[data-hidden=false] [data-op="FullScreenDialogNew"]) .sr-scene::after {
+  content:""; position:absolute; inset:0; z-index:29; pointer-events:none;
+  background:linear-gradient(90deg,transparent,#07091275 16% 84%,transparent);
+}
+@media(max-aspect-ratio:1/1),(max-height:500px) {
+  [data-vn] .sr-overlay[data-special=true]:has([data-op="FullScreenDialogNew"]) {
+    width:88%; margin-top:max(10dvh,46px); max-height:81%;
+  }
+  [data-vn] .sr-overlay[data-special=true] .sr-dialogue[data-op^=FullScreenDialog] :is(.sr-screen-past,p) {
+    font-size:var(--vn-size)!important;
+  }
+}
+[data-vn] .sr-overlay[data-special=true] .sr-dialogue[data-op^=FullScreenDialog] p { margin-top:0; }
+[data-vn] .sr-overlay[data-special=true] .sr-dialogue[data-op=CenterTips] p { font-size:var(--vn-tips,1.2rem)!important; }
+[data-vn] .sr-content:has(.sr-overlay[data-clear=true][data-hidden=false]) .sr-scene { visibility:hidden; }
+[data-vn] .sr-content:has(.sr-overlay[data-clear=true][data-hidden=false]) { background:#000; }
+[data-vn] .sr-overlay .sr-end { margin:0; padding:.75em; background:#10131bea; }
+[data-vn] .sr-overlay .sr-end button { font-size:15px; }
+.vn-more { position:absolute; right:1.1em; bottom:.7em; rotate:90deg; opacity:.77; }
+.vn-more svg { width:17px; height:17px; }
+[data-vn] .sr-question button:active { background:#fff3; }
+.story-reader .vn-resume {
+  position:absolute; top:42%; left:50%; translate:-50% -50%; z-index:6; padding:.85rem 1.6rem;
+  display:flex; align-items:center; gap:8px; font-size:14px; background:#101319ce; color:#fff; border:1px solid #ffffff45;
+}
+[data-vn] .sr-overlay[data-question=true] {
+  width:100%; height:100%; max-height:100%; margin:0;
+  display:flex; align-items:center; justify-content:flex-end; background:#05060943;
+}
+[data-vn] .sr-question { position:relative; margin:0; width:37.5%; max-height:52%; overflow:auto; gap:8px; }
+[data-vn] .sr-question p { display:none; }
+[data-vn] .sr-question button {
+  position:relative; min-height:60px; text-align:left; padding:.85em clamp(16px,2vw,32px); border-radius:0;
+  border:0; border-left:3px solid #fff; background:#f7f8f9f7; color:#141820; font-size:1.08rem;
+  box-shadow:none; font-weight:550; text-shadow:none; letter-spacing:.03em;
+}
+[data-vn] .sr-question i { color:#656c78; }
+[data-vn] .sr-question button[aria-pressed=true] { color:#101a21; background:#e1f4ff; }
+[data-vn] .sr-overlay .vn-ask { position:absolute!important; bottom:var(--vn-bottom); width:var(--vn-width); left:50%; translate:-50% 0; text-align:left; opacity:.84; }
+@media(hover:hover) {
+  [data-vn] .sr-question button:hover { background:#fff; border-color:#af5240; }
+}
+@media(max-width:980px) {
+  [data-vn] { --vn-width:84vw; }
+}
+@media(orientation:portrait) {
+  .sr-page[data-vn] { --vn-width:min(93vw,44rem); --vn-bottom:max(3.1dvh,env(safe-area-inset-bottom)); --vn-pad:clamp(17px,4.5vw,28px); }
+  [data-vn] .sr-overlay:not([data-special=true]) :is(.sr-dialogue,.sr-leaving-line) { min-height:clamp(170px,23dvh,240px); }
+  [data-vn] .sr-overlay[data-question=true] { flex-direction:column-reverse; align-items:center; justify-content:flex-start; gap:12px; padding-bottom:var(--vn-bottom); }
+  [data-vn] .sr-overlay .vn-ask { position:relative!important; translate:none; left:auto; bottom:auto; max-height:38dvh; overflow:auto; }
+  [data-vn] .sr-question { width:var(--vn-width); max-height:37%; }
+  [data-vn] .sr-question button { min-height:56px; font-size:1rem; }
+  [data-vn] .sr-overlay[data-special=true] .sr-dialogue { padding:.5rem; }
+}
+@media(orientation:landscape) and (max-height:540px) {
+  .sr-page[data-vn] { --vn-width:76vw; --vn-bottom:max(8px,env(safe-area-inset-bottom)); --vn-pad:18px; }
+  [data-vn] .sr-overlay:not([data-special=true]) :is(.sr-dialogue,.sr-leaving-line) { min-height:88px; padding-block:9px 13px; }
+  [data-vn] .sr-overlay:not([data-special=true]) :is(.sr-dialogue,.sr-leaving-line)[data-narration=true] { min-height:72px; }
+  [data-vn] .sr-overlay .sr-speaker { min-height:28px; padding-bottom:4px; }
+  [data-vn] .sr-speaker strong { font-size:16px; }
+  [data-vn] .sr-overlay .sr-dialogue p { line-height:1.48; margin-top:.32em; }
+  [data-vn] .vn-ask { max-height:36%; overflow:auto; }
+  [data-vn] .sr-question { max-height:36%; margin-bottom:12dvh; }
+  [data-vn] .sr-question button { min-height:46px; font-size:15px; padding:.6rem; }
+  .vn-more { bottom:5px; right:6px; }
+}
+@container (max-aspect-ratio: 5/4) {
+  [data-vn] .sr-scene[data-wide=false] .sr-cast[data-fit=true] {
+    width:min(100%,177.778cqh); height:min(96cqh,max(113cqw,var(--vn-cast)));
+    bottom:clamp(0px,calc(98cqh - max(113cqw,var(--vn-cast))),17cqh);
+    mask-image:linear-gradient(#000 86%,transparent);
+  }
+}
+.vn-claw { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:26; }
+.vn-claw path { fill:none; stroke:#fff; stroke-dasharray:1; stroke-width:8; opacity:0; filter:drop-shadow(0 0 8px white); }
+[data-vn] .sr-filter[data-fx*="SmokeNew"] {
+  background:radial-gradient(ellipse 40% 98% at 51% 64%,var(--haze,#98131877),transparent);
+}
+[data-vn] .sr-filter[data-fx*="BlackSmoke"] { --haze:#09090999; }
+.vn-particles { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+[data-vn] .vn-particles[data-emitter*="RedSmoke"] { background:radial-gradient(ellipse 40% 98% at 51% 64%,#a8191b66,transparent); }
+[data-vn] .vn-particles[data-emitter*="jiguangred"] { background:linear-gradient(transparent 45%,#ff302e40 56%,transparent 75%); }
+[data-vn] .vn-particles[data-emitter*="Duihua"] { background:linear-gradient(transparent 54%,#b51f2833 85%,transparent); }
+[data-vn] .sr-content:has(.sr-overlay[data-hidden=false] [data-kind=title]) .sr-scene {
+  visibility:hidden;
+}
+[data-vn] .sr-content:has([data-kind=title]) { background:radial-gradient(ellipse at 45% 45%,#282a2e,#0a0d0f 72%); }
+[data-vn] .sr-overlay[data-special=true] .sr-dialogue[data-kind=title] { display:flex; flex-direction:column-reverse; gap:.6em; }
+[data-vn] .sr-overlay[data-special=true] .sr-dialogue[data-kind=title] p {
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif!important; font-weight:400!important; letter-spacing:.04em; line-height:1.24!important;
+}
+[data-vn] .sr-dialogue[data-kind=title] .sr-speaker { min-height:0; }
+[data-vn] .sr-dialogue[data-kind=title] strong { display:flex; align-items:center; gap:1.6em; }
+[data-vn] .sr-dialogue[data-kind=title] strong::before,
+[data-vn] .sr-dialogue[data-kind=title] strong::after {
+  display:block; content:""; width:1.7em; height:1px; background:#ffffff60; margin:0; transform:none;
+}
+@media(min-aspect-ratio:4/3) and (min-height:500px) {
+  [data-vn] .sr-overlay[data-ink=true] { width:min(100%,177.778dvh); height:100%; max-height:none; }
+  [data-vn] .sr-overlay[data-ink=true] .sr-dialogue { padding:0; height:100%; }
+  [data-vn] .sr-overlay[data-ink=true] .sr-written-row[data-anchor="5"] {
+    position:absolute; top:var(--vn-y); left:clamp(7%,var(--vn-x),93%); translate:-50% -50%;
+    width:max-content; max-width:92%; opacity:1;
+  }
+  [data-vn] .sr-overlay[data-ink=true] .sr-written-row p { margin:0; line-height:1.45; font-size:clamp(16px,3.7dvh,36px)!important; }
+}
+
+/* 国服通讯的斜分屏。背景位于立绘之下，通话结束后不裁切普通 CG。 */
+[data-vn] .vn-person { display:contents; }
+[data-vn] .sr-scene[data-split] {
+  --vn-left:polygon(0 0,66% 0,34% 100%,0 100%);
+  --vn-right:polygon(66% 0,100% 0,100% 100%,34% 100%);
+  --vn-link:var(--vn-left); --vn-here:var(--vn-right);
+}
+[data-vn] .sr-scene[data-split="2"] { --vn-link:var(--vn-right); --vn-here:var(--vn-left); }
+[data-vn] [data-split] .sr-insert { z-index:6; clip-path:var(--vn-link); }
+[data-vn] [data-split] .sr-insert .sr-inset { object-fit:cover; object-position:center; }
+[data-vn] [data-split] .vn-person { display:block; position:absolute; inset:0; clip-path:var(--vn-here); }
+[data-vn] [data-split] .vn-person[data-remote=true] { clip-path:var(--vn-link); }
+[data-vn] [data-split] .sr-portrait[data-linked=true] { opacity:1; filter:none; }
+[data-vn] [data-split] .sr-portrait[data-linked=true]::after {
+  content:""; position:absolute; inset:0; background:repeating-linear-gradient(transparent 0 2px,#181e2940 2px 3px);
+}
+@media(max-aspect-ratio:1/1) {
+  [data-vn] .sr-scene[data-split] {
+    --vn-left:polygon(0 0,60% 0,40% 100%,0 100%);
+    --vn-right:polygon(60% 0,100% 0,100% 100%,40% 100%);
+  }
+}

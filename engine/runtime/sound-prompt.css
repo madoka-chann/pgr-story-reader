@@ -1,0 +1,4 @@
+.rs-stage-transcript:has(> .pgr-sound-prompt){position:relative}
+.pgr-sound-prompt{position:sticky;top:.5rem;z-index:8;display:flex;width:max-content;max-width:calc(100% - 1rem);margin:.5rem auto;gap:.5rem;align-items:center;padding:.25rem .45rem;border:1px solid #8194a2;border-radius:var(--u-panel-round,6px);color:#f3f6f9;background:#20303bf2;font:500 .85rem/1.4 system-ui;text-align:center}
+.rs-stage-floating > .pgr-sound-prompt{position:absolute;top:.6rem;left:50%;transform:translateX(-50%);margin:0}
+.rs-stage-floating > .pgr-sound-prompt{top:2.5rem}

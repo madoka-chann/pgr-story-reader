@@ -1,0 +1,101 @@
+/* 沉浸式的回顾。--u 是客户端 1920×1080 原稿的一个像素，小屏上字不小于 15。 */
+#story-reader .rv.sr-drawer {
+  --u: min(100vw / 1920, 100dvh / 1080); --rv-size: max(15px, calc(34 * var(--u))); --rv-high: max(62px, calc(124 * var(--u))); --rv-low: max(16px, calc(63 * var(--u)));
+  position: fixed; inset: 0; z-index: 20; display: block; width: 100%; max-width: none; padding: 0; border: 0; box-shadow: none; overflow: hidden;
+  background: #000000fa; color: #fff; font: 400 var(--rv-size)/1.45 "PingFang SC", "Microsoft YaHei", sans-serif; outline: 0; animation: rv-in .2s ease-out;
+}
+@keyframes rv-in { from { opacity: 0; } }
+.rv > div { padding-bottom: 0; overflow: visible; }
+#story-reader .rv button { min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: inherit; cursor: pointer; box-shadow: none; }
+#story-reader .rv button:focus-visible { outline: 2px solid #9ae7ff; outline-offset: 2px; }
+#story-reader .rv [data-scroll] { outline: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #ffffff8f #ffffff10; }
+.rv p { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.rv ruby rt { font-size: .6em; color: #ffffffc8; font-weight: 400; }
+#story-reader .rv .rv-term { display: inline; text-decoration: inherit; cursor: help; }
+
+/* 上下两条点线，中间换台词或画面 */
+.rv::before, .rv::after { content: ""; position: absolute; left: max(12px, calc(70 * var(--u))); right: max(12px, calc(70 * var(--u))); height: 3px;
+  background: radial-gradient(circle at 2px 1.5px, #ffffff70 1.3px, transparent 1.6px) 0 0/12px 3px repeat-x; }
+.rv::before { top: calc(var(--rv-high) - 3px); }
+.rv::after { bottom: calc(var(--rv-low) - 3px); }
+#story-reader .rv .rv-back { position: absolute; z-index: 5; top: max(8px, calc(29 * var(--u))); left: max(8px, calc(29 * var(--u)), env(safe-area-inset-left));
+  display: grid; place-items: center; width: max(44px, calc(62 * var(--u))); aspect-ratio: 1; border: 2px solid #ffffff2e; border-radius: 50%; background: #0006; }
+.rv .rv-back svg { width: 1.5rem; height: 1.5rem; }
+.rv .rv-top { position: absolute; z-index: 5; top: max(8px, calc(38 * var(--u))); right: max(12px, calc(70 * var(--u)), env(safe-area-inset-right)); display: flex; align-items: center; gap: .6rem; font-size: 15px; }
+#story-reader .rv .rv-top button { display: flex; align-items: center; justify-content: center; gap: .45em; min-width: 44px; height: 44px; padding: 0 .5em; color: #ffffffa8; white-space: nowrap; transition: color .2s; }
+#story-reader .rv .rv-views { display: flex; }
+#story-reader .rv .rv-views button { position: relative; padding: 0 .9em; }
+.rv .rv-views button::after { content: ""; position: absolute; inset: auto .9em 5px; height: 2px; background: #ff8f75; scale: 0 1; transition: scale .25s; }
+#story-reader .rv .rv-top button[aria-pressed=true] { color: #fff; }
+.rv .rv-views button[aria-pressed=true]::after { scale: 1; }
+.rv .rv-find { display: flex; align-items: center; gap: .3rem; }
+.rv .rv-find label { display: flex; align-items: center; gap: .5rem; border-bottom: 1px solid #ffffff5c; }
+#story-reader .rv .rv-find input { width: min(26vw, 20rem); height: 43px; border: 0; background: none; color: #fff; font-size: 16px; outline: 0; box-shadow: none; }
+.rv .rv-find input::placeholder { color: #ffffff8a; }
+.rv .rv-find input::-webkit-search-cancel-button { display: none; }
+
+/* 三层叠在一起，换的时候一层淡出一层淡入，各自留着自己滚到的位置 */
+.rv .rv-pane { position: absolute; inset: var(--rv-high) 0 var(--rv-low); opacity: 0; visibility: hidden; transition: opacity .2s ease-out, visibility 0s .2s; }
+.rv .rv-pane[data-on] { opacity: 1; visibility: visible; transition: opacity .3s ease-out; @starting-style { opacity: 0; } }
+.rv .rv-list, .rv .rv-wall { position: absolute; inset: 0; }
+
+.rv .rv-list { margin-inline: max(12px, calc(90 * var(--u)), env(safe-area-inset-left)) max(8px, calc(90 * var(--u)), env(safe-area-inset-right)); padding: calc(26 * var(--u)) calc(60 * var(--u)) calc(60 * var(--u)); }
+.rv .rv-row { position: relative; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 calc(30 * var(--u)); margin-bottom: max(12px, calc(50 * var(--u))); color: #ffffff96; letter-spacing: .045em; }
+.rv .rv-row > p { flex: 1; min-width: 0; padding-top: max(7px, calc(3 * var(--u))); }
+.rv .rv-row[aria-current] { color: #ff8f75; }
+.rv .rv-row[data-picked] { color: #fff; }
+.rv .rv-voice { flex: none; display: grid; place-items: center; width: max(40px, calc(56 * var(--u))); height: max(40px, calc(56 * var(--u))); }
+#story-reader .rv button.rv-voice { border: 1px solid #ffffff1f; }
+.rv .rv-voice svg { width: 72%; }
+.rv .rv-wave { opacity: .28; }
+.rv .rv-voice[data-state=playing] { color: #36aef5; }
+.rv .rv-voice[data-state=playing] .rv-wave { animation: rv-wave 1s steps(2) infinite; }
+.rv .rv-voice:is([data-state=error], [data-state=blocked]) { color: #ff8f75; }
+@keyframes rv-wave { 50% { opacity: 1; } }
+.rv .rv-tools { position: absolute; right: 0; top: -2px; display: flex; align-items: center; gap: .4rem; padding-left: 3rem; font-size: max(14px, .72em); opacity: 0; background: linear-gradient(90deg, transparent, #000 2.5rem); }
+.rv .rv-row:is([data-picked], :focus-within) .rv-tools { opacity: 1; }
+@media (hover: hover) { .rv .rv-row:hover .rv-tools { opacity: 1; } #story-reader .rv button:hover { color: #9ae7ff; } }
+@media (hover: none) { .rv .rv-row:not([data-picked]) .rv-tools { pointer-events: none; } }
+#story-reader .rv .rv-tools button { min-width: 44px; min-height: 44px; padding: 0 .8em; background: #ffffff14; display: grid; place-items: center; white-space: nowrap; }
+#story-reader .rv .rv-tools button[aria-pressed=true] { color: #ff8f75; }
+.rv .rv-tools [aria-pressed=true] path { fill: currentColor; opacity: 1; }
+.rv .rv-note { flex-basis: 100%; padding: .3em 0 0 calc(max(40px, 56 * var(--u)) + 30 * var(--u)); letter-spacing: 0; font-size: max(15px, .8em); }
+#story-reader .rv .sr-echo-note { --aside: #dfe7f1; --bookmark: #9ae7ff; margin: 0; }
+.rv .rv-none { padding: 4rem 0; text-align: center; color: #ffffffb0; }
+
+/* 一墙画面 */
+.rv .rv-wall { padding: 1.1rem max(20px, calc(90 * var(--u)), env(safe-area-inset-right)) 1.6rem max(20px, calc(90 * var(--u)), env(safe-area-inset-left)); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); grid-auto-rows: max-content; gap: 1.6rem 1.1rem; align-content: start; }
+#story-reader .rv .rv-wall button { display: grid; gap: .3rem; align-content: start; }
+.rv .rv-thumb { display: block; position: relative; aspect-ratio: 16/9; background: #131a20; overflow: hidden; transform-origin: 0 0; }
+.rv .rv-thumb::after { content: ""; position: absolute; inset: 0; border: 1px solid #ffffff24; z-index: 2; }
+@media (hover: hover) { .rv .rv-wall button:hover .rv-thumb::after { border: 2px solid #9ae7ff; } }
+.rv .rv-wall [aria-current] .rv-thumb::after { border: 2px solid #ff8f75; }
+.rv .rv-wall button > span:not(.rv-thumb) { font-size: 1rem; }
+.rv .rv-wall em { margin-right: .7em; font-style: normal; color: #ff8f75; }
+.rv .rv-wall small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .88rem; color: #ffffffa8; }
+
+/* 点开一幅 */
+.rv .rv-scene { position: absolute; inset: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1.25fr) minmax(0, 1fr); }
+.rv .rv-shot { align-self: center; display: grid; justify-items: center; padding-left: max(12px, calc(70 * var(--u)), env(safe-area-inset-left)); }
+.rv .rv-shot > div { position: relative; width: min(100%, (100dvh - var(--rv-high) - var(--rv-low) - 58px) * 16 / 9); aspect-ratio: 16/9; overflow: hidden; transform-origin: 0 0; }
+.rv .rv-shot nav { display: flex; justify-content: space-between; gap: .4rem; box-sizing: border-box; width: min(100%, (100dvh - var(--rv-high) - var(--rv-low) - 58px) * 16 / 9); padding-top: .4rem; font-size: max(14px, .75em); }
+#story-reader .rv .rv-shot nav button { display: flex; align-items: center; gap: .4em; min-height: 44px; padding: 0 .7em; white-space: nowrap; }
+#story-reader .rv .rv-shot nav button:disabled { opacity: .35; cursor: default; }
+.rv .rv-shot nav button:first-child { margin-right: auto; }
+.rv .rv-words { padding: max(14px, 4dvh) max(18px, calc(70 * var(--u)), env(safe-area-inset-right)) 4rem max(16px, 2.6vw); animation: rv-in .3s ease-out; }
+.rv .rv-words .rv-row { gap: 0 .8em; margin: 0; padding: .55em 0; color: #ffffffd0; font-size: .94em; letter-spacing: 0; }
+.rv .rv-words .rv-row > p { padding: 0; }
+.rv .rv-words .rv-name { display: block; font-size: .82em; color: #9fcfe4; }
+.rv .rv-words .rv-row[aria-current] { color: #ff8f75; }
+.rv .rv-words .rv-row[data-picked] { color: #fff; }
+
+.rv .rv-tip { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; background: #0008; }
+.rv .rv-tip > div { width: min(88vw, 30rem); padding: 1.4rem 1.6rem 1rem; background: #131b22; border-top: 2px solid #34aff8; }
+.rv .rv-tip b { color: #34aff8; font-size: 1.1em; }
+.rv .rv-tip p { margin: .6em 0 1em; }
+#story-reader .rv .rv-tip button { min-height: 44px; color: #9ae7ff; }
+@media (max-height: 500px) { .rv .rv-wall { grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); } }
+
+/* 跟着台词走的画面（ScenePicture.tsx）。回顾和小说都用。 */
+.scene-picture { position: absolute; inset: 0; overflow: hidden; }
+.scene-picture > .scene-fade { z-index: 3; }

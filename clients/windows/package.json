@@ -1,0 +1,10 @@
+{
+  "name": "pgr-story-windows",
+  "version": "0.1.0",
+  "private": true,
+  "description": "战双剧情文库 Windows 客户端的打包工具，版本固定",
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.8.2"
+  }
+}

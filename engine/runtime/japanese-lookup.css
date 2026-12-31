@@ -1,0 +1,33 @@
+.jp-lookup-text { cursor: pointer; border-radius: .12em; }
+.jp-lookup-text:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.jp-word-card h3 { margin: 0; font-size: 1.6em; }
+.jp-word-reading { display: flex; gap: .9em; align-items: baseline; flex-wrap: wrap; }
+.jp-word-reading small,.jp-speech-status { opacity: .77; }
+.jp-meaning:not(details),.jp-example { border-block-start: 1px solid currentColor; padding-block-start: .6em; margin-block: .7em; }
+details.jp-meaning { margin-block: .7em; }
+.jp-meaning h4,.jp-meaning summary { margin: 0; font-weight: 650; }
+.jp-meaning [data-slot=collapsible-content] { display: grid; gap: .2em; }
+.jp-definition,.jp-example { white-space: pre-wrap; overflow-wrap: anywhere; }
+.jp-definition { margin: .45em 0 .7em; }
+.jp-word-actions,.jp-speech,.jp-alternatives { margin: .6em 0; }
+.jp-alternatives { display: flex; flex-wrap: wrap; gap: .3rem; }
+.jp-example mark { padding-inline: .05em; }
+.jp-active-term { position: fixed; inset: 0; pointer-events: none; z-index: 99; }
+.jp-active-term i { position: fixed; height: 2px; background: var(--accent, currentColor); border-radius: 2px; }
+.jp-hover-card { position: fixed; z-index: 101; box-sizing: border-box; width: min(22rem,calc(100vw - 16px)); max-height: min(20rem,70dvh); overflow: auto; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: var(--u-panel-round,8px); background: var(--card,var(--bg)); color: var(--ink); box-shadow: 0 .35rem 1.5rem #0003; font: 1rem/1.5 var(--font,system-ui); }
+.jp-word-card .jp-brief { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.jp-hover-card .jp-brief,.quick-word .jp-word-card .jp-brief { max-height: 5em; overflow: auto; }
+.jp-brief-source,.jp-language-row small,.jp-usage small { color: var(--muted); font-size: .8rem; }
+.jp-word-card .jp-word-actions,.jp-word-card .jp-speech { display:flex; align-items:center; gap:.4rem; flex-wrap:wrap; margin:.15rem 0; }
+.jp-word-card .jp-word-actions [data-slot=button],.jp-word-card .jp-usage { white-space:normal; }
+.jp-word-card h4 { margin:.15rem 0 .5rem; font-size:1rem; }
+.jp-original,.jp-examples { border-top:1px solid var(--line); padding-top:.7rem; }
+.jp-language-row { display:grid; grid-template-columns:minmax(4.3rem,auto) minmax(0,1fr); gap:.6rem; padding:.2rem 0; overflow-wrap:anywhere; }
+.jp-original mark,.jp-examples mark { background:var(--soft); color:var(--accent); font-weight:650; }
+/* An example row is content (chapter, speaker, sentence): a ghost button laid out as a two-line list row. */
+.jp-usage { display:grid; justify-content:stretch; gap:.25rem; width:100%; padding:.45rem .25rem; border-bottom-color:var(--line); border-radius:0; text-align:start; overflow-wrap:anywhere; }
+.jp-usage[hidden],.jp-examples [data-slot=button][hidden] { display:none!important; }
+.jp-example-list { margin-bottom:.4rem; }
+.jp-examples>[data-slot=button] { margin-inline-end:.5rem; }
+.jp-meaning { border-color:var(--line); }
+@media(pointer:coarse){ .jp-word-actions [data-slot=button],.jp-examples [data-slot=button],.jp-alternatives [data-slot=button] { min-height: 44px; } }

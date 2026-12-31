@@ -1,0 +1,55 @@
+/* 章末页的另外三种样子（EndingLooks.tsx）：a 片尾字幕，b 两张封面，c 留一句话。规矩例外：和放映一样固定用深底。 */
+#story-reader .se { position: relative; min-height: 100dvh; outline: 0; background: #07090c; color: #eef2f4; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+#story-reader .se[data-screen] { position: absolute; inset: 0; z-index: 8; overflow-y: auto; scrollbar-width: none; pointer-events: auto; animation: sr-ending-in .5s; }
+#story-reader .se :is(h2, h3, p, ul, blockquote) { margin: 0; padding: 0; list-style: none; border: 0; }
+#story-reader .se button { min-height: 44px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+#story-reader .se button:focus-visible { outline: 2px solid #9ae7ff; outline-offset: 3px; }
+.se .se-nav { position: fixed; z-index: 3; top: max(10px, env(safe-area-inset-top)); left: max(14px, env(safe-area-inset-left)); display: flex; gap: .4rem; font-size: .92rem; }
+#story-reader .se .se-nav button { display: flex; align-items: center; gap: .4em; padding: 0 .9em; background: #0009; color: #d6dfe4; }
+#story-reader .se[aria-busy] { cursor: progress; }
+
+.se[data-kind=a] { display: grid; grid-template-columns: 52% 1fr; }
+.se .se-still { position: sticky; top: 0; height: 100dvh; display: grid; align-items: center; padding-left: max(3vw, env(safe-area-inset-left)); }
+.se .se-still img { width: 100%; aspect-ratio: 16/9; object-fit: cover; opacity: .82; }
+.se .se-roll { padding: 62dvh max(5vw, env(safe-area-inset-right)) 0; display: grid; gap: 22dvh; text-align: center; }
+.se .se-roll h2 { font-size: clamp(1.5rem, 2.4vw, 2.3rem); font-weight: 600; line-height: 1.35; text-wrap: balance; }
+.se .se-roll h2 i { display: block; font-size: .7em; color: #9fb6c2; font-style: normal; }
+.se .se-roll header p { margin-top: 1rem !important; color: #9fb0ba; }
+.se .se-roll h3 { margin-bottom: 1.6rem !important; font-size: .95rem; font-weight: 400; color: #9fb0ba; }
+.se .se-roll ul { display: grid; gap: .8rem; justify-content: center; }
+.se .se-roll li { display: grid; grid-template-columns: 40px auto; align-items: center; gap: .9rem; text-align: left; font-size: 1.12rem; }
+.se .se-roll li img { border-radius: 50%; object-fit: cover; }
+.se .se-roll li span:only-child { grid-column: 2; }
+.se .se-roll blockquote + blockquote { margin-top: 2.4rem !important; }
+.se .se-roll blockquote p { font: 1.15rem/1.9 "Songti SC", "Noto Serif CJK SC", SimSun, serif; text-wrap: balance; }
+.se .se-roll cite { display: block; margin-top: .5rem; color: #9fb0ba; font-style: normal; font-size: .9rem; }
+#story-reader .se .se-next { display: grid; align-content: center; justify-items: center; gap: 1.2rem; min-height: 100dvh; font-size: 1.15rem; }
+.se .se-next img { max-width: min(100%, 26rem); max-height: 56dvh; object-fit: contain; }
+@media (max-aspect-ratio: 1/1) { .se[data-kind=a] { grid-template-columns: 100%; } .se .se-still { position: sticky; height: auto; padding: 56px 0 0; z-index: 0; } .se .se-roll { padding-top: 30dvh; position: relative; background: linear-gradient(transparent, #07090c 24dvh); } }
+
+.se .se-covers { box-sizing: border-box; min-height: 100dvh; display: grid; place-items: center; grid-template-columns: 1fr; padding: 70px 24px 40px; overflow: hidden; }
+#story-reader .se .se-card { grid-area: 1/1; position: relative; display: grid; gap: .8rem; justify-items: center; padding: 0; text-align: center; transition: translate .9s cubic-bezier(.2, .7, .2, 1), scale .9s cubic-bezier(.2, .7, .2, 1), opacity .9s, filter .9s; }
+.se .se-card img, .se .se-blank { max-width: min(74vw, 44rem); max-height: 56dvh; object-fit: contain; box-shadow: 0 18px 60px #000c; }
+.se .se-blank { display: grid; place-items: center; width: min(64vw, 24rem); aspect-ratio: 16/10; background: #162029; font-size: 3rem; color: #6f8795; }
+.se .se-name { display: grid; gap: .2rem; } .se .se-name small { color: #9fb0ba; font-size: .9rem; } .se .se-name b { font-size: 1.3rem; font-weight: 600; }
+.se .se-go { display: inline-flex; align-items: center; gap: .5em; min-height: 46px; padding: 0 1.6em; background: #eef2f4; color: #0b1015; font-weight: 600; }
+.se .se-covers:not([data-seen]) .se-card:not([data-done]) { opacity: 0; translate: 40vw 0; scale: .8; }
+.se .se-covers[data-seen] .se-card[data-done] { translate: -31vw -2dvh; scale: .56; opacity: .5; filter: grayscale(.7); }
+.se .se-covers[data-seen] .se-card:not([data-done]) { translate: 9vw 0; }
+@media (max-aspect-ratio: 1/1) { .se .se-covers[data-seen] .se-card[data-done] { translate: 0 -33dvh; scale: .5; } .se .se-covers[data-seen] .se-card:not([data-done]) { translate: 0 9dvh; } .se .se-card img { max-width: 84vw; max-height: 40dvh; } }
+@media (max-height: 500px) { .se .se-covers { padding-block: 52px 10px; } .se .se-card img { max-height: 42dvh; } #story-reader .se .se-card { gap: .45rem; } .se .se-name b { font-size: 1.1rem; } }
+
+#story-reader .se[data-kind=c]:not([data-screen]) { background: var(--page); color: var(--ink); }
+.se .se-line { box-sizing: border-box; min-height: 100dvh; display: grid; align-content: center; justify-items: center; gap: 2.6rem; padding: 64px max(8vw, 24px) 40px; text-align: center; }
+.se .se-line blockquote { max-width: 26em; font: clamp(1.35rem, 2.5vw, 2.1rem)/1.85 "Songti SC", "Noto Serif CJK SC", SimSun, serif; }
+.se .se-line blockquote[data-long] { font-size: clamp(1.1rem, 1.7vw, 1.4rem); max-width: 32em; }
+.se .se-line p { text-wrap: balance; white-space: pre-line; }
+.se .se-line cite { display: block; margin-top: 1rem; font: 1rem "PingFang SC", "Microsoft YaHei", sans-serif; opacity: .72; }
+.se .se-place { font-size: .95rem; opacity: .72; }
+#story-reader .se .se-line > button { padding: 0 .4em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .4em; }
+@media (max-height: 500px) { .se .se-line { gap: 1.2rem; padding-block: 56px 16px; } }
+.se .se-place { display: flex; flex-wrap: wrap; justify-content: center; gap: .2em 1em; }
+#story-reader .se .se-follow { justify-self: center; padding: 0 1em; font-size: .95rem; opacity: .8; text-decoration: underline; text-underline-offset: .35em; white-space: normal; }
+#story-reader .se .se-covers .se-follow { align-self: end; }
+/* 小说底下有一排按键，内容要能滚到它上面。 */
+#story-reader .se:not([data-screen]) { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }

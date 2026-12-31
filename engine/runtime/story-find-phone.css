@@ -1,0 +1,104 @@
+/* 样片：手机上的搜索，三种摆法。结构见 story-find-phone.mjs。只在 .sfd[data-phone] 里起作用，电脑上没有。 */
+.sfd[data-phone]{inset:var(--sfd-above,0) 0 var(--sfd-under,0);height:auto;}
+.sfd[data-phone] .sfd-box{animation:none;}
+.sfd[data-phone] .sfd-top{padding:4px 4px 4px 14px;}
+.sfd[data-phone] .sfd-field>svg{width:20px;height:20px;}
+/* 分类一排，放不下就横着滑；筛选固定在右边 */
+.sfd[data-phone] .sfd-bar{flex-wrap:nowrap;gap:4px;padding:0 6px;border-bottom:1px solid var(--lab-line);}
+.sfd[data-phone] .sfd-bar .sfd-tabs{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;}
+.sfd[data-phone] .sfd-bar .sfd-tabs button{flex:none;padding:0 12px;font-size:16px;}
+.sfd button.sfd-filter{display:flex;align-items:center;flex:none;gap:6px;min-height:44px;padding:0 12px;border-radius:var(--lab-key-round);color:var(--lab-ink);font-size:15px;white-space:nowrap;}
+.sfd button.sfd-filter[aria-expanded=true]{background:var(--lab-lift);}
+.sfd-used{display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--lab-now);color:var(--lab-on-now);font-size:13px;font-weight:700;line-height:1;}
+/* 那条提示只占一行 */
+.sfd[data-phone] .sfd-guide{padding:4px 8px 0;}
+.sfd[data-phone] .sfd-strip-ask{flex-wrap:nowrap;gap:8px;margin:0;padding:0 0 0 10px;font-size:15px;}
+.sfd[data-phone] .sfd-strip-ask>*{order:0!important;margin:0;}
+.sfd[data-phone] .sfd-strip-ask>span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.sfd[data-phone] .sfd-strip-ask em{display:none;}
+.sfd[data-phone] .sfd-strip-ask>.sfd-key{flex:none;padding:0 6px;background:none;box-shadow:none;color:var(--lab-now);font-size:15px;}
+.sfd[data-phone][data-typing] .sfd-guide{display:none;}
+.sfd[data-phone] .sfd-scroll{padding-block:10px 24px;}
+
+/* 筛选：竖着从下面出来，横着从右边出来 */
+.sfd-sheet{--so-pane:rgb(from var(--lab-bg) r g b/max(alpha,.98));position:absolute;z-index:9;inset:0;display:flex;align-items:flex-end;background:#0009;}
+@supports not (color:rgb(from red r g b)){.sfd-sheet{--so-pane:var(--lab-bg);}}
+.sfd-sheet-in{position:relative;outline:none;display:flex;flex-direction:column;gap:0;width:100%;max-height:86%;overflow:auto;overscroll-behavior:contain;padding:8px 16px calc(16px + env(safe-area-inset-bottom));border-radius:var(--lab-round) var(--lab-round) 0 0;background:var(--so-pane);box-shadow:0 0 0 1px var(--lab-line),0 -18px 50px #0008}
+.sfd-sheet header{position:sticky;z-index:1;top:-8px;flex:none;background:inherit;display:flex;align-items:center;justify-content:space-between;min-height:48px;font-size:18px;}
+.sfd button.sfd-blank{position:absolute;inset:0;width:100%;height:100%;border-radius:0;background:none;clip-path:none;}
+/* 选章节的单子：和筛选同一个位置、同一种样子 */
+.sfd[data-phone] .sfd-index{z-index:9;inset:auto 0 0;width:auto;height:auto;max-height:86%;border-radius:var(--lab-round) var(--lab-round) 0 0;}
+.sfd[data-phone] .sfd-index header{min-height:56px;padding:8px 16px 0;font-size:18px;} .sfd[data-phone] .sfd-index header .sfd-close{position:absolute;width:1px;height:1px;min-width:0;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%);}
+.sfd[data-phone] .sfd-index .sfd-tree{padding:0 6px calc(16px + env(safe-area-inset-bottom));}
+@media(max-width:374px){.sfd[data-phone] .sfd-strip-ask,.sfd[data-phone] .sfd-strip-ask>.sfd-key{gap:6px;font-size:14px;} .sfd[data-phone] .sfd-strip-ask>.sfd-key{padding:0 2px;}}
+/* 提示条贴着底边。搜索框在底下的让开它；左右分栏的，在右边那一栏里居中，不骑在分界线上 */
+body[data-find][data-find][data-find-phone] .pgr-notices:not(#x){--notice-low:12px;}
+@media(orientation:portrait){body[data-find][data-find][data-find-phone=b] .pgr-notices:not(#x){--notice-low:62px;} body[data-find][data-find][data-find-phone=b][data-find-bar][data-find-bar] .pgr-notices:not(#x){--notice-low:104px;}}
+@media(orientation:landscape) and (max-height:500px){body[data-find][data-find][data-find-phone=b] .pgr-notices:not(#x){left:calc(50% + (232px + env(safe-area-inset-left))/2);max-width:min(560px,calc(100vw - 256px - env(safe-area-inset-left)));}}
+/* 点一句以后的几个键：窄屏放得下，放不下时先收图标 */
+.sfd[data-phone] .sfd-tools{max-width:100%;} .sfd[data-phone] .sfd-row:not(:has(>.sfd-card)) .sfd-tools button{flex:1 1 auto;justify-content:center;min-width:44px;padding:0 9px;}
+@media(max-width:480px){.sfd[data-phone] .sfd-tools:has(button:nth-child(4):not([hidden])) svg{display:none;}}
+/* 从哪边出来就往哪边收。快慢和距离是全站同一份，见 ui-lab.css 的“动画” */
+.sfd-sheet{transition:opacity var(--go-far),display var(--go-far) allow-discrete;} .sfd-sheet-in{transition:transform var(--go-far);}
+.sfd .sfd-sheet[hidden]{opacity:0;pointer-events:none;transition:opacity var(--out-far),display var(--out-far) allow-discrete;} .sfd-sheet[hidden] .sfd-sheet-in{transform:var(--sheet-from);transition:transform var(--out-far);}
+.sfd-sheet{--sheet-from:translateY(100%);}
+@starting-style{.sfd-sheet{opacity:0;} .sfd-sheet-in{transform:var(--sheet-from);}}
+.sfd-sheet .sfd-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:4px;overflow:visible;flex:none;}
+.sfd .sfd-sheet :is(.sfd-looks,.sfd-tabs) button{display:flex;flex:1;align-items:center;justify-content:center;gap:7px;height:44px!important;padding:0 6px!important;font-size:16px;white-space:nowrap;}
+.sfd .sfd-sheet .sfd-looks span{display:inline;}
+.sfd .sfd-sheet .sfd-side{display:flex;flex-direction:column;align-items:stretch;gap:0!important;margin:0;}
+.sfd-sheet .sfd-looks{order:-1;margin-block:6px 10px;} .sfd-sheet .sfd-tabs{margin-block:6px 4px;}
+.sfd .sfd-sheet button:is(.sfd-read,.sfd-marks-key){order:0;display:flex;align-items:center;gap:10px;min-height:52px;margin:0!important;padding:0 2px;border-top:1px solid var(--lab-line);border-radius:0;color:var(--lab-ink);font-size:16px;}
+.sfd .sfd-sheet .sfd-read span:last-child{font-size:0;} .sfd-sheet .sfd-read span:last-child::before{content:attr(data-whole);font-size:16px;}
+/* 开关、几选一的样子在 ui-lab.css 的“控件成套”，和阅读选项是同一份 */
+.sfd-read i{display:none;} .sfd-sheet .sfd-read i{display:block;order:1;flex:none;} .sfd-sheet :is(.sfd-read,.sfd-marks-key)>svg{display:none;} .sfd-sheet .sfd-read span{flex:1;}
+.sfd-sheet .sfd-marks-key::after{content:"";width:8px;height:8px;margin:0 8px 0 auto;border:solid var(--lab-soft);border-width:2px 2px 0 0;rotate:45deg;}
+.sfd .sfd-sheet .sfd-conds{display:flex;flex:none;order:3;flex-direction:column;align-items:stretch;gap:0!important;margin:0;overflow:visible;}
+.sfd-sheet .sfd-cond{display:flex;align-items:center;justify-content:space-between;min-height:52px;border-top:1px solid var(--lab-line);}
+.sfd-sheet .sfd-cond::before{content:attr(data-name);font-size:16px;}
+.sfd-sheet .sfd-cond [data-slot=select-trigger]{height:44px;border:0;font-size:16px;color:var(--lab-soft);} .sfd-sheet .sfd-cond[data-used] [data-slot=select-trigger]{color:var(--lab-now);background:none;}
+.sfd .sfd-sheet .sfd-reset{align-self:flex-start;min-height:44px;padding:0;}
+@media(orientation:landscape) and (max-height:500px){
+  .sfd[data-phone] .sfd-index{inset:0 0 0 auto;width:min(380px,60%);max-height:none;border-radius:0;}
+  .sfd-sheet{--sheet-from:translateX(100%);align-items:stretch;justify-content:flex-end;}
+  .sfd-sheet-in{width:min(380px,60%);max-height:none;padding:4px max(16px,env(safe-area-inset-right)) 12px 16px;border-radius:0;} .sfd-sheet header{top:-4px;}
+  .sfd .sfd-sheet :is(.sfd-cond,button.sfd-read,button.sfd-marks-key){min-height:46px;}
+  .sfd[data-phone] .sfd-strip-ask .sfd-key,.sfd[data-phone] .sfd-strip-ask .sfd-close{min-height:44px;}
+}
+
+/* a 顶上两排；横过来输入框、分类、筛选、关闭在同一排 */
+@media(orientation:landscape) and (max-height:500px){
+  .sfd[data-phone=a] .sfd-box{display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) auto auto auto;}
+  .sfd[data-phone=a] .sfd-top{display:contents;}
+  .sfd[data-phone=a] .sfd-field{grid-area:1/1;padding:4px 0 4px 16px;border-bottom:1px solid var(--lab-line);}
+  .sfd[data-phone=a] .sfd-bar{grid-area:1/3;} .sfd[data-phone=a] .sfd-top>.sfd-filter{grid-area:1/2;border-bottom:1px solid var(--lab-line);border-radius:0;}
+  .sfd[data-phone=a] .sfd-top>.sfd-close{grid-area:1/4;width:52px;height:auto;border-bottom:1px solid var(--lab-line);border-radius:0;}
+  .sfd[data-phone=a] .sfd-bar[hidden]{display:block!important;visibility:hidden;}
+  .sfd[data-phone=a] .sfd-guide{grid-area:2/1/auto/-1;} .sfd[data-phone=a] .sfd-scroll{grid-area:3/1/auto/-1;}
+}
+/* b 靠近拇指：竖着输入框在最下面，分类在它上面 */
+@media not ((orientation:landscape) and (max-height:500px)){
+  .sfd[data-phone=b] .sfd-top{order:5;padding-bottom:calc(4px + env(safe-area-inset-bottom));border:0;}
+  .sfd[data-phone=b] .sfd-bar{order:4;border-block:1px solid var(--lab-line);}
+  .sfd[data-phone=b] .sfd-guide{padding-block:4px 0;}
+}
+/* 横过来放在左边一栏，右边整个高度都是结果。选了谁、选了哪里，在输入框下面另占一行，名字才写得下 */
+@media(orientation:landscape) and (max-height:500px){
+  .sfd[data-phone=b] .sfd-box{--rail:calc(232px + env(safe-area-inset-left));--rail-top:53px;padding-inline-start:var(--rail);}
+  .sfd[data-phone=b] .sfd-box:has(.sfd-chips:not(:empty)){--rail-top:101px;}
+  .sfd[data-phone=b] :is(.sfd-top,.sfd-bar){position:absolute;left:0;width:var(--rail);border-inline-end:1px solid var(--lab-line);}
+  .sfd[data-phone=b] .sfd-top{top:0;height:var(--rail-top);align-items:flex-start;padding-inline-start:calc(12px + env(safe-area-inset-left));}
+  .sfd[data-phone=b] .sfd-field{flex-wrap:wrap;gap:4px 8px;} .sfd[data-phone=b] input.sfd-input{width:0;}
+  .sfd[data-phone=b] .sfd-chips{order:3;flex:1 0 calc(100% + 40px);margin-inline-end:-40px;} .sfd[data-phone=b] .sfd-chip{min-width:0;}
+  .sfd[data-phone=b] .sfd-bar{top:var(--rail-top);bottom:0;flex-direction:column;align-items:stretch;gap:0;padding:6px 8px 6px calc(8px + env(safe-area-inset-left));overflow:auto;scrollbar-width:none;border-bottom:0;}
+  .sfd[data-phone=b] .sfd-bar[hidden]{display:flex!important;}
+  .sfd[data-phone=b] .sfd-bar .sfd-tabs{flex:none;flex-direction:column;align-items:stretch;overflow:visible;}
+  .sfd[data-phone=b] .sfd-filter{margin-top:auto;padding-inline:12px;}
+  .sfd[data-phone=b] .sfd-persons{grid-template-columns:repeat(6,minmax(0,1fr));} .sfd[data-phone=b][data-idle=true] .sfd-part[data-part=person] .sfd-person:nth-child(n+7){display:none;}
+}
+/* c 只留一行：左边那颗键说正在找哪一类，点开是分类和条件 */
+.sfd[data-phone=c] .sfd-bar{display:none;}
+.sfd[data-phone=c] .sfd-top{gap:6px;padding-inline-start:6px;}
+.sfd[data-phone=c] .sfd-field>svg,.sfd[data-phone=c] .sfd-filter>svg{display:none;}
+.sfd[data-phone=c] .sfd-filter{background:var(--lab-lift);padding-inline:14px 12px;font-weight:600;}
+.sfd[data-phone=c] .sfd-filter::after{content:"";width:7px;height:7px;margin:-4px 0 0 2px;border:solid;border-width:0 2px 2px 0;rotate:45deg;}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="client" android:enabled="true" android:icon="@mipmap/icon"
+        android:shortcutShortLabel="@string/client_menu">
+        <intent android:action="local.pgrstory.reader.MENU" android:targetPackage="local.pgrstory.reader"
+            android:targetClass="local.pgrstory.reader.MainActivity" />
+    </shortcut>
+</shortcuts>

@@ -1,0 +1,237 @@
+/* The reader's existing mode and language controls live in the same toolbar
+   in both modes, including when theater fills the viewport. */
+.page > .modebar:not(:has(.segmented)) {display:none}
+.page > .modebar {
+  position:sticky;top:0;z-index:61;background:var(--bg);
+  flex-wrap:nowrap;padding:6px 0;
+}
+#reading > .rs-stage:not(.pgr-immersive,.rs-stage-expanded){overflow:visible}
+#reading > .rs-stage > .ss-bar {
+  --ss-bg:var(--card);--ss-face:var(--paper);--ss-line:var(--line);
+  --ss-text:var(--ink);--ss-muted:var(--muted);--ss-accent:var(--accent);
+  /* Below the breadcrumb row where that one stays on screen (--pgr-top-h, reader-rail.js). */
+  position:sticky;top:var(--pgr-top-h,0px);z-index:61;display:block;overflow:visible;
+  padding:5px clamp(4px,1vw,14px);box-sizing:border-box;
+  color:var(--ink);background:var(--card);border-block:1px solid var(--line);
+}
+/* Immersive theater is all stage: the toolbar and its popovers take the stage palette in every theme. */
+#reading > .rs-stage.pgr-immersive > .ss-bar {
+  top:0;
+  --card:#18212b;--paper:#232e39;--bg:#111a22;--ink:#f5f6f7;--muted:#b9c6cf;--line:#4b5964;
+  --accent:#eaaa9c;--soft:#473336;color-scheme:dark;
+}
+#reading .ss-bar .ss-primary{
+  display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;
+  column-gap:clamp(4px,.65vw,12px);min-width:0;
+}
+.ss-primary :is(.segmented,.rt-mode-options,.rt-navigation,.rt-language-picker,.langs){
+  display:flex;align-items:center;flex-wrap:nowrap;min-inline-size:0;gap:3px;
+}
+.ss-primary .segmented{
+  flex:none;padding:0;gap:0;background:transparent;border:1px solid var(--line);border-radius:min(var(--u-key-round,5px),8px);
+}
+/* The corners are rounded on the buttons, not clipped by the switch, so a focus ring is drawn whole. */
+#reading .ss-bar .ss-primary .segmented button{border:0;border-radius:0}
+#reading .ss-bar .ss-primary .segmented button:first-child{border-radius:var(--u-key-round,4px) 0 0 var(--u-key-round,4px)}
+#reading .ss-bar .ss-primary .segmented button:last-child{border-radius:0 var(--u-key-round,4px) var(--u-key-round,4px) 0}
+.ss-primary .rt-mode-options{flex:none;margin-inline:2px 5px}
+.ss-primary .rt-navigation{margin-inline-start:auto}
+#reading .ss-bar .ss-primary :is(button,summary){
+  white-space:nowrap;font:inherit;line-height:1.35;border-radius:var(--u-key-round,4px);
+}
+#reading .ss-bar .ss-primary :is(.segmented button,.rt-mode-options button,.rt-navigation button,.ss-trigger,.mp-player>summary,[data-rt-languages],[data-immersion]){
+  border-color:transparent;color:var(--ink);background:transparent;
+}
+/* Hover is a neutral wash; only the current choice gets the tinted chip, so the two never look alike. */
+#reading .ss-bar :is(button,summary):not(:disabled,[aria-pressed=true],[aria-selected=true],[aria-expanded=true]):hover{
+  background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);border-color:var(--line);
+}
+#reading .ss-bar .ss-primary :is(.segmented button,.rt-mode-options button,.rt-navigation button,.ss-trigger,.mp-player>summary,[data-rt-languages],[data-immersion]):not(:disabled):hover{
+  border-color:transparent;
+}
+#reading .ss-bar :is([aria-pressed=true],[aria-selected=true],.ss-trigger[aria-expanded=true]){
+  color:var(--accent);border-color:var(--accent);background:var(--soft);
+}
+#reading .ss-bar .ss-primary :is(.segmented button[aria-pressed=true],.ss-trigger[aria-expanded=true],[data-rt-languages][aria-expanded=true],.mp-player[open]>summary){
+  color:var(--accent);background:var(--soft);border-color:transparent;
+}
+#reading .ss-bar .ss-primary .segmented button[aria-pressed=true]{font-weight:650}
+/* What the mode offers is a lighter second level: the choice in use is underlined, not filled like the switch. */
+#reading .ss-bar .ss-primary .rt-mode-options button[aria-pressed=true]{
+  color:var(--accent);background:transparent;border-color:transparent;border-radius:0;box-shadow:inset 0 -2px var(--accent);
+}
+/* 叠加 is a landscape layout. Held upright the stage shows it as 滚动, so only that button is offered there,
+   marked as the one in use. */
+@media (orientation:portrait){
+  .ss-primary [data-rt-play=overlay]{display:none}
+  #reading .ss-bar .rt-mode-options:has([data-rt-play=overlay][aria-pressed=true]) [data-rt-play=scroll]{color:white;background:#b32038;border-radius:0;box-shadow:inset 0 -2px #8e1226}
+}
+/* A summary lays out as a list item by default, which sat its label a few pixels above the buttons beside it. */
+#reading .ss-bar .ss-primary .mp-player>summary{display:inline-flex;align-items:center}
+#reading .ss-bar :is(.ss-panel,.mp-player>.mp-card){
+  max-height:min(540px,calc(100dvh - 60px));overscroll-behavior:contain;scrollbar-width:thin;
+}
+#reading .ss-bar .mp-card .ss-sound-toggle{grid-column:1/-1;color:var(--ss-text)}
+#reading .mp-card :is(.mp-original-option,.mp-original-voice){grid-column:1/-1}
+#reading .mp-card .mp-original-option{display:flex;align-items:center;gap:6px;cursor:pointer}
+#reading .mp-card .mp-original-option input{accent-color:var(--ss-accent)}
+#reading .mp-card .mp-original-voice{color:var(--ss-muted)}
+#reading .ss-primary .ss-trigger::before,#reading .ss-primary .mp-player>summary::before{display:none}
+#reading .ss-bar .ss-tab[aria-selected=true]{color:var(--ink);background:var(--soft)}
+/* In the settings panel an action (重播, 本句演出时间线) is a secondary button with a hairline, like 预加载 beside it;
+   the bare toolbar style there read as a caption. */
+#reading .ss-panel .ss-tab-content [data-slot=button][data-variant=ghost]:not([aria-pressed=true]){border-color:var(--line)}
+.rt-language-picker > [data-rt-languages]{display:none}
+.rt-reading .rail nav :is([data-action=directory],[data-action=search]){display:none}
+@media (max-width:1040px) {
+  #reading .ss-bar .ss-primary {column-gap:4px}
+  #reading .ss-bar .ss-primary :is(button,summary){padding-inline:6px}
+}
+/* The language selects fold into a popover under the bar when the bar is short of room:
+   a narrow window, or a short landscape one (a phone held sideways). */
+@media (max-width:820px), (orientation:landscape) and (max-height:540px) {
+  .rt-language-picker > [data-rt-languages]{display:block}
+  .rt-language-picker > .langs {
+    position:absolute;right:3px;top:calc(100% + 3px);z-index:12;box-sizing:border-box;
+    max-width:calc(100% - 6px);padding:10px;gap:5px;display:none;
+    background:var(--card);border:1px solid var(--line);box-shadow:0 6px 15px #10182024;
+  }
+  .rt-language-picker > [aria-expanded=true] + .langs{display:flex}
+  #reading .ss-bar .ss-primary .langs :is(button,pgr-select){min-height:42px}
+  .rt-language-picker pgr-select{min-width:0;max-width:38vw}
+}
+@media (max-width:820px) {
+  #reading .ss-bar .ss-primary{column-gap:3px}
+  #reading .ss-bar .ss-primary :is(button,summary){min-height:42px}
+}
+@media (max-width:480px) {
+  #reading > .rs-stage > .ss-bar{padding-inline:2px}
+  #reading .ss-bar .ss-primary,.ss-primary :is(.rt-navigation,.rt-mode-options){gap:1px}
+  #reading .ss-bar .ss-primary :is(.segmented button,.rt-mode-options button,.rt-navigation button,.ss-trigger,[data-rt-languages],[data-immersion],.mp-player>summary){
+    font-size:13px;padding-inline:4px;min-width:34px;min-height:44px;
+  }
+  .ss-primary .rt-mode-options{margin-inline:2px}
+  #reading .ss-bar .ss-primary :is(.rt-navigation button,.ss-trigger,[data-rt-languages],[data-immersion],.mp-player>summary){
+    display:flex;align-items:center;justify-content:center;gap:0;padding:0;font-size:0;
+    /* 全屏 (剧场's, and 图文's focus view) has no rail, so 目录 and 搜索 stay in the bar there and the six
+       share what the window has. */
+    min-width:0;
+  }
+  /* On the page the rail's row above has 目录 and 搜索; without them the four that stay are a thumb wide
+     (44px down to a 360px window). */
+  body:not(.focus) #reading > .rs-stage:not(.pgr-immersive) .ss-primary .rt-navigation{display:none}
+  body:not(.focus) #reading > .rs-stage:not(.pgr-immersive) .ss-primary > .rs-stage-preload{margin-inline-start:auto}
+  body:not(.focus) #reading > .rs-stage:not(.pgr-immersive) .ss-primary :is(.ss-trigger,[data-rt-languages],[data-immersion],.mp-player>summary){
+    min-width:min(44px,calc(25vw - 46px));
+  }
+  /* The mode labels have different widths in different fonts. Share the actual
+     remaining space across six controls instead of estimating it from vw. */
+  body.focus #reading > .rs-stage:not(.pgr-immersive) > .ss-bar { margin-inline:-12px; }
+  body.focus #reading .ss-bar .ss-primary,
+  #reading .pgr-immersive .ss-bar .ss-primary {
+    display:grid;grid-template-columns:auto auto repeat(6,minmax(0,1fr));
+  }
+  .ss-primary .rt-navigation { grid-column:span 2;margin-inline-start:0; }
+  #reading .ss-bar .ss-primary :is(.rt-navigation button,[data-rt-languages],.mp-player,.mp-player>summary){
+    flex:1;min-inline-size:0;width:100%;
+  }
+  #reading .ss-primary :is([data-rt-action],.ss-trigger,[data-rt-languages],[data-immersion],.mp-player>summary)::before{
+    content:"";display:block;width:18px;height:18px;margin:0;color:inherit;
+    background:currentColor;mask:var(--rt-icon) center/contain no-repeat;
+  }
+  .ss-primary [data-rt-action=directory]{--rt-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='black' stroke-width='1.8'%3E%3Cpath d='M8 6h13M8 12h13M8 18h13M3 6h2M3 12h2M3 18h2'/%3E%3C/svg%3E")}
+  .ss-primary [data-rt-action=search]{--rt-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='black' stroke-width='1.8'%3E%3Ccircle cx='10' cy='10' r='6.5'/%3E%3Cpath d='m15 15 6 6'/%3E%3C/svg%3E")}
+  .ss-primary .mp-player>summary{--rt-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='black' stroke-width='1.7'%3E%3Cpath d='M3 9h4l5-4v14l-5-4H3zM15 8q4 4 0 8M18 5q7 7 0 14'/%3E%3C/svg%3E")}
+  .ss-primary [data-rt-languages]{--rt-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='black' stroke-width='1.7'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cellipse cx='12' cy='12' rx='4' ry='9'/%3E%3Cpath d='M3 12h18'/%3E%3C/svg%3E")}
+  .ss-primary .ss-trigger{--rt-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='black' stroke-width='1.7'%3E%3Cpath d='M3 6h7m4 0h7M3 12h12m4 0h2M3 18h3m4 0h11'/%3E%3Ccircle cx='12' cy='6' r='2'/%3E%3Ccircle cx='17' cy='12' r='2'/%3E%3Ccircle cx='8' cy='18' r='2'/%3E%3C/svg%3E")}
+  .ss-primary [data-immersion]{--rt-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='black' stroke-width='1.8'%3E%3Cpath d='M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'/%3E%3C/svg%3E")}
+  .ss-primary [data-immersion][aria-pressed=true]{--rt-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='black' stroke-width='1.8'%3E%3Cpath d='M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5'/%3E%3C/svg%3E")}
+  .ss-bar .mp-player>.mp-card,.ss-bar .ss-panel{max-width:calc(100% - 4px);right:2px}
+}
+@media(min-width:481px) and (max-width:540px) {
+  #reading .ss-bar .ss-primary :is(button,summary) { padding-inline:3px; }
+}
+@media (orientation:landscape) and (max-height:540px) {
+  #reading .ss-bar .ss-primary :is(button,summary){min-height:32px;padding-block:2px}
+  #reading .ss-bar :is(.ss-panel,.mp-player>.mp-card){
+    position:fixed;top:auto;bottom:max(4px,env(safe-area-inset-bottom));
+    right:max(4px,env(safe-area-inset-right));max-height:calc(100dvh - 12px);
+  }
+  /* 全屏 in a short landscape window gives the whole screen to the scene: the bar becomes a layer
+     that the 菜单 button (reader-controls.js) shows, and a tap outside it puts away. */
+  #reading > .rs-stage.pgr-immersive > .ss-bar{position:absolute;inset:0 0 auto;z-index:66;display:none;box-shadow:0 6px 18px #0009}
+  #reading > .rs-stage.pgr-immersive[data-pgr-menu=open] > .ss-bar{display:block}
+}
+/* The language selects (shadcn Select, <pgr-select>) sit in the bar as quiet triggers like the buttons
+   beside them; the open list is the shadcn popup. */
+#reading .ss-bar .langs [data-slot=select-trigger]{
+  border-color:transparent;background:transparent;box-shadow:none;color:var(--ink);max-width:11em;
+}
+#reading .ss-bar .langs [data-slot=select-trigger]:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+#reading .ss-bar .langs [data-slot=select-trigger][data-popup-open]{color:var(--accent);background:var(--soft)}
+@media (max-width:820px), (orientation:landscape) and (max-height:540px) {
+  #reading .ss-bar .rt-language-picker > .langs [data-slot=select-trigger]{border-color:var(--line);min-height:42px}
+}
+
+/* Illustrated type controls. At phone widths the full-page toolbar keeps its
+   primary actions, with CG and the floating scene under 场景设置 → 画面. */
+#reading .ss-bar .ss-primary .rt-text {
+  min-width:38px;font:600 18px/1.15 Georgia,serif;letter-spacing:-.03em;
+  padding:0 7px;color:var(--ink);border-color:transparent;
+}
+#reading .ss-primary .rt-text[aria-expanded=true]{color:var(--accent);background:var(--soft)}
+#reading .ss-bar .ss-text-panel:not([hidden]){
+  position:absolute;top:calc(100% + 3px);inset-inline-end:0;display:grid;gap:8px;
+  width:min(370px,100%);max-height:calc(100dvh - 100px);overflow:auto;
+  overscroll-behavior:contain;box-sizing:border-box;
+  padding:8px 16px 16px;color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-top:2px solid var(--accent);
+  box-shadow:0 12px 28px #0c172233;border-radius:var(--u-panel-round,3px);
+}
+#reading .ss-text-panel .ss-heading{margin-bottom:0}
+#reading .ss-text-panel .pr-quick-options,#reading .ss-text-panel .pr-quick-size{
+  display:grid;grid-template-columns:4em repeat(3,minmax(0,1fr));align-items:center;gap:6px;
+}
+#reading .ss-text-panel .pr-quick-value{
+  text-align:center;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+#reading .ss-text-panel :is(.pr-quick-options,.pr-quick-size) button{
+  width:100%;min-width:0;padding-inline:3px;min-height:38px;
+}
+#reading .ss-text-panel .pr-quick-options [aria-pressed=true]{box-shadow:inset 0 -2px var(--accent)}
+#reading .ss-bar .ss-text-panel[hidden]{display:none}
+@media(min-height:541px) {
+  #reading .ss-bar :is(.ss-panel,.mp-player>.mp-card),
+  #reading .ss-bar .ss-text-panel:not([hidden]){
+    max-height:min(540px,max(190px,calc(100dvh - var(--ss-start,60px) - max(8px,env(safe-area-inset-bottom)))));
+  }
+}
+@media(pointer:coarse),(max-width:760px) {
+  #reading .ss-bar .ss-text-panel:not([hidden]){
+    position:fixed;inset:auto max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) auto;
+    max-height:calc(100dvh - 75px - env(safe-area-inset-bottom));
+    width:min(370px,calc(100vw - 20px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    box-shadow:0 1px 32px #0c17233d;
+  }
+  #reading .ss-bar .ss-text-panel :is(.pr-quick-options,.pr-quick-size) button{min-height:44px}
+}
+@media(max-width:480px) {
+  #reading .ss-bar .ss-primary .rt-text{min-width:34px;min-height:44px;padding-inline:2px}
+  #reading .rs-stage-illustrated .ss-primary .rt-mode-options{margin:0}
+  body:not(.focus) #reading > .rs-stage-illustrated > .ss-bar .ss-primary{
+    display:grid;grid-template-columns:auto auto repeat(4,minmax(0,1fr));
+  }
+  body:not(.focus) #reading > .rs-stage-illustrated > .ss-bar .ss-primary :is(.ss-trigger,[data-rt-languages],[data-immersion],.mp-player>summary){
+    min-width:0;
+  }
+  body:not(.focus) #reading > .rs-stage-illustrated > .ss-bar .ss-primary > .rs-stage-preload{margin-inline:0}
+}
+@media(max-width:389px){
+  body:not(.focus) #reading > .rs-stage-illustrated > .ss-bar{margin-inline:-12px}
+}
+@media (min-width:481px) and (max-width:640px) {
+  #reading .rs-stage-illustrated .ss-bar .ss-primary :is(button,summary){padding-inline:3px;font-size:13px}
+}
+@media(max-height:410px){
+  #reading .ss-bar .ss-text-panel:not([hidden]){gap:5px;padding-block:4px 9px}
+}

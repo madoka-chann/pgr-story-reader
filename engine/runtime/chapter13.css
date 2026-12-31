@@ -1,0 +1,51 @@
+.gd-shell:has(.c13-screen) {grid-template-rows:auto minmax(0,1fr);background:#121724}
+.gd-shell:has(.c13-screen) .gd-top {z-index:2;background:#16202b}
+.gd-shell[data-view=stage]>.c13-screen {flex:1;height:100%}
+.gd-shell[data-view=stage]:has(.c13-screen)>.gd-top {background:linear-gradient(#101c2dc2,transparent);pointer-events:none}
+.gd-shell[data-view=stage]:has(.c13-screen)>.gd-top button {pointer-events:auto}
+.c13-screen {position:relative;isolation:isolate;display:flex;flex-direction:column;overflow:hidden;min-height:0;background:#151c23 center/cover no-repeat;color:white}
+.c13-home {position:absolute;inset:0}
+.c13-placed {position:absolute;box-sizing:border-box}
+.c13-home img {pointer-events:none}
+.gd-shell .c13-area {color:white;background:transparent;border:0;text-shadow:0 1px 3px #000}
+.gd-shell .c13-area:hover,.gd-shell .c13-area:focus-visible {outline:2px solid #c1f5fe;background:#ffffff12}
+.c13-area-name {position:absolute;inset:auto 3% 15% 18%;text-align:left;font-weight:700;font-size:clamp(12px,1.45vw,28px)}
+.c13-percent {position:absolute;right:13%;top:6%;font:600 clamp(11px,1.1vw,20px) system-ui}
+.c13-title {margin:0;display:grid;align-items:center;color:#fff;text-shadow:0 1px 5px #000;font-size:clamp(22px,3.5vw,65px);white-space:nowrap}
+.gd-shell .c13-switch,.c13-bar button,.c13-tools button,.c13-tabs select {border:1px solid #7993a5;background:rgba(17,31,46,.94);color:#fff;padding:.35em .75em;font-weight:600}
+.gd-shell .c13-switch {min-height:28px;padding:0 clamp(3px,.4vw,10px);white-space:nowrap;font-size:clamp(12px,1.3vw,23px)}
+.c13-tools {position:absolute;top:clamp(52px,8%,95px);right:3%;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.c13-tools .c13-achievement:empty {display:none}
+.c13-bar {align-items:center;display:flex;justify-content:space-between;gap:8px;padding:clamp(62px,9vh,108px) 4% 8px;background:linear-gradient(#111e2ee0,transparent);color:#fff}
+.c13-bar h2 {font-size:clamp(20px,2.4vw,42px);margin:0;text-shadow:0 1px 4px #000}
+.c13-tabs {display:flex;gap:6px;padding:0 4%}
+.c13-pan {position:relative;min-height:0;flex:auto;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;touch-action:pan-x;user-select:none}
+.c13-map {position:relative;height:100%;min-width:100%}
+.c13-map svg {position:absolute;inset:0;height:100%;width:100%;pointer-events:none}
+.c13-map line {stroke:#344753;stroke-width:4}
+.gd-shell .c13-stage {position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:stretch;padding:0;border:0;background:#132131;color:white;min-width:70px;width:clamp(85px,11vw,180px);text-align:left;box-shadow:0 2px 8px #070f186b}
+.c13-stage img {width:100%;max-height:12vh;object-fit:contain;background:#121b28}
+.c13-stage strong {padding:3px 7px;font-size:clamp(11px,1vw,19px);line-height:1.3}
+.c13-stage[data-read]::after {content:'✓';position:absolute;right:0;top:0;padding:0 4px;background:#096381}
+.c13-disc {display:grid;place-items:center;align-self:center;height:clamp(27px,4vw,62px);aspect-ratio:1;border:1px solid #86a9ba;border-radius:100%;margin:3px;color:#c3e9f4}
+.c13-regions {display:grid;padding:3% 5%;gap:12px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));align-content:start;overflow:auto}
+.gd-shell .c13-region,.c13-empty {border:1px solid #7b91a1;background:#152633ec;color:white;text-align:left;font-weight:600;padding:12px}
+.c13-region img {width:100%;height:90px;object-fit:cover}
+.c13-region span {display:block}
+.c13-detail {position:absolute;z-index:3;top:0;bottom:0;right:0;width:min(42%,540px);min-width:min(100%,300px);overflow:auto;background:#f4f7fa;color:#202c36;box-shadow:-8px 0 28px #050a134d;padding:0 0 20px;display:flex;flex-direction:column;align-items:stretch}
+.c13-detail>img {width:100%;max-height:48%;object-fit:contain;background:#152231}
+.gd-shell[data-view=stage]:has(.c13-detail)>.gd-top {z-index:0}
+.gd-shell[data-view=stage]:has(.c13-detail)>.c13-screen {z-index:1}
+.c13-detail h3,.c13-detail p,.c13-detail .c13-play {margin:18px 22px 0}
+.c13-detail h3 {font-size:clamp(18px,2vw,36px);padding-right:22px}
+.c13-detail p {line-height:1.6}
+.gd-shell .c13-close {position:absolute;top:8px;right:8px;border:1px solid #789;background:#152332e6;color:#fff;height:32px;width:32px}
+.gd-shell .c13-play {background:#19384b;color:white;border:1px solid #385e73;text-align:left;padding:10px;font-weight:600}
+@media(max-width:700px) and (orientation:portrait) {
+  .c13-home {top:18%;bottom:22%}
+  .c13-title {font-size:clamp(14px,4vw,24px)}
+  .c13-tools {top:82px;left:4%;right:4%}
+  .gd-shell .c13-area {min-width:22%;transform:translateX(-12%)}
+  .c13-area-name {font-size:11px}
+  .c13-detail {width:85%}
+}

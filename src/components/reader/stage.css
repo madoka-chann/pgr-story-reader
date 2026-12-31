@@ -1,0 +1,129 @@
+/* 舞台坐标保持 1920 × 1080 比例，窄屏只收拢整个角色组。
+   表情在原立绘画布中按中心定位，移动、缩放、镜像和退场均作用于共同父层。 */
+.sr-scene,.sr-plane,.sr-plane-image,.sr-scene img,.sr-portrait,.sr-insert,.sr-filter,.sr-impact,.sr-curtain,.sr-shading {
+  position: absolute; inset: 0; pointer-events: none; user-select: none;
+}
+.sr-scene {
+  container-type: size; overflow: hidden; isolation: isolate;
+  background: radial-gradient(ellipse 110% 85% at 50% 34%, #23343e, #090d11);
+}
+.sr-scene img { max-width: none; width: 100%; height: 100%; }
+.sr-scene img[hidden] { display:none; }
+.sr-backdrop,.sr-layer { object-fit: cover; object-position: center; }
+/* 完整画幅保留原舞台，留边只在画面外。按钮和对白仍按设备尺寸排版。 */
+.sr-scene[data-wide=true] {
+  width:min(100%,177.778dvh); height:min(100%,56.25vw); margin:auto;
+}
+.sr-content:has(.sr-scene[data-wide=true]) { background:#030508; }
+.sr-planes { display:contents; }
+@media (max-aspect-ratio:1/1) {
+  /* 剧情拼图的所有贴片、遮幅和镜头均在同一 16:9 参考系下移动。 */
+  .sr-scene[data-window=true] { width:100%; height:100%; background:#020304; }
+  .sr-scene[data-window=true] .sr-planes {
+    display:block; position:absolute; overflow:hidden; top:50%; left:50%;
+    width:min(158cqh,var(--sr-width)); height:min(88.875cqh,calc(var(--sr-width)*.5625));
+    translate:var(--sr-offset) -50%;
+  }
+}
+.sr-cast { transform-origin:50% 100%; z-index: 10; position:absolute; width:min(100%,188cqh); height:100%; left:50%; bottom:0; transform:translateX(-50%); }
+.sr-actor { position:absolute; transform-origin:50% 100%; }
+.sr-scene[data-motion=true] .sr-actor { transition:filter .19s ease; }
+.sr-scene .sr-expression { right:auto; bottom:auto; transform:translate(-50%,-50%); }
+.sr-insert { z-index:24; }
+.sr-inset { object-fit:contain; }
+.sr-insert[data-side="1"] img { object-position:left center; }
+.sr-insert[data-side="2"] img { object-position:right center; }
+.sr-portrait[data-linked=true] { filter:sepia(.27) hue-rotate(135deg) saturate(.8); opacity:.86; }
+.sr-filter { overflow:hidden; }
+.sr-filter[data-fx*="MovieFilm"] { border-block:5.6cqh solid #030505; }
+.sr-filter[data-fx*="Noise"] { background:repeating-linear-gradient(#07132220 0 1px,transparent 1px 4px); }
+.sr-filter[data-fx*="Fog"] { background:radial-gradient(ellipse at 35% 92%,#d5e9ec4a,transparent 68%); }
+.sr-filter[data-fx*="Sand"] { background:linear-gradient(15deg,#ebbe8038,transparent); }
+.sr-filter[data-fx*="GanRan"] { box-shadow:inset 0 0 12cqw #9b152373; }
+.sr-filter[data-fx$="GanRanGreen"] { box-shadow:inset 0 0 12cqw #1b952f6e; }
+.sr-filter:is([data-fx*="Snow"],[data-fx*="FireLizi"])::before {
+  content:""; position:absolute; inset:-175px; color:#efece5b3; opacity:.62;
+  background-image:radial-gradient(ellipse at 30% 20%, currentColor .09rem, transparent .14rem),
+    radial-gradient(ellipse at 84% 70%,currentColor .05rem, transparent .095rem);
+  background-size:133px 127px,97px 83px;
+}
+.sr-scene[data-motion=true] .sr-filter:is([data-fx*="Snow"],[data-fx*="FireLizi"])::before {
+  animation:sr-fall 5.8s infinite linear;
+}
+.sr-scene .sr-filter[data-fx*="FireLizi"]::before { color:#ffa773; animation-direction:reverse; }
+.sr-filter[data-fx*="RainNew"]::after {
+  content:""; position:absolute; inset:-80px; opacity:.3;
+  background:repeating-linear-gradient(102deg,transparent 0 61px,#bddeec40 62px,transparent 63px 93px);
+  mask-image:repeating-linear-gradient(to bottom,#000 0 12px,transparent 39px 64px);
+}
+.sr-scene[data-motion=true] .sr-filter[data-fx*="RainNew"]::after { animation:sr-rain 1.2s linear infinite; }
+@keyframes sr-rain { to { translate: -13.6px 64px; } }
+.sr-filter[data-fx$="DuihualiziLoopRed"] { --sr-grain:#ff5047; }
+.sr-filter[data-fx$="DuihualiziLoopGold"] { --sr-grain:#fed897; }
+.sr-filter[data-fx*="DuihualiziLoop"]::before {
+  content:""; position:absolute; inset:-120px; opacity:.38;
+  background:radial-gradient(circle at 38% 24%,var(--sr-grain,#faf7e0) 1px,transparent 2px) 0 0 / 177px 144px,
+             radial-gradient(circle at 62% 77%,var(--sr-grain,#f1f5ef) 1px,transparent 2px) 0 0 / 107px 164px;
+}
+.sr-scene[data-motion=true] .sr-filter[data-fx*="DuihualiziLoop"]::before { animation:sr-dust 7s infinite linear; }
+@keyframes sr-dust { to { background-position:0 -144px,0 -164px; } }
+.sr-scene[data-motion=true] [data-loop=true] { animation:sr-quake .44s infinite linear; }
+@keyframes sr-quake { 0%,100% { translate:0 0; } 20% { translate:2px -1px; } 55% { translate:-2px 2px; } 80% { translate:2px 1px; } }
+@keyframes sr-fall { from { background-position:0 -127px,0 -83px; } to { background-position:0 0,0 0; } }
+.sr-page[data-paused=true] .sr-scene [data-loop=true],
+.sr-page[data-paused=true] .sr-scene .sr-filter::after,
+.sr-page[data-paused=true] .sr-scene .sr-filter::before { animation-play-state:paused; }
+.sr-filter[data-fx*="Tongxun"] {
+  background:repeating-linear-gradient(#5cd6ef0f 0 1px,transparent 1px 4px);
+  box-shadow:inset 0 0 13cqw #4896b04d;
+}
+.sr-filter[data-fx="FxUiStoryQujingkuang"]::before {
+  content:"";position:absolute;inset:9% 6%;
+  background:
+    linear-gradient(currentColor 0 0) top left,linear-gradient(currentColor 0 0) top right,
+    linear-gradient(currentColor 0 0) bottom left,linear-gradient(currentColor 0 0) bottom right,
+    linear-gradient(currentColor 0 0) top left,linear-gradient(currentColor 0 0) top right,
+    linear-gradient(currentColor 0 0) bottom left,linear-gradient(currentColor 0 0) bottom right;
+  background-size:4cqw 2px,4cqw 2px,4cqw 2px,4cqw 2px,2px 4cqh,2px 4cqh,2px 4cqh,2px 4cqh;
+  background-repeat:no-repeat;
+  color:#fbfbfcb0;
+}
+.sr-filter:is([data-fx="FxUiMovieGlow"],[data-fx="FxUiStoryGlow"]) {
+  background:radial-gradient(ellipse at 60% 0%,#fffde03d,transparent 80%);
+}
+.sr-filter[data-fx="FxUiStoryHongBg"] { background:radial-gradient(ellipse,#75001919,#9d001e78); }
+.sr-filter:is([data-fx="FxUiMovieLuochen"],[data-fx="FxUiHuijinNew"])::before {
+  content:""; position:absolute; inset:-175px; opacity:.43; color:#c5bcb1;
+  background:radial-gradient(ellipse at 31% 12%,currentColor .8px,transparent 1.6px) 0 0 / 137px 127px,
+    radial-gradient(ellipse at 68% 81%,currentColor 1.25px,transparent 2px) 0 0 / 104px 83px;
+}
+.sr-scene[data-motion=true] .sr-filter:is([data-fx="FxUiMovieLuochen"],[data-fx="FxUiHuijinNew"])::before {
+  animation:sr-fall 8.8s infinite linear;
+}
+.sr-accent { position:absolute;inset:0;opacity:0;z-index:25;pointer-events:none; }
+.sr-accent[data-accent=left],.sr-accent[data-accent=right] {
+  background:radial-gradient(ellipse 62% 84% at var(--edge,0%) 55%,#fff3d8f5,#ff993799 24%,#c722041f 64%,transparent);
+  transform-origin:var(--edge,0%) 55%;
+}
+.sr-accent[data-accent=right] { --edge:100%; }
+.sr-accent[data-accent=red] { background:radial-gradient(ellipse,#78000412,#c2001cbb); }
+.sr-accent[data-accent=wave] {
+  inset:50% auto auto 50%; width:120cqmax; aspect-ratio:1; translate:-50% -50%;
+  border-radius:50%; border:2px solid #c8f1ff94; box-shadow:inset 0 0 4cqw #a2e4fe6b;
+}
+.sr-accent[data-accent=cut] {
+  background:linear-gradient(162deg,transparent 44%,#d2eaff2b 49.7%,#fff 50%,#fff8 50.22%,transparent 50.5%);
+}
+.sr-impact { z-index:26; opacity:0; background:repeating-conic-gradient(#fff5 0 .22deg,transparent .6deg 5deg);
+  mask-image:radial-gradient(transparent 33%,#000 91%); }
+.sr-curtain { z-index:27; opacity:0; }
+.sr-shading { z-index:28; background:linear-gradient(180deg,#02060b66,transparent 17%,transparent 53%,#070b109e 82%,#05080bdf); }
+.sr-page[data-idle=true] .sr-shading { background:linear-gradient(transparent 55%,#03070ac7); }
+@container (max-aspect-ratio:1/1) {
+  .sr-cast { height:min(100%,158cqw); bottom:clamp(0px,calc(43cqh - 59cqw),22cqh); width:103%;
+    mask-image:linear-gradient(#000 72%,#000c 85%,transparent 100%); }
+  .sr-cast[data-count="2"] { height:min(95%,132cqw); width:105%; bottom:clamp(2cqh,calc(45cqh - 49cqw),25cqh); }
+  .sr-cast:is([data-count="3"],[data-count="4"]) { height:min(90%,109cqw); width:103%; bottom:clamp(5cqh,calc(52cqh - 50cqw),30cqh); }
+  .sr-shading { background:linear-gradient(180deg,#0007,transparent 22%,transparent 45%,#070b10ef 85%,#070b10 94%); }
+}
+@media(max-height:29rem) and (orientation:landscape) { .sr-scene[data-wide=false] .sr-cast { height:88%; bottom:5%; mask-image:linear-gradient(#000 85%,transparent); } }

@@ -1,0 +1,29 @@
+.gd-shell .sd-detail button.sd-native-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  min-width: min(100%, 12em);
+  min-height: 3.5em;
+  padding: .45em 1.35em .45em .25em;
+  gap: .35em;
+  border: 0;
+}
+.gd-shell .sd-detail button.sd-native-play,
+.gd-shell .sd-detail button.sd-native-play:is(:hover,:focus):not(:disabled) {
+  color: white;
+  background: transparent url("game-directory-art/stage-play-normal.webp") center / 100% 100% no-repeat;
+}
+.gd-shell .sd-detail button.sd-native-play:active:not(:disabled) {
+  background-image: url("game-directory-art/stage-play-pressed.webp");
+}
+.gd-shell .sd-detail button.sd-native-play:focus-visible {
+  outline: 2px solid #1282c3;
+  outline-offset: 1px;
+}
+.sd-native-play img {
+  width: 3.3em;
+  height: 2.3em;
+  flex-shrink: 0;
+  object-fit: contain;
+}
