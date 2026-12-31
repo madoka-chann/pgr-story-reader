@@ -13,6 +13,8 @@ const out=path.resolve(process.argv[2]||'reports/stage-moments');
 fs.mkdirSync(out,{recursive:true});
 let url,browser;
 
+// Stages that tell their story only in films. The page adds these sections itself, so the catalogue of the service lacks them.
+const FILMS={45:['stage-video-10450128']};
 // Opens the map of a chapter. `read` names how much of it has been read: none, all, or a number of sections.
 async function map(name,code,{slow,read=0,width=1440,height=810,touch=false,script,...options}={}){
   const context=await browser.newContext({viewport:{width,height},isMobile:touch,hasTouch:touch,...options}),p=await context.newPage(),errors=[];
@@ -25,11 +27,12 @@ async function map(name,code,{slow,read=0,width=1440,height=810,touch=false,scri
   if(slow)await p.route(slow,async route=>{await new Promise(done=>setTimeout(done,400));await route.continue()});
   if(read){
     await p.goto(url+'/api/v1/health');
-    await p.evaluate(async([id,read])=>{
+    await p.evaluate(async([id,read,films])=>{
       const edition=/id="published-library"[^>]*>\s*(\{[^<]*\})/.exec(await(await fetch('/')).text())?.[1],book=(await(await fetch('/api/v1/catalog')).json()).books.find(b=>b.id===id),pos={};
       for(const ch of read==='all'?book.chapters:book.chapters.slice(0,read))pos[JSON.stringify([id,ch.id])]={line:'',choices:{},readToEnd:true};
+      if(read==='all')for(const film of films)pos[JSON.stringify([id,film])]={line:'',choices:{},readToEnd:true};
       localStorage.setItem('folio-reader-state-v1'+(edition?JSON.parse(edition).edition||'':''),JSON.stringify({pos}));
-    },['pgr-10'+code,read]);
+    },['pgr-10'+code,read,FILMS[code]||[]]);
   }
   await p.goto(url+'/book/pgr-10'+code);await p.locator('.sd-node').first().waitFor();
   p.finish=async()=>{await p.screenshot({path:path.join(out,name+'.png')});await context.close();assert.deepEqual(errors,[],name)};
