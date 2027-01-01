@@ -512,14 +512,23 @@ html body[data-lt-page][data-lt-page=about] .pgr-notices:not(#x) { --notice-low:
 .lt-tour-modes[data-empty] [aria-pressed=true]::after { transform:none; }
 .lt-tour-frame-of { container-type:size; display:grid; place-items:center; min-height:0; }
 .lt-tour-modes[data-empty] .lt-tour-frame-of { display:none; }
-.gd-shell .lt-root .lt-tour-clip:not(#x):not(#x):not(#x) { position:relative; display:block; width:min(100cqw,160cqh); aspect-ratio:1.6; min-width:0; min-height:0; margin:0; padding:0; border:0; border-radius:var(--u-pic-round); background:var(--u-panel); box-shadow:0 0 0 1px var(--u-line); overflow:hidden; cursor:pointer; }
-.lt-tour-clip video { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+.gd-shell .lt-root .lt-tour-clip:not(#x):not(#x):not(#x) { position:relative; display:flex; align-items:center; justify-content:center; gap:3cqmin; min-width:44px; min-height:44px; margin:0; padding:0; border:0; border-radius:0; background:none; box-shadow:none; cursor:pointer; }
+/* 两种外框照 daisyUI 的 mockup-window 和 mockup-phone，颜色换成本站的。--e 是外框宽的百分之一，缩放时比例不变 */
+.lt-tour-clip { --window:min(100cqw,149cqh); --phone:min(100cqw,47cqh); }
+.lt-tour-clip:has(.lt-tour-window):has(.lt-tour-phone) { --tall:min(100cqh,49.5cqw); --window:calc(var(--tall)*1.49); --phone:calc(var(--tall)*.47); }
+.lt-tour-window { --e:calc(var(--window)/100); position:relative; display:block; box-sizing:border-box; width:var(--window); padding-top:calc(var(--e)*4.4); border-radius:var(--u-pic-round); background:var(--u-panel); box-shadow:0 0 0 1px var(--u-line); overflow:hidden; }
+.lt-tour-window::before { content:""; position:absolute; left:calc(var(--e)*1.8); top:calc(var(--e)*1.5); width:calc(var(--e)*1.4); aspect-ratio:1; border-radius:50%; background:var(--u-ink); opacity:.3; box-shadow:calc(var(--e)*2.4) 0 var(--u-ink),calc(var(--e)*4.8) 0 var(--u-ink); }
+/* 规矩例外：手机外框的圆角跟着手机的样子走 */
+.lt-tour-phone { --e:calc(var(--phone)/100); display:block; box-sizing:border-box; width:var(--phone); padding:calc(var(--e)*2.4); border-radius:calc(var(--e)*12); background:var(--u-panel); box-shadow:inset 0 0 0 max(1px,var(--e)) var(--u-soft); overflow:hidden; }
+.lt-tour-clip video { display:block; width:100%; aspect-ratio:1.6; object-fit:cover; pointer-events:none; }
+.lt-tour-phone video { aspect-ratio:480/1038; border-radius:calc(var(--e)*9.6); } /* 规矩例外：同上 */
+/* 竖着的地方上下摆 */
+@container (max-aspect-ratio:7/8) { .gd-shell .lt-root .lt-tour-clip:has(.lt-tour-window):has(.lt-tour-phone):not(#x):not(#x):not(#x) { flex-direction:column; --window:min(100cqw,66cqh); --phone:calc((97cqh - var(--window)/1.49)*.47); } }
 .lt-tour-halted { position:absolute; inset:0; display:grid; place-items:center; color:var(--u-ink); opacity:0; transition:opacity var(--tap); }
 .lt-tour-halted svg { box-sizing:content-box; padding:14px; border-radius:50%; background:var(--u-panel); }
 .lt-tour-clip[data-still] .lt-tour-halted { opacity:1; }
 .lt-tour[data-modes][data-center] .lt-tour-said .lt-tour-about { justify-self:center; max-width:none; min-height:1.7em; font-size:16px; }
 @media (max-width:760px) and (orientation:portrait) {
-  .gd-shell .lt-root .lt-tour-clip:not(#x):not(#x):not(#x) { width:min(100cqw,46.24cqh); aspect-ratio:480/1038; }
   .gd-shell .lt-root .lt-tour-names button:not(#x):not(#x):not(#x) { padding:0 5px; font-size:14px; }
   .lt-tour[data-modes] .lt-tour-words { height:min(820px,100% - 40px); }
   .lt-tour[data-modes][data-center] .lt-tour-said .lt-tour-about { min-height:3.4em; font-size:15px; }

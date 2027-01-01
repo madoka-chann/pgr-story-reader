@@ -15,6 +15,7 @@
 | Lucide | ISC（部分图标 some icons: MIT, Feather） | `engine/shell/ui.js` |
 | Tailwind CSS、tw-animate-css | MIT | `engine/shell/ui.css` |
 | Phosphor Icons 2.1.1 | MIT | `engine/runtime/icons.json` |
+| daisyUI 5.8.3（窗口和手机外框的样式 mockup styles） | MIT | `engine/runtime/game-directory.css` |
 
 ## 安装时由 npm 下载的 / Downloaded by npm
 

@@ -621,14 +621,14 @@ const PHONES=[['iPhone SE'],...['tw','ja','ko','en'].map(lang=>['iPhone SE',{nam
   ['iPad Mini',{app:true}],['iPad Mini landscape'],['iPad Pro 11',{app:true}],['iPad Pro 11 landscape'],['Galaxy Tab S4',{app:true}],['Galaxy Tab S4 landscape']];
 // What each step lights up. The way to the guide itself, on a phone, is inside the menu.
 const LIT=[['.lt-current .lt-card-art'],['.lt-cycles'],[],['.lt-current .lt-card-art','.lt-rail'],[],['.lt-menu-open'],['.lt-search-open'],['.lt-info','.lt-era-open']];
-// 五种读法：一次放一种的短片，跟着语言和屏幕换；按名字换，按短片停和放，放完自己换下一种。没有那包素材时只有文字。
+// 五种读法：一次放一种的短片，跟着语言和屏幕换，沉浸式横竖两段一起放；按名字换，按短片停和放，放完自己换下一种。没有那包素材时只有文字。
 async function ways(p,label,lang){
-  const names=p.locator('.lt-tour-mode'),film=p.locator('.lt-tour-clip video');assert.equal(await names.count(),5,label);
+  const names=p.locator('.lt-tour-mode'),film=p.locator('.lt-tour-clip video'),shapes=()=>film.evaluateAll(l=>l.map(v=>v.dataset.shape));assert.equal(await names.count(),5,label);
   const clips=await p.evaluate(()=>window.PGRGuideClips);
   if(!clips){assert(!await p.locator('.lt-tour-clip').isVisible(),label+' has words only');return}
-  const upright=await p.evaluate(()=>innerWidth<=760&&innerHeight>innerWidth),mine=clips[lang][upright?'phone':'wide'];
-  const plays=async id=>{await p.waitForFunction(id=>{const v=document.querySelector('.lt-tour-clip video');return v?.dataset.clip===id&&v.currentTime>.1&&!v.paused},id);assert((await film.getAttribute('src')).endsWith(mine[id]),label+' '+id+' in the language of the page')};
-  await plays('stage');await names.nth(3).tap();await plays('chat');
+  const upright=await p.evaluate(()=>innerWidth<=760&&innerHeight>innerWidth),one=upright?'phone':'wide';
+  const plays=async id=>{await p.waitForFunction(id=>{const l=[...document.querySelectorAll('.lt-tour-clip video')];return l.length&&l.every(v=>v.dataset.clip===id&&v.currentTime>.1&&!v.paused)},id);assert(await film.evaluateAll((l,[mine,id])=>l.every(v=>v.getAttribute('src').endsWith(mine[v.dataset.shape][id])),[clips[lang],id]),label+' '+id+' in the language of the page')};
+  await plays('stage');assert.deepEqual(await shapes(),['wide','phone'],label+' shows both ways to hold it');await names.nth(3).tap();await plays('chat');assert.deepEqual(await shapes(),[one],label);
   await p.locator('.lt-tour-clip').tap();assert(await film.evaluate(v=>v.paused),label+' stops');await p.locator('.lt-tour-clip').tap();await plays('chat');
   await film.evaluate(v=>{v.currentTime=v.duration-.2});await plays('listen');assert.equal(await p.locator('.lt-tour video').count(),1,label);
 }
