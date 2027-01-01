@@ -2,13 +2,11 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import { Button } from "@base-ui/react/button";
 import { saveLocation, type LocationMark } from "@/lib/storyProgress";
 import type { StoryFrame } from "@/lib/storyReader";
-import { findRows, reviewRows } from "@/lib/story44Reading";
 import { chapterCode, type Line, type Reading } from "./model";
 import { Bookmarks, RecentReading } from "./Bookmarks";
 import { openBackup } from "./BookmarkDesk";
 import { ControlIcon } from "../ControlIcon";
 import { titleOf } from "@/lib/tongue";
-import { StyledLine } from "../ScriptLine";
 import { useBodyMark } from "../useBodyMark";
 
 export const titles={

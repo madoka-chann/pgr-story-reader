@@ -3,7 +3,6 @@ import tracks from "@/data/story44Motion.json";
 type Curve=number[][];
 type Track={ms:number; x?:Curve; y?:Curve; z?:Curve; opacity?:Curve; width?:Curve; active?:Curve; scale?:Curve};
 export type Clip44=keyof typeof tracks;
-export const chapter44Clips=tracks;
 
 // StreamedClip 存储局部三次多项式，不再给整段动作额外套一次网页缓动。
 function at(curve:Curve, seconds:number) {
