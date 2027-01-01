@@ -170,9 +170,8 @@
   #story-reader .so-row[data-wide]:has(.so-papers) .so-label{padding:0 0 0 11px;}
   #story-reader .so-papers{grid-template-columns:repeat(7,minmax(0,1fr));margin-top:9px;}
 }
-#story-reader .sr-drawer[data-options]{animation:so-in .2s cubic-bezier(.2,.7,.2,1) both;}
-#story-reader .so-body{animation:so-in .16s both;}
-@keyframes so-in{from{opacity:0;}}
+#story-reader .sr-drawer[data-options]{animation:ul-show .2s cubic-bezier(.2,.7,.2,1) both;}
+#story-reader .so-body{animation:ul-show .16s both;}
 #story-reader .so-keys{grid-column:1/-1;padding:10px 2px 0;color:#96a1aa;font-size:13px;}
 @media(hover:none){#story-reader .so-keys{display:none;}}
 /* 很窄的手机横着时，“文字”里的一行放不下五档倍速，名字和选项分两行。 */

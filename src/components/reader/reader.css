@@ -91,7 +91,6 @@
 .sr-dialogue[data-op=LeftTitleAppear] p { border-left:3px solid #ff8071; padding-left:1.25em; }
 .sr-overlay[data-special=true]:has(.sr-dialogue[data-op=LeftTitleAppear]) { align-self:start; }
 .sr-overlay[data-special=true] .sr-dialogue:is([data-op=LeftTitleAppear],[data-op=TextAppear]) { max-width:none; }
-@keyframes sr-clear-ink { to { opacity:0; } }
 /* 窄屏把左右两列改为两侧错落的行，给人物面部留出中部。 */
 @media (max-width:739px) and (orientation:portrait) {
   .sr-page .sr-overlay[data-special=true]:has(.sr-dialogue[data-op=LeftTitleAppear]) { align-self:end; }

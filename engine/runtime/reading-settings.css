@@ -26,9 +26,8 @@
   border-radius: 0;
   box-shadow: -8px 0 28px #11182120;
   font: 400 15px/1.52 system-ui, "Microsoft YaHei", sans-serif;
-  animation: pr-drawer-in .16s ease-out;
+  animation: ul-show .16s ease-out;
 }
-@keyframes pr-drawer-in { from { opacity: 0; } }
 #dialog.pgr-reading-settings [data-slot=dialog-content]::backdrop { background: #10192346; }
 body[data-theme=pgr] #dialog.pgr-reading-settings [data-slot=dialog-content] {
   --pr-edge:color-mix(in srgb,var(--ink) 17%,var(--card));

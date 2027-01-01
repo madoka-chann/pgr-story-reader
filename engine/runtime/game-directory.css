@@ -226,16 +226,15 @@ dialog:has(.gd-shell) .dialoghead, #dialog:has(.gd-shell) .dialoghead { display:
 }
 
 /* From one chapter to the next through the directory. Nothing in it can be pressed: any press goes straight on. */
-dialog.lt-cross { position:fixed; inset:0; width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0 !important; background:#05080d; overflow:hidden; cursor:pointer; outline:none; animation:lt-cross-in .22s both; }
+dialog.lt-cross { position:fixed; inset:0; width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0 !important; background:#05080d; overflow:hidden; cursor:pointer; outline:none; animation:ul-show .22s both; }
 dialog.lt-cross::backdrop { background:none; }
 .lt-cross-out { opacity:0; transition:opacity .24s; } .lt-cross-dark .gd-shell { opacity:0; transition:opacity .12s; }
 .lt-root[data-stride] :is(.lt-bar,.lt-drawer,.lt-plate,.lt-rail,.lt-foot,.lt-facts,.lt-progress) { visibility:hidden; }
 .lt-root[data-stride] .lt-card-name .lt-card-next { display:none; } .lt-root[data-stride].lt-diving .lt-dock { z-index:6; opacity:1; }
-.lt-root[data-stride] .lt-canvas { animation:lt-cross-in .3s both; }
+.lt-root[data-stride] .lt-canvas { animation:ul-show .3s both; }
 .lt-card-lantern { position:absolute; z-index:2; right:-.9em; top:-1.5em; width:3.4em; height:3.4em; border-radius:50%; pointer-events:none; background:radial-gradient(circle,#fff3d6 0 11%,#ffc566 13% 19%,#ff9f3a66 22%,#ff9f3a22 45%,transparent 70%); }
 .lt-card-lantern.lt-kindled { animation:lt-kindle .5s cubic-bezier(.16,1,.3,1) both; }
 @keyframes lt-kindle { from { opacity:0; scale:.2; } 45% { opacity:1; scale:2.6; } to { scale:1.5; } }
-@keyframes lt-cross-in { from { opacity:0; } }
 
 /* Region headings in the overview */
 .lt-group { position:absolute; left:0; top:0; display:flex; align-items:baseline; gap:10px; white-space:nowrap; font-size:20px; font-weight:800; color:#fff; pointer-events:none; }
@@ -483,7 +482,7 @@ html body[data-lt-page][data-lt-page=about] .pgr-notices:not(#x) { --notice-low:
 .lt-tour-picture { position:absolute; inset:0; background:center/cover no-repeat; opacity:0; transition:opacity var(--u-show); }
 .lt-tour-picture[data-on] { opacity:1; }
 .lt-tour::after { content:""; position:absolute; left:0; top:0; width:calc(var(--at,0)*100%); height:3px; background:var(--u-accent); transition:width var(--u-show); }
-.lt-tour-words { position:absolute; display:grid; gap:14px; animation:lt-tour-say var(--u-show) both; }
+.lt-tour-words { position:absolute; display:grid; gap:14px; animation:look-in var(--u-show) both; }
 .lt-tour-words[data-plate] { background:var(--u-panel); padding:14px; margin:-14px; box-sizing:content-box; }
 .lt-tour-said { display:grid; gap:14px; outline:0; }
 .lt-tour-said p { margin:0; font-size:16px; line-height:1.7; text-wrap:pretty; }
@@ -510,7 +509,6 @@ html body[data-lt-page][data-lt-page=about] .pgr-notices:not(#x) { --notice-low:
 }
 /* 很小的手机竖着：封面上面的空处不高 */
 @media (max-width:760px) and (min-height:501px) and (max-height:620px) { .lt-tour-words,.lt-tour-said { gap:8px; } .lt-tour-said p { font-size:14px; line-height:1.55; } .lt-tour-said h2 { margin-bottom:2px; font-size:21px; } }
-@keyframes lt-tour-say { from { opacity:0; transform:translateY(8px); } }
 /* The first visit */
 .lt-first { position:absolute; z-index:3; top:calc(var(--key-top,20px) + var(--key-h,44px) + 28px); left:50%; translate:-50%; display:flex; align-items:center; gap:22px; box-sizing:border-box; width:max-content; max-width:calc(100% - 28px); padding:14px 16px 14px 22px; background:color-mix(in srgb,var(--lab-bg) 94%,transparent); color:var(--lab-ink); clip-path:var(--cut-corner); animation:lt-first .35s .5s both; }
 .lt-first p { font-size:16px; line-height:1.6; text-wrap:pretty; }
@@ -594,8 +592,7 @@ html[data-coil=a] { --lt-coil:a; } html[data-coil=b] { --lt-coil:b; }
 
 /* World timeline. The trunk of the tree stands behind the gap between the two sides. */
 .lt-root[data-era=true] :is(.lt-bar,.lt-dock,.lt-drawer,.lt-plate) { opacity:0; visibility:hidden; transition:opacity .2s,visibility 0s .2s; }
-.lt-era { --lt-era-bar:calc(max(50px,var(--pgr-back-h)) + env(safe-area-inset-top)); position:absolute; inset:0; z-index:5; animation:lt-era-in .5s both; --one:var(--lt-cyan); --two:var(--lt-gold); }
-@keyframes lt-era-in { from { opacity:0; } }
+.lt-era { --lt-era-bar:calc(max(50px,var(--pgr-back-h)) + env(safe-area-inset-top)); position:absolute; inset:0; z-index:5; animation:ul-show .5s both; --one:var(--lt-cyan); --two:var(--lt-gold); }
 .lt-era-scroll { position:absolute; inset:0; overflow-y:auto; overscroll-behavior:contain; outline-offset:-3px; background:linear-gradient(90deg,#040a12d9,#040a1299 34%,#040a1200 46%,#040a1200 54%,#040a1299 66%,#040a12d9); }
 .lt-era-page { width:min(1240px,100% - 48px); margin:0 auto; padding:calc(var(--lt-era-bar) + 24px) 0 80px; }
 .lt-era-index { z-index:1; } .lt-era-bar { z-index:3; }

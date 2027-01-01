@@ -84,10 +84,9 @@ html:root .gd-shell[data-view=section]:has(.gd-panel-title){
     .gd-panel-title::before{content:"";inset:0 0 -30px;background:linear-gradient(#0b1520c7,transparent 96px),linear-gradient(180deg,transparent 40%,#0b1520b3 78%),var(--gd-cover,none) center/cover no-repeat;mask:linear-gradient(#000 55%,transparent);}
     .gd-section-list{padding:0 10px 20px;}
     /* 图滑走以后，这一排要自己垫底，不然和小节的字叠在一起 */
-    >.gd-top::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0b1520 70%,transparent);animation:gd-bar-in linear both;animation-timeline:--gd-list;animation-range:110px 210px;}
+    >.gd-top::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0b1520 70%,transparent);animation:ul-show linear both;animation-timeline:--gd-list;animation-range:110px 210px;}
   }
 }
-@keyframes gd-bar-in{from{opacity:0;}}
 @media(min-width:1921px){
   html:root .gd-section-name{font-size:min(.86vw,28px);}
   html:root .gd-shell .gd-panel :is(.gd-description-line,.gd-description-source,.gd-panel-title p,.gd-section-progress span){font-size:min(.76vw,25px);}
