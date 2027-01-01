@@ -41,6 +41,7 @@ deploy.py
 *.mp3
 *.bin
 *.webp
+!docs/readme/*.webp
 *.png
 *.jpg
 .DS_Store

@@ -1,7 +1,5 @@
 # 参与指南
 
-[English summary](#english-summary)
-
 欢迎报问题、提建议、改代码、补译文。这里由一个人业余维护，回复可能要等几天。
 
 ## 不能带进来的东西
@@ -84,13 +82,3 @@ refactor(storage)!: 书签换成新格式，旧书签打开时自动转换
 2. 改了 `.github`、`.githooks`、`AGENTS.md`、`CLAUDE.md`、`package.json` 或锁文件的，这几处单独看。
 3. 在有素材的电脑上跑 `npm run check:changed`。
 4. 压成一个提交合并，标题照[上面的格式](#提交和-pr-的格式)，删掉正文里的 AI 署名。
-
-## English summary
-
-Issues and pull requests in English are welcome.
-
-- Never include game assets, extracted files, download links or long passages of story text, in code or in attachments. A screenshot of the broken page is fine.
-- Open an issue before a large change. Keep each pull request to one thing.
-- You do not need the game assets: the site falls back to a sample chapter. Run `npm run check` before opening a pull request and say what you did not test.
-- AI tools are allowed. Say in the pull request which one you used, understand and test every change yourself, and leave AI attribution lines out of commit messages. Unreviewed, fully automated submissions are closed.
-- Report security problems privately, see [SECURITY.md](SECURITY.md). Contributions are released under the [MIT license](LICENSE).

@@ -1,16 +1,111 @@
+<div align="center">
+
 # 战双剧情阅读器
 
-[English](README.en.md)
+把《战双帕弥什》的剧情搬到网页上。能当小说读，能看带配音的演出，也能戴上耳机听。
 
-《战双帕弥什》剧情的网页阅读器：3D 章节目录、逐句播放的沉浸式舞台、连续阅读的小说模式、听书、搜索、书签和世界年表。界面有简中、繁中、日、韩、英五种语言。
+**[在线阅读](https://pgr.050818.xyz/)** · **[在自己电脑上跑](#跑起来)** · **[参与开发](CONTRIBUTING.md)**
 
-> 这是玩家自己做的非官方项目，和库洛游戏没有关系。**仓库里没有游戏素材**，不含剧情正文、图片、音乐、配音和影片，也不提供下载。没有素材时，网站自动用一段自己写的示例章，可以直接跑起来改代码。
+简体中文 · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+
+<img src="docs/readme/home.webp" alt="拖动底部的滑块，从序章一路翻到最后" width="100%">
+
+</div>
+
+> 玩家自己做的非官方项目，和库洛游戏没有关系。**仓库里没有游戏素材包**，这一页的演示画面只用来说明功能，权利属于原权利人。没有素材时，网站自动用一章自己写的示例剧情，照样能跑起来改代码。
+
+## 能做什么
+
+### 沉浸式：像在游戏里看剧情
+
+立绘、镜头、配音一起演。点“自动播放”就能一直看下去，最快 3 倍。
+
+<img src="docs/readme/theater.webp" alt="沉浸式自动播放，人物说话，场景跟着切换" width="100%">
+
+### 视觉特效全部还原
+
+光、火、碎片、转场，都照游戏里的样子在网页上实时放出来，不是录好的影片。
+
+<img src="docs/readme/effects.webp" alt="一整面剧情画面往上滚，每一格都在放游戏里的特效" width="100%">
+
+### 小说：一口气读完一章
+
+字号、纸色、夜间都能调，随时切到沉浸式，接着刚才那一句。
+
+<img src="docs/readme/novel.webp" alt="往下读小说，换成夜间，再切到沉浸式" width="100%">
+
+### 听书：念到哪，亮到哪
+
+可以调语速，也可以定时停。
+
+<img src="docs/readme/listen.webp" alt="听小说时，正在念的那一句变大变亮" width="100%">
+
+### 搜索：人物、章节、地点、台词一起找
+
+还没读到的内容会先盖住，不怕被剧透。
+
+<img src="docs/readme/find.webp" alt="搜索露西亚，结果换成画面显示" width="100%">
+
+### 人物：从一个人读起
+
+每个人出场的章节排成一条线，角色剧情也在这里。
+
+<img src="docs/readme/who.webp" alt="翻角色列表，打开丽芙的页面" width="100%">
+
+### 关卡地图：沿着原来的路线走
+
+可以拖着看整张地图，也可以换成列表，每一节都有简介。
+
+<img src="docs/readme/map.webp" alt="拖动第 7 章的关卡地图，再打开小节列表" width="100%">
+
+### 支持所有语言
+
+- **简中、繁中、日文、韩文、英文**：界面和剧情都能换，剧情用游戏官方译文，还能两种语言上下对照。
+- **其他语言**：用浏览器自带的翻译，正文是真正的文字，不是图片，所以能直接翻。“语言”里的“更多”写着怎么打开。
+- **配音**：中文、日文、英文原声，可以和文字分开选。
+
+<img src="docs/readme/lang.webp" alt="在阅读选项里把小说换成日文" width="100%">
+
+### 手机上也一样
+
+可以装到主屏幕，像应用一样打开。
+
+<p align="center">
+<img src="docs/readme/phome.webp" alt="手机上的目录" width="32%">
+<img src="docs/readme/pnovel.webp" alt="手机上读小说" width="32%">
+<img src="docs/readme/pstage.webp" alt="手机上看沉浸式" width="32%">
+</p>
+
+还有书签、阅读进度、世界年表、剧情回顾和单句重听。
+
+## 技术细节
+
+- **剧情演出**：读游戏原来的动作记录，按选项的分支往下走。台词、镜头、立绘和声音跟着同一个时钟，能暂停、跳句、变速。
+- **视觉特效**：导出粒子和着色器的参数，用 WebGL 在浏览器里算出来。空闲的贴图会及时放掉，给手机省内存。
+- **动态立绘**：用 Spine 播放，有眨眼和表情，口型跟着配音动。同屏的人共用一块画布。
+- **3D 目录**：three.js，带泛光、雾和天气。设备跟不上时自动降低清晰度，不减功能。
+- **声音**：人声、音乐、背景声音分开调。可以让人声按站位偏左右。
+- **多语言**：源码里直接写中文，构建时自动换成查译表。界面的 2600 多条文字，四种译文都齐。
+- **加载**：文件名带内容摘要，没变的不重新下载。文字用 Brotli 压缩，影片和声音按需分段下载。程序和看过的图片会存在设备上，再打开更快。
+- **界面**：React 19、TypeScript、Base UI。目录和演出用不带框架的脚本，避免每一帧都经过 React。
+- **客户端**：同一份网页，Windows 用 Electron，安卓用系统自带的 WebView。
+- **检查**：每次提交自动查类型、界面规矩，以及有没有混进素材和密钥。另有一组浏览器测试，查手机排版、漏译和剧情分支。
+
+```text
+游戏素材 ─ 核对版本 ─┐
+                    ├─ 组装 ─ 网站 ─ 浏览器
+本仓库的代码 ────────┘
+```
+
+没有素材时，左上角那份换成自带的示例章，走的是同一套代码。
 
 ## 跑起来
 
-要 Node.js 24 以上。
+要 Node.js 24 以上，不用素材。
 
-```powershell
+```shell
+git clone https://github.com/madoka-chann/pgr-story-reader
+cd pgr-story-reader
 npm ci
 npm run dev
 ```
@@ -58,7 +153,7 @@ npm run check:assets
 | 位置 | 内容 |
 | --- | --- |
 | `src/components/reader` | 小说和沉浸式的阅读界面（React） |
-| `engine/runtime` | 目录、地图、舞台演出 |
+| `engine/runtime` | 目录、地图、舞台演出。全站的颜色、圆角和动画在 `ui-lab.css` |
 | `engine/shell` | 网站外壳：剧情数据、书架、搜索和最底层的舞台。`ui.js`、`ui.css` 由 `engine/shell/ui` 构建，用 `pnpm install`、`pnpm build` |
 | `engine/i18n` | 界面译文 |
 | `sample` | 示例章 |
@@ -66,6 +161,14 @@ npm run check:assets
 | `clients` | Windows 和安卓客户端，打包要正式素材 |
 
 界面规矩在 [DESIGN.md](DESIGN.md)，产品约定在 [docs/product-rules.md](docs/product-rules.md)。
+
+## 一起来做
+
+想改一处、补一句译文或者报个问题，先看[参与指南](CONTRIBUTING.md)。
+
+## 贡献者
+
+<a href="https://github.com/madoka-chann/pgr-story-reader/graphs/contributors"><img src="https://contrib.rocks/image?repo=madoka-chann/pgr-story-reader" alt="贡献者头像"></a>
 
 ## 许可
 

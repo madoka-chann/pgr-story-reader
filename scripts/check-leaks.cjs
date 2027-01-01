@@ -40,6 +40,8 @@ async function scan(items,findSecrets){
   const problems=[];
   for(const {file,label='',body} of items){
     const from=problems.length;
+    // README 的演示图，名单和 commit-rules.cjs 的 README_PICTURE 一样；得真是 WebP
+    if(/^docs\/readme\/[a-z-]+\.webp$/.test(file)&&body.toString('latin1',0,4)==='RIFF'&&body.toString('latin1',8,12)==='WEBP')continue;
     if(body.includes(0)||!Buffer.from(body.toString('utf8')).equals(body)){problems.push(`${label}${file} 不是文字文件。图片、声音、模型和程序不进仓库`);continue}
     const text=body.toString('utf8');
     if(findSecrets)problems.push(...await findSecrets(file,text));
