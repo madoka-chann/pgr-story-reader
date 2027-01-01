@@ -1,6 +1,6 @@
-// 改了哪些文件，就该跑哪些检查。提交时会列出来；node scripts/changed-tests.cjs [起点，默认 main] 列出，加 --run 依次跑。
+// 改了哪些文件，就该跑哪些检查。提交时会列出来；node scripts/changed-tests.cjs [起点，默认 main] 列出，加 --run 就跑。
 // 新写的测试要在这里登记，test-repo-rules.cjs 会查漏。浏览器测试要 Edge、Playwright 和资源包；触屏是模拟的，不能当真机。
-const {execFileSync,spawnSync}=require('node:child_process'),path=require('node:path'),root=path.resolve(__dirname,'..');
+const {execFileSync,spawn}=require('node:child_process'),fs=require('node:fs'),path=require('node:path'),root=path.resolve(__dirname,'..');
 const TABLE=[
   [/test-story-archive|story-archive|engine\/runtime\/local\.js|site-server|^assets\.lock\.json/,['node scripts/test-story-archive.cjs']],
   [/story-asset-lock|life-tree-assets|stage-map-assets|story-languages|^assets\.lock\.json/,['node scripts/test-story-asset-lock.cjs']],
@@ -34,7 +34,7 @@ const TABLE=[
   [/sound-prompt|useSpeech|BookPlayer|usePlayback|runtime\/(performance|integration)\.js/,['node scripts/test-ios-sound.cjs']],
   [/test-listen-follow|useSpeech|BookPlayer/,['npm run test:listen']],
   [/story-voices/,['node scripts/test-story-voices.cjs --browser']],
-  [/site-design|panel-leave/,['npm run test:design']],
+  [/site-design|panel-leave|runtime\/notice\./,['npm run test:design']],
   [/^src\/components\/reader\/(StoryStage|TurnTour|stage)|phone-screen/,['npm run test:browser','node scripts/test-browser.cjs reports/landscape --landscape']],
 ];
 // 要先开着一份预览，或者只给别的测试用。
@@ -45,5 +45,26 @@ if(require.main===module){
   const run=process.argv.includes('--run'),base=process.argv.slice(2).find(word=>!word.startsWith('--'))??'main',git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8'}).split('\0').filter(Boolean);
   const tests=testsFor([...git('diff','--name-only','-z',git('merge-base',base,'HEAD').join('').trim()),...git('ls-files','-z','--others','--exclude-standard')]);
   if(!run)console.log(tests.join('\n')||'没有要跑的检查');
-  else{const failed=tests.filter(test=>{console.log('\n> '+test);return spawnSync(test,{cwd:root,shell:true,stdio:'inherit'}).status!==0;});if(failed.length){console.error('\n没过：\n'+failed.join('\n'));process.exit(1);}}
+  else void (async()=>{
+    // 先做会写文件的，再把别的同时跑三份（PGR_TEST_JOBS 可以改）；最长的先开始。结果放在 reports/changed 里。
+    // 立体目录很吃电脑，test:life-tree 自己已经同时开两页，再拆开一起跑会互相拖到超时。
+    const out=path.join(root,'reports/changed'),failed=[],started=Date.now();fs.mkdirSync(out,{recursive:true});
+    const FIRST=/^npm run (check:types|build|test:sample)$/,parts=test=>test==='npm run test:browser'?[1,2,3].map(n=>`node scripts/test-browser.cjs reports/changed/browser-${n} --part=${n}/3`):[test];
+    const one=test=>new Promise(done=>{
+      const from=Date.now(),log=path.join(out,test.replace(/\W+/g,'-')+'.log'),file=fs.openSync(log,'w');
+      spawn(test,{cwd:root,shell:true,stdio:['ignore',file,file]}).on('close',code=>{
+        fs.closeSync(file);console.log((code?'没过':'通过')+' '+Math.round((Date.now()-from)/1000)+' 秒  '+test);
+        if(code){failed.push(test);console.log(fs.readFileSync(log,'utf8').trim().split('\n').slice(-25).join('\n')+'\n全部输出：'+path.relative(root,log));}
+        done();
+      });
+    });
+    for(const test of tests.filter(test=>FIRST.test(test)))await one(test);
+    const queue=tests.filter(test=>!FIRST.test(test)).flatMap(parts);
+    const LONG=/life-tree/,NEXT=/browser|news|languages/,rank=test=>LONG.test(test)?0:NEXT.test(test)?1:2;queue.sort((a,b)=>rank(a)-rank(b));
+    await Promise.all(Array.from({length:Number(process.env.PGR_TEST_JOBS)||3},async()=>{for(let test;test=queue.shift();)await one(test);}));
+    // 电脑忙的时候偶尔会超时，没过的单独再跑一次；再不过才算错。
+    const again=failed.splice(0);if(again.length)console.log('\n单独再跑一次：');for(const test of again)await one(test);
+    console.log('一共 '+Math.round((Date.now()-started)/1000)+' 秒');
+    if(failed.length){console.error('\n没过：\n'+failed.join('\n'));process.exitCode=1;}
+  })();
 }

@@ -26,8 +26,10 @@ async function main(){
       const make=AudioContext.prototype.createGain;AudioContext.prototype.createGain=function(){window.context=this;return window.gain=make.call(this);};
       const {play}=HTMLMediaElement.prototype;
       // 背景音乐那个播放器不在页面上，按地址认。
-      HTMLMediaElement.prototype.play=function(){if(this instanceof HTMLAudioElement&&/\/audio\/[a-f0-9]{24}\.ogg$/.test(this.src)&&document.body.dataset.pgrView==='home')window.tune=this;const answer=play.call(this);answer.catch(error=>{window.refused||=error.name;});return answer;};
+      HTMLMediaElement.prototype.play=function(){if(this instanceof HTMLAudioElement&&/\/audio\/[a-f0-9]{24}\.ogg$/.test(this.src)&&document.body.dataset.pgrView==='home')window.tune=this;const answer=play.call(this);answer.catch(error=>{window.refused||=error.name;if(error.name==='NotAllowedError'&&this===window.tune)console.debug('held music');});return answer;};
     });
+    // Playwright 每次在页面里执行代码都算读者动过手，所以等浏览器拦下音乐时只听控制台，不问页面。
+    const held=new Promise((done,fail)=>{p.on('console',m=>{if(m.text()==='held music')done();});setTimeout(()=>fail(Error('等了 40 秒，音乐没被拦下')),40000).unref();});held.catch(()=>{});
     await p.goto(url+address);
     const now=()=>p.evaluate(()=>window.tune&&{file:new URL(tune.src).pathname.slice(1),on:!tune.paused&&tune.currentTime>0,volume:tune.volume,time:tune.currentTime});
     const plays=async(cue,why)=>{
@@ -35,13 +37,12 @@ async function main(){
       catch{assert.fail(why+'：该放 '+cue+'（'+file(cue)+'），现在 '+JSON.stringify(await now()));}
     };
     const quiet=async why=>{try{await p.waitForFunction(()=>!window.tune||tune.paused,null,{timeout:8000});}catch{assert.fail(why+'：该停下，现在 '+JSON.stringify(await now()));}};
-    return {p,now,plays,quiet,close:async()=>{await context.close();assert.deepEqual(errors,[]);}};
+    return {p,held,now,plays,quiet,close:async()=>{await context.close();assert.deepEqual(errors,[]);}};
   }
   const runs={
     async 浏览器拦着时点一下就放(){
       const v=await visit(strict,'/');
-      // Playwright 每次在页面里执行代码都算读者动过手，所以先干等，不去问页面。
-      await v.p.waitForTimeout(9000);
+      await v.held;
       assert.equal(await v.p.evaluate(()=>window.refused),'NotAllowedError');
       await v.p.mouse.click(640,5);await v.plays(pack.login,'点过页面');await v.close();
     },
@@ -118,7 +119,7 @@ async function main(){
     // Edge 冒充 iPhone，只能查走的是另一条路、点一下能响；真机上多响要用真机听。
     async 苹果手机另走一条路(){
       const v=await visit(strict,'/',{width:390,height:844,userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1'}),{p}=v;
-      await p.waitForTimeout(9000);await p.mouse.click(200,5);await v.plays(pack.login,'点过页面');
+      await v.held;await p.mouse.click(200,5);await v.plays(pack.login,'点过页面');
       assert.deepEqual(await p.evaluate(()=>[context.state,tune.volume]),['running',0]);await v.close();
     },
   });
