@@ -127,14 +127,6 @@
     }
     let duration=marker&&hide?hide.at:0;
     if(type)speech.dataset.storyPanel=String(type);
-    if(type===708 && p[3] && options.portraits!==false){
-      const asset=media(p[3]);
-      if(asset){
-        const portrait=node(speech.querySelector('.rs-stage-credit')||speech,'img');
-        portrait.dataset.storyAvatar=p[1];portrait.src=asset.src;portrait.alt='';
-        portrait.style.cssText='height:2.4em;width:2.4em;object-fit:contain;order:-1;margin-right:.6em';
-      }
-    }
     if([107,304,307,310].includes(type)){
       const primary=dialogue.querySelector('.rs-stage-primary');
       const ink=color(type===304?p[2]:type===307?p[4]:null,'#ffffff');
