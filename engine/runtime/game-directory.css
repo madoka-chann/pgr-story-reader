@@ -372,7 +372,6 @@ dialog.lt-cross::backdrop { background:none; }
 .lt-search input::placeholder { color:#93a9b9; }
 .lt-search > input { flex:none; }
 .lt-results { overflow-y:auto; overscroll-behavior:contain; }
-.lt-results-on { mask-image:linear-gradient(#000 calc(100% - 34px),transparent); } .lt-results-more { flex:none; margin:-4px 0 0; color:var(--lt-soft); font-size:13px; text-align:center; } .lt-results-more[hidden] { display:none; }
 .gd-shell .lt-root .lt-result { width:100%; display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:9px 8px; text-align:left; border-radius:min(var(--u-key-round,5px),8px); }
 .gd-shell .lt-root .lt-result:hover { background:#1e3142; }
 .lt-result small { flex:none; color:var(--lt-soft); font-size:12.5px; }
