@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
+import { Button } from "@base-ui/react/button";
 import { Toast } from "@base-ui/react/toast";
 import "./notices.css";
 
@@ -111,8 +112,8 @@ function Notices() {
       return <Toast.Root key={toast.id} toast={toast} className="pgr-notice" role="group" tabIndex={-1} swipeDirection={["down", "left", "right"]}
         data-kind={toast.type} data-leaving={leaving ? "" : undefined} inert={leaving || toast.limited}>
         <Toast.Description render={<span/>}/>
-        {more && <button type="button" data-slot="notice" className="pgr-notice-more" onClick={more[1]}>{more[0]}</button>}
-        {undo && <button type="button" data-slot="notice" className="pgr-notice-undo" onClick={undo}>撤销</button>}
+        {more && <Button data-slot="notice" className="pgr-notice-more" onClick={more[1]}>{more[0]}</Button>}
+        {undo && <Button data-slot="notice" className="pgr-notice-undo" onClick={undo}>撤销</Button>}
         {/* 细线走完就收起，所以看得出还能撤销多久。 */}
         {toast.type === "undo" && <i className="pgr-notice-time" style={{ animationDuration: ms + "ms" }}/>}
       </Toast.Root>;
