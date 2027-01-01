@@ -214,11 +214,6 @@ html:has(> body.pgr-runway){color-scheme:dark;overscroll-behavior:none}
 #reading .rs-stage.rs-stage-theater .rs-stage-speech[data-prose=false]:has(> .rs-stage-choices) .rs-stage-mark{
   display:inline-flex;visibility:hidden;pointer-events:none;
 }
-/* The voice wave sits in the byline row, right after the name or at the start of a nameless row.
-   Its transparent margin may spill over the row, so a line with sound is no taller than one without. */
-.rs-stage-credit > [data-native-voice-wave]{flex:0 1 80px;width:80px;min-width:18px;height:auto;aspect-ratio:116/42;margin-block:-8px;pointer-events:none}
-/* A full-screen caption has no byline row: a smaller wave stands on top of the text, inside the panel's padding. */
-.rs-stage-speech[data-story-panel]:not([data-story-panel="708"]) .rs-stage-credit > [data-native-voice-wave]{flex-basis:44px;width:44px;align-self:flex-end;margin-block:0}
 .pgr-phonetic{ruby-position:over;ruby-align:center}
 .pgr-phonetic rt{font-size:.58em;line-height:1;font-weight:inherit}
 .pgr-mark-u{text-decoration:underline 1px;text-underline-offset:.3em}

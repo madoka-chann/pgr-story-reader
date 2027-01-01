@@ -106,7 +106,6 @@
  "engine/runtime/story-stage3d.js",
  "engine/runtime/typewriter.js",
  "engine/runtime/unity-layout.js",
- "engine/runtime/voice-wave.js",
  "engine/runtime/world-map.mjs",
  "scripts/app-icon.cjs",
  "scripts/assemble.cjs",

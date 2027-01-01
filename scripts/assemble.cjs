@@ -113,14 +113,13 @@ async function buildRuntime() {
 }
 
 // Only the maps of the directory use these. They wait in the script the directory loads before it opens, so that a page
-// opened on a section starts without them. The index of captures serves a library opened from a folder, never a site.
-const mapData = new Set(["stage-effects-data.js","special-mainline-data.js","chapter13-data.js"]), unused = new Set(["fx-capture-index.js"]);
+// opened on a section starts without them. The index of captures serves a library opened from a folder, never a site. The voice wave beside the name was taken out (owner, 2027-01-01).
+const mapData = new Set(["stage-effects-data.js","special-mainline-data.js","chapter13-data.js"]), unused = new Set(["fx-capture-index.js","voice-wave.js"]);
 
 async function assemble({scripts,styles,directory},read,reader,voiceChapters={},officialFx=null,music=null,compact=(name,body)=>body) {
   const runtime = reader.runtime ?? await buildRuntime();
   const files = new Map(Object.entries(runtime.files)), retired = new Set(), seen = new Set();
   const editable = new Set(modules);
-  const optional = new Set(["voice-wave.js"]);
   // Modules the release does not know yet. They follow the module they belong to.
   const additions = {"stage-effects.js":["notice.js","stage-moments.js","stage-original.js","side-original.js","stage-spine.js"],"stage-effects.css":["notice.css","site-news.css","stage-moments.css","stage-original.css","side-original.css","site-look.css","story-find.css","story-find-phone.css","person-thread.css","site-design.css"]};
   const built = new Map();
@@ -238,11 +237,9 @@ async function assemble({scripts,styles,directory},read,reader,voiceChapters={},
       buildAsset(name,Buffer.from(scoped));
       continue;
     }
-    // The first 7.0.11 release packaged the voice wave as a standalone script.
+    // The first 7.0.11 release packaged the voice wave as a standalone script. Nothing of it is used.
     if (text.startsWith("/* The original UiDrama Wave particle program follows actual dialogue audio playback. */\n")) {
-      if (seen.has("voice-wave.js")) throw Error("Duplicate runtime module: voice-wave.js");
-      seen.add("voice-wave.js");
-      buildAsset(name,await fs.readFile(path.join(root,"engine/runtime/voice-wave.js")));
+      buildAsset(name,Buffer.from(""));
       continue;
     }
     const blocks = [...text.matchAll(/^\/\* pgr\/([\w.-]+) \*\/\n/gm)];
@@ -255,7 +252,7 @@ async function assemble({scripts,styles,directory},read,reader,voiceChapters={},
       const body = text.slice(marker.index+marker[0].length,blocks[i+1]?.index??text.length);
       if (unused.has(key)) continue;
       if (directory && mapData.has(key)) { moved.push(marker[0]+body); continue; }
-      if (!editable.has(key) && !optional.has(key)) {
+      if (!editable.has(key)) {
         let part = shownParts.has(key) ? own(shownParts.get(key)(body),key) : body;
         if (body.startsWith("window.PGRBattleDialogue=") && (Object.keys(music?.battle?.bindings ?? {}).length || (music?.battle?.stages ?? []).length)) {
           const separator = name.endsWith(".js") && i+1<blocks.length ? "\n;\n" : "";

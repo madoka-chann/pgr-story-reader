@@ -926,43 +926,6 @@ async function phoneLine(browser) {
 }
 
 // 声波跟着人名；没有人名时停在台词上方。逐帧看到对白框滑入并停稳，换句和换尺寸也不能压字。
-async function voiceWave(browser) {
-  const p=await page(browser,1280,800);
-  const watch=()=>p.evaluate(async()=>{
-    let frames=0,covered=0,still=0,wave,name;
-    for(const end=performance.now()+8000;still<30&&performance.now()<end;){
-      await new Promise(requestAnimationFrame);
-      still=document.querySelector('.rs-stage-speech')?.style.opacity===''?still+1:0;
-      const canvas=document.querySelector('[data-native-voice-wave]'),text=document.querySelector('.rs-stage-primary');
-      if(!canvas?.getClientRects().length||!text)continue;
-      const words=document.createRange(),speaker=document.querySelector('.rs-stage-speaker:not(.pgr-narration-name)');
-      words.selectNodeContents(text);wave=canvas.getBoundingClientRect();frames++;
-      if([...words.getClientRects()].some(r=>r.left<wave.right-.5&&wave.left<r.right-.5&&r.top<wave.bottom-.5&&wave.top<r.bottom-.5))covered++;
-      if(speaker?.getClientRects().length){words.selectNodeContents(speaker);name=words.getBoundingClientRect();}else name=undefined;
-    }
-    return {frames:still===30?frames:0,covered,gap:name&&wave.left-name.right,drift:name&&Math.abs((wave.top+wave.bottom-name.top-name.bottom)/2)};
-  });
-  const seen={};
-  for(const [width,height] of [[1280,800],[390,844]]){
-    await p.setViewportSize({width,height});
-    for(const [scene,line,named] of [['ZX00101BA','a4',true],['ZX02613BA','a8',false],['HD05005BA','a268',false]]){
-      await goto(p,scene,line);
-      const found=await watch(),where=[scene,line,width].join(' ');
-      assert(found.frames>10&&!found.covered,where+JSON.stringify(found));
-      if(named)assert(found.gap>=0&&found.gap<20&&found.drift<3,where+JSON.stringify(found));
-      seen[where]=found;
-    }
-  }
-  await goto(p,'ZX00101BA','a4');
-  await p.evaluate(()=>PGRTypewriter.complete());
-  await p.locator('.rs-stage-dialogue').click();
-  await at(p,'a5','immersive');
-  const next=await watch();
-  assert(next.frames>10&&!next.covered&&next.gap<20,JSON.stringify(next));
-  report.voiceWave=seen;
-  await p.close();
-}
-
 async function films() {
   const browser=await chromium.launch({headless:true,channel:'msedge',args:['--mute-audio','--autoplay-policy=document-user-activation-required']});
   try{
@@ -2064,14 +2027,13 @@ async function landscape(browser) {
       process.argv.includes('--back')?[backKey]:
       process.argv.includes('--phone-line')?[phoneLine]:
       process.argv.includes('--phone-choices')?[phoneChoices]:
-      process.argv.includes('--voice-wave')?[voiceWave]:
       process.argv.includes('--endings')?[endings]:
       process.argv.includes('--recap')?[recap]:
       process.argv.includes('--echoes')?[echoes]:
       process.argv.includes('--line-marks')?[lineMarks]:
       process.argv.includes('--bookmarks')?[bookmarks]:
       process.argv.includes('--landscape')?[landscape]:
-      fixture?[voices,alternate,interrupted,damaged]:[delay,firstSound,voices,voiceSides,films,battleFilms,catalogue,theater,particleFrames,advanceControls,actorTap,dock,branches,dialogueAlignment,phonetic,novel,voiceWave,phoneLine,phoneChoices,penStrokes,lineMarks,endings,bookmarks,rainfall,address,backKey,recap,echoes,landscape];
+      fixture?[voices,alternate,interrupted,damaged]:[delay,firstSound,voices,voiceSides,films,battleFilms,catalogue,theater,particleFrames,advanceControls,actorTap,dock,branches,dialogueAlignment,phonetic,novel,phoneLine,phoneChoices,penStrokes,lineMarks,endings,bookmarks,rainfall,address,backKey,recap,echoes,landscape];
     // 各组互不依赖。--part=1/2 只跑其中一份，几份可以同时跑，输出目录要分开。
     const [part,parts]=(process.argv.find(arg=>arg.startsWith('--part='))||'--part=1/1').slice(7).split('/').map(Number);
     assert(part>=1&&part<=parts,'--part=第几份/共几份');

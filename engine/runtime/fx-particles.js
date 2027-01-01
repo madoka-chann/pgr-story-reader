@@ -288,29 +288,6 @@ import {random, curve, integral, births} from './particle-timeline.mjs';
     pos=rotate(pos.map((v,i)=>v*shape.scale[i]),...rot).map((v,i)=>v+shape.position[i]);
     return [pos,rotate(dir,...rot)];
   }
-  // UiDrama Wave has one live particle per emitter and a fixed continuous rate.
-  // Its particle limit rejects new emissions until the previous particle dies.
-  function voiceWaveBirth(l, time, seed) {
-    const rate = l.rate, duration = l.duration;
-    if (!(rate > 0 && duration > 0)) return [];
-    let occupiedUntil = -1, living = null;
-    const cycles = l.loop ? Math.floor(time / duration) : 0;
-    const emissions = Math.floor(duration * rate + 1e-8);
-    for (let cycle = 0; cycle <= cycles; cycle++) {
-      const offset = cycle * duration;
-      for (let n = 1; n <= emissions; n++) {
-        const born = offset + n / rate;
-        if (born > time) return living && time < occupiedUntil ? [living] : [];
-        if (born < occupiedUntil) continue;
-        const index = Math.imul(cycle, 250013) + n;
-        const life = curve(l.life, (born % duration) / duration,
-          random(seed + Math.imul(index, 3407), 1));
-        occupiedUntil = born + Math.max(0, life);
-        living = [born, index];
-      }
-    }
-    return living && time < occupiedUntil ? [living] : [];
-  }
   const captureFrames=new WeakMap();
   function capturedFrame(layer,source,mask,frame) {
     if (!source?.width || !source?.height) return null;
@@ -392,7 +369,7 @@ import {random, curve, integral, births} from './particle-timeline.mjs';
     }
     const time=t*l.simulationSpeed-curve(l.delay,0,random(seed,100))+(l.prewarm&&l.loop?l.duration:0);
     if (time<0) return;
-    const live=l.nativeVoiceWave && l.maxParticles===1 ? voiceWaveBirth(l,time,seed) : births(l,time,seed);
+    const live=births(l,time,seed);
     for(const [born,index] of live){
       const r=slot=>random(seed+Math.imul(index,3407),slot), birth=(born%l.duration)/l.duration, age=time-born;
       let geometry=l;
