@@ -1,20 +1,5 @@
 import type { StoryFrame } from "./storyReader";
 
-/** 只从同一整屏上取已读的句子。关屏、重置、换图或换路线均不能把前一屏的内容带进来。 */
-export function priorScreenLines(frames: readonly StoryFrame[], index:number) {
-  const frame=frames[index];
-  const op=frame?.cue?.op;
-  if (op!=="FullScreenDialog" && op!=="FullScreenDialogNew") return;
-  let start=index;
-  while (start>0) {
-    const a=frames[start-1], b=frames[start];
-    if (a.cue?.op!==op || a.cue.isClose || a.cue.isLastText || b.cue?.isReset ||
-        a.stage.inset!==b.stage.inset || a.stage.bg!==b.stage.bg || a.decisions!==b.decisions ||
-        a.cue.endAnim==="AniZhuanchangBegin" || b.cue?.beginAnim==="AniZhuanchangEnd") break;
-    start--;
-  }
-  return frames.slice(start,index);
-}
 
 /** 数据里的游戏指令只当纯文字解析。正文中角色自己写的程序符号必须保留。 */
 export function formatted(value: string, pronoun: "他" | "她" = "他") {

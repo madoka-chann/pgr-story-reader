@@ -76,43 +76,12 @@ export type Decision = [node: number, answer: number];
 export type ReadingPosition = { index: number; decisions: Decision[] };
 export type ReadingPath = { frames: StoryFrame[]; error?: string };
 export const startPosition = (): ReadingPosition => ({ index: 0, decisions: [] });
-const simpleId = /^[a-zA-Z0-9_-]{1,96}$/;
 const mediaId = /^(?:[0-9a-f]{24}\.(webp|mp3|wav|m4a|ogg)|[0-9a-f]{64}\.wav)$/;
 export function mediaUrl(name?: string | null) {
   if (name && /^(?:audio|voice-languages)\/[A-Za-z0-9_-]+\.(?:mp3|m4a|wav)$/.test(name)) return "/" + name;
   return name && mediaId.test(name) ? `/story-data/media/${name}` : undefined;
 }
 export const storyRoot = "/story-data";
-// 仅用于第 44 章独立静态构建。常规本机预览继续使用完整目录和无损音轨。
-export const story44Only = true;
-export const modeName = { immersive: "沉浸式阅读", novel: "小说式阅读" } as const;
-
-export function partLabel(entry: StoryPart) {
-  const tag = entry.hidden ? siteText("隐藏##剧情") : "";
-  const label = [tag, entry.label, entry.title].filter(Boolean).join(" ");
-  const marker = entry.marker || (entry.side === "after" ? "战后" : entry.side === "battle" ? "战中" :
-    entry.side === "interlude" ? "补充剧情" : "");
-  return marker && !entry.title.startsWith(marker) ? label + " · " + marker : label;
-}
-
-export function validIndex(v: ChapterIndex, id: string) {
-  return v?.format === 1 && v.chapter === id && Array.isArray(v.entries) && !!v.entries.length
-    && v.entries.every(p => p && simpleId.test(p.id) && /^[0-9a-f]{16}$/.test(p.revision)
-      && typeof p.title === "string" && typeof p.label === "string" && typeof p.section === "string"
-      && (!p.recordings || (/^[0-9a-f]{24}$/.test(p.recordings.key)
-         && Number.isSafeInteger(p.recordings.total) && p.recordings.total > 0 && p.recordings.total <= 12000)))
-    && new Set(v.entries.map(p => p.id)).size === v.entries.length
-    && (!v.redirects || (Array.isArray(v.redirects) && v.redirects.every(r => simpleId.test(r.id)
-      && typeof r.title === "string" && v.entries.some(p => p.id === r.target && r.hidden === p.hidden))));
-}
-
-export function validScene(v: StoryScene, id: string) {
-  return v?.format === 1 && v.id === id && v.actors && typeof v.actors === "object"
-    && Array.isArray(v.events) && !!v.events.length && v.events.length < 100000
-    && v.events.every(e => Number.isSafeInteger(e?.id) &&
-      (e.kind !== "choice" || (Array.isArray(e.options) && e.options.length && e.options.every(o => typeof o?.label === "string"))))
-    && new Set(v.events.map(e => e.id)).size === v.events.length;
-}
 
 export const origin = { x: 0, y: 0, z: 0 };
 export const planeIndex = (slot: number) => slot === 999 ? 3 : slot >= 1000 ? slot - 1000 : slot;
@@ -360,7 +329,4 @@ export function moveTo(position: ReadingPosition, path: ReadingPath, index: numb
 
 export function isPrompt(frame?: StoryFrame) {
   return frame?.kind === "choice" && frame.answer === undefined;
-}
-export function lineTime(frame: StoryFrame) {
-  return frame.hold ?? Math.max(2100, Math.min(30000, 850 + Array.from(frame.text).length * 175));
 }

@@ -1,14 +1,10 @@
 import { dayPaper, type Paper } from "./storyPaper";
 import {
-  type ReadingMode, type ReadingPosition, type StoryPart, type StoryScene,
-  startPosition, traceScene,
+  type ReadingMode, type ReadingPosition, type StoryScene,
+  traceScene,
 } from "./storyReader";
 
 const prefix = "pgr:story:v1:";
-const bookmark = (chapter: string, scene: string) => prefix + chapter + ":" + scene;
-
-// 第 44 章用每节最近保存的手动书签续读，不再读写随翻页变化的自动进度。
-const autoProgress = (chapter: string) => chapter !== "1044";
 
 function saved(key: string) {
   const raw = localStorage.getItem(key);
@@ -17,61 +13,6 @@ function saved(key: string) {
   return JSON.parse(raw);
 }
 
-export function lastPart(chapter: string, hidden = false): string | undefined {
-  // 第 44 章的书签仅在打开对应小节时续读。退出整章后地图从第一关开始。
-  if (!autoProgress(chapter)) return undefined;
-  try {
-    const last = saved(prefix + chapter + (hidden ? ":hidden" : ":normal")) ?? saved(prefix + chapter);
-    if (last && typeof last.scene === "string") return last.scene;
-  } catch { /* 目录仍可正常打开。 */ }
-}
-
-export function lastReading(): { chapter: string; scene: string; read: ReadingMode; hidden?: boolean } | undefined {
-  try {
-    const last = saved(prefix + "recent");
-    if (typeof last?.chapter === "string" && autoProgress(last.chapter) && /^[A-Za-z0-9_-]{1,96}$/.test(last?.scene)
-      && (last?.read === "novel" || last?.read === "immersive")) return last;
-  } catch { /* 没有本地存档时，从章目开始。 */ }
-}
-
-export function resumeScene(chapter: string, part: StoryPart, scene: StoryScene) {
-  const start = startPosition();
-  const manual = !autoProgress(chapter);
-  let mark;
-  try { mark = manual ? resumePins(shelf("pins")).get(part.id) : saved(bookmark(chapter, part.id)); }
-  catch { return { position: start, message: "无法读取本机进度，本次从开头阅读。" }; }
-  if (!mark) return { position: start };
-  const invalid = { position: start, message: manual
-    ? "书签与当前小节不符，已从头开始，原书签仍保留。" : "原进度与小节内容不符，已回到本节开头。" };
-  if (mark.scene !== scene.id || mark.chapter !== chapter || mark.revision !== (part.route ?? part.revision) ||
-    !Number.isInteger(mark.index) || mark.index < 0 || !validDecisions(mark.decisions)) return invalid;
-  const position: ReadingPosition = { index: mark.index, decisions: mark.decisions };
-  const path = traceScene(scene, position.decisions);
-  const here = path.frames[position.index];
-  if (path.error || !here || here.id !== mark.node || here.decisions > position.decisions.length) return invalid;
-  if (manual) {
-    if (here.decisions !== position.decisions.length) return invalid;
-    return { position, furthest:position.index, restored:true,
-      answered:!!here.continuation && mark.answered === true,
-      message:"已从书签继续 · 第 "+(position.index+1)+" 段" };
-  }
-  const far: number = Number.isInteger(mark.furthest) && mark.furthest >= mark.index && path.frames[mark.furthest] ?
-    mark.furthest : position.index;
-  return { position, furthest: far, restored: true };
-}
-
-export function rememberScene(chapter: string, part: StoryPart, position: ReadingPosition, node: number, read: ReadingMode, furthest = position.index) {
-  if (!autoProgress(chapter)) return true;
-  try {
-    const summary = { chapter, scene: part.id, read, hidden: part.hidden };
-    localStorage.setItem(bookmark(chapter, part.id),
-      JSON.stringify({ ...summary, revision: part.route ?? part.revision, ...position, node, furthest }));
-    localStorage.setItem(prefix + chapter, JSON.stringify(summary));
-    localStorage.setItem(prefix + chapter + (part.hidden ? ":hidden" : ":normal"), JSON.stringify(summary));
-    localStorage.setItem(prefix + "recent", JSON.stringify(summary));
-    return true;
-  } catch { return false; }
-}
 export type { Paper };
 export type PrintSettings = {
   size: number; high: boolean; indent: boolean; paper: Paper; day: Exclude<Paper,"night">; color: string;
@@ -181,26 +122,6 @@ export function saveLocation(key: ShelfKey, mark: LocationMark, remove = false) 
 function validDecisions(pairs: unknown): pairs is ReadingPosition["decisions"] {
   return Array.isArray(pairs) && pairs.length <= 12000 && pairs.every(p =>
     Array.isArray(p) && p.length === 2 && p.every(Number.isSafeInteger));
-}
-
-/** 第 44 章手动书签可以恢复玩家当时的选择。搜索结果和旧版阅读器仍走原有定位逻辑。 */
-export function restoreMark(chapter: string, part: StoryPart, scene: StoryScene,
-  current: ReadingPosition, mark: LocationMark) {
-  if (chapter === "1044" && mark.chapter === chapter && mark.scene === part.id &&
-      mark.revision === (part.route ?? part.revision) && mark.index != null && Number.isSafeInteger(mark.index) &&
-      validDecisions(mark.decisions)) {
-    const matches = mark.decisions.length === current.decisions.length && mark.decisions.every(([id, option],i) =>
-      current.decisions[i]?.[0] === id && current.decisions[i]?.[1] === option);
-    // 跳回选项前的书签时，不带入之后才做的选择。相同路线保留本次阅读的最远位置。
-    const decisions = matches ? current.decisions : mark.decisions;
-    const path = traceScene(scene,decisions);
-    const frame = path.frames[mark.index];
-    if (!path.error && frame && frame.id === mark.node && frame.decisions === mark.decisions.length) {
-      return { position:{ index:mark.index, decisions }, answered:!!frame.continuation && mark.answered === true };
-    }
-  }
-  const found = locateMark(scene,current,mark);
-  return { position:{ ...current, index:found.index }, answered:false, message:found.message };
 }
 
 /** 搜索结果或未能校验的书签在另一支时定位到分歧处，不替读者选择。 */
