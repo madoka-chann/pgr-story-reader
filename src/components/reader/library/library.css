@@ -71,7 +71,7 @@ html[data-visitor] .langs,html[data-visitor] .pgr-source-lang{display:none!impor
   }
   body[data-library=immersive] .rs-stage.pgr-immersive .rs-stage-body:has(> .rs-stage-speech):not(:has(video)){justify-content:flex-start}
   /* 原比例的画面矮，往下放一点，位置也固定。 */
-  body[data-library=immersive]:not([data-upright=fill]) .rs-stage.pgr-immersive .rs-stage-body:has(> .rs-stage-speech) > .rs-stage-art:not(:has(video)){margin-top:max(0px,min((100dvh - 62px - 56.25vw - 13rem)/3,100dvh - 62px - 56.25vw - 13rem - var(--guide,0px)))}
+  body[data-library=immersive]:not([data-upright=fill]) .rs-stage.pgr-immersive .rs-stage-body:has(> .rs-stage-speech) > .rs-stage-art:not(:has(video)){margin-top:max(0px,min((100dvh - 62px - 56.25vw - 13rem)/4,100dvh - 62px - 56.25vw - 13rem - var(--guide,0px)))}
   /* 几个人、只有背景或整张画都一样高，换一句时画面和文字不跳。要看整张 16:9，画幅选“原比例”。 */
   body[data-library=immersive][data-upright=fill] .rs-stage.pgr-immersive .rs-stage-body:has(> .rs-stage-speech) > .rs-stage-art:not(:has(video)){
     height:min(65dvh,142vw,100dvh - 62px - 13rem - env(safe-area-inset-top) - max(var(--guide,0px),env(safe-area-inset-bottom)));aspect-ratio:auto
