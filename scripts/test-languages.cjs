@@ -284,6 +284,7 @@ async function fit(){
       for(const e of bar.querySelectorAll('button')){const r=e.getBoundingClientRect();if(e.scrollWidth>e.clientWidth||r.left<b.left||r.right>b.right||r.height<44)out.push('按键装不下 '+e.innerText);}
       return out;}))tight.push(`${ui} ${name} 选中一句：${text}`);
     await v.open('/movie/ZX00101BA?line=a12&mode=immersive&lang='+ui+(ui==='zh'?'':'&second=zh'));await v.p.waitForTimeout(400);await see('双语沉浸式');
+    if(await v.p.locator('.rs-stage-word,.jp-lookup-text').count())tight.push(`${ui} ${name} 沉浸式还能点单词查词，已经定了先关掉`);
     await v.close();
   };
   // 同时开三页，多了会让用户的电脑卡。

@@ -434,7 +434,7 @@
       if(!Object.values(data||{}).some(Boolean)) {group.hidden=true;return group}
       function write(parent,lang){const item=PGRReaderControls.variant(data,lang);if(!item)return;
         parent.lang=item.lang;if(item.lang!==lang)parent.append(node('small','pgr-source-lang',(ReaderContent.languages[item.lang]||item.lang)+'原文'));
-        if(item.lang==='ja'&&context.settings?.lookup!==false&&window.ReaderJapanese){
+        if(item.lang==='ja'&&context.onLookup&&context.settings?.lookup!==false&&window.ReaderJapanese){
           ReaderJapanese.decorate(parent,item.value,{movie:context.chapter.movie,line,onLookup:context.onLookup});
         }else PGRBattleReader.writeText(parent,item.value,line.battleEmphasis?.[item.lang],(target,value)=>appendWords(target,value,item.lang,current&&!option,line));}
       
