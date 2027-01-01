@@ -83,15 +83,15 @@
   padding: .6rem 1.5rem;
   border: 0;
   border-radius: 0;
-  background: #b02337;
-  color: #fff;
+  background: none;
+  color: var(--u-ink);
   font-size: 1rem;
   font-weight: 600;
-  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  box-shadow: inset 0 calc(-1 * var(--u-rail)) var(--u-accent);
 }
 #story-reader .sr-recap-text button:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
 #story-reader .sr-recap-text p { margin: .7rem 0 0; color: #b4c3d3; font-size: .88rem; }
-@media (hover: hover) { #story-reader .sr-recap-text button:hover { background: #c42a40; } }
+@media (hover: hover) { #story-reader .sr-recap-text button:hover { background: var(--u-key-hover); } }
 #story-reader :is(.sr-recap, .sr-recap-card) ::selection { background: #b02337; color: #fff; }
 
 /* 前后呼应。记号跟在句末，不撑高行距；可点的范围比图形大。 */
@@ -140,11 +140,11 @@
   padding: 0 1rem 0 1.3rem;
   border: 0;
   border-radius: 0;
-  background: #b02337;
-  color: #fff;
+  background: var(--u-panel);
+  color: var(--u-ink);
   font-size: .98rem;
   font-weight: 600;
-  clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
+  box-shadow: inset 0 calc(-1 * var(--u-rail)) var(--u-accent);
 }
 #story-reader .sr-echo-back svg { width: 1.1em; height: 1.1em; }
 #story-reader .sr-echo-back:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
@@ -162,4 +162,4 @@
 @media (min-width: 1200px), (orientation: portrait) and (max-width: 640px), (orientation: landscape) and (max-height: 500px) {
   #story-reader [data-mode="immersive"] .sr-echo-back { top: var(--back-top); left: calc(var(--back-left) + 56px); }
 }
-@media (hover: hover) { #story-reader .sr-echo-back:hover { background: #c42a40; } }
+@media (hover: hover) { #story-reader .sr-echo-back:hover { background: linear-gradient(var(--u-key-hover) 0 0) var(--u-panel); } }
