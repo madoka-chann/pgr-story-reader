@@ -20,6 +20,7 @@ import { type Panel, Sheet, Still, Film, Directory, LibraryPanel, useHistory } f
 import { chapterCode, route, type Reading, type Theater } from "./model";
 import { useVoiceMap } from "./useVoiceMap";
 import { useBodyMark } from "../useBodyMark";
+import { useStageGlow } from "../stageGlow";
 import { ChapterCard, ChapterEnding } from "../ChapterEnding";
 import { RecapCard, RecapNote, useRecap } from "../StoryRecap";
 import { MarkBar, quoteOf, useMarking } from "../LineMarks";
@@ -152,6 +153,7 @@ function Section({ctx,stage,sound:settings,mixer,rain,listening,listen,print,upd
   useBodyMark("readerListening",listening);
   useBodyMark("readerListener",!immersive&&listening&&!directory.loading);
   useBodyMark("readerPaused",paused||blocked);
+  useStageGlow(immersive);
   useLayoutEffect(()=>{if(!asking||blocked)hush();},[asking,blocked,hush]);
   useEffect(()=>{if(lineVoice.status==="error")ctx.notify("这句没有播出来，再点一次试试");},[lineVoice.status]);
   useHistory(ctx,current,frame);

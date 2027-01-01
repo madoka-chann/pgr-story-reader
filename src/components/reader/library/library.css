@@ -62,7 +62,7 @@ html[data-visitor] .langs,html[data-visitor] .pgr-source-lang{display:none!impor
 @media (orientation:portrait) {
   body[data-library=immersive] .rs-stage.pgr-immersive .rs-stage-body:has(> .rs-stage-speech) {
     padding-top:calc(62px + env(safe-area-inset-top));box-sizing:border-box;
-    justify-content:safe center;background:#0e161e;
+    justify-content:safe center;background:var(--u-panel);
     /* 引导卡出来时让出它的高度（phone-guide.css）。 */
     padding-bottom:var(--guide,0px)
   }
@@ -81,8 +81,12 @@ html[data-visitor] .langs,html[data-visitor] .pgr-source-lang{display:none!impor
   body[data-library=immersive] .rs-stage.pgr-immersive .rs-stage-body:has(> .rs-stage-speech) > .rs-stage-speech {
     --library-speaker-size:1.25rem;
     padding:18px max(22px,env(safe-area-inset-right)) calc(56px + env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));
-    min-height:min(25dvh,13rem);background:linear-gradient(#16212c,#0e161e);font-size:1.06rem
+    min-height:min(25dvh,13rem);font-size:1.06rem
   }
+  /* 画面上下的颜色由 stageGlow.ts 画，它已经把台词那一带压暗。 */
+  #reading .rs-stage.pgr-immersive .rs-stage-body > .sr-stage-glow{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+  body[data-library=immersive] .rs-stage.pgr-immersive .rs-stage-body:has(> .rs-stage-speech)::after{display:none}
+  body[data-library=immersive]:not(#x) .rs-stage.pgr-immersive .rs-stage-body:has(> .rs-stage-speech) > .rs-stage-speech{background:none}
   body[data-library=immersive] .rs-stage-body .rs-stage-speech .rs-stage-dialogue{line-height:1.75}
   body[data-library=immersive] .rs-stage-body .rs-stage-speech .pgr-stage-back{left:22px;bottom:max(8px,env(safe-area-inset-bottom))}
 }
