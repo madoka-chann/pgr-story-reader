@@ -962,9 +962,15 @@ async function voiceWave(browser) {
   await p.close();
 }
 
-async function films(browser) {
+async function films() {
+  const browser=await chromium.launch({headless:true,channel:'msedge',args:['--mute-audio','--autoplay-policy=document-user-activation-required']});
+  try{
   const p=await page(browser,1240,780);
-  await goto(p,'MC00001BA','a3');
+  // Playwright 每次在页面里执行代码都算读者点过，影片就不停着等了。所以被拦下之前只听控制台，不问页面。影片的声音是另一个播放器，被拦的是它。
+  await p.addInitScript(()=>{const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){
+    const result=play.call(this);result.catch(e=>{if(e.name==='NotAllowedError')console.debug('film held');});return result;};});
+  await Promise.all([p.waitForEvent('console',m=>m.text()==='film held'),p.goto(url+'/movie/MC00001BA?line=a3&mode=immersive')]);
+  await at(p,'a3','immersive');
   // 直接打开的网址，浏览器要先点一下才许出声，影片停着等。
   await p.waitForFunction(()=>'awaitingSound' in (document.querySelector('.pgr-film-screen[open] video')?.dataset||{}));
   await p.mouse.click(620,390);
@@ -1011,6 +1017,7 @@ const key=document.querySelector('.pgr-film-toggle').getBoundingClientRect(),bac
   await shot(p,'film-novel');
   report.films=layers;
   await p.close();
+  }finally{await browser.close();}
 }
 
 // 战斗里的影片排在战前剧情的末尾，一段接一段放完就翻到战后；旧链接落到同一段，地图的弹窗里没有影片。
