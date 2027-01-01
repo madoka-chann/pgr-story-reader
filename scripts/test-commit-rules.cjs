@@ -74,6 +74,8 @@ try {
   for (const name of refused) attempt("资源或凭据 " + name, {["docs/" + name]: "1"}, ok, /不能进 Git/);
   // 名字像、但不是素材的照常提交。
   attempt("名字相近的源码", {"src/lib/object.js": "1", "docs/glb.md": "1", "docs/id_ed25519.pub.md": "1", "docs/a.svg": "<svg/>", ".env.example": "A="}, ok, true);
+  attempt("README 的演示图", {"docs/readme/home.webp": "1"}, ok, true);
+  attempt("演示图文件夹里的别的素材", {"docs/readme/a/b.webp": "1", "docs/readme/home.png": "1"}, ok, /不能进 Git/);
   attempt("私有目录", {"private/f.txt": "1"}, ok, /不能进 Git/);
   attempt("超过 1 MB", {"docs/g.txt": "1".repeat(1024 * 1024 + 1)}, ok, /超过 1 MB/);
   // 界面规矩：新写的才提醒，不拦提交；写了原因的、用公共数值的、旧账都不提。

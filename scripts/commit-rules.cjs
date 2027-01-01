@@ -14,6 +14,9 @@ const PRIVATE_TYPES = [
   "bin|bytes|bundle|unity3d|dll|exe|apk|zip|7z|rar|gz|tgz|tar|xz", // 解包产物、程序和压缩包
 ];
 const PRIVATE_FILE = new RegExp(String.raw`(^|/)(\.env(?!\.example$)[^/]*|id_(rsa|dsa|ecdsa|ed25519))$|\.(${PRIVATE_TYPES.join("|")})$`, "i");
+// README 里的功能演示图（用户 2027-01-01 同意放游戏画面），只有这一处例外。
+const README_PICTURE = /^docs\/readme\/[a-z-]+\.webp$/;
+const isPrivate = file => PRIVATE_DIR.test(file) || PRIVATE_FILE.test(file) && !README_PICTURE.test(file);
 const MAX_BYTES = 1024 * 1024;
 const TITLE = /^(feat|fix|refactor|perf|style|test|docs|build|ci|chore|revert)(\([a-z0-9-]+\))?!?: (?=.*\p{Script=Han})/u;
 const SIGNED = /^co-authored-by:.*(claude|anthropic|copilot|codex|openai|gemini|cursor|noreply@)|generated with .*(claude|codex|copilot|cursor)/im;
@@ -34,7 +37,6 @@ function remind(notes) {
 
 // revision 为空时读暂存区，否则读那个提交里的文件。
 function checkFiles(files, revision = "") {
-  const isPrivate = file => PRIVATE_DIR.test(file) || PRIVATE_FILE.test(file);
   const problems = files.filter(isPrivate).map(file => `${file} 是资源、媒体或凭据，不能进 Git。用 git restore --staged 把它移出去。`);
   const others = files.filter(file => !isPrivate(file));
   if (!others.length) return problems;
@@ -124,7 +126,7 @@ function checkRange(base, onMain, fromFork = false) {
   }
   // 再看一眼最终的全部文件，旧提交或合并带进来的素材也能发现。
   const tracked = git("ls-tree", "-r", "--name-only", "-z", "HEAD").split("\0").filter(Boolean);
-  problems.push(...tracked.filter(file => PRIVATE_DIR.test(file) || PRIVATE_FILE.test(file)).map(file => file + " 是资源、媒体或凭据，不能留在仓库里。"));
+  problems.push(...tracked.filter(isPrivate).map(file => file + " 是资源、媒体或凭据，不能留在仓库里。"));
   remind(notes);
   if (problems.length) reject(problems);
   console.log(`PASS 提交规则：查了 ${checked} 个提交和 ${tracked.length} 个文件，跳过 ${commits.length - checked} 个规则出现之前的提交`);
