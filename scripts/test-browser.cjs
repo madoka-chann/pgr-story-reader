@@ -1939,7 +1939,8 @@ async function landscape(browser) {
     const context=await browser.newContext({locale:'zh-CN',viewport:{width,height},screen:{width,height},isMobile:touch,hasTouch:touch,userAgent:agent}),p=await context.newPage();
     p.setDefaultTimeout(9000);p.on('pageerror',e=>errors.push(String(e.stack||e).slice(0,300)));
     await newsTold(p,{guide});await p.addInitScript(()=>{if(window===top&&!window.name){sessionStorage.removeItem('pgr-install-ask');window.name='asked';}});await p.addInitScript(full=>{window.held=[];ScreenOrientation.prototype.lock=way=>{held.push(way);return Promise.resolve();};ScreenOrientation.prototype.unlock=()=>{held.push('free');};
-      if(!full)Object.defineProperty(Document.prototype,'fullscreenEnabled',{get:()=>false});},full);
+      // 安装组件看触点数认 iPhone，模拟的只有 1 个。
+      if(!full){Object.defineProperty(Document.prototype,'fullscreenEnabled',{get:()=>false});Object.defineProperty(Navigator.prototype,'maxTouchPoints',{get:()=>5});}},full);
     await p.goto(stage+(lang==='zh'?'':'&lang='+lang));await p.locator('.sr-page[data-mode=immersive][data-reading-line=a396]').waitFor();return p;
   };
   const notice=p=>p.locator('.pgr-notice:not([data-leaving])'),blockedBy=p=>p.locator('.sr-page').getAttribute('data-paused');
@@ -1992,7 +1993,7 @@ async function landscape(browser) {
   // 4) iPhone Safari（不支持全屏）：卡片不带“横屏看”，说怎么关掉方向锁定；微信内置浏览器横着进来，提示条带“复制网址”。
   p=await open({agent:safari('26.0'),full:false,guide:true});await card(p).waitFor();
   assert.equal(await card(p).getByRole('button',{name:'横屏看'}).count(),0);await card(p).getByText('竖排方向锁定').waitFor();
-  await card(p).getByRole('button',{name:'怎么装'}).tap();await p.waitForFunction(()=>document.querySelector('pwa-install')?.isDialogHidden===false);assert.equal(await notice(p).count(),0);
+  await card(p).getByRole('button',{name:'怎么装'}).tap();await p.waitForFunction(()=>document.querySelector('pwa-install')?.isDialogHidden===false);await p.getByText('点击导航栏中的“分享”按钮').waitFor();await p.waitForTimeout(4000);assert.equal(await notice(p).count(),0,'提示条盖住了安装步骤');
   await p.context().close();
   // 装过的，卡里只剩横过来这一行。
   p=await open({guide:true});await card(p).waitFor();await offer(p,'accepted');await card(p).getByRole('button',{name:'安装',exact:true}).waitFor();await p.evaluate(()=>dispatchEvent(new Event('appinstalled')));await p.evaluate(()=>localStorage.removeItem('pgr-phone-guide'));await p.reload();await card(p).waitFor();assert.equal(await card(p).locator('section').count(),1);

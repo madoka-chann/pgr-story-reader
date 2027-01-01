@@ -12,9 +12,9 @@ export function readerTip(){
   if(window.PGRScreen.app||mine()!=="safari")return;
   let told=0,free=0;
   try{told=Number(localStorage.getItem(TOLD))||0;if(told>=TIMES)return;localStorage.setItem(TOLD,String(told));}catch{return;}
-  // 等引导卡、安装提示都收起再说。
+  // 等引导卡、安装提示和安装步骤都收起再说，不然会盖住步骤。
   const timer=setInterval(()=>{
-    free=document.hidden||document.querySelector(BUSY)||!document.querySelector(".sr-page,[data-vn]")?0:free+1;
+    free=document.hidden||document.querySelector(BUSY)||document.querySelector<HTMLElement&{isDialogHidden:boolean}>("pwa-install")?.isDialogHidden===false||!document.querySelector(".sr-page,[data-vn]")?0:free+1;
     if(free<QUIET)return;
     clearInterval(timer);
     localStorage.setItem(TOLD,String(told+1));

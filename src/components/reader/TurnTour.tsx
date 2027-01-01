@@ -86,6 +86,9 @@ export const copyAddress = () => void navigator.clipboard.writeText(location.hre
 type PwaInstallEl = HTMLElement & {
   externalPromptEvent?: Event | null;
   isAndroidFallback?: boolean;
+  isAppleMobilePlatform: boolean;
+  isAppleDesktopPlatform: boolean;
+  install: () => Promise<void>;
   styles?: Record<string, string>;
   showDialog: (forced?: boolean) => void;
   hideDialog: () => void;
@@ -104,7 +107,13 @@ function ensurePwaElement(): PwaInstallEl {
   el.setAttribute("name", "战双阅读器");
   el.setAttribute("icon", "/app-icon-192.png");
   el.setAttribute("install-description", addWhy());
-  el.styles = { "--tint-color": "#ff5a4f" };
+  // 组件跟着系统换深浅，底色还会混进主题色；本站一直是深色，写定。--base-color 是它自己的写法，三个数。
+  el.styles = {
+    "--base-color": "13 17 21", "--tint-color": "var(--u-panel)", "--background-color": "var(--u-panel)",
+    "--text-color-normal": "var(--u-ink)", "--text-color-description": "var(--u-soft)", "--icon-how-to-color": "var(--u-ink)",
+    "--border-bottom-color": "var(--u-line)", "--divider-buttons-color": "var(--u-line)", "--touch-header-color": "var(--u-line)",
+    "--background-color-button": "var(--u-key-hover)", "--background-color-button-active": "var(--u-key-hover)",
+  };
   el.addEventListener("pwa-install-success-event", () => markInstalled());
   document.body.append(el);
   pwaEl = el;
@@ -114,11 +123,13 @@ function ensurePwaElement(): PwaInstallEl {
 // 安卓上没有直接安装的机会时，用组件给 Firefox、Opera 准备的步骤。它只画在竖屏的底部面板里，横屏和平板也换成这一种。
 const sheetOnly = new CSSStyleSheet();
 sheetOnly.replaceSync(`#pwa-install-element .install-dialog.chrome{display:none}
+#pwa-install-element .install-dialog.chrome.mobile{--text-color-normal:var(--u-ink);--background-color:var(--u-panel);--border-bottom-color:var(--u-line);--touch-header-color:var(--u-line)}
 #pwa-install-element .install-dialog.chrome.mobile{display:inline-block}
 #pwa-install-element .install-dialog.chrome.mobile.available{top:auto;bottom:0;padding-bottom:env(safe-area-inset-bottom);transform:none}`);
 // 组件把好处和步骤分成两页，点“安装”才换。这里并成一页：先说好处，下面是步骤，右上的勾就是关上。
 const onePage = new CSSStyleSheet();
-onePage.replaceSync(`.dialog-body{display:flex;flex-direction:column;max-height:100dvh;overflow-y:auto}
+onePage.replaceSync(`
+.dialog-body{display:flex;flex-direction:column;max-height:100dvh;overflow-y:auto}
 .dialog-body .touch-header{height:20px;cursor:auto}
 .dialog-body .touch-header::before{display:none}
 .dialog-body .description{order:1;max-height:none;padding:14px 20px 0;opacity:1;overflow:visible;-webkit-line-clamp:none}
@@ -174,6 +185,8 @@ export function openInstall(): void {
     if (el.isDialogHidden || !el.dataset.open) closeOutside(el);
     el.dataset.open = "true";
     el.showDialog(true);
+    // 苹果的先只有一个“添加到主屏幕”，点了才有步骤；读者已经点过“怎么装”，直接翻到步骤。
+    if (el.isAppleMobilePlatform || el.isAppleDesktopPlatform) void el.install();
   });
 }
 
