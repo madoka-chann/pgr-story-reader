@@ -62,7 +62,7 @@ body[data-find][data-find] [data-slot=select-item][data-selected]{font-weight:60
 body[data-find][data-find] [data-slot=select-item]:is([data-highlighted],:focus,:hover){background:color-mix(in srgb,var(--lab-now) 20%,var(--lab-lift));color:var(--lab-ink);}
 
 /* 结果 */
-.sfd-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:6px var(--sfd-side) 30px;scroll-padding:16px;scrollbar-width:thin;scrollbar-color:var(--lab-line) transparent;}
+.sfd-scroll{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;padding:6px var(--sfd-side) 30px;scroll-padding:16px;scrollbar-width:thin;scrollbar-color:var(--lab-line) transparent;}
 .sfd-part+.sfd-part,.sfd-actions+.sfd-part,.sfd-part+.sfd-note,.sfd-note+.sfd-part{margin-top:26px;}
 .sfd-head{display:flex;align-items:baseline;gap:10px;min-height:30px;margin-bottom:8px;}
 .sfd-head h3{font:600 16px/1.5 var(--lab-title);color:var(--lab-ink);}
@@ -147,7 +147,7 @@ body[data-find][data-find] [data-slot=select-item]:is([data-highlighted],:focus,
 .sfd button.sfd-line{display:block;width:100%;padding:7px 12px;border-radius:var(--sfd-tile);line-height:1.65;font-size:16px;}
 .sfd-line small{display:block;margin-top:1px;}
 .sfd-narration{color:var(--lab-soft);}
-.sfd-tools{position:absolute;z-index:3;top:-20px;right:6px;display:flex;padding:2px;border-radius:var(--lab-key-round);background:var(--lab-lift);box-shadow:0 0 0 1px var(--lab-line),0 5px 16px #0008;}
+.sfd-tools{position:absolute;z-index:3;top:-20px;right:6px;display:flex;width:max-content;padding:2px;border-radius:var(--lab-key-round);background:var(--lab-lift);box-shadow:0 0 0 1px var(--lab-line),0 5px 16px #0008;}
 .sfd .sfd-tools button{display:flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:calc(var(--lab-key-round) * .8);font-size:14px;white-space:nowrap;}
 .sfd .sfd-tools button:hover{background:var(--lab-now);color:var(--lab-on-now);}
 .sfd p.sfd-near{padding:4px 0;color:var(--lab-soft);line-height:1.65;}
@@ -226,6 +226,8 @@ body[data-find][data-find] [data-slot=select-item]:is([data-highlighted],:focus,
   .sfd-say .sfd-tools{top:4px;right:auto;left:calc(100% + 8px);}
   .sfd-mine .sfd-tools{right:calc(100% + 8px);left:auto;}
   .sfd-told .sfd-tools{top:-34px;right:0;left:auto;}
+  .sfd-say .sfd-tools.sfd-under{inset:calc(100% + 6px) auto auto 0;} .sfd-mine .sfd-tools.sfd-under{inset:calc(100% + 6px) 0 auto auto;} .sfd-told .sfd-tools.sfd-under{inset:calc(100% + 6px) auto auto 50%;translate:-50%;}
+  .sfd-say .sfd-row:has(>.sfd-under){margin-bottom:44px;}
 }
 
 /* —— 地点页 —— */

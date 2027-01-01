@@ -136,6 +136,14 @@ export function mountLines(find) {
   // 把这一章标成读过，或把标过的去掉。句子盖没盖住都在，读者才知道去哪里找；在这里读完的章节去不掉，就不出现。
   const readKey = button('', '', () => readHere?.run(), icon('check', 17), el('span')); let readHere = null;
   tools.append(readKey); tools.setAttribute('role', 'group'); tools.setAttribute('aria-label', '这一句');
+  // 气泡旁边放得下就在旁边，放不下就到气泡下面，不撑宽也不伸出去。字换了语言、窗口变了宽窄都会再量一次。
+  const fitting = new ResizeObserver(fitTools); let seen = null;
+  function fitTools() {
+    tools.classList.remove('sfd-under');
+    if (!tools.offsetWidth || !tools.closest('.sfd-say')) return;
+    const key = tools.getBoundingClientRect(), room = seen.getBoundingClientRect(), left = room.left + seen.clientLeft;
+    tools.classList.toggle('sfd-under', key.left < left || key.right > left + seen.clientWidth);
+  }
   // From the keyboard: on to the first key that opens the story.
   function enter(node) { dock(node); novelKey.focus({ preventScroll: true }); }
   function dock(node) {
@@ -146,6 +154,9 @@ export function mountLines(find) {
     readHere = find.marks()?.here(rowOf.get(host)?.pair); readKey.hidden = !readHere; readKey.lastChild.textContent = readHere?.name || '';
     nearKey.hidden = main.matches('.sfd-card') || Boolean(host.closest('.sfd-group'));
     nearKey.lastChild.textContent = isOpen(rowOf.get(host)) ? '收起' : '前后文'; nearKey.setAttribute('aria-expanded', String(isOpen(rowOf.get(host))));
+    const box = host.closest('.sfd-scroll,.sfd-flow');
+    if (box && box !== seen) { fitting.disconnect(); seen = box; fitting.observe(tools); fitting.observe(box); }
+    if (seen) fitTools();
   }
   const isOpen = row => { const open = state.open[keyOf(row)]; return Boolean(open?.before || open?.after); };
 
@@ -384,7 +395,7 @@ export function mountLines(find) {
   }
 
   return { show, short: shortPart, sources, speakers, rest, dock, enter, toggleNear, closeIndex, keyInIndex, scroller,
-    stop() { flow?.stop(); flow = null; feed = null; short = null; closeIndex(false); tools.remove(); clearTimeout(timer); timer = 0; },
+    stop() { flow?.stop(); flow = null; feed = null; short = null; closeIndex(false); fitting.disconnect(); seen = null; tools.remove(); clearTimeout(timer); timer = 0; },
     // Before the page is drawn another way: the section the reader is in comes first in the new one.
     keepSection(node) { const key = flow && (node?.closest('.sfd-sec')?.dataset.sec || flow.now()); if (key) state.lines = { start: key, end: key }; } };
 }

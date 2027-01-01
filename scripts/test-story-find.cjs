@@ -1,7 +1,7 @@
 // node scripts/test-story-find.cjs
 // The new search (story-find.mjs and the files it brings): typing, arrow keys, conditions, what was read, the lines, a place, list and
 // pictures, the way into the story and back to the same spot, a phone, and every way that used to lead to the old page of a person.
-// PGR_TEST_ONLY=find,places,read,people,reading,follow,marks,phone runs a part.
+// PGR_TEST_ONLY=find,places,read,people,reading,follow,marks,phone,narrow runs a part.
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const {plain}=require('./test-phone.cjs');
@@ -353,12 +353,27 @@ async function phone(){
   }
 }
 
+// 搜索里只能上下滑，不能横着滑（用户 2027-01-01 要求）。英文的键最长，窗口最窄时最容易撑宽。
+async function narrow(){
+  const v=await visit({width:939,height:720}),{p}=v;await p.addInitScript(()=>localStorage.setItem('pgr-site-language','en'));await v.open('/');await v.start();
+  const wide=()=>p.evaluate(()=>[...document.querySelectorAll('.sfd *')].filter(n=>n.checkVisibility()&&/auto|scroll/.test(getComputedStyle(n).overflowY)&&n.scrollWidth>n.clientWidth).map(n=>n.className));
+  const tab=id=>p.locator(`.sfd-tabs [data-id=${id}]`).click(),sizes=async run=>{for(const width of [939,870,720]){await p.setViewportSize({width,height:720});await p.waitForTimeout(250);await run(width);}await p.setViewportSize({width:939,height:720});await p.waitForTimeout(250);};
+  for(const look of ['list','cards']){await p.locator(`.sfd-looks [data-id=${look}]`).click();for(const id of ['all','chapter','person','place']){await tab(id);await p.locator('.sfd-item').first().waitFor();await sizes(async width=>assert.deepEqual(await wide(),[],`${look} ${id} ${width}`));}}
+  await p.locator('.sfd-looks [data-id=list]').click();await p.locator('.sfd-input').fill('露西亚');await tab('line');await p.locator('.sfd-say button.sfd-line').nth(3).waitFor();
+  let under=0;await sizes(async width=>{for(const kind of ['.sfd-told','.sfd-say:not(.sfd-told)'])for(const line of (await p.locator(kind+' button.sfd-line').all()).slice(0,4)){
+    await line.click();await p.locator('.sfd-tools').waitFor();await p.waitForTimeout(60);assert.deepEqual(await wide(),[],`${kind} ${width}`);
+    const keys=await p.evaluate(()=>{const keys=document.querySelector('.sfd-tools'),a=keys.getBoundingClientRect(),box=document.querySelector('.sfd-box').getBoundingClientRect();return {out:a.left<box.left||a.right>box.right,under:keys.matches('.sfd-under')};});
+    assert(!keys.out,`这排键伸到外面了 ${kind} ${width}`);under+=keys.under;
+  }});
+  assert(under>0,'放不下的排到了气泡下面');await v.close();
+}
+
 (async()=>{
   const release=process.env.PGR_TEST_RELEASE||resolveRelease(),active=await openRelease(release,await buildReader()),server=active.server();
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));url='http://127.0.0.1:'+server.address().port;
   browser=await chromium.launch({headless:true,channel:'msedge',args:['--mute-audio']});
   try{
-    const only=process.env.PGR_TEST_ONLY?.split(','),queue=[find,places,read,people,reading,follow,marks,phone].filter(run=>!only||only.includes(run.name));
+    const only=process.env.PGR_TEST_ONLY?.split(','),queue=[find,places,read,people,reading,follow,marks,phone,narrow].filter(run=>!only||only.includes(run.name));
     await Promise.all([1,2].map(async()=>{
       for(let run;run=queue.shift();)try{await run();console.log('ok',run.name);}
       catch(e){process.exitCode=1;console.error('FAIL',run.name,String(e.message||e).slice(0,700),String(e.stack).match(/test-story-find\.cjs:\d+/g)?.slice(0,3).join(' '));}
