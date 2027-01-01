@@ -71,6 +71,12 @@ function canvas(w:number,h:number,read=false) {
 type Layer={node:HTMLElement;pic:CanvasImageSource|undefined;ready:boolean;opacity:number;light:number;
   x:number;y:number;w:number;h:number;cover:number;key:string};
 
+/** 有画面又有台词的舞台。放影片时不算，上下留纯黑。 */
+function stageNow() {
+  const body=document.querySelector<HTMLElement>("#reading .rs-stage.pgr-immersive .rs-stage-body"), art=body?.querySelector<HTMLElement>(":scope>.rs-stage-art");
+  return body&&art&&body.querySelector(":scope>.rs-stage-speech")&&!body.querySelector("video:not([data-pgr-layer])")?{body,art}:undefined;
+}
+
 class Glow {
   private readonly source=canvas(SRC_W,SRC_H,true)!;
   private from=canvas(W,H)!;
@@ -83,6 +89,12 @@ class Glow {
   private tickAt=-TICK;
   private fresh=true;
   private frame=0;
+  private watched:ParentNode|undefined;
+  /** 每翻一句，舞台整块换成新的。底色要在这一帧画出来之前搬过去，等下一次取色会空一下，看着像闪。 */
+  private readonly swaps=new MutationObserver(()=>{
+    const body=stageNow()?.body;
+    if(body&&!this.fresh&&this.view.canvas.parentNode!==body)body.prepend(this.view.canvas);
+  });
 
   constructor() {
     this.view.canvas.className="sr-stage-glow";
@@ -92,6 +104,7 @@ class Glow {
   }
   stop() {
     cancelAnimationFrame(this.frame);
+    this.swaps.disconnect();
     this.view.canvas.remove();
     for(const pic of this.small.values())if(pic instanceof ImageBitmap)pic.close();
     this.small.clear();
@@ -179,8 +192,9 @@ class Glow {
     const moving=this.mix(now)<1;
     if(now-this.tickAt<(moving?30:TICK))return;
     this.tickAt=now;
-    const body=document.querySelector<HTMLElement>("#reading .rs-stage.pgr-immersive .rs-stage-body"), art=body?.querySelector<HTMLElement>(":scope>.rs-stage-art");
-    if(!body||!art||!body.querySelector(":scope>.rs-stage-speech")||body.querySelector("video:not([data-pgr-layer])")){this.view.canvas.remove();this.fresh=true;this.key="";return;}
+    const shown=stageNow();
+    if(!shown){this.watched=undefined;this.swaps.disconnect();this.view.canvas.remove();this.fresh=true;this.key="";return;}
+    const {body,art}=shown;
     const stage=body.getBoundingClientRect(), frame=art.getBoundingClientRect();
     if(!frame.height||!stage.height)return;
     const box={top:(frame.y-stage.y)/stage.height,height:frame.height/stage.height};
@@ -190,6 +204,11 @@ class Glow {
     }
     if(this.fresh)return;
     if(this.view.canvas.parentNode!==body)body.prepend(this.view.canvas);
+    if(body.parentNode&&this.watched!==body.parentNode) {
+      this.watched=body.parentNode;
+      this.swaps.disconnect();
+      this.swaps.observe(this.watched,{childList:true});
+    }
     this.paint(now,box,art.querySelector<HTMLCanvasElement>('.pgr-fx-canvas[data-pgr-performance="full"]'));
   }
 }
