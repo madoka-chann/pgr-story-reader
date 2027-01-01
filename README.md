@@ -4,7 +4,9 @@
 
 把《战双帕弥什》的剧情搬到网页上。能当小说读，能看带配音的演出，也能戴上耳机听。
 
-**[在线阅读](https://pgr.050818.xyz/)** · **[在自己电脑上跑](#跑起来)** · **[参与开发](CONTRIBUTING.md)** · [English](README.en.md)
+**[在线阅读](https://pgr.050818.xyz/)** · **[在自己电脑上跑](#跑起来)** · **[参与开发](CONTRIBUTING.md)**
+
+简体中文 · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 <img src="docs/readme/home.webp" alt="拖动底部的滑块，从序章一路翻到最后" width="100%">
 

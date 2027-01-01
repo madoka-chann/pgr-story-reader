@@ -24,7 +24,7 @@ function selectors(css){
 // 随时占着上下文的说明，各最多多少字节。写不下就把规矩改成检查，不是把数调大。
 const ALWAYS={'AGENTS.md':1900,'CLAUDE.md':12};
 // 对照实验里多给说明没有让活做得更好，所以说明文档只留这几份。
-const DOCS=new Set(['README.md','CONTRIBUTING.md','SECURITY.md','AGENTS.md','CLAUDE.md','DESIGN.md','README.en.md','THIRD-PARTY.md','docs/product-rules.md','docs/资源与接入.md','docs/开发手册.md']);
+const DOCS=new Set(['README.md','CONTRIBUTING.md','SECURITY.md','AGENTS.md','CLAUDE.md','DESIGN.md','README.en.md','README.ja.md','README.ko.md','README.zh-TW.md','THIRD-PARTY.md','docs/product-rules.md','docs/资源与接入.md','docs/开发手册.md']);
 /** 样式里第一次写的那个值：先看全站的“整套”，再看它下面垫的那份。calc(变量*倍数) 算成数。 */
 const LOOKS=['engine/runtime/site-design.css','engine/runtime/site-look.css'];
 function lookValue(css,name){
@@ -60,6 +60,11 @@ const RULES={
     ...files.filter(file=>/^(\.claude\/rules\/|\.cursor\/|\.github\/copilot|GEMINI\.md|\.cursorrules)|(^|\/)(AGENTS|CLAUDE)\.md$/.test(file)&&!Object.hasOwn(ALWAYS,file)).map(file=>`${file} 是每次对话都要读的说明，没有登记。能不加就不加，要加就写进 repo-rules.cjs 的 ALWAYS`),
   ],
   多出来的文档:({files})=>files.filter(file=>/^(docs\/.*|[^/]+)\.md$/.test(file)&&!file.startsWith('docs/adr/')&&!DOCS.has(file)).map(file=>`${file} 是新的说明文档。能查的写成检查，原因写在代码旁边；维护者要的才留，并登记进 repo-rules.cjs 的 DOCS`),
+  各语言的README({files,read}){
+    // 五份说的是同一件事：标题层级、图、命令和链接要一样多、一样的顺序，只有文字不同。
+    const main='README.md',shape=file=>[...read(file).matchAll(/^(#+) |^- |^\| |docs\/readme\/[\w-]+|^(?:npm|git|cd) .*|`[^`\n]*`/gm)].map(([all,level])=>level??all);
+    return files.includes(main)?files.filter(file=>/^README\.[\w-]+\.md$/.test(file)).filter(file=>shape(file).sort().join('\n')!==shape(main).sort().join('\n')).map(file=>`${file} 和 ${main} 对不上：少了或多了标题、条目、图或命令。改 README 时五种语言一起改`):[];
+  },
   设计说明的数值({files,read}){
     const name='DESIGN.md';if(!files.includes(name))return [];
     const text=read(name).replaceAll('\r\n','\n'),css=LOOKS.filter(file=>files.includes(file)).map(read).join('\n').replace(/\/\*[^]*?\*\//g,''),out=[];

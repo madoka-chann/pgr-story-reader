@@ -12,6 +12,7 @@ const CASES={
   文档里的路径:[{'docs/a.md':'[没有](gone.md) 和 `src/lib/gone.ts`'},{'docs/a.md':'[有](b.md) 和 `src/lib/`','docs/b.md':'','src/lib/c.ts':''}],
   说明的大小:[{'AGENTS.md':'长'.repeat(9999),'.cursor/rules/a.mdc':'x'},{'AGENTS.md':'短','docs/a.md':'长'.repeat(9999)}],
   多出来的文档:[{'docs/agents/a.md':'','NOTES.md':''},{'AGENTS.md':'','docs/adr/0002-a.md':'','tools/a/README.md':''}],
+  各语言的README:[{'README.md':'# 题\n## 一\n- `npm run a`','README.en.md':'# T\n## One'},{'README.md':'# 题\n- `a` 和 `b`','README.en.md':'# T\n- `b` and `a`'}],
   设计说明的数值:[design('#0f0','300ms','还有 `--u-gone`'),design('#f00','340ms')],
   更新公告:[day('这一句更新公告写得实在是太长了'),day('背景音乐调小')],
 };
