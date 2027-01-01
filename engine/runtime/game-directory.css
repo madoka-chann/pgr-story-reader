@@ -550,7 +550,7 @@ html[data-tree="b"] { --lt-tree:b; }
 html[data-tree="c"] { --lt-tree:c; }
 
 /* The chapter line of an upright phone: none is the ring as it is, a and b are the coils in life-tree-camera.mjs. The
-   numbers are percent of what each coil measures by itself, and the count of chapters in sight (DESIGN.md). */
+   numbers are percent of what each coil measures by itself, and the count of chapters in sight. */
 html { --lt-coil:none; --u-coil-shrink:100; --u-coil-gap:100; --u-coil-high:100; --u-coil-wide:100; --u-coil-lean:100; --u-coil-near:100; --u-coil-far:9; --u-coil-open:4; }
 html[data-coil=a] { --lt-coil:a; } html[data-coil=b] { --lt-coil:b; }
 /* Phone: the same parts, stacked so that the buttons sit under the thumb. */

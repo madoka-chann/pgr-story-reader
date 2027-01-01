@@ -2,6 +2,8 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{RULES,SOFT,realDay}=require('./repo-rules.cjs');
 const repo=tree=>({files:Object.keys(tree),read:file=>tree[file]}),words=zh=>({zh,tw:'a',ja:'a',ko:'a',en:'a'});
 const day=(zh,more={})=>({'engine/i18n/site-updates.json':JSON.stringify([{date:'2026-12-27',new:[words(zh)],...more}])});
+const LOOK={'engine/runtime/site-design.css':'html[data-sys=c]{--u-accent:#f00;--u-show:200ms;}html{--far-in:calc(var(--u-show)*1.7)}'};
+const design=(accent,far,more='')=>({...LOOK,'DESIGN.md':`用 \`--u-show\`。${more}\n\`\`\`yaml\ncolors:\n  primary: "${accent}"  # --u-accent 强调色\nmotion:\n  enter:  # 打开\n    duration: ${far}  # --far-in\n\`\`\`\n`});
 const CASES={
   不写减少动效:[{'src/a.css':'@media (prefers-reduced-motion:reduce){}'},{'docs/a.md':'prefers-reduced-motion'}],
   整页的has:[{'src/a.css':'.x{color:red}\nbody:has(>.sfd[open]) .y{color:red}'},{'src/a.css':'body:has(.sfd){overflow:hidden}.card:has(.x) .y{color:red}/* body:has(.a) .b{} */'}],
@@ -10,12 +12,14 @@ const CASES={
   文档里的路径:[{'docs/a.md':'[没有](gone.md) 和 `src/lib/gone.ts`'},{'docs/a.md':'[有](b.md) 和 `src/lib/`','docs/b.md':'','src/lib/c.ts':''}],
   说明的大小:[{'AGENTS.md':'长'.repeat(9999),'.cursor/rules/a.mdc':'x'},{'AGENTS.md':'短','docs/a.md':'长'.repeat(9999)}],
   多出来的文档:[{'docs/agents/a.md':'','NOTES.md':''},{'AGENTS.md':'','docs/adr/0002-a.md':'','tools/a/README.md':''}],
+  设计说明的数值:[design('#0f0','300ms','还有 `--u-gone`'),design('#f00','340ms')],
   更新公告:[day('这一句更新公告写得实在是太长了'),day('背景音乐调小')],
 };
 assert.deepEqual(Object.keys(CASES).sort(),Object.keys(RULES).sort(),'每条规矩都要有样例');
 assert.deepEqual([...SOFT].filter(name=>!RULES[name]),[],'只提醒的规矩要真的有');
 for(const [name,[bad,good]] of Object.entries(CASES)){assert(RULES[name](repo(bad)).length,name+'：犯规的没查出来');assert.deepEqual(RULES[name](repo(good)),[],name+'：守规矩的被说了');}
 assert.equal(RULES.文档里的路径(repo(CASES.文档里的路径[0])).length,2);assert.equal(RULES.说明的大小(repo(CASES.说明的大小[0])).length,2);
+assert.equal(RULES.设计说明的数值(repo(CASES.设计说明的数值[0])).length,3);assert.equal(RULES.设计说明的数值(repo({...LOOK,'DESIGN.md':'`--u-accent`'})).length,1,'样式里新加的名字，说明里要有');
 assert.deepEqual(['2026-12-27','2028-02-29','2027-02-29','2027-02-30','2027-13-01','2027-2-3',undefined].map(realDay),[true,true,false,false,false,false,false]);
 assert.equal(RULES.更新公告(repo({'engine/i18n/site-news.json':JSON.stringify([{id:'a',date:'2027-02-30',title:{zh:'题'}}])})).length,2);
 // 改了什么跑什么：表里的命令真的有，每一行都对得上文件，新写的测试都登记了。

@@ -25,6 +25,14 @@ function selectors(css){
 const ALWAYS={'AGENTS.md':1900,'CLAUDE.md':12};
 // 对照实验里多给说明没有让活做得更好，所以说明文档只留这几份。
 const DOCS=new Set(['README.md','CONTRIBUTING.md','SECURITY.md','AGENTS.md','CLAUDE.md','DESIGN.md','README.en.md','THIRD-PARTY.md','docs/product-rules.md','docs/资源与接入.md','docs/开发手册.md']);
+/** 样式里第一次写的那个值：先看全站的“整套”，再看它下面垫的那份。calc(变量*倍数) 算成数。 */
+const LOOKS=['engine/runtime/site-design.css','engine/runtime/site-look.css'];
+function lookValue(css,name){
+  const value=css.match(new RegExp(`(?<![\\w-])${name}:([^;}]+)`))?.[1].trim(),times=value?.match(/^calc\(var\((--[\w-]+)\)\*([\d.]+)\)$/);
+  if(!times)return value;
+  const [,number,unit]=lookValue(css,times[1])?.match(/^([\d.]+)(\D*)$/)??[];
+  return number&&Number((number*times[2]).toFixed(2))+unit;
+}
 /** 日历上真有的日子，写成 2026-01-31。 */
 const realDay=text=>/^\d{4}-\d\d-\d\d$/.test(text)&&new Date(text+'T00:00Z').toJSON()?.startsWith(text)===true;
 
@@ -52,6 +60,17 @@ const RULES={
     ...files.filter(file=>/^(\.claude\/rules\/|\.cursor\/|\.github\/copilot|GEMINI\.md|\.cursorrules)|(^|\/)(AGENTS|CLAUDE)\.md$/.test(file)&&!Object.hasOwn(ALWAYS,file)).map(file=>`${file} 是每次对话都要读的说明，没有登记。能不加就不加，要加就写进 repo-rules.cjs 的 ALWAYS`),
   ],
   多出来的文档:({files})=>files.filter(file=>/^(docs\/.*|[^/]+)\.md$/.test(file)&&!file.startsWith('docs/adr/')&&!DOCS.has(file)).map(file=>`${file} 是新的说明文档。能查的写成检查，原因写在代码旁边；维护者要的才留，并登记进 repo-rules.cjs 的 DOCS`),
+  设计说明的数值({files,read}){
+    const name='DESIGN.md';if(!files.includes(name))return [];
+    const text=read(name).replaceAll('\r\n','\n'),css=LOOKS.filter(file=>files.includes(file)).map(read).join('\n').replace(/\/\*[^]*?\*\//g,''),out=[];
+    for(const [block,inner] of text.matchAll(/^```yaml\n([^]*?)^```/gm))for(const found of inner.matchAll(/^ +[\w-]+: *("[^"\n]*"|[^"#\s][^"#\n]*?) +# (--[\w-]+)/gm)){
+      const said=found[1].replaceAll('"',''),real=lookValue(css,found[2]);
+      if(said!==real)out.push(`${name}:${lineOf(text,text.indexOf(block)+'```yaml\n'.length+found.index)} ${found[2]} 写的是 ${said}，样式里是 ${real??'没有这个名字'}。以 ${LOOKS[0]} 为准，改这里`);
+    }
+    for(const one of new Set(text.match(/--[a-z][\w-]*/g)))if(!new RegExp(`(?<![\\w-])${one}:`).test(css)&&!out.some(say=>say.includes(` ${one} `)))out.push(`${name} 提到的 ${one} 样式里没有`);
+    for(const one of new Set((css.match(/\[data-sys=c\]\{--u-accent:[^}]*/)?.[0]??'').match(/--u-[\w-]+(?=:)/g)))if(!new RegExp(`${one}(?![\\w-])`).test(text))out.push(`${name} 没写 ${one}，在对应那一节的 yaml 里补一行`);
+    return out;
+  },
   更新公告({files,read}){
     const out=[],news='engine/i18n/site-news.json',name='engine/i18n/site-updates.json',kinds=['new','better','fixed'];
     if(files.includes(news))for(const item of JSON.parse(read(news))){
