@@ -1,5 +1,19 @@
 [
   {
+    "date": "2027-01-01",
+    "new": [
+      {"zh": "战斗台词", "tw": "戰鬥台詞", "ja": "バトル中のセリフ", "ko": "전투 대사", "en": "Battle lines"},
+      {"zh": "自动选择选项", "tw": "自動選擇選項", "ja": "選択肢を自動で選ぶ", "ko": "선택지 자동 선택", "en": "Auto-select choices"}
+    ],
+    "better": [
+      {"zh": "部分影片更清晰", "tw": "部分影片更清晰", "ja": "一部の映像が高画質に", "ko": "일부 영상 화질 개선", "en": "Sharper video in some scenes"},
+      {"zh": "竖屏也能沉浸阅读", "tw": "直式也能沉浸閱讀", "ja": "縦画面でも没入モード", "ko": "세로 화면에서도 몰입 모드", "en": "Immersive mode in portrait"}
+    ],
+    "fixed": [
+      {"zh": "读完的下一节从头开始", "tw": "讀完的下一節從頭開始", "ja": "読了済みの次の節は最初から", "ko": "다 읽은 다음 절은 처음부터", "en": "Finished sections restart from the top"}
+    ]
+  },
+  {
     "date": "2026-12-27",
     "new": [
       {"zh": "自动播放倍速", "tw": "自動播放倍速", "ja": "オート再生の倍速", "ko": "자동 재생 배속", "en": "Auto-play speed"},
