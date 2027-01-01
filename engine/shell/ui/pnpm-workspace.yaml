@@ -1,2 +1,6 @@
 allowBuilds:
   esbuild: true
+# shadcn 命令行工具带进来的旧版有漏洞，它自己还没升。上游升了就删掉这几行。
+overrides:
+  cross-spawn: 7.1.2
+  minimatch: 11.0.26
