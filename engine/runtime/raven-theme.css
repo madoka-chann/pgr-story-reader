@@ -158,7 +158,7 @@ body #reading > .rs-stage:not(.pgr-immersive) > .ss-bar {
   }
   #reading .ss-primary .rt-language-picker {border-inline:1px solid var(--line);padding-inline:8px}
 }
-#reading .ss-bar :is(.ss-panel,.mp-player>.mp-card,.rt-languages-popover) {
+#reading .ss-bar :is(.ss-panel,.mp-player>.mp-card) {
   border-radius:var(--u-panel-round,2px);border-top:2px solid var(--accent);box-shadow:0 14px 35px #0c172235;
 }
 #reading .rs-stage-illustrated .pgr-dialogue-language-labels>span{
@@ -227,13 +227,13 @@ body[data-theme=pgr] #dialog[data-archive-panel] .dialoghead {
 body[data-theme=pgr] #dialog[data-archive-panel] .dialoghead h2 {font-family:var(--raven-face);font-weight:650}
 body[data-theme=pgr] #dialog[data-archive-panel] #dialogClose {color:#edf4ff;border-color:#56677c;background:transparent}
 body[data-theme=pgr] #dialog[data-archive-panel] #dialogClose:hover{background:#465971}
-#dialog[data-archive-panel] :is(.pr-section,.pr-option,.pr-action,.pr-select,.pr-number,.pr-step,.ls-input-row input,.ls-input-row button) {border-radius:var(--u-box-round,2px)}
-#dialog .pr-form .pr-option[aria-pressed=true],#dialog .ls-search>.ls-tabs [aria-pressed=true] {
+#dialog[data-archive-panel] :is(.pr-section,.pr-option,.pr-action,.pr-select,.pr-number,.pr-step) {border-radius:var(--u-box-round,2px)}
+#dialog .pr-form .pr-option[aria-pressed=true] {
   color:var(--ink);background:var(--sheet);box-shadow:inset 0 -3px var(--accent);border-color:var(--line);
 }
 #dialog .pr-form .pr-legend{font-family:var(--raven-face);letter-spacing:.09em}
 #dialog[data-archive-panel] .ls-result:is(:hover,:focus-visible) {box-shadow:inset 3px 0 var(--accent)}
-.raven-light,.rail button,.ls-tabs button {transition:color .14s,background-color .14s}
+.raven-light,.rail button {transition:color .14s,background-color .14s}
 @media(forced-colors:active){
   body.rt-reading .chapter-head:has(~ #reading > .rs-stage-illustrated)::before,
   body.rt-reading .chapter-head:has(~ #reading > .rs-stage-illustrated)::after{display:none}

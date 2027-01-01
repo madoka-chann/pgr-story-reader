@@ -25,7 +25,6 @@
 @media(pointer:coarse){.gd-warning-mute{min-height:44px;}}
 .gd-shell .gd-section-progress {display:flex;align-items:center;flex-wrap:wrap;gap:12px;}
 .gd-shell .gd-section-progress button {color:white;border:1px solid #c9d1d8;background:#20313bd9;padding:4px 10px;font-size:13px;}
-.gd-shell .gd-early {margin:0 6px;color:#fff;background:transparent;border:1px solid #91a1ad;padding:3px 8px;font-size:13px;}
 @media(max-width:600px){.gd-warning-cards{max-height:52dvh;}.gd-warning-body{padding:18px 14px;}.gd-warning-actions{font-size:14px;}}
 @media(max-width:600px){.gd-top:has([data-gd="return-warning"]){flex-wrap:wrap;}}
 

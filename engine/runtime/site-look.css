@@ -22,7 +22,7 @@ html:root .gd-panel{flex:1;min-height:0;box-sizing:border-box;scrollbar-width:th
 html:root .gd-panel-title{background:none;min-height:0;padding-block:22px 16px;}
 html:root .gd-panel-title::before{content:none;}
 html:root .gd-panel-title p{color:var(--quiet-soft);font-size:15px;}
-html:root :is(.gd-panel-title,.gd-list-panel) h2{font-size:clamp(24px,2.5vw,44px);font-weight:700;line-height:1.25;color:#fff;}
+html:root :is(.gd-panel-title) h2{font-size:clamp(24px,2.5vw,44px);font-weight:700;line-height:1.25;color:#fff;}
 html:root .gd-section-progress{display:flex;align-items:center;gap:14px;margin-top:10px;}
 html:root .gd-section-progress span{margin:0;color:var(--quiet-soft);font-size:15px;}
 html:root .gd-shell .gd-section-progress button,html:root .gd-shell .gd-origin-row [data-gd=origin-stage]{
@@ -36,23 +36,22 @@ html:root :is(.gd-shell,.sr-directory) .gd-section-list button[data-gd=section]:
 html:root .gd-section-name{font-size:16.5px;font-weight:600;}
 html:root .gd-section-list button small{color:var(--quiet-soft);font-size:13px;}
 html:root .gd-section-list button[aria-current=page] .gd-section-name{color:var(--quiet-now);}
-html:root :is(.gd-panel,.sr-directory) :is(.gd-description-line,.gd-description-label,.gd-description-source){color:var(--quiet-soft);font-size:14.5px;}
+html:root :is(.gd-panel,.sr-directory) :is(.gd-description-line,.gd-description-source){color:var(--quiet-soft);font-size:14.5px;}
 html:root .gd-shell[data-view=section] :is(button,select):focus-visible{outline:2px solid #67d9ff;outline-offset:-2px;}
 html:root .gd-shell[data-view=section] h2:focus{outline:none;}
-html:root .gd-panel:not(.gd-list-panel){display:grid;grid-template-columns:clamp(230px,25vw,460px) minmax(0,1fr);gap:clamp(18px,2.4vw,44px);background:none;box-shadow:none;border-radius:0;margin-inline:clamp(14px,5vw,96px);}
+html:root .gd-panel{display:grid;grid-template-columns:clamp(230px,25vw,460px) minmax(0,1fr);gap:clamp(18px,2.4vw,44px);background:none;box-shadow:none;border-radius:0;margin-inline:clamp(14px,5vw,96px);}
 html:root .gd-panel-title{position:sticky;top:0;align-self:start;align-content:end;height:min(68dvh,820px);box-sizing:border-box;padding:20px;border-radius:0;overflow:hidden;background:#263440 var(--gd-cover,none) center/cover no-repeat;}
 html:root .gd-panel-title::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 38%,#0b1520f2 88%);}
-html:root .gd-panel:not(.gd-list-panel) .gd-section-list{padding:0 0 20px;}
+html:root .gd-panel .gd-section-list{padding:0 0 20px;}
 html:root .gd-shell :is(.gd-section-progress button,.gd-origin-row [data-gd=origin-stage]){border-radius:0;background:#0b0d10d9;clip-path:var(--cut-corner);}
 html:root .gd-shell :is(.gd-section-progress button,.gd-origin-row [data-gd=origin-stage]):hover{background:#f4f6f7;color:#0b0d10;}
-html:root .gd-list-panel{margin-inline:clamp(14px,5vw,96px);background:none;box-shadow:none;}
 @media(max-width:760px),(max-height:500px){
   html:root .gd-shell .gd-panel{margin:6px 10px;}
   html:root .gd-panel-title{padding-block:12px 10px;}
   html:root .gd-shell :is(.gd-section-progress button,.gd-origin-row [data-gd=origin-stage]){height:44px;}
 }
 @media(max-width:760px) and (orientation:portrait){
-  html:root .gd-panel:not(.gd-list-panel){grid-template-columns:minmax(0,1fr);align-content:start;gap:8px;}
+  html:root .gd-panel{grid-template-columns:minmax(0,1fr);align-content:start;gap:8px;}
   html:root .gd-panel-title{position:relative;height:auto;min-height:210px;}
   html:root .gd-panel-title::before{background:linear-gradient(180deg,transparent 12%,#0b1520e6 72%);}
 }
@@ -91,7 +90,7 @@ html:root .gd-shell[data-view=section]:has(.gd-panel-title){
 @keyframes gd-bar-in{from{opacity:0;}}
 @media(min-width:1921px){
   html:root .gd-section-name{font-size:min(.86vw,28px);}
-  html:root .gd-shell .gd-panel :is(.gd-description-line,.gd-description-label,.gd-description-source,.gd-panel-title p,.gd-section-progress span){font-size:min(.76vw,25px);}
+  html:root .gd-shell .gd-panel :is(.gd-description-line,.gd-description-source,.gd-panel-title p,.gd-section-progress span){font-size:min(.76vw,25px);}
   html:root .gd-shell :is(.gd-section-progress button,.gd-origin-row [data-gd=origin-stage]){height:min(2vw,64px);font-size:min(.74vw,24px);}
   html:root .gd-section-list button small{font-size:min(.7vw,23px);}
 }
@@ -250,7 +249,7 @@ html:root .sd-extras .gd-section-list>*{position:relative;box-shadow:none;}
 html:root .sd-extras .gd-section-list>:not(.gd-places)::before{content:"";position:absolute;inset:0 12px auto;height:1px;background:var(--lab-line);}
 html:root .gd-shell .sd-extras .gd-section-list .gd-pair>button.gd-half{position:relative;border-inline-start:0;}
 html:root .sd-extras .gd-half::before{content:"";position:absolute;inset:0 auto 0 0;width:1px;background:var(--lab-line);}
-html:root .sd-extras :is(.gd-description-line,.gd-description-label,.gd-description-source,.gd-description-language){color:var(--lab-soft);font-size:14.5px;}
+html:root .sd-extras :is(.gd-description-line,.gd-description-source,.gd-description-language){color:var(--lab-soft);font-size:14.5px;}
 html:root .gd-shell .sd-extras .gd-section-list button[data-gd=section]:is(:hover,[aria-current=page]){background:var(--lab-lift);color:var(--lab-ink);}
 @media(max-width:760px) and (orientation:portrait){html:root .sd-extras{border-width:1px 0 0;border-radius:var(--lab-round) var(--lab-round) 0 0;}}
 @media(max-height:500px) and (orientation:landscape){html:root .sd-extras{border-width:0 0 0 1px;border-radius:0;}}

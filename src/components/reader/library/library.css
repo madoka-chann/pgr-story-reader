@@ -51,7 +51,7 @@ body[data-library=immersive][data-reader-paused][data-reader-paused] .rs-stage-b
 #story-reader .library-find .sr-directory button:hover{background:#fff1}
 #story-reader .sr-book-scroll{overscroll-behavior:contain}
 #story-reader .sr-book button{white-space:normal}
-html[data-visitor] .langs,html[data-visitor] .rt-language,html[data-visitor] .pgr-source-lang{display:none!important}
+html[data-visitor] .langs,html[data-visitor] .pgr-source-lang{display:none!important}
 @media (max-width:560px){
   #story-reader .sr-drawer{max-width:100vw}
 }
@@ -448,30 +448,6 @@ html[data-visitor] .modebar .langs[hidden]{display:none!important}
   background: var(--pgr-surface-hi);
   border: 1px solid rgba(166, 186, 220, 0.26);
   border-radius: var(--u-key-round,2px);
-}
-#story-reader .sr-resume-badge {
-  background: rgba(176, 35, 55, 0.22);
-  color: var(--pgr-rose);
-}
-
-/* Grouped Menu, Shortcuts, Confirmations & Folding Advanced Settings */
-#story-reader .sr-confirm-row {
-  display: flex;
-  gap: 0.5rem;
-  padding: 0.55rem 0.4rem;
-}
-#story-reader .sr-confirm-row button {
-  flex: 1;
-  justify-content: center;
-  border: 1px solid var(--sr-line);
-  border-radius: min(var(--u-key-round,2px),14px);
-  padding: 0.6rem 0.5rem;
-}
-#story-reader .sr-confirm-row .sr-danger {
-  background: var(--pgr-crimson);
-  border-color: var(--pgr-signal);
-  color: #fff;
-  font-weight: 600;
 }
 
 /* 沉浸式收起界面以后，全屏时右下角留一个退出全屏。小说里没有，全屏在阅读选项里，或按 F。 */

@@ -9,9 +9,6 @@
 .rs-stage-illustrated .rs-stage-row.ip-followed{border-inline-end:2px solid var(--rs-accent)}
 .rs-stage-illustrated .rs-stage-art{aspect-ratio:16/9}
 .rs-stage-illustrated .rs-stage-floating .rs-stage-art{aspect-ratio:16/9}
-.rs-stage-illustrated .ip-dock-top{display:flex;flex-direction:column;align-items:stretch}
-.rs-stage-illustrated .ip-dock-top>.rs-stage-art{order:-1;max-height:40vh;width:100%}
-.rs-stage-illustrated .ip-dock-top .rs-stage-transcript{min-height:165px;max-height:42vh}
 .rs-stage-art [data-ip-interactive]{cursor:pointer}
 .rs-stage-illustrated .ip-speaker{padding:2px 4px;margin:0;font:inherit;color:var(--rs-accent);background:none;border:0;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
 .rs-stage .ip-inline-art{margin:8px 0 0;padding:0;display:block;overflow:hidden;border-radius:4px;max-width:min(100%,360px)}
@@ -29,6 +26,5 @@
 .rs-stage .ip-float-size{display:none}
 @media (max-width:700px),(hover:none),(pointer:coarse){
   .rs-stage .ip-float-size{display:inline-flex}
-  .rs-stage .rs-stage-floating.ip-large-float{width:min(91vw,600px)!important;left:4.5vw!important;top:12dvh!important}
   .rs-stage-illustrated .rs-stage-body>.ip-reading-guide{width:18px}
 }

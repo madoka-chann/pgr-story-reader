@@ -105,7 +105,7 @@ body.focus .page,body.focus .page:has(#reading > .rs-stage-illustrated) { paddin
 body:is(.focus,.pgr-cinema) { --pgr-top-h:0px; }
 @media (max-width:760px) { body { --pgr-top-h:0px; } }
 .shell>.rail nav { display:flex;flex-direction:column;align-items:stretch;gap:3px; }
-body .shell>.rail :is(nav,.import-nav),
+body .shell>.rail :is(nav),
 body.rt-reading .shell>.rail nav :is([data-action=directory],[data-action=search]) { display:flex; }
 body .shell>.rail button {
   position:relative;display:flex;flex:0 0 auto;flex-direction:column;align-items:center;justify-content:center;
@@ -114,8 +114,7 @@ body .shell>.rail button {
   color:var(--library-rail-ink);background:transparent;
   border:0;border-radius:0;box-shadow:none;
 }
-body .shell>.rail nav button:is(:hover,:focus-visible),
-body .shell>.rail .import-nav:is(:hover,:focus-visible) {
+body .shell>.rail nav button:is(:hover,:focus-visible) {
   color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,var(--library-rail-bg));
 }
 body .shell>.rail button:focus-visible {
@@ -131,7 +130,6 @@ body .shell>.rail button[data-action][aria-current=page]::before {
 .shell>.rail nav :is([data-action=directory],[data-action=search])::after {
   content:"";position:absolute;left:25%;right:25%;height:1px;bottom:-7px;background:var(--library-rail-rule);
 }
-body .shell>.rail .import-nav { margin:3px 0 0; }
 .shell>.rail button i {
   display:block;width:22px;height:22px;flex:none;overflow:hidden;
   font-size:0;color:inherit;background:currentColor;
@@ -178,7 +176,6 @@ body .shell>.rail button:is([aria-current=page],:hover,:focus-visible) .rail-gam
   body .shell>.rail button i { width:19px;height:19px; }
   .shell>.rail nav :is([data-action=directory],[data-action=search]) { margin-bottom:0; }
   .shell>.rail nav :is([data-action=directory],[data-action=search])::after { content:none; }
-  body .shell>.rail .import-nav { margin:0; }
   body .shell>.rail button[data-action][aria-current=page]::before { inset:auto 7px -1px;width:auto;height:2px; }
 }
 @media(max-width:410px) {
@@ -186,7 +183,6 @@ body .shell>.rail button:is([aria-current=page],:hover,:focus-visible) .rail-gam
   body:not(.focus) .shell>.rail { gap:0;padding-inline:0; }
   .shell>.rail nav { gap:0; }
   body .shell>.rail button { min-width:40px;flex:1 0 40px;padding-inline:1px; }
-  body .shell>.rail .import-nav { flex:0 0 max(40px,12.5%); }
 }
 /* The rail's Lucide icons (report, import, and any the game art does not cover) match the picture size. */
 .shell>.rail button svg[data-icon] { width:22px;height:22px;flex:none;stroke-width:1.7; }

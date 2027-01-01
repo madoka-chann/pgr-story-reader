@@ -23,7 +23,7 @@
 .sr-book .sr-question p { text-indent: 0; text-shadow: none; font-size: .9em; margin: 0; }
 .sr-book .sr-question :is(p,i) { color: var(--bookmark); }
 .sr-paper button:focus-visible { outline-color: var(--bookmark); }
-.sr-paper .sr-book :is(.sr-end,.sr-question) button { color: var(--ink); border: 1px solid var(--rule); font-size: .95em; background: #8387790d; }
+.sr-paper .sr-book :is(.sr-question) button { color: var(--ink); border: 1px solid var(--rule); font-size: .95em; background: #8387790d; }
 .sr-read-progress { background: var(--rule); }
 .sr-read-progress span { height: 2px; display: block; background: var(--bookmark); }
 
@@ -50,27 +50,10 @@
 .sr-book p span[style*="color"] { color:var(--bookmark)!important; font-weight:600; }
 .sr-book .sr-question { max-width:none; }
 .sr-book footer { text-align:center; }
-.sr-library form { display:grid; grid-template-columns:1fr auto; gap:8px; margin:1rem 0; }
-.sr-library input { min-width:0; padding:.55rem; background:#090e12; border:1px solid #97d6df66; }
-.sr-library form button,.sr-library nav button,.sr-library>button { background:#1d2b34; }
-.sr-library nav { display:flex; flex-wrap:wrap; gap:.26rem; padding-top:1rem; }
-.sr-library nav button { flex:auto; padding-inline:.3rem; font-size:.87rem; }
-.sr-library p { margin:1rem 0; color:#c2d4df; }
-.sr-match { display:flex; align-items:center; gap:.5rem; border-bottom:1px solid var(--sr-line); }
-.sr-match > button:first-child { flex:1; text-align:left; padding:.8rem 0; line-height:1.6; overflow-wrap:anywhere; }
-.sr-match mark { color:#ffe098; background:none; }
-.sr-resume-badge { display:inline-block; padding:.12em .5em; border-radius:min(var(--u-key-round,3px),8px); margin-right:.55em;
-  background:#88e1ff20; color:#a5ecff; font-size:.78em; vertical-align:.08em; }
-.sr-pin-actions { display:grid; justify-items:stretch; flex:none; }
-.sr-match .sr-pin-actions button { padding-inline:.45em; font-size:.85rem; }
-.sr-pin-actions button:not(:last-child) { color:var(--sr-accent); }
-.sr-pin-actions button:last-child { color:#c1ced6; }
-.sr-library:has(.sr-pin-actions) > small[role=status] { display:block; margin-top:.6rem; }
 @media(max-width:36rem) {
   .sr-page[data-mode=novel] .sr-controls { padding-inline:max(5px,env(safe-area-inset-left)) max(5px,env(safe-area-inset-right)); }
   .sr-page[data-mode=novel] .sr-controls button { padding-inline:.23rem; font-size:.84rem; }
   .sr-book { max-width:calc(100% - 28px); }
-  .sr-library nav button { font-size:.81rem; }
 }
 
 /* 试读章的正文按相同左边界起行。保留原稿的显式换行、章题和注音。 */
@@ -84,9 +67,6 @@
   .sr-paper[data-flush] .sr-book p[data-phrases] { word-break:keep-all; }
 }
 .story-reader button.sr-dismiss[data-preview] { background:transparent; }
-@media(max-width:340px) {
-  .sr-page[data-mode=novel] .sr-book-controls:has(.sr-open-paper) button { padding-inline:0; }
-}
 
 /* 底栏的图标只在样片里显示；听小说一直带图标 */
 .sr-key-icon { display:none; }
@@ -144,8 +124,6 @@
 @media(max-width:40rem) {
   .sr-page[data-mode=novel] .sr-book-controls:has(.sr-listen) { justify-content:space-between; padding-inline:.45rem; }
   .sr-page[data-mode=novel] .sr-book-controls .sr-listen { margin:0; font-size:.96rem; padding-inline:.5em; }
-  /* 顶栏的章节名始终可以打开目录。 */
-  .sr-book-controls:has(.sr-listen) .sr-book-directory { display:none; }
 }
 @media(max-width:25rem) {
   .sr-book-controls .sr-listen svg { display:none; }

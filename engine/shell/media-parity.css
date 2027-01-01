@@ -9,10 +9,9 @@
 .mp-card p,.mp-errors{margin:0}
 .mp-card fieldset{display:flex;flex-wrap:wrap;gap:6px 10px;margin:0;padding:5px 8px 8px;border:1px solid var(--line,#c6c6ba);border-radius:4px}
 .mp-card fieldset legend,.mp-status,.mp-progress{font-size:.9em;color:var(--muted,#5c665f)}
-.mp-volume,.mp-hint{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.mp-volume{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .mp-slider{width:min(135px,33vw);min-width:0}
 .mp-level{font-variant-numeric:tabular-nums}
-.mp-hint{font-size:.85em}
-.mp-hint[hidden],.mp-progress:empty{display:none}
+.mp-progress:empty{display:none}
 .mp-errors{max-height:7em;overflow:auto;color:var(--muted,#5c665f);padding-left:1.3em}
 @media(max-width:760px){.mp-card{position:static;min-width:0;width:auto;max-width:100%;box-shadow:none;margin-top:5px}.mp-player[open],.mp-preload[open]{flex-basis:100%}.rs-stage .rs-stage-preload{flex:1 1 100%}}
