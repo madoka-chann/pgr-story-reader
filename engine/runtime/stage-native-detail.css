@@ -130,6 +130,8 @@
 @media (pointer:coarse) {
   :root,#story-reader {--pgr-back-h:max(44px,calc(107 * var(--pgr-nav-unit)));}
   /* On a phone the art in the maps is lower than a finger needs. Only the area that answers grows. */
+  /* 键自己要能定位，不然这块会铺满整条顶栏，盖住旁边的“主界面”。 */
+  :where(.gd-top) :where([data-gd=back]) {position:relative;}
   .gd-top [data-gd=back]::after {content:"";position:absolute;inset:0 0 auto;height:var(--pgr-back-h);}
   .gd-shell:not([data-view=stage])>.gd-top.gd-stage-header {min-height:calc(var(--pgr-back-h) + 6px);}
 }
