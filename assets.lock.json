@@ -5,14 +5,14 @@
   "books": 251,
   "movies": 4205,
   "storyVoices": {
-    "version": "20261227.2",
-    "index": "4b1804c3500d5d1a5a6eeccfd0fa59e66bca20e957796040e8c50273f0f4f61b"
+    "version": "20261231.1",
+    "index": "a2d0dd3ef872078f10bc00daf92aa6da71fc189df417e5ac5fc2d649e41ba758"
   },
   "videos": {
-    "version": "20261230.1",
+    "version": "20270101.1",
     "index": "193a88cd953b5457d5f13cfb9dd00f737c9c9bc64d67b1464d7e90f3e21250a7",
     "voices": "fba9372a6bf37a61213dda5511de66d46b1e215c0705f92cf5108ac1e2234fca",
-    "client": "6f06d7ee0f788b24d102926a6694d8f9a51693290c7fecd5be8a1065860d28f3"
+    "client": "91b5604756eef25b06e347825c50481ccef93e9b0c8db799128cb426edfd4391"
   },
   "siteMusic": {
     "version": "20261226.1",
@@ -23,18 +23,43 @@
     "index": "15541936c1c82c75203ec3ae2b61cf59296e906a1914bedd58fcb688d0ff10c6"
   },
   "dramaStage": {
-    "version": "20261227.2",
-    "index": "a57d0ae4de7d53e99ac55305b0292b1bea80f13d803131d0633dcec878f3c8a1"
+    "version": "20270101.1",
+    "index": "4d6c7d68d51371d39a1008ce1cf7c7210f00c9d6931ca2a69f077456efaaf842"
   },
   "manifests": {
     "sha256.json": "96e6d37d6fdea2c46b817205b05708208889037871d594e70a65395b965c0c19",
     "routes.json": "912c49acd5dd38a900d550d0df04a6157286d9adfe03caa683f0b7ac0b1e31ea"
   },
   "releasePath": "private/releases/client-7.0.11-96e6d37d6fdea2c4",
+  "storyTables": {
+    "client-tables": {
+      "files": 4172,
+      "index": "9320be2dfff24bdd9114240443814e69a9d496b1f4de336ab6d36849192e3bea"
+    },
+    "client-map-tables": {
+      "files": 43,
+      "index": "e4d016c90f212979dee941bdf6790b863b308536ea167ec12cd7806b469f7889"
+    },
+    "movies": 4160,
+    "drama": 45,
+    "total": 4205
+  },
   "client": {
     "documentVersion": "7.0.11",
     "resourceVersion": "7.0.0",
     "dataRevision": "1843709",
     "fingerprint": "c2333054b7dbfd1757ccb18f8bb77a50095588b12991eda049ffb55862836026"
+  },
+  "lifeTree": {
+    "files": 134,
+    "index": "259d3ade1d94615b33ca5b735961d7f19e6df4bd92b90d7873e788b637098ca5"
+  },
+  "stageMaps": {
+    "files": 2664,
+    "index": "2ea8623fc01a5bd16f453523623f73088509f955d93d5511feb3582fe4bbf4cd"
+  },
+  "storyLanguages": {
+    "files": 5,
+    "index": "75a2b26f7cfebe7bae681bf96e49dba337de13594755f139210cb3346e3a4f86"
   }
 }

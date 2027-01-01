@@ -17,7 +17,7 @@ const KINDS=[
 ];
 function openLifeTreeAssets(root=process.env.PGR_LIFE_TREE_ASSETS||privatePath('client-update/life-tree-assets')){
   const cache=new Map();
-  return {read(name){
+  return {folder:name=>KINDS.find(([pattern])=>pattern.test(name))?.[1],read(name){
     const kind=KINDS.find(([pattern])=>pattern.test(name));
     if(!kind)return Promise.resolve(null);
     if(!cache.has(name))cache.set(name,fsp.readFile(path.join(root,kind[1],name)).then(body=>({body,type:kind[2]})).catch(error=>{
@@ -28,4 +28,4 @@ function openLifeTreeAssets(root=process.env.PGR_LIFE_TREE_ASSETS||privatePath('
     return cache.get(name);
   }};
 }
-module.exports={openLifeTreeAssets};
+module.exports={KINDS,openLifeTreeAssets};

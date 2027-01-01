@@ -110,8 +110,7 @@
       return {data:layer.data,spec:layer.spec,skeleton:skeletonOf(spine,layer),state:new spine.AnimationState(data)};
     });
     actor.model=model;actor.shown={};actor.lip='';
-    const {x,y,w,h}=model.bounds;
-    Object.assign(actor.canvas.style,{left:(x/STAGE.w+.5)*100+'%',bottom:y/STAGE.h*100+'%',width:w/STAGE.w*100+'%',height:h/STAGE.h*100+'%'});
+    actor.region=null;
   }
   const names=(role,want)=>{
     const pick=(table,id)=>table?.[id]||table?.[1]||Object.values(table||{})[0]||[];
@@ -194,8 +193,8 @@
   }
   // Runs from the feet up, leaning by the angle. ActorDarkenGradient.shader takes the direction from the program, so
   // which way angle 0 points was worked out from the tables: back views are given the same shade mirrored.
-  function shadow(ctx,actor,W,H){
-    const [angle,start,end,from,to]=actor.want.dark,{x,y,w,h,body}=actor.model.bounds,unit=W/w;
+  function shadow(ctx,actor,W,H,region){
+    const [angle,start,end,from,to]=actor.want.dark,{x,y,w}=region,{body}=actor.model.bounds,unit=W/w;
     const a=angle*Math.PI/180,dx=Math.sin(a),dy=Math.cos(a),[bx,by,bw,bh]=body;
     const cx=(bx+bw/2-x)*unit,cy=H-(by+bh/2-y)*unit,r=(Math.abs(bw*dx)+Math.abs(bh*dy))/2*unit;
     const fill=ctx.createLinearGradient(cx-dx*r,cy+dy*r,cx+dx*r,cy-dy*r);
@@ -203,8 +202,24 @@
     fill.addColorStop(Math.max(0,Math.min(1,start)),rgba(from));fill.addColorStop(Math.max(0,Math.min(1,end)),rgba(to));
     ctx.globalCompositeOperation='source-atop';ctx.fillStyle=fill;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';
   }
+  // Keep the old pixel budget. Snap the crop outwards so small movements don't resize the canvas every frame.
+  function visibleRegion(actor){
+    const {bounds}=actor.model,clip=actor.clip;
+    if(!clip||!(clip.size>0)||Math.max(bounds.w,bounds.h)*actor.unit<=2048)return bounds;
+    const low=v=>Math.floor(v/64)*64-64,high=v=>Math.ceil(v/64)*64+64;
+    const x=Math.max(bounds.x,low((-clip.w/2-clip.x)/clip.size));
+    const y=Math.max(bounds.y,low(-clip.y/clip.size));
+    const right=Math.min(bounds.x+bounds.w,high((clip.w/2-clip.x)/clip.size));
+    const top=Math.min(bounds.y+bounds.h,high((clip.h-clip.y)/clip.size));
+    return right>x&&top>y?{x,y,w:right-x,h:top-y}:bounds;
+  }
   function draw(actor){
-    const {bounds}=actor.model,unit=Math.min(actor.unit,2048/bounds.w,2048/bounds.h);
+    const bounds=visibleRegion(actor),{x,y,w,h}=bounds,old=actor.region;
+    if(!old||old.x!==x||old.y!==y||old.w!==w||old.h!==h){
+      Object.assign(actor.canvas.style,{left:(x/STAGE.w+.5)*100+'%',bottom:y/STAGE.h*100+'%',width:w/STAGE.w*100+'%',height:h/STAGE.h*100+'%'});
+      actor.region=bounds;
+    }
+    const unit=Math.min(actor.unit,2048/w,2048/h);
     const W=Math.max(1,Math.round(bounds.w*unit)),H=Math.max(1,Math.round(bounds.h*unit)),sheet=gl.canvas;
     if(sheet.width<W)sheet.width=W;
     if(sheet.height<H)sheet.height=H;
@@ -219,7 +234,7 @@
     const ctx=actor.ctx||=canvas.getContext('2d');
     ctx.clearRect(0,0,W,H);
     ctx.drawImage(sheet,0,sheet.height-H,W,H,0,0,W,H);
-    if(actor.want.dark)shadow(ctx,actor,W,H);
+    if(actor.want.dark)shadow(ctx,actor,W,H,bounds);
     canvas.dataset.stageRole=String(actor.role);
   }
   function tick(now){
@@ -272,9 +287,9 @@
     if(['body','face','mouth','skin'].some(name=>old[name]!==want[name]))actor.dirty=true;
     actor.want=want;
   }
-  function show(key,cast,unit,visible){
+  function show(key,cast,unit,visible,clip){
     const actor=actors.get(key+'|'+cast.roleId);
-    if(actor){actor.unit=unit;actor.visible=visible}
+    if(actor){actor.unit=unit;actor.visible=visible;actor.clip=clip}
   }
   function follow(next){if(next!==line){line=next;lineAt=performance.now()}}
   const cast=line=>[...(line?.actorBefore||[]),...(line?.cast||[]),...(line?.actorSequence||[]).flatMap(step=>step.cast)].filter(c=>c.staged&&c.spine);

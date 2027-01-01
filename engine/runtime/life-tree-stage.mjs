@@ -581,7 +581,17 @@ void main(){float h=(where_.y-base)/${SCALE.toFixed(2)},slot=clamp((h-span.x)/(s
   // 40 MB. iOS frees the old ones late and closes the page when they add up. So the last picture is stretched by the style
   // sheet until the window has rested for SETTLE, and each new size is asked for once.
   const SETTLE = 200; let fitted = false, due = 0;
-  function fit() { const k = ratio * share; fitted = true; due = 0; composer.setSize(size.x * k, size.y * k); renderer.setDrawingBufferSize(size.x, size.y, k); height.value = size.y * k; }
+  // Fullscreen at high DPI multiplies the cost of four-sample colour and depth, bloom and lens passes.
+  // Limit the 3D background before the first frame. The chapter cards and labels are separate DOM elements.
+  const pixelBudget = 1920 * 1080;
+  function fit() {
+    const k = Math.min(ratio, Math.sqrt(pixelBudget / (size.x * size.y))) * share;
+    fitted = true;
+    due = 0;
+    composer.setSize(size.x * k, size.y * k);
+    renderer.setDrawingBufferSize(size.x, size.y, k);
+    height.value = size.y * k;
+  }
   const inverse = new Matrix4(), tipped = new Quaternion(), loaded = () => Object.values(models).some(holder => holder.children.length);
   return {
     get loaded() { return loaded(); },

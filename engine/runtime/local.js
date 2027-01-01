@@ -16,11 +16,29 @@
   // Reader defaults are chosen before init(). The server delivers the same
   // catalogue as JSON, and does not expose the script-based local scene loader.
   if(api)window.PGRCatalog??={};
+  // 保留原始发布清单和书签；只调整阅读器内的分章顺序。
+  const interludes=['HG17101BA','HG17102BA','HG17103BA','HG17104BA','HG17105EA','HG17106BA'];
+  function organizeArchive(catalog){
+    const group=catalog.books.find(b=>b.id==='native-drama-unplaced');
+    if(!group)return false;
+    const entries=new Map(group.chapters.map(c=>[c.movie,c]));
+    const extra=entries.get('ZX07211BB');
+    const main=catalog.books.find(b=>b.id==='pgr-1045');
+    const at=main?.chapters.findIndex(c=>c.movie==='ZX07211BA')??-1;
+    if(at<0||!extra||group.chapters.length!==7||!interludes.every(id=>entries.has(id)))return false;
+    group.title='卡俄斯 · 回顾';
+    group.category='角色剧情（整理）';
+    group.chapters=interludes.map((id,i)=>({...entries.get(id),title:'卡俄斯 · 回顾 '+(i+1)}));
+    main.chapters.splice(at+1,0,{...extra,title:'45-11 · 补充片段'});
+    return true;
+  }
   async function catalogReady(){
-    if(!api||window.PGRCatalog?.books)return;
-    const data=await request('catalog');
-    if(!Array.isArray(data?.books)||!data.books.length)throw Error('目录数据不完整');
-    window.PGRCatalog=data;
+    if(!window.PGRCatalog?.books && api){
+      const data=await request('catalog');
+      if(!Array.isArray(data?.books)||!data.books.length)throw Error('目录数据不完整');
+      window.PGRCatalog=data;
+    }
+    if(window.PGRCatalog?.books)organizeArchive(window.PGRCatalog);
   }
   function movieAssets(files=document.documentElement.dataset.movieAssets){
     const urls=(files||'').split(' ').filter(Boolean);

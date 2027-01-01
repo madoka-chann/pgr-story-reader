@@ -145,7 +145,7 @@
   }
   // Placement and authored scale stay below focus and the additive shake
   // channels. No wrapper is inserted between the captured body and its face.
-  function positionStaged(box,cast,q,scale){
+  function positionStaged(box,cast,q,scale,width){
     // UiDrama.prefab: the dialogue portrait looks out of a 358.5 x 470.3 window in the corner, drawn at .6595.
     const special=avatar(cast),body=box.firstElementChild,unit=special?.6595:1;
     if(special)Object.assign(box.style,{left:'0',bottom:'0',width:358.5*scale+'px',height:470.3*scale+'px',overflow:'hidden',zIndex:'180'});
@@ -157,7 +157,13 @@
     if(special&&body)Object.assign(body.style,{left:(159+unit*q.x)*scale+'px',bottom:(-297+unit*q.y)*scale+'px',transformOrigin:'center bottom',
       transform:'translateX(-50%) scale('+unit*q.size+')'});
     const alpha=q.alpha*q.presence;
-    if(cast.spine)window.PGRStageSpine?.show(actorKey(cast),cast,scale*pixels()*unit*q.size,alpha>0);
+    if(cast.spine){
+      const size=unit*q.size*(special?1:(q.focusSize??1));
+      const clip=special
+        ? {x:159+unit*q.x-358.5/2,y:-297+unit*q.y,w:358.5,h:470.3}
+        : {x:q.x,y:q.y,w:width/scale,h:1080};
+      window.PGRStageSpine?.show(actorKey(cast),cast,scale*pixels()*size,alpha>0,{...clip,size});
+    }
     color(box,alpha,q.light);
   }
   const pixels=()=>Math.min(2,window.devicePixelRatio||1);
@@ -190,11 +196,11 @@
     }
     Object.assign(body.style,{position:'absolute',width:size[0]*scale+'px',height:size[1]*scale+'px'});
     if(special)box.append(body);
-    positionStaged(box,cast,{...pose(cast,art,scale,width),alpha:clampAlpha(cast.alpha),presence:1,light:cast.focus==='back'?.39:1,focusSize:cast.focus==='front'?1.02:1},scale);
+    positionStaged(box,cast,{...pose(cast,art,scale,width),alpha:clampAlpha(cast.alpha),presence:1,light:cast.focus==='back'?.39:1,focusSize:cast.focus==='front'?1.02:1},scale,width);
     return box;
   }
-  function positionActor(box,cast,q,scale){
-    if(cast.staged){positionStaged(box,cast,q,scale);return}
+  function positionActor(box,cast,q,scale,width){
+    if(cast.staged){positionStaged(box,cast,q,scale,width);return}
     const style=box.style,special=avatar(cast),parentScale=special?.58:1;
     style.left='calc(50% + '+(special?-789+.58*(4.1+q.x):q.x)*scale+'px)';
     style.bottom=(special?202+.58*(-50-490+q.y):q.y)*scale+'px';
@@ -407,7 +413,7 @@
         if(slot.exiting&&!slot.channels.has('presence')){if(slot.box)releaseBox(slot.box);slots.delete(key);continue}
         if(slot.channels.size)active=true;
         if(!slot.box||!slot.dirty)continue;
-        positionActor(slot.box,slot.cast,slot.look,scale);
+        positionActor(slot.box,slot.cast,slot.look,scale,w);
         slot.dirty=false;
       }
       for(const [slot,tr] of itemTweens){

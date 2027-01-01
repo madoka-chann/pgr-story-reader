@@ -25,4 +25,4 @@ function openStageMapAssets(){
     return cache.get(name);
   }};
 }
-module.exports={openStageMapAssets,root};
+module.exports={KINDS,openStageMapAssets,root};

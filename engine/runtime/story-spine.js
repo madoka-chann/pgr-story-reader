@@ -166,10 +166,13 @@
     }
     function draw(ms){
       const {canvas,gl,renderer,layers}=active;
-      const w=Math.min(1920,container.clientWidth||1920),h=Math.min(1080,container.clientHeight||1080);
+      const width=container.clientWidth||1920,height=container.clientHeight||1080;
+      // SceneRenderer.resize applies DPR a second time and reallocates the buffer on every high-DPI frame.
+      const density=Math.min(window.devicePixelRatio||1,3840/width,2160/height);
+      const w=Math.max(1,Math.round(width*density)),h=Math.max(1,Math.round(height*density));
       if(canvas.width!==w||canvas.height!==h){
         canvas.width=w;canvas.height=h;renderer.camera.setViewport(1920,1080);
-        renderer.resize(spine.ResizeMode.Stretch);
+        gl.viewport(0,0,w,h);renderer.camera.update();
       }
       gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
       renderer.begin();

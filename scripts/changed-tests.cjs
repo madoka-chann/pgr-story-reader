@@ -2,6 +2,8 @@
 // 新写的测试要在这里登记，test-repo-rules.cjs 会查漏。浏览器测试要 Edge、Playwright 和资源包；触屏是模拟的，不能当真机。
 const {execFileSync,spawnSync}=require('node:child_process'),path=require('node:path'),root=path.resolve(__dirname,'..');
 const TABLE=[
+  [/test-story-archive|story-archive|engine\/runtime\/local\.js|site-server|^assets\.lock\.json/,['node scripts/test-story-archive.cjs']],
+  [/story-asset-lock|life-tree-assets|stage-map-assets|story-languages|^assets\.lock\.json/,['node scripts/test-story-asset-lock.cjs']],
   [/^(src|engine)\/.*\.tsx?$/,['npm run check:types']],
   [/^(src|engine\/runtime)\//,['npm run build']],
   [/^(\.githooks\/|scripts\/(commit-rules|ui-check|ui-rules)\.cjs)/,['node scripts/test-commit-rules.cjs']],

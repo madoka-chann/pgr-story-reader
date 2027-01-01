@@ -111,7 +111,7 @@ async function main(){
       for(const [locale,size] of [['zh-TW',{width:390,height:844}],['ja',{width:360,height:740}],['ko',{width:844,height:390}],['en',{width:360,height:740}]])await (await first(locale,size)).close();
     },
     async 地图上指着开关(){
-      const v=await visit(free,'/book/pgr-1030',{told:false,width:390,height:844}),{p}=v;await v.plays(pack.maps['fubennor30-1030'],'地图');
+      const v=await visit(free,'/book/pgr-1030',{locale:'zh-CN',told:false,width:390,height:844}),{p}=v;await v.plays(pack.maps['fubennor30-1030'],'地图');
       const news=p.locator('dialog.pgr-news[open]');await news.waitFor({timeout:20000});await p.keyboard.press('Escape');
       await tip(p).waitFor({timeout:20000});assert.match(await tip(p).innerText(),/声音图标/);assert(await p.locator('.gd-music').isVisible());await p.waitForTimeout(400);await shot(p,'map-390');await v.close();
     },

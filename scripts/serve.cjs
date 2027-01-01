@@ -16,6 +16,7 @@ async function main() {
   const real = values.sample ? undefined : findRelease(values.release), sample = !real;
   const directory = real ?? buildSample();
   if (sample) console.log(values.sample ? "使用示例章。" : "没有找到正式素材，改用示例章。怎么接入自己的素材见 README.md。");
+  if (values.check && !sample) require('./story-asset-lock.cjs').check(require('../assets.lock.json'));
   const dist = path.resolve(__dirname,"../dist/reader");
   let reader;
   if (values.dev || values.build || values.check) reader = await buildReader();

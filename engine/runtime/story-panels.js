@@ -22,7 +22,10 @@
         if(event.line==null&&((event.type===310&&+p[7])||(event.type===304&&+p[9]))){page=[];background=null;}
         if(event.line==null || ![107,304,307,310,708].includes(event.type))continue;
         panel={type:event.type,event};
-        if(event.type===107)place=window.PGRReaderControls.variant(line.text,lang);
+        if(event.type===107){
+          const title=window.PGRReaderControls.variant(line.text,lang);
+          place=title&&{...title,alias:event.params?.[3]};
+        }
         if(event.type===708 && names[p[1]]){
           line.speakers={zh:names[p[1]],...line.speakers};
           line.speaker=line.speakers[lang]||line.speakers.zh;
@@ -78,6 +81,50 @@
       PGRReaderControls.writeRubyText(marker,before.value);marker.lang=before.lang;
       marker.style.cssText='position:absolute;left:8%;top:18%;white-space:pre-line;color:white;text-shadow:0 1px 4px black;z-index:121;pointer-events:none';
     }
+    // PanelPoint uses a 66 by 46 frame with a centered 10-unit dot.
+    if(marker || type===107){
+      const label=marker||dialogue;
+      if(getComputedStyle(label).position==='static')style(label,{position:'relative'});
+      style(label,{paddingLeft:'2.05em'});
+      // The marker and the dialogue inherit different font sizes. Size the rule from the text.
+      const content=marker||dialogue.querySelector('.rs-stage-primary');
+
+      if(marker)style(marker,{lineHeight:'1.65'});
+      const alias=marker?before.alias:p[3];
+      const title=marker?before.value:content.textContent;
+      if(alias && title && !title.split('\n').some(row=>row.trim()===alias.trim())){
+        const subtitle=node(label,'span');
+        subtitle.dataset.placeAlias='';
+        subtitle.textContent=alias;
+        subtitle.style.cssText='display:block;font-size:.72em;line-height:1.5;white-space:normal;overflow-wrap:anywhere;color:#fff;text-shadow:0 1px 4px black';
+      }
+      const point=node(label,'span');
+      label.dataset.placeLabel=marker?'held':'initial';
+      restores.push(()=>{delete label.dataset.placeLabel});
+      point.dataset.placePoint='';
+      point.setAttribute('aria-hidden','true');
+      point.style.cssText='position:absolute;left:0;transform:translateY(-50%);width:1.65em;height:1.15em;pointer-events:none;filter:drop-shadow(0 1px 2px #0009)';
+      const rule=node(label,'span');
+      rule.dataset.placeRule='';
+      rule.setAttribute('aria-hidden','true');
+      rule.style.cssText='position:absolute;left:2.05em;width:min(11.9em,calc(100% - 2.05em));background:white;pointer-events:none';
+      rule.style.top='1.6em';
+      rule.style.height='max(1px,.05em)';
+      point.style.top='.825em';
+      if(!marker){
+        const font=getComputedStyle(content).fontSize;
+        rule.style.fontSize=font;
+        point.style.top='calc(.825 * '+font+')';
+        rule.style.left='0';
+        rule.style.marginLeft=getComputedStyle(label).paddingLeft;
+        rule.style.width='min(11.9em,calc(100% - '+rule.style.marginLeft+'))';
+      }
+      const bar='linear-gradient(white,white)';
+      const corners=['left top','right top','left bottom','right bottom'];
+      point.style.background=[bar+' center/15.15% 21.74% no-repeat',...corners.flatMap(pos=>[
+        bar+' '+pos+'/27.27% 8.7% no-repeat',bar+' '+pos+'/6.06% 39.13% no-repeat'
+      ])].join(',');
+    }
     let duration=marker&&hide?hide.at:0;
     if(type)speech.dataset.storyPanel=String(type);
     if(type===708 && p[3] && options.portraits!==false){
@@ -107,7 +154,7 @@
       style(credit?.querySelector('.rs-stage-mark'),{position:'absolute',right:'3%',top:'.5em'});
       style(dialogue,{textAlign:centered?'center':'left',whiteSpace:'pre-line',lineHeight:'1.65',
         textShadow:dark?'0 0 4px #fff,0 0 8px #fff':'0 1px 4px #000,0 0 8px #000'});
-      if(location)style(dialogue,{borderLeft:'3px solid white',paddingLeft:'1em'});
+
       if(book)style(dialogue,{padding:'1em 1.3em',background:'rgba(0,0,0,.58)'});
       style(primary,{color:ink});
       if(type===307 && +p[6]!==1)style(dialogue,{background:'rgba(0,0,0,.55)',padding:'.6em'});
