@@ -107,7 +107,6 @@ function ensurePwaElement(): PwaInstallEl {
   el.setAttribute("name", "战双阅读器");
   el.setAttribute("icon", "/app-icon-192.png");
   el.setAttribute("install-description", addWhy());
-  el.styles = { "--tint-color": "#ff5a4f" };
   el.addEventListener("pwa-install-success-event", () => markInstalled());
   document.body.append(el);
   pwaEl = el;
@@ -130,6 +129,10 @@ onePage.replaceSync(`
 .dialog-body .body-header .install.primary{min-width:40px;padding:0;background:none;color:var(--text-color-normal);box-shadow:none;border:1px solid}
 .dialog-body .body-header .install.primary .check-icon{display:inline;fill:var(--text-color-normal)}
 .dialog-body .body-header .install.primary .button-text{display:none}`);
+// 黑白两色跟着手机深浅（用户 2027-01-01 定）。iPhone 那张原来是半透明的，盖在剧情上会发灰。
+const plainApple = new CSSStyleSheet();
+plainApple.replaceSync(`#pwa-install-element .install-dialog.apple.dialog-body:not(.desktop){background:rgb(255 255 255/95%)}
+@media(prefers-color-scheme:dark){#pwa-install-element .install-dialog.apple.dialog-body:not(.desktop){background:rgb(25 25 25/95%)}}`);
 const dress = (root: ShadowRoot | null | undefined, sheet: CSSStyleSheet) => {
   if (root && !root.adoptedStyleSheets.includes(sheet)) root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
 };
@@ -175,6 +178,7 @@ export function openInstall(): void {
   // 组件刚放进页面时会自己收一次弹窗，等它准备好再打开，不然头一次一闪就没了。
   void el.updateComplete.then(async () => {
     if (android()) await showSteps(el);
+    dress(el.shadowRoot, plainApple);
     if (el.isDialogHidden || !el.dataset.open) closeOutside(el);
     el.dataset.open = "true";
     el.showDialog(true);
