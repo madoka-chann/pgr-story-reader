@@ -3,10 +3,17 @@
 import { useEffect } from "react";
 
 const SRC_W=32, SRC_H=18, W=32, H=64, OUT_W=64, OUT_H=128;
-/** 画面往上、往下接着画时拉长多少。 */
-const UP=1.9, DOWN=2.55;
+// 下面这几个数是用户 2027-01-01 在预览里自己拖出来的，改之前先问。
+/** 画面往上、往下接着画时拉长多少：越大越像长长的光柱。 */
+const UP=3.4, DOWN=UP*1.35;
+/** 整体多亮；亮处再多给多少，灯和天光才会像一道光，不会被旁边的暗处拉平。 */
+const LIGHT=.9, GLOW=1.4;
+/** 模糊多宽：小是一道道光，大是一整片。 */
+const SOFT=1.1;
+/** 压多暗：屏幕最顶上、台词那一带、屏幕最底下。 */
+const TOP=.44, TEXT=.73, BOTTOM=.78;
 /** 颜色比画面浓一点，压暗以后才看得出来。 */
-const VIVID=1.3;
+const VIVID=1.35;
 /** 画面自己会淡入淡出，这里只补上两次取色之间的空当，所以跟得上画面。 */
 const FADE=240, TICK=100;
 type Field={w:number;h:number;d:Float32Array};
@@ -24,37 +31,35 @@ function add({w,h,d}:Field,u:number,v:number,k:number,out:Float32Array) {
   const ka=k*(1-p)*(1-q), kb=k*p*(1-q), kc=k*(1-p)*q, ke=k*p*q;
   for(let n=0;n<3;n++)out[n]+=d[a+n]*ka+d[b+n]*kb+d[c+n]*kc+d[e+n]*ke;
 }
-/** Dual Kawase 模糊的一步（Marius Bjørge，ARM，SIGGRAPH 2015）：往下缩小一半，往上放大一倍。 */
-function kawase(f:Field,w:number,h:number):Field {
-  const d=new Float32Array(w*h*3), o=new Float32Array(3), x=.5/f.w, y=.5/f.h, up=w>f.w;
-  for(let j=0,at=0;j<h;j++)for(let i=0;i<w;i++,at+=3) {
-    const u=(i+.5)/w, v=(j+.5)/h;
-    o.fill(0);
-    if(up) {
-      for(const [dx,dy] of [[-2,0],[2,0],[0,-2],[0,2]])add(f,u+dx*x,v+dy*y,1/12,o);
-      for(const [dx,dy] of [[-1,-1],[1,-1],[-1,1],[1,1]])add(f,u+dx*x,v+dy*y,1/6,o);
-    } else {
-      add(f,u,v,1/2,o);
-      for(const [dx,dy] of [[-1,-1],[1,-1],[-1,1],[1,1]])add(f,u+dx*x,v+dy*y,1/8,o);
+const KERNEL=(()=>{
+  const r=Math.ceil(SOFT*3), k=Array.from({length:r*2+1},(_,i)=>Math.exp(-((i-r)**2)/(2*SOFT*SOFT))), all=k.reduce((a,b)=>a+b);
+  return k.map(n=>n/all);
+})();
+/** 高斯模糊，先横后竖。 */
+function blur({w,h,d}:Field):Field {
+  const r=(KERNEL.length-1)/2;
+  const pass=(from:Float32Array,dx:number,dy:number)=>{
+    const to=new Float32Array(from.length);
+    for(let y=0,at=0;y<h;y++)for(let x=0;x<w;x++,at+=3)for(let k=-r;k<=r;k++) {
+      const q=(clamp(y+dy*k,h-1)*w+clamp(x+dx*k,w-1))*3, share=KERNEL[k+r];
+      for(let n=0;n<3;n++)to[at+n]+=from[q+n]*share;
     }
-    d.set(o,at);
-  }
-  return {w,h,d};
+    return to;
+  };
+  return {w,h,d:pass(pass(d,1,0),0,1)};
 }
 
 /** 画面（32×18 的像素）在整个舞台上接出去的样子。按真实的光混色，颜色不会发灰。 */
 export function spread(pixels:Uint8ClampedArray,box:Box):Field {
   const picture:Field={w:SRC_W,h:SRC_H,d:new Float32Array(SRC_W*SRC_H*3)};
   for(let i=0;i<SRC_W*SRC_H;i++)for(let n=0;n<3;n++)picture.d[i*3+n]=LINEAR[pixels[i*4+n]];
-  // 亮的地方多给一点份量，灯和天光才会像一道光，不会被旁边的暗处拉平。
-  for(let i=0;i<picture.d.length;i+=3){const k=.8+.9*luma(picture.d,i);for(let n=0;n<3;n++)picture.d[i+n]*=k;}
+  for(let i=0;i<picture.d.length;i+=3){const k=LIGHT+GLOW*luma(picture.d,i);for(let n=0;n<3;n++)picture.d[i+n]*=k;}
   const d=new Float32Array(W*H*3), o=new Float32Array(3);
   for(let j=0,at=0;j<H;j++) {
     const y=((j+.5)/H-box.top)/box.height, v=y<0?-y/UP:y>1?1-(y-1)/DOWN:y;
     for(let i=0;i<W;i++,at+=3){o.fill(0);add(picture,(i+.5)/W,v,1,o);d.set(o,at);}
   }
-  let f:Field={w:W,h:H,d};
-  for(const k of [2,1,2,1])f=kawase(f,W/k,H/k);
+  const f=blur({w:W,h:H,d});
   for(let i=0;i<f.d.length;i+=3) {
     const grey=luma(f.d,i);
     for(let n=0;n<3;n++)f.d[i+n]=Math.max(0,grey+(f.d[i+n]-grey)*VIVID);
@@ -181,8 +186,9 @@ class Glow {
     const shade=g.createLinearGradient(0,0,0,OUT_H), hole=g.createLinearGradient(0,top,0,end);
     const stop=(y:number,a:number)=>shade.addColorStop(clamp(y/OUT_H,1),`rgba(6,8,11,${a})`);
     // 台词从画面底边开始，那里起要一直够暗，白底的场景也看得清字；选了增强对比就再暗一截。
-    stop(0,.74);stop(top,.12);stop(top+height*.7,.2);const text=document.body.dataset.contrast==="true"?.92:.7;
-    stop(end,text);stop(end+OUT_H*.25,text+.04);stop(OUT_H,Math.max(.92,text+.04));
+    const text=document.body.dataset.contrast==="true"?.92:TEXT, bottom=Math.max(BOTTOM,text);
+    stop(0,TOP);stop(top,.12);stop(top+height*.7,.2);
+    stop(end,text);stop(end+OUT_H*.25,text+(bottom-text)*.2);stop(OUT_H,bottom);
     g.fillStyle=shade;g.fillRect(0,0,OUT_W,OUT_H);
     for(const [at,a] of [[0,0],[.04,.35],[.1,.85],[.15,1],[.76,1],[.86,.8],[.95,.25],[1,0]])hole.addColorStop(at,`rgba(0,0,0,${a})`);
     g.globalCompositeOperation="destination-out";g.fillStyle=hole;g.fillRect(0,top,OUT_W,height);
