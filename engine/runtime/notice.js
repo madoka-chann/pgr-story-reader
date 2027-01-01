@@ -18,6 +18,25 @@
     node.type = 'button'; node.dataset.slot = 'notice'; node.onclick = run;
     return node;
   }
+  // 目录和关卡地图的键摆在哪，每张图都不一样，所以出来时现量：压住了键，就在下半屏里挑压得最少、离原处最近的地方。
+  function dodge() {
+    box.style.marginBottom = '';
+    if (document.body.dataset.pgrView !== 'home' || 'find' in document.body.dataset || document.querySelector('dialog[open]')) return;
+    const own = box.getBoundingClientRect(), keys = [];
+    for (const node of document.querySelectorAll('button,a[href],input,select')) {
+      if (box.contains(node)) continue;
+      const key = node.getBoundingClientRect();
+      if (key.width > 1 && key.right > own.left && key.left < own.right && key.top < own.bottom && key.bottom > 0 && node.checkVisibility({ visibilityProperty: true, opacityProperty: true })) keys.push(key);
+    }
+    const covers = lift => keys.filter(key => key.bottom > own.top - lift && key.top < own.bottom - lift).length;
+    let best = 0, least = covers(0);
+    for (const lift of keys.map(key => own.bottom - key.top + 8).sort((a, b) => a - b)) {
+      if (!least || own.bottom - lift < innerHeight / 2) break;
+      const count = lift > 0 ? covers(lift) : least;
+      if (count < least) { best = lift; least = count; }
+    }
+    if (best) box.style.marginBottom = best + 'px';
+  }
   /** 返回收起这一条的函数。 */
   function show(text, { undo, more, ms } = {}) {
     const kind = undo || more ? 'undo' : 'plain', bar = el('i', 'pgr-notice-time');
@@ -38,6 +57,7 @@
     // 旧浏览器没有 popover，就放进那个对话框里。
     if (!box.showPopover) ([...document.querySelectorAll('dialog[open]')].pop() || document.body).append(box);
     else if (document.querySelector('dialog:modal')) { box.popover = 'manual'; if (box.matches(':popover-open')) box.hidePopover(); box.showPopover(); }
+    dodge();
     // 细线走完就收起，所以看得出还能撤销多久。
     const clock = bar.animate([{ scale: '1 1' }, { scale: '0 1' }], { duration: ms || (kind === 'undo' ? UNDO : PLAIN), fill: 'forwards' });
     clock.onfinish = () => close();
