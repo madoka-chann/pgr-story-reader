@@ -1930,38 +1930,42 @@ async function backKey(browser) {
   await p.close();
 }
 
-// 沉浸式不强制横屏：手机竖屏直接播，先弹“横屏观看可获得最佳体验”Toast，收起后再按频控弹“安装为应用”Toast；安装引导走 pwa-install。
+// 沉浸式不强制横屏：手机竖着直接播，底部一张卡说横过来看和安装为应用（PhoneGuide.tsx）；横着进来弹安装提示条；安装引导走 pwa-install。
 async function landscape(browser) {
   const stage=url+'/movie/ZX07125EA?line=a396&mode=theater';
   const safari=n=>'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/'+n+' Mobile/15E148 Safari/604.1';
   const android='Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36';
-  const open=async({width=390,height=844,touch=true,agent=touch?android:undefined,full=true,lang='zh'}={})=>{
+  const open=async({width=390,height=844,touch=true,agent=touch?android:undefined,full=true,guide=false,lang='zh'}={})=>{
     const context=await browser.newContext({locale:'zh-CN',viewport:{width,height},screen:{width,height},isMobile:touch,hasTouch:touch,userAgent:agent}),p=await context.newPage();
     p.setDefaultTimeout(9000);p.on('pageerror',e=>errors.push(String(e.stack||e).slice(0,300)));
-    await newsTold(p);await p.addInitScript(()=>{if(window===top&&!window.name){sessionStorage.removeItem('pgr-install-ask');window.name='asked';}});await p.addInitScript(full=>{window.held=[];ScreenOrientation.prototype.lock=way=>{held.push(way);return Promise.resolve();};ScreenOrientation.prototype.unlock=()=>{held.push('free');};
+    await newsTold(p,{guide});await p.addInitScript(()=>{if(window===top&&!window.name){sessionStorage.removeItem('pgr-install-ask');window.name='asked';}});await p.addInitScript(full=>{window.held=[];ScreenOrientation.prototype.lock=way=>{held.push(way);return Promise.resolve();};ScreenOrientation.prototype.unlock=()=>{held.push('free');};
       if(!full)Object.defineProperty(Document.prototype,'fullscreenEnabled',{get:()=>false});},full);
     await p.goto(stage+(lang==='zh'?'':'&lang='+lang));await p.locator('.sr-page[data-mode=immersive][data-reading-line=a396]').waitFor();return p;
   };
   const notice=p=>p.locator('.pgr-notice:not([data-leaving])'),blockedBy=p=>p.locator('.sr-page').getAttribute('data-paused');
   const offer=(p,outcome)=>p.evaluate(outcome=>{const e=new Event('beforeinstallprompt',{cancelable:true});e.prompt=async()=>{window.asked=(window.asked||0)+1;};e.userChoice=Promise.resolve({outcome});dispatchEvent(e);},outcome);
-  // 1) 手机竖屏进入沉浸式：不拦截、不暂停，先出“横屏观看可获得最佳体验”Toast，带“全屏横屏”按钮。
-  let p=await open();assert.equal(await blockedBy(p),'false');assert.equal(await p.locator('.tt').count(),0);
-  await notice(p).filter({hasText:'横屏观看可获得最佳体验'}).waitFor();
-  await notice(p).getByRole('button',{name:'全屏横屏'}).click();
-  await p.waitForFunction(()=>document.fullscreenElement&&held.includes('landscape'));
-  await p.evaluate(()=>document.exitFullscreen());
-  await p.waitForFunction(()=>!document.fullscreenElement&&held.at(-1)==='free');
-  // 翻到下一节不算重新进来，不再提；回一次目录再进来才提。打开安装引导时，提示条让开，不盖住步骤。
-  await p.evaluate(()=>{window.tips=[];new MutationObserver(all=>{for(const one of all)for(const n of one.addedNodes)if(n.className==='pgr-notice')tips.push(n.innerText);}).observe(document.body,{childList:true,subtree:true});});
+  // 1) 手机竖着进沉浸式：不拦、不暂停，底部出卡；点卡片不翻句，点画面照常往下读，卡片留着；不盖住对白。
+  const card=p=>p.locator('.sr-guide:not([data-ending-style])'),lineOf=p=>p.locator('.sr-page').getAttribute('data-reading-line');
+  let p=await open({guide:true});assert.equal(await blockedBy(p),'false');await card(p).waitFor();await p.waitForTimeout(600);
+  let was=await lineOf(p);await card(p).locator('p').first().tap();await p.waitForTimeout(300);assert.equal(await lineOf(p),was,'点卡片翻了句');
+  await p.touchscreen.tap(195,300);await p.waitForTimeout(400);await p.touchscreen.tap(195,300);await p.waitForFunction(was=>document.querySelector('.sr-page').dataset.readingLine!==was,was);assert.equal(await card(p).count(),1);
+  // 翻到下一节，没关的卡还在。
   const from=new URL(p.url()).pathname;
   for(let i=0;i<1500&&new URL(p.url()).pathname===from;i++){await p.evaluate(()=>{const next=document.querySelector('.sr-ending-next');if(next)next.click();else document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));});await p.waitForTimeout(15);}
-  assert.notEqual(new URL(p.url()).pathname,from);await p.locator('.sr-page[data-mode=immersive][data-reading-line]').waitFor();await p.waitForTimeout(1500);
-  assert.deepEqual(await p.evaluate(()=>tips.filter(tip=>tip.includes('横屏观看'))),[],'下一节又提了一次横屏');
+  assert.notEqual(new URL(p.url()).pathname,from);await p.locator('.sr-page[data-mode=immersive][data-reading-line]').waitFor();await card(p).waitFor();
+  // 关了以后，翻句、回目录再进来、重新打开都不再出。
+  await card(p).getByRole('button',{name:'关闭'}).tap();await p.locator('.sr-guide').waitFor({state:'detached'});
   await p.locator('.vn-client-actions .pgr-back').click();await p.waitForFunction(()=>document.body.dataset.pgrView==='home');await p.waitForTimeout(1200);await p.locator('.sd-node').first().evaluate(n=>n.click());await p.locator('.sd-play').first().click();
-  await notice(p).filter({hasText:'横屏观看可获得最佳体验'}).waitFor();
-  await p.evaluate(()=>PGRReader.openInstall());await p.waitForFunction(()=>document.querySelector('pwa-install')?.isDialogHidden===false);
-  assert.equal(await notice(p).count(),0,'提示条盖住了安装步骤');
-  await p.goto(stage);await p.locator('.sr-page[data-mode=immersive][data-reading-line=a396]').waitFor();
+  await p.locator('.sr-page[data-mode=immersive][data-reading-line]').waitFor();await p.waitForTimeout(1500);assert.equal(await card(p).count(),0);assert.equal(await notice(p).filter({hasText:/安装为应用|添加到桌面/}).count(),0);
+  await p.context().close();
+  // “横屏看”全屏并锁横屏，卡片收起；30 天后再出一次，再关就不再出。
+  p=await open({guide:true});await card(p).getByRole('button',{name:'横屏看'}).tap();
+  await p.waitForFunction(()=>document.fullscreenElement&&held.includes('landscape'));await p.locator('.sr-guide').waitFor({state:'detached'});
+  await p.evaluate(()=>document.exitFullscreen());
+  await p.waitForFunction(()=>!document.fullscreenElement&&held.at(-1)==='free');
+  const later=()=>p.evaluate(()=>localStorage.setItem('pgr-phone-guide',JSON.stringify({...JSON.parse(localStorage['pgr-phone-guide']),until:1})));
+  await later();await p.reload();await card(p).getByRole('button',{name:'关闭'}).tap();await p.locator('.sr-guide').waitFor({state:'detached'});
+  await later();await p.reload();await p.locator('.sr-page[data-mode=immersive][data-reading-line]').waitFor();await p.waitForTimeout(1500);assert.equal(await card(p).count(),0,'第三次又出了');
   // 2) 顶栏“全屏”按钮只全屏，不强制锁横屏。
   await p.evaluate(()=>{held.length=0;});
   await p.locator('.vn-dock-keys button[aria-label="全屏"]').click();
@@ -1969,10 +1973,10 @@ async function landscape(browser) {
   assert.equal(await p.evaluate(()=>held.includes('landscape')),false,'顶栏全屏不应强制锁横屏');
   await p.evaluate(()=>document.exitFullscreen());
   await p.context().close();
-  // 3) 竖屏转横屏：横屏 Toast 立刻收起，约 1 秒后出“安装为应用”Toast；点“怎么装”弹出 pwa-install。
-  p=await open();await notice(p).filter({hasText:'横屏观看可获得最佳体验'}).waitFor();
-  await p.setViewportSize({width:844,height:390});
-  await notice(p).filter({hasText:'横屏观看可获得最佳体验'}).waitFor({state:'detached'});
+  // 3) 横过来，卡片就收起，装的事刚说过，不再弹提示条；横着进来才弹，点“怎么装”弹出 pwa-install。
+  p=await open({guide:true});await card(p).waitFor();await p.setViewportSize({width:844,height:390});await p.locator('.sr-guide').waitFor({state:'detached'});await p.waitForTimeout(1800);
+  assert.equal(await notice(p).filter({hasText:/安装为应用|添加到桌面/}).count(),0);await p.context().close();
+  p=await open({width:844,height:390});
   const installToast=notice(p).filter({hasText:/安装为应用|添加到桌面/});
   await installToast.waitFor();
   await installToast.locator('.pgr-notice-more').click();
@@ -1985,11 +1989,22 @@ async function landscape(browser) {
   await offer(p,'accepted');await menu(p);await p.locator('.so-actions button',{hasText:'安装为应用'}).click();
   await p.waitForFunction(()=>window.asked===1);
   await p.context().close();
-  // 4) iPhone Safari（不支持全屏）：竖屏 Toast 不带“全屏横屏”按钮；微信内置浏览器安装 Toast 带“复制网址”。
-  p=await open({agent:safari('26.0'),full:false});
-  const iosToast=notice(p).filter({hasText:'横屏观看可获得最佳体验'});await iosToast.waitFor();
-  assert.equal(await iosToast.getByRole('button',{name:'全屏横屏'}).count(),0);
+  // 4) iPhone Safari（不支持全屏）：卡片不带“横屏看”，说怎么关掉方向锁定；微信内置浏览器横着进来，提示条带“复制网址”。
+  p=await open({agent:safari('26.0'),full:false,guide:true});await card(p).waitFor();
+  assert.equal(await card(p).getByRole('button',{name:'横屏看'}).count(),0);await card(p).getByText('竖排方向锁定').waitFor();
+  await card(p).getByRole('button',{name:'怎么装'}).tap();await p.waitForFunction(()=>document.querySelector('pwa-install')?.isDialogHidden===false);assert.equal(await notice(p).count(),0);
   await p.context().close();
+  // 装过的，卡里只剩横过来这一行。
+  p=await open({guide:true});await card(p).waitFor();await offer(p,'accepted');await card(p).getByRole('button',{name:'安装',exact:true}).waitFor();await p.evaluate(()=>dispatchEvent(new Event('appinstalled')));await p.evaluate(()=>localStorage.removeItem('pgr-phone-guide'));await p.reload();await card(p).waitFor();assert.equal(await card(p).locator('section').count(),1);
+  await p.context().close();
+  // 短屏和两种画幅都不盖住对白；选项出来时卡片让开。
+  for(const [width,height] of [[390,844],[390,664],[320,568]])for(const upright of ['wide','fill']){
+    p=await open({width,height,guide:true});await p.evaluate(upright=>{document.body.dataset.upright=upright;},upright);
+    await card(p).waitFor();await p.waitForTimeout(700);
+    const fit=await p.evaluate(()=>({text:document.querySelector('.rs-stage-dialogue').getBoundingClientRect().bottom,card:document.querySelector('.sr-guide').getBoundingClientRect().top}));assert(fit.text<=fit.card,'卡片盖住对白 '+[width,height,upright,JSON.stringify(fit)]);
+    if(upright==='wide'){await shot(p,'guide-'+width+'x'+height);await p.goto(url+'/movie/ZX00101BA?line=a8&mode=theater');await p.locator('.rs-stage-option').last().waitFor();await p.waitForTimeout(700);assert.equal(await card(p).count(),0);}
+    await p.context().close();
+  }
   p=await open({width:844,height:390,agent:safari('26.0')+' MicroMessenger/8.0.50',full:false});
   await notice(p).getByRole('button',{name:'复制网址'}).waitFor();
   await p.context().close();

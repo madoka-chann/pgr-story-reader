@@ -62,17 +62,19 @@ html[data-visitor] .langs,html[data-visitor] .pgr-source-lang{display:none!impor
 @media (orientation:portrait) {
   body[data-library=immersive] .rs-stage.pgr-immersive .rs-stage-body:has(> .rs-stage-speech) {
     padding-top:calc(62px + env(safe-area-inset-top));box-sizing:border-box;
-    justify-content:safe center;background:#0e161e
+    justify-content:safe center;background:#0e161e;
+    /* 引导卡出来时让出它的高度（phone-guide.css）。 */
+    padding-bottom:var(--guide,0px)
   }
   body[data-library=immersive] .rs-stage.pgr-immersive .rs-stage-body:has(> .rs-stage-speech) > .rs-stage-art {
     margin:0;width:100%;max-width:none;flex-shrink:0
   }
   body[data-library=immersive] .rs-stage.pgr-immersive .rs-stage-body:has(> .rs-stage-speech):not(:has(video)){justify-content:flex-start}
   /* 原比例的画面矮，往下放一点，位置也固定。 */
-  body[data-library=immersive]:not([data-upright=fill]) .rs-stage.pgr-immersive .rs-stage-body:has(> .rs-stage-speech) > .rs-stage-art:not(:has(video)){margin-top:max(0px,(100dvh - 62px - 56.25vw - 13rem)/3)}
+  body[data-library=immersive]:not([data-upright=fill]) .rs-stage.pgr-immersive .rs-stage-body:has(> .rs-stage-speech) > .rs-stage-art:not(:has(video)){margin-top:max(0px,min((100dvh - 62px - 56.25vw - 13rem)/3,100dvh - 62px - 56.25vw - 13rem - var(--guide,0px)))}
   /* 几个人、只有背景或整张画都一样高，换一句时画面和文字不跳。要看整张 16:9，画幅选“原比例”。 */
   body[data-library=immersive][data-upright=fill] .rs-stage.pgr-immersive .rs-stage-body:has(> .rs-stage-speech) > .rs-stage-art:not(:has(video)){
-    height:min(65dvh,142vw,100dvh - 62px - 13rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));aspect-ratio:auto
+    height:min(65dvh,142vw,100dvh - 62px - 13rem - env(safe-area-inset-top) - max(var(--guide,0px),env(safe-area-inset-bottom)));aspect-ratio:auto
   }
   /* 出选项时画面让出地方，几个选项都留在屏幕里。 */
   body[data-library=immersive] .rs-stage.pgr-immersive .rs-stage-body:has(> .rs-stage-speech > .rs-stage-choices) > .rs-stage-art:not(:has(video)){flex-shrink:1;min-height:min(56.25vw,30dvh)}

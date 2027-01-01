@@ -23,7 +23,8 @@ import { useBodyMark } from "../useBodyMark";
 import { ChapterCard, ChapterEnding } from "../ChapterEnding";
 import { RecapCard, RecapNote, useRecap } from "../StoryRecap";
 import { MarkBar, quoteOf, useMarking } from "../LineMarks";
-import { openInstall, useCanAdd, useImmersiveToasts } from "../TurnTour";
+import { openInstall, useCanAdd, useInstallToast } from "../TurnTour";
+import { PhoneGuide } from "../PhoneGuide";
 import { NextSection } from "../NextSection";
 import { EndingLook } from "../EndingLooks";
 import { SectionBattleRecords, SectionEnding } from "../SectionEnding";
@@ -139,7 +140,8 @@ function Section({ctx,stage,sound:settings,mixer,rain,listening,listen,print,upd
   const recalling=immersive&&!!recap.lines&&!announcing;
   const busy=!!(drawer||zoom||hidden||external||announcing||recalling||closing||kept!=null);
   const addable=useCanAdd();
-  useImmersiveToasts(immersive,!busy&&!paused&&!clean);
+  const idle=!busy&&!paused&&!clean;
+  useInstallToast(immersive,idle);
   const blocked=busy;
   const marking=useMarking({enabled:!immersive&&!drawer&&!zoom&&!external&&!announcing,frames,marked,toggle:mark,notify:ctx.notify});
   const playback=usePlayback(ctx,stage,frame,sound,blocked||paused,directory.loading,frames,listening,print.autoRate,rain,print.autoChoose,()=>answer(current,firstNew(current)));
@@ -476,6 +478,7 @@ function Section({ctx,stage,sound:settings,mixer,rain,listening,listen,print,upd
     {announcing&&ctx.place&&<ChapterCard place={ctx.place} section={titleOf(chapter)} done={()=>expect(undefined)}/>}
     {recalling&&<RecapCard lines={recap.lines!} cover={ctx.place?.cover} leave={ctx.leave} done={recap.done}/>}
     {kept!=null&&<KeepPicture ctx={ctx} frame={frames[kept]} index={kept} art={art} close={()=>keep(undefined)}/>}
+    <PhoneGuide immersive={immersive} idle={idle&&!isPrompt(frame)}/>
     {zoom&&<Gallery art={art} first={zoom} close={()=>enlarge(undefined)}/>}
     {drawer==="log"&&<StoryReview ctx={ctx} frames={frames.slice(0,current+1)} sound={sound} jump={jump} close={dismiss}
       bookmark={{has:marked,toggle:mark}} still={line=><Still line={line}/>} note={i=>{const echo=echoAt(i);return echo&&<EchoNote echo={echo}/>;}}/>}

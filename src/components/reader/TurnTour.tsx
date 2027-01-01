@@ -2,12 +2,12 @@ import { useEffect, useSyncExternalStore } from "react";
 import "@khmyznikov/pwa-install";
 import "./turn-tour.css";
 
-// 沉浸式不强制横屏：手机竖屏进入时先弹“横屏观看可获得最佳体验”轻提示，收起后再按频控弹“安装为应用”轻提示。
+// 安装为应用：能不能装、怎么说、多久提一次。沉浸式不强制横屏，手机竖着时的引导卡在 PhoneGuide.tsx。
 // 安装引导统一交给 @khmyznikov/pwa-install，不再手绘假浏览器动画。
 
 const ASK = "pgr-install-ask";
 const DAYS = 30, TIMES = 2, DAY = 864e5;
-const LANDSCAPE_MS = 4500, INSTALL_MS = 7000, MENU_MS = 15000, GAP_MS = 1000;
+const INSTALL_MS = 7000, MENU_MS = 15000, GAP_MS = 1000;
 
 const standalone = () => window.PGRScreen.app;
 const touch = () => window.PGRScreen.handheld || matchMedia("(pointer:coarse)").matches;
@@ -44,6 +44,7 @@ export const canAdd = () => canAsk() || !standalone() && !!MENU[mine()];
 /** 能不能主动提醒安装：要点一下就能装，或者有组件的步骤可看。 */
 export const canAsk = () => !standalone() && (window.PGRScreen.canInstall || guided());
 
+export const installOffer = [(changed: () => void) => onInstall(changed), () => window.PGRScreen.canInstall] as const;
 const onInstall = (changed: () => void) => {
   window.addEventListener("pgr-install", changed);
   return () => window.removeEventListener("pgr-install", changed);
@@ -62,7 +63,14 @@ export function addWhy(): string {
   return "以后桌面上点一下，就打开这个网站。";
 }
 
-/** 沉浸式 Toast 里的精简文案。 */
+/** 引导卡里“安装为应用”下面的那句。 */
+export function installWhy(): string {
+  const place = mine(), ua = navigator.userAgent;
+  if (place === "chat") return "在浏览器里打开，才能全屏看、添加成 App。";
+  return place === "safari" || place === "android" && /Chrome\/\d/.test(ua) && !LINK_ONLY.test(ua) ? "还是这个网站，但没有地址栏" : "以后点桌面图标就能打开";
+}
+
+/** 提示条里的精简文案。 */
 function toastWhy(): string {
   const place = mine(), ua = navigator.userAgent;
   if (place === "chat") return "在浏览器里打开，可全屏并安装为应用";
@@ -70,7 +78,7 @@ function toastWhy(): string {
   return "添加到桌面，下次点图标直接打开";
 }
 
-const copyAddress = () => void navigator.clipboard.writeText(location.href).then(
+export const copyAddress = () => void navigator.clipboard.writeText(location.href).then(
   () => window.PGRNotice?.show("已复制"),
   () => window.PGRNotice?.show("浏览器不让复制，请用系统菜单"),
 );
@@ -177,6 +185,9 @@ function saveAsk(patch: { done?: boolean; closed?: number; until?: number }) {
   try { localStorage.setItem(ASK, JSON.stringify({ ...loadAsk(), ...patch })); } catch { /* 仅本次有效 */ }
 }
 function markInstalled() { saveAsk({ done: true }); }
+// 在网站里点“安装”装上的、从浏览器菜单装上的都算。
+window.addEventListener("appinstalled", markInstalled);
+export const installed = () => !!loadAsk().done;
 function mayAskInstall(): boolean {
   try {
     if (sessionStorage.getItem(ASK)) return false;
@@ -184,79 +195,51 @@ function mayAskInstall(): boolean {
     return !done && closed < TIMES && Date.now() >= until;
   } catch { return false; }
 }
-function recordAsked() {
+/** 提过了：这次进来不再提，目录里的提醒也先安静一阵。 */
+export function quietInstall() {
   try { sessionStorage.setItem(ASK, "1"); } catch { /* 仅本次有效 */ }
   saveAsk({ until: Date.now() + DAYS * DAY });
 }
 
 // 翻到下一节时阅读器会整个重新装上，所以记在外面：回过目录或换过小说才算重新进来。
 let told = false;
-new MutationObserver(() => { if (document.body.dataset.pgrView === "home") told = false; })
-  .observe(document.documentElement, { subtree: true, attributeFilter: ["data-pgr-view"] });
+new MutationObserver(() => { if (document.body.dataset.pgrView === "home" || document.body.dataset.library === "novel") told = false; })
+  .observe(document.documentElement, { subtree: true, attributeFilter: ["data-pgr-view", "data-library"] });
 
-/** 沉浸式双 Toast 调度：
- *  1) 每次从目录/小说切进沉浸式，且手机竖屏时，先弹“横屏观看可获得最佳体验”（横屏即收起）；
- *  2) 横屏提示收起后间隔 1 秒（或原本就横屏进入时），按频控弹“安装为应用”。 */
-export function useImmersiveToasts(immersive: boolean, idle: boolean): void {
+const portrait = matchMedia("(orientation:portrait)");
+const onTurn = (changed: () => void) => {
+  portrait.addEventListener("change", changed);
+  return () => portrait.removeEventListener("change", changed);
+};
+export const useUpright = () => useSyncExternalStore(onTurn, () => portrait.matches);
+
+/** 横着进沉浸式（手机横拿、平板、电脑）时，按频控弹“安装为应用”。手机竖着进来的由 PhoneGuide.tsx 的卡片说。 */
+export function useInstallToast(immersive: boolean, idle: boolean): void {
   useEffect(() => {
-    if (!immersive) told = false;
-    if (!immersive || !idle || told) return;
+    if (!immersive || !idle || window.PGRScreen.handheld && portrait.matches || told) return;
     told = true;
-
-    const portraitQuery = matchMedia("(orientation:portrait)");
-    const handheld = window.PGRScreen.handheld;
-    let closeLandscape: (() => void) | undefined;
-    let closeInstall: (() => void) | undefined;
-    let installTimer = 0;
-    let installScheduled = false;
-    let stopWaiting: (() => void) | undefined;
-
-    const scheduleInstall = (delay: number) => {
-      if (installScheduled || !mayAskInstall()) return;
+    let close: (() => void) | undefined, stopWaiting: (() => void) | undefined, timer = 0;
+    const schedule = () => {
+      if (!mayAskInstall()) return;
       // 浏览器给机会没有准时间，来了再提。
       if (!canAsk()) {
-        stopWaiting ??= onInstall(() => { if (canAsk()) scheduleInstall(GAP_MS); });
+        stopWaiting ??= onInstall(() => { if (canAsk() && !timer) schedule(); });
         return;
       }
-      installScheduled = true;
-      installTimer = window.setTimeout(() => {
+      timer = window.setTimeout(() => {
         if (!canAsk() || !mayAskInstall()) return;
-        recordAsked();
-        const place = mine();
-        const action: [string, () => void] = place === "chat"
+        quietInstall();
+        const action: [string, () => void] = mine() === "chat"
           ? ["复制网址", copyAddress]
           : [window.PGRScreen.canInstall ? "安装" : "怎么装", openInstall];
-        closeInstall = window.PGRNotice?.show(toastWhy(), { more: action, ms: INSTALL_MS });
-      }, delay);
+        close = window.PGRNotice?.show(toastWhy(), { more: action, ms: INSTALL_MS });
+      }, GAP_MS);
     };
-
-    const onOrientationChange = () => {
-      if (!portraitQuery.matches && closeLandscape) {
-        closeLandscape();
-        closeLandscape = undefined;
-        window.clearTimeout(installTimer);
-        installScheduled = false;
-        scheduleInstall(GAP_MS);
-      }
-    };
-
-    if (handheld && portraitQuery.matches) {
-      const more: [string, () => void] | undefined = window.PGRScreen.canFull
-        ? ["全屏横屏", () => void window.PGRScreen.enterLandscape().catch(() => window.PGRNotice?.show("浏览器未允许全屏"))]
-        : undefined;
-      closeLandscape = window.PGRNotice?.show("横屏观看可获得最佳体验", { more, ms: LANDSCAPE_MS });
-      portraitQuery.addEventListener("change", onOrientationChange);
-      scheduleInstall(LANDSCAPE_MS + GAP_MS);
-    } else {
-      scheduleInstall(GAP_MS);
-    }
-
+    schedule();
     return () => {
-      portraitQuery.removeEventListener("change", onOrientationChange);
-      window.clearTimeout(installTimer);
+      window.clearTimeout(timer);
       stopWaiting?.();
-      closeLandscape?.();
-      closeInstall?.();
+      close?.();
     };
   }, [immersive, idle]);
 }
