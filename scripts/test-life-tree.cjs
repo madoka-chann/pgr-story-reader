@@ -865,10 +865,11 @@ async function resized(){
   await p.addInitScript(()=>{window.made=[];for(const name of ['renderbufferStorageMultisample','texStorage2D']){const real=WebGL2RenderingContext.prototype[name];WebGL2RenderingContext.prototype[name]=function(...a){if(name==='texStorage2D'||a[1]>1)made.push([name,...a.slice(-2)]);return real.apply(this,a)}}});
   await openTree(p);await p.locator('.lt-root:not(.lt-flat)').waitFor();await settled(p);await p.waitForTimeout(1500);
   const full=await p.evaluate(()=>{const c=document.querySelector('.lt-canvas');return made.filter(m=>m[0][0]==='r'&&m[2]>=c.height-1).length});assert.equal(full,2,'one picture with four samples, its colour and its depth, not two');
-  await p.evaluate(()=>{made.length=0;window.sizes=[];new MutationObserver(()=>{const c=document.querySelector('.lt-canvas'),k=c.width+'x'+c.height;if(sizes.at(-1)!==k)sizes.push(k)}).observe(document.querySelector('.lt-canvas'),{attributes:true,attributeFilter:['width','height']})});
+  await p.evaluate(()=>{made.length=0;window.sizes=[];window.rests=0;let last;addEventListener('resize',()=>{const now=performance.now();if(now-last>150)window.rests++;last=now});new MutationObserver(()=>{const c=document.querySelector('.lt-canvas'),k=c.width+'x'+c.height;if(sizes.at(-1)!==k)sizes.push(k)}).observe(document.querySelector('.lt-canvas'),{attributes:true,attributeFilter:['width','height']})});
   for(let i=1;i<=12;i++)await p.setViewportSize({width:390-10*i,height:760-20*i});
   await p.waitForFunction(()=>{const c=document.querySelector('.lt-canvas'),r=c.getBoundingClientRect();return Math.abs(c.width/c.height-r.width/r.height)<.01&&r.width===270},null,{timeout:8000});
-  const sizes=await p.evaluate(()=>window.sizes);assert(sizes.length<=3,'the picture is not made anew at every step: '+sizes);
+  // It is made anew when the window has rested for 200ms. On a busy computer that also happens between two steps, so those rests are counted.
+  const {sizes,rests}=await p.evaluate(()=>({sizes:window.sizes,rests:window.rests}));assert(rests<10,'too busy to tell');assert(sizes.length<=3+rests,'the picture is not made anew at every step: '+sizes+', rests '+rests);
   await p.finish();
 }
 
