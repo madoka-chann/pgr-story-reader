@@ -92,9 +92,9 @@ There are also bookmarks, reading progress, a world timeline, story recaps and s
 - **Checks**: every commit is checked for types, interface rules, and stray assets or keys. A set of browser tests covers phone layout, missing translations and story branches.
 
 ```text
-Game assets ---- version check --+
-                                 +-- assemble -- site -- browser
-This repository's code ----------+
+Game assets --+
+              +-- build -- site
+This repo ----+
 ```
 
 Without assets, the top left is replaced by the built-in sample chapter. The rest of the code is the same.
