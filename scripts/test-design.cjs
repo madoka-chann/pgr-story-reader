@@ -229,7 +229,16 @@ const {LOOK}=require('./site-server.cjs');
     const sizes=[[360,740,true],[390,844,true],[568,320,true],[780,360,true],[1344,756,false]];await Promise.all([1,2].map(async()=>{for(let one;one=sizes.shift();)await work(one);}));
     assert.deepEqual(wrong,[]);
   }
-  const RUNS={dock,pc:()=>size('pc'),upright:()=>size('upright'),sideways:()=>size('sideways'),kits,finds,words,maps,moves},only=process.env.PGR_TEST_ONLY?.split(','),queue=Object.entries(RUNS).filter(([name])=>!only||only.includes(name));
+  // 提示条正好出在停着的鼠标底下，到时候照样走；鼠标移上去才留住。
+  async function tips(){
+    const context=await browser.newContext(SIZES.pc),p=await context.newPage(),tip=p.locator('.pgr-notice:not([data-leaving])');p.setDefaultTimeout(12000);
+    await p.addInitScript(()=>{localStorage.setItem('pgr-music-told','1');});await p.goto(url+'/');await p.locator('.lt-current').waitFor();
+    const show=()=>p.evaluate(()=>{window.PGRNotice.show('试一试这条提示',{ms:1500});});await show();const k=await tip.boundingBox(),x=k.x+k.width/2,y=k.y+k.height/2;
+    await p.mouse.move(x,y);await tip.waitFor({state:'detached'});await show();await tip.waitFor({state:'detached',timeout:4000});
+    await p.mouse.move(5,300);await show();await p.mouse.move(x-20,y);await p.mouse.move(x,y);await p.waitForTimeout(2500);assert.equal(await tip.count(),1,'鼠标在上面时要留住');
+    await p.mouse.move(5,300);await tip.waitFor({state:'detached',timeout:4000});await context.close();
+  }
+  const RUNS={dock,tips,pc:()=>size('pc'),upright:()=>size('upright'),sideways:()=>size('sideways'),kits,finds,words,maps,moves},only=process.env.PGR_TEST_ONLY?.split(','),queue=Object.entries(RUNS).filter(([name])=>!only||only.includes(name));
   await Promise.all([1,2].map(async()=>{for(let next;next=queue.shift();)await next[1]().then(()=>console.log('ok',next[0]),e=>{process.exitCode=1;console.error('FAIL',next[0],e.message.slice(0,1500),e.stack.match(/test-design.cjs:\d+:\d+/g)?.slice(0,3).join(' '))});}));
   await browser.close();for(const server of servers){server.closeAllConnections();server.close();}
 })().catch(e=>{console.error(e);process.exit(1)});

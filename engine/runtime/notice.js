@@ -61,7 +61,11 @@
     // 细线走完就收起，所以看得出还能撤销多久。
     const clock = bar.animate([{ scale: '1 1' }, { scale: '0 1' }], { duration: ms || (kind === 'undo' ? UNDO : PLAIN), fill: 'forwards' });
     clock.onfinish = () => close();
-    const held = () => { if (standing[kind] !== close) return; if (node.matches(':hover') && matchMedia('(hover: hover)').matches || node.querySelector(':focus-visible')) clock.pause(); else clock.play(); };
+    // 正好出在停着的鼠标底下不算停在上面，鼠标动了才算，不然它会一直不走。
+    let spot, moved = false;
+    node.addEventListener('pointermove', ({ clientX, clientY }) => { const now = clientX + ' ' + clientY; if (spot && spot !== now && !moved) { moved = true; held(); } spot = now; });
+    node.addEventListener('pointerenter', ({ clientX, clientY }) => { spot = clientX + ' ' + clientY; });
+    const held = () => { if (standing[kind] !== close) return; if (moved && node.matches(':hover') && matchMedia('(hover: hover)').matches || node.querySelector(':focus-visible')) clock.pause(); else clock.play(); };
     for (const type of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) node.addEventListener(type, () => queueMicrotask(held));
     return close;
   }
