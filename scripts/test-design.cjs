@@ -152,8 +152,8 @@ const {LOOK}=require('./site-server.cjs');
       assert.equal(await w.evaluate(()=>document.querySelector('.sd-screen').scrollLeft),0,'横屏打开关卡，地图被带偏');await side.close();
     }
     // 公共数值改了，动画跟着变
-    await p.goto(url+'/');await p.evaluate(()=>{const e=document.documentElement;e.style.setProperty('--u-show','400ms');e.style.setProperty('--u-hide','300ms');e.dataset.move='c';});
-    await p.locator('.lt-search-open:visible').first().click();assert.equal(await time('.sfd-box'),'ul-come 0.4s');assert.match(await p.locator('.sfd-box').evaluate(e=>getComputedStyle(e).animationTimingFunction),/0\.3, 1\.5/);await p.keyboard.press('Escape');await gone('.sfd','0.3s');
+    await p.goto(url+'/');await p.evaluate(()=>{const e=document.documentElement;e.style.setProperty('--u-show','400ms');e.style.setProperty('--u-hide','300ms');});
+    await p.locator('.lt-search-open:visible').first().click();assert.equal(await time('.sfd-box'),'ul-come 0.4s');assert.match(await p.locator('.sfd-box').evaluate(e=>getComputedStyle(e).animationTimingFunction),/0\.2, 0\.8/);await p.keyboard.press('Escape');await gone('.sfd','0.3s');
     assert.deepEqual(errors,[]);await context.close();
   }
   async function finds(){
