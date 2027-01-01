@@ -26,7 +26,10 @@ function reject(problems) {
 
 // 只是习惯、不照做也不会出事的，提醒一句，不拦。
 function remind(notes) {
-  if (notes.length) console.error("提醒（不拦）：\n" + notes.map(note => "- " + note).join("\n"));
+  if (!notes.length) return;
+  console.error("提醒（不拦）：\n" + notes.map(note => "- " + note).join("\n"));
+  // 在 GitHub 上再标成黄色提示，不点开日志也看得到。
+  if (process.env.GITHUB_ACTIONS) for (const note of notes) console.log("::warning::" + note.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A"));
 }
 
 // revision 为空时读暂存区，否则读那个提交里的文件。
@@ -51,11 +54,13 @@ function checkMessage(message, files) {
     problems.push("改了公告或更新记录。只有维护者这次明说要发才能写，正文加一行“公告: 维护者 <日期> <原话>”；没说就把这两个文件退回去。");
   return problems;
 }
-// 短分支上标题随意；进 main 的要能单独读懂。
+// 短分支上标题随意；进 main 的要能单独读懂。格式和例子写在 CONTRIBUTING.md，test-commit-rules.cjs 会核对两边一致。
 function titleNotes(message) {
-  const [title] = message.split("\n"), notes = [];
+  const [title, blank] = message.split("\n"), notes = [];
   if (!TITLE.test(title)) notes.push(`“${title}”不合格式。写成“类型(范围): 中文写的具体结果”，类型用 feat、fix、refactor、perf、style、test、docs、build、ci、chore、revert，范围用英文，可省略。`);
   if ([...title].length > 60) notes.push(`标题 ${[...title].length} 个字，最好不超过 60 个。原因写进正文。`);
+  if (/[。.]$/.test(title)) notes.push(`“${title}”末尾不加句号。`);
+  if (blank?.trim()) notes.push("标题和正文之间空一行，不然 Git 会把它们当成一句。");
   return notes;
 }
 
@@ -125,6 +130,13 @@ function checkRange(base, onMain, fromFork = false) {
   console.log(`PASS 提交规则：查了 ${checked} 个提交和 ${tracked.length} 个文件，跳过 ${commits.length - checked} 个规则出现之前的提交`);
 }
 
+// PR 标题就是合并后的提交标题。外人可以写英文，所以只差中文时另说一句。
+function prNotes(title) {
+  const notes = titleNotes(title);
+  if (!TITLE.test(title) && TITLE.test(title + "中")) notes[0] = `“${title}”是英文，合并时由维护者改成中文。`;
+  return notes;
+}
+
 const [mode, argument, ...rest] = process.argv.slice(2);
 if (mode === "pre-commit") {
   const files = git("diff", "--cached", "--name-only", "-z", "--diff-filter=ACMR").split("\0").filter(Boolean);
@@ -158,6 +170,10 @@ if (mode === "pre-commit") {
   }
 } else if (mode === "range" && argument) {
   checkRange(argument, rest.includes("--main"), rest.includes("--fork"));
+} else if (mode === "title" && argument) {
+  const notes = prNotes(argument);
+  remind(notes);
+  if (!notes.length) console.log("PASS PR 标题合格式");
 } else {
-  throw Error("Usage: commit-rules.cjs pre-commit | commit-msg <file> | pre-push | range <base> [--main | --fork]");
+  throw Error("Usage: commit-rules.cjs pre-commit | commit-msg <file> | pre-push | range <base> [--main | --fork] | title <PR 标题>");
 }

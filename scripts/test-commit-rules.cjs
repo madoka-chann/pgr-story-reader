@@ -103,6 +103,23 @@ try {
   nudge("main 上随意的标题", {"docs/a.md": "4"}, "wip", /提醒（不拦）[^]*不合格式/);
   nudge("main 上英文标题", {"docs/a.md": "4"}, "feat(reader): add filter", /不合格式/);
   nudge("main 上过长的标题", {"docs/a.md": "4"}, "feat(reader): " + "长".repeat(50), /不超过 60 个/);
+  nudge("标题带句号", {"docs/a.md": "4"}, ok + "。", /末尾不加句号/);
+  nudge("没空行", {"docs/a.md": "4"}, ok + "\n因为要找人", /空一行/);
+  // PR 标题用同一套；CONTRIBUTING.md 里的例子、类型都要和这里的规则对得上。
+  const title = (text, more = {}) => spawnSync(process.execPath, ["scripts/commit-rules.cjs", "title", text], {cwd: repo, env: {...env, GITHUB_ACTIONS: "", ...more}, encoding: "utf8"});
+  assert.match(title("fix(reader): keep the menu open").stderr, /是英文，合并时/);
+  assert.match(title("Update a.js").stderr, /不合格式/);
+  const marked = title("修好 100%\n::error::x", {GITHUB_ACTIONS: "true"});
+  assert.equal(marked.status, 0);assert.match(marked.stdout, /^::warning::.*100%25/);assert.doesNotMatch(marked.stdout, /^::error/m, "标题里的东西不能当成 GitHub 的指令");
+  const kinds = /const TITLE = \/\^\(([^)]+)/.exec(fs.readFileSync(path.join(project, "scripts/commit-rules.cjs"), "utf8"))[1].split("|").sort();
+  {
+    const name = "CONTRIBUTING.md";
+    const guide = fs.readFileSync(path.join(project, name), "utf8").replaceAll("\r\n", "\n");
+    assert.deepEqual([...guide.matchAll(/^\| `([a-z]+)` \|/gm)].map(found => found[1]).sort(), kinds, name + " 的类型表");
+    const examples = guide.match(/```text\n(fix[^`]+)```/)[1].trim().split("\n");
+    assert(examples.length >= 3);
+    for (const example of examples) assert.match(title(example).stdout, /PASS/, name + " 的例子：" + example);
+  }
   nudge("写长了的说明", {"AGENTS.md": "长".repeat(1900)}, ok, /AGENTS\.md 超过/);
   nudge("没登记的文档", {"NOTES.md": "1"}, ok, /NOTES\.md 是新的说明文档/);
   // GitHub 上的检查：本机没开检查、直接提交的，也要查出来。

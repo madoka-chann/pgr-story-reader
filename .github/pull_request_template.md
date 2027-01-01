@@ -1,3 +1,5 @@
+<!-- 标题照这样写：fix(reader): 手机横屏时选项不再被底栏挡住。Title format: type(scope): result. English is fine. -->
+
 ## 改了什么，为什么
 
 <!-- What changed and why. 有相关的 issue 就写“Fixes #编号”。 -->

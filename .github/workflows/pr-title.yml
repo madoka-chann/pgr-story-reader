@@ -1,0 +1,22 @@
+# PR 标题就是合并后的提交标题。改标题时也要重查，所以和 check.yml 分开。只提醒，不拦。
+name: PR 标题
+
+on:
+  pull_request:
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  title:
+    name: PR 标题格式
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: node scripts/commit-rules.cjs title "$TITLE"
