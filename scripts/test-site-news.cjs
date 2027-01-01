@@ -111,7 +111,7 @@ async function main(){
     },
     async 收起的动作还在(){
       const v=await visit(),{p}=v;await p.goto(url+'/');await pops(p);await p.waitForTimeout(400);
-      const seen=await box(p).evaluate(node=>new Promise(done=>{let frames=0;node.querySelector('.pn-main').click();const at=performance.now();(function look(){if('leaving' in node.dataset&&node.isConnected)frames=performance.now()-at;if((node.isConnected||!frames)&&performance.now()-at<5000)requestAnimationFrame(look);else done([frames,node.isConnected]);})();}));
+      const seen=await box(p).evaluate(node=>new Promise(done=>{let leaving=false;node.querySelector('.pn-main').click();const at=performance.now();(function look(){const now=performance.now()-at;if('leaving' in node.dataset&&node.isConnected)leaving=true;else if(leaving)return done([now,false]);if(now<5000)requestAnimationFrame(look);else done([0,node.isConnected]);})();}));
       assert(seen[0]>80&&!seen[1],'收起的动作 '+seen);await v.close();
     },
     async 从小说进来也弹(){

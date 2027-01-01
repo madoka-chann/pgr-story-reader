@@ -34,7 +34,8 @@ const TABLE=[
   [/sound-prompt|useSpeech|BookPlayer|usePlayback|runtime\/(performance|integration)\.js/,['node scripts/test-ios-sound.cjs']],
   [/test-listen-follow|useSpeech|BookPlayer/,['npm run test:listen']],
   [/story-voices/,['node scripts/test-story-voices.cjs --browser']],
-  [/site-design|panel-leave|runtime\/notice\./,['npm run test:design']],
+  [/site-design|panel-leave/,['npm run test:design']],
+  [/runtime\/notice\./,['npm run test:design','npm run test:browser','npm run test:news','npm run test:life-tree']],
   [/^src\/components\/reader\/(StoryStage|TurnTour|stage)|phone-screen/,['npm run test:browser','node scripts/test-browser.cjs reports/landscape --landscape']],
 ];
 // 要先开着一份预览，或者只给别的测试用。
