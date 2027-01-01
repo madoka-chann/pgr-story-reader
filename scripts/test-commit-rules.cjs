@@ -36,7 +36,7 @@ try {
   git("config", "user.name", "test");
   git("config", "user.email", "test@example.invalid");
   git("config", "core.autocrlf", "false");
-  for (const name of [".githooks/pre-commit", ".githooks/commit-msg", ".githooks/pre-push", "scripts/commit-rules.cjs", "scripts/check-leaks.cjs", "scripts/repo-rules.cjs", "scripts/ui-check.cjs", "scripts/ui-rules.cjs", "engine/runtime/ui-lab-components.mjs"])
+  for (const name of [".githooks/pre-commit", ".githooks/commit-msg", ".githooks/pre-push", "scripts/commit-rules.cjs", "scripts/check-leaks.cjs", "scripts/repo-rules.cjs", "scripts/ui-check.cjs", "scripts/ui-rules.cjs"])
     write(name, fs.readFileSync(path.join(project, name), "utf8").replaceAll("\r\n", "\n"));
   for (const name of fs.readdirSync(path.join(repo, ".githooks"))) fs.chmodSync(path.join(repo, ".githooks", name), 0o755);
   // 用真的 typescript，只是从这个项目里借。
@@ -88,9 +88,9 @@ try {
   remind({"src/x.css": ".a{color:#123456;border-radius:7px;}"}, /颜色 1 处[^]*src\/x\.css:1[^]*圆角 1 处/, "写死的颜色和圆角");
   remind({"src/x.css": "\n.c{gap:1px;}.a{color:#123456;border-radius:7px;}"}, null, "旧账挪了地方");
   remind({"src/x.css": ".a{color:#123456;border-radius:7px;}\n/* 规矩例外：章节原画的底色 */\n.d{background:#654321;}"}, null, "写了原因的");
-  remind({"src/y.tsx": "const a = <button className=\"sr-gear\">设</button>, b = <button className=\"ui-rating\" />;"}, null, "用已有组件的按钮");
+  remind({"src/y.tsx": "const a = <button className=\"sr-gear\">设</button>, b = <button className=\"gd-tool\" />;"}, null, "用已有组件的按钮");
   remind({"src/y.tsx": "const a = <button className=\"mine\" onClick={go}>另画</button>;"}, /按钮 1 处[^]*Button/, "另画的按钮");
-  remind({"engine/runtime/ui-lab-z.css": ".a{color:#123456;}", "scripts/z.js": "document.createElement('button')"}, null, "工作台自己的和脚本");
+  remind({"engine/runtime/site-design.css": ".a{color:#123456;}", "scripts/z.js": "document.createElement('button')"}, null, "放公共数值的那份和脚本");
   // 只是习惯的：提交照样进，说一句。
   const nudge = (label, files, message, expected) => {
     for (const [name, text] of Object.entries(files)) write(name, text);

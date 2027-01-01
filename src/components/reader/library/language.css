@@ -39,7 +39,7 @@ html:not(:lang(zh-CN)) #story-reader .sr-paper[data-font=hei] .sr-book{font-fami
 /* A text of the game that exists in Chinese only says so. */
 [data-only]::after{content:" · " attr(data-only);font-size:.78em;opacity:.62;white-space:nowrap;}
 
-/* 目录里的“语言”是边上滑出的一条，摆在哪在 game-directory.css；行和选项的样子和阅读选项是同一套（options.css、上面几行、ui-lab.css 里带 .lt-speak 的规则）。 */
+/* 目录里的“语言”是边上滑出的一条，摆在哪在 game-directory.css；行和选项的样子和阅读选项是同一套（options.css、上面几行、site-design.css 里带 .lt-speak 的规则）。 */
 .lt-speak .so-language:has(.so-row~.so-row)>.so-note{display:none;}
 /* 320 宽的手机上加了“更多”一行放不下，就换行。 */
 :is(#story-reader,.lt-speak) .so-language .so-pick{flex:0 1 auto;flex-wrap:wrap;}

@@ -89,7 +89,7 @@ async function scripts(){
 // 界面语言设成“test”时，查过表的字都变成 ¤。还看得见的汉字就是没有接上的。
 const visible=()=>{
   const out=new Set(),H=/[\u3400-\u9fff]/,own=new Set(Object.values(PGRText.names));
-  const skip=e=>e.closest('[class^="ul-"],[class^="ub-"],[class^="um-"],[id^=ui-lab],script,style,noscript,[lang|=zh]:not(html),[lang=ja],[lang=ko]');
+  const skip=e=>e.closest('script,style,noscript,[lang|=zh]:not(html),[lang=ja],[lang=ko]');
   const add=(text,e)=>{text=text.trim();if(H.test(text)&&!own.has(text)&&!skip(e)&&e.checkVisibility({visibilityProperty:true}))out.add(text.slice(0,50)+'  <'+(String(e.className?.baseVal??e.className).split(' ')[0]||e.tagName)+'>');};
   const texts=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   while(texts.nextNode())add(texts.currentNode.data,texts.currentNode.parentElement);
@@ -226,13 +226,12 @@ async function first(){
 // 按键里的字不出按键，按键不出屏幕，手机横屏的双语对白不出屏幕。
 const crowded=()=>{
   const out=[],name=e=>(String(e.className).split(' ')[0]||e.tagName)+' “'+(e.innerText||e.getAttribute('aria-label')||'').trim().replace(/\s+/g,' ').slice(0,24)+'”';
-  const lab=e=>e.closest('[class^="ul-"],[class^="ub-"],[class^="um-"],[id^=ui-lab]');
   // 能滚的一条里，靠边的本来就只露一半。
   const rolls=e=>{for(let a=e.parentElement;a;a=a.parentElement){const s=getComputedStyle(a);if(/auto|scroll/.test(s.overflowX+s.overflowY)&&(a.scrollWidth>a.clientWidth+2||a.scrollHeight>a.clientHeight+2)||a.matches('.lt-stage,.lt-rail,.lt-plate-wrap'))return true;}return false;};
   // 沉浸式盖住整个画面，下面的旧页面看不到，不量。
   const covered=document.querySelector('#story-reader .sr-page[data-mode=immersive]')?.checkVisibility(),under=e=>covered&&!e.closest('#story-reader')&&!!e.closest('.shell');
   for(const e of document.querySelectorAll('button,a,[role=button],[role=tab],h1,h2,.so-label,.sr-dialogue,.sr-line')){
-    if(under(e)||lab(e)||!e.checkVisibility({visibilityProperty:true,opacityProperty:true}))continue;
+    if(under(e)||!e.checkVisibility({visibilityProperty:true,opacityProperty:true}))continue;
     const r=e.getBoundingClientRect();
     if(!r.width||!r.height||r.right<0||r.left>innerWidth||r.bottom<0||r.top>innerHeight)continue;
     if(/^(BUTTON|A)$/.test(e.tagName)&&getComputedStyle(e).transform==='none'){

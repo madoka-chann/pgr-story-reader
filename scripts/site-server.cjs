@@ -8,16 +8,9 @@ const path=require('node:path');
 const http=require('node:http');
 const {parseArgs,promisify}=require('node:util');
 const {createHash}=require('node:crypto');
-// The chosen design, written on <html> so the first paint already has it. The workbench keeps its choices in ui-harness.json.
-function lookOf(){
-  const {sets,choices}=JSON.parse(fs.readFileSync(path.join(__dirname,'../ui-harness.json'),'utf8'));
-  const [[sys,{choices:chosen}]]=Object.entries(sets),marks={sys};
-  for(const [id,value] of Object.entries(chosen))marks[choices[id][2]?.data??id]=value;
-  return Object.entries(marks).map(([name,value])=>{
-    if(!/^[a-z-]+$/.test(name)||!/^[a-z]+$/.test(value))throw Error('ui-harness.json: '+name+'='+value);
-    return `data-${name}="${value}"`;
-  }).join(' ');
-}
+// 全站的样子写在 <html> 上，第一眼就是对的。每一项的意思见 engine/runtime/site-design.css。
+const LOOK={sys:'c',key:'b',opt:'c',kit:'c',lay:'a',sea:'b',sew:'b',move:'a',cat:'a',fil:'a',fat:'a',hid:'a',per:'a',act:'a',pan:'a',tip:'a',shp:'a',cap:'b'};
+const lookOf=()=>Object.entries(LOOK).map(([name,value])=>`data-${name}="${value}"`).join(' ');
 const {pipeline}=require('node:stream/promises');
 const {gzipSync,gunzip,brotliCompress,constants}=require('node:zlib');
 const {appIcon,appManifestFor,appLanguages,pickAppLang}=require('./app-icon.cjs');
@@ -517,5 +510,5 @@ async function main(){
   };
   process.once('SIGTERM',stop);process.once('SIGINT',stop);
 }
-module.exports={openRelease,lookOf,byteRange,wantsGzip};
+module.exports={openRelease,LOOK,lookOf,byteRange,wantsGzip};
 if(require.main===module)main().catch(e=>{console.error(e.message);process.exitCode=1});

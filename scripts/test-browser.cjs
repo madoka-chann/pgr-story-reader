@@ -1448,7 +1448,7 @@ async function endings(browser) {
   assert.doesNotMatch(await p.locator(ending).innerText(),/收藏/);
   assert.equal(await button(p,'全屏').count(),0,'nothing floats over the next chapter');
   await shot(p,'ending-novel');
-  // 工作台里能换的三种样子，都写着下一章。
+  // 另外三种样子，都写着下一章。
   for(const look of ['a','b','c']){
     await p.evaluate(look=>{document.documentElement.dataset.end=look;},look);
     await p.locator('.se[data-kind='+look+']').waitFor();

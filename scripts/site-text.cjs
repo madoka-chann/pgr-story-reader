@@ -14,7 +14,7 @@ const ts=require('typescript');
 const HAN=/[\u3400-\u9fff]/, CJK=/[\u3400-\u9fff、，。：；！？（）《》]/;
 const runtime=path.resolve(__dirname,'../engine/runtime');
 // Not part of what readers see: the sample workbench, texts that are kept but not shown, and generated lists.
-const SKIP=/(?:^|[\\/])(?:ui-lab[\w-]*|story-finder-index|site-text)\.m?js$/;
+const SKIP=/(?:^|[\\/])(?:story-finder-index|site-text)\.m?js$/;
 // Words the program compares with. They stay Chinese everywhere; where they are shown, the source says siteText(...).
 const KEPT=new Set(require('../engine/i18n/kept-words.json'));
 const TESTS=new Set(['includes','startsWith','endsWith','indexOf','lastIndexOf','split','replace','replaceAll','match','matchAll','test','has','get','set','delete','add','search','querySelector','querySelectorAll','closest','matches','getItem','setItem','removeItem']);

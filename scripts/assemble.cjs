@@ -122,7 +122,7 @@ async function assemble({scripts,styles,directory},read,reader,voiceChapters={},
   const editable = new Set(modules);
   const optional = new Set(["voice-wave.js"]);
   // Modules the release does not know yet. They follow the module they belong to.
-  const additions = {"stage-effects.js":["notice.js","stage-moments.js","stage-original.js","side-original.js","stage-spine.js"],"stage-effects.css":["notice.css","site-news.css","stage-moments.css","stage-original.css","side-original.css","site-look.css","story-find.css","story-find-phone.css","person-thread.css","ui-lab.css"]};
+  const additions = {"stage-effects.js":["notice.js","stage-moments.js","stage-original.js","side-original.js","stage-spine.js"],"stage-effects.css":["notice.css","site-news.css","stage-moments.css","stage-original.css","side-original.css","site-look.css","story-find.css","story-find-phone.css","person-thread.css","site-design.css"]};
   const built = new Map();
   function buildAsset(name,source) {
     const body = compact(name,source);

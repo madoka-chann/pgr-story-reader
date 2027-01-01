@@ -311,7 +311,7 @@ html:root #story-reader#story-reader .sr-paper[data-scene]:not([data-look=pictur
   & .sr-book-banner :is(h2,small,.sr-book-name){background:none;color:var(--ink);}
   & .sr-book-banner-code{background:none;border-color:color-mix(in srgb,currentColor 25%,transparent);color:inherit;}
 }
-/* 浅色纸上，标题牌的强调色用这种纸自己的笔迹色。细线另有自己的红，见 ui-lab.css。 */
+/* 浅色纸上，标题牌的强调色用这种纸自己的笔迹色。细线另有自己的红，见 site-design.css。 */
 html:root:not([data-sys=c]) #story-reader#story-reader .sr-paper[data-scene]:not([data-look=picture],[data-dark]):not(#x):not(#x) .sr-book-banner{--pgr-signal:var(--bookmark);
   & .sr-book-code{color:var(--bookmark);}
 }

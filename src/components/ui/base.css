@@ -1,7 +1,0 @@
-/* 网站还没选定哪一套设计时，公共数值（--u-*）是空的。新组件这时用网站现有的颜色和间距，不另定一套。选定以后全站都有了，删掉这一段。 */
-html:not([data-sys]) :is([class^="ui-"],[class*=" ui-"]) {
-  --u-accent: var(--lab-now); --u-on-accent: var(--lab-on-now); --u-key: var(--cell); --u-key-ink: var(--lab-ink); --u-key-hover: var(--lab-lift);
-  --u-panel: var(--lab-bg); --u-raise: var(--lab-raise); --u-lift: var(--lab-lift); --u-ink: var(--lab-ink); --u-soft: var(--lab-soft); --u-line: var(--lab-line); --u-off: var(--cell); --u-box: var(--lab-raise);
-  --u-key-round: 0px; --u-panel-round: 0px; --u-box-round: 0px; --u-pic-round: 0px; --u-cut: 0px; --u-blur: 0px; --u-face: 62px; --u-knob: 26px; --u-rail: 6px;
-  --u-gap: var(--row-gap); --u-side: 16px; --u-part: 26px; --u-head: 8px; --u-cell: 12px; --u-row: var(--row-gap); --u-show: 200ms; --u-hide: 160ms; --u-slide: 24px; --u-tap: 160ms;
-}

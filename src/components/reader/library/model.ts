@@ -102,7 +102,7 @@ declare global {
     PGRReaderVoices?:Library;
     /** 游戏原声有哪几种语言。没有安装那包录音时没有这一项。 */
     PGRVoiceLanguages?:VoiceTongue[];
-    /** 见 engine/runtime/phone-screen.js。handheld：手机，或工作台里手机大小的预览。 */
+    /** 见 engine/runtime/phone-screen.js。handheld：手机。 */
     PGRScreen:{ page:Window; /** 是从桌面图标打开的。 */ readonly app:boolean; readonly handheld:boolean; readonly full:boolean; readonly canFull:boolean; enter:()=>Promise<void>; enterLandscape:()=>Promise<void>; exit:()=>Promise<void>;
       /** 浏览器现在肯让网页弹出安装窗口。变化时窗口收到 pgr-install。install 给出读者同意了没有。 */
       readonly canInstall:boolean; readonly promptEvent:Event|null; install:()=>Promise<boolean> };

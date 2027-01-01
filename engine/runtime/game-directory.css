@@ -404,13 +404,13 @@ dialog.lt-cross::backdrop { background:none; }
 .lt-large .lt-figure-view img { width:max(240%,1000px); max-width:none; max-height:none; }
 .lt-figure-miss { padding:48px 20px; text-align:center; color:var(--lt-soft); }
 
-/* 盖在目录上的两页：语言是边上滑出的一条，关于像片尾，手机和平板上占满整屏，电脑上是居中的弹窗。标题栏、底色和收起的动作是全站面板那一套（ui-lab.css 里的 .lt-page），这里只管摆在哪。 */
+/* 盖在目录上的两页：语言是边上滑出的一条，关于像片尾，手机和平板上占满整屏，电脑上是居中的弹窗。标题栏、底色和收起的动作是全站面板那一套（site-design.css 里的 .lt-page），这里只管摆在哪。 */
 .lt-root dialog.lt-page { max-width:none; padding:0; border:0; background:var(--lab-bg); color:var(--lab-ink); font-size:16px; overflow:hidden; }
 .lt-root dialog.lt-page[open] { display:flex; flex-direction:column; }
 .lt-page-head { flex:none; display:flex; align-items:center; justify-content:space-between; padding:10px 8px 2px 20px; }
 .lt-page-head h2 { font:600 18px/1.3 var(--lab-font); outline:0; }
 .lt-page-body { min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#59636c transparent; }
-/* 叠几个 :not(#x) 才盖得过 ui-lab.css 给面板的圆角、内边距和滑入的方向。 */
+/* 叠几个 :not(#x) 才盖得过 site-design.css 给面板的圆角、内边距和滑入的方向。 */
 html:root .lt-root dialog.lt-page[data-page]:not(#x):not(#x):not(#x):not(#x) {
   /* 语言：贴着顶边，手机竖着时贴着底边。后面的首页照常亮着 */
   &[data-page=language] { inset:0 0 auto; width:100%; max-height:100dvh; margin:0; border-radius:0; box-shadow:0 1px var(--lab-line),0 18px 40px #0007; --from-y:-100%; animation:ul-slide var(--go-far); }
@@ -474,7 +474,7 @@ html:root .lt-root dialog.lt-page[data-page]:not(#x):not(#x):not(#x):not(#x) {
   }
 }
 html body[data-lt-page][data-lt-page=about] .pgr-notices:not(#x) { --notice-low:96px; }
-/* 阅读指南（home-tour.mjs）：首页压暗，只留正在说的那一处。:not(#x) 用来盖过 ui-lab.css 里目录按钮的样子。 */
+/* 阅读指南（home-tour.mjs）：首页压暗，只留正在说的那一处。:not(#x) 用来盖过 site-design.css 里目录按钮的样子。 */
 .lt-root dialog.lt-tour { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; border:0; background:none; color:var(--u-ink); font-family:var(--lab-font); overflow:hidden; cursor:pointer; }
 .lt-root dialog.lt-tour[data-leaving] { display:block; }
 .lt-tour::backdrop { background:none; }
@@ -550,7 +550,7 @@ html[data-tree="b"] { --lt-tree:b; }
 html[data-tree="c"] { --lt-tree:c; }
 
 /* The chapter line of an upright phone: none is the ring as it is, a and b are the coils in life-tree-camera.mjs. The
-   numbers are percent of what each coil measures by itself, and the count of chapters in sight (ui-harness.json). */
+   numbers are percent of what each coil measures by itself, and the count of chapters in sight (DESIGN.md). */
 html { --lt-coil:none; --u-coil-shrink:100; --u-coil-gap:100; --u-coil-high:100; --u-coil-wide:100; --u-coil-lean:100; --u-coil-near:100; --u-coil-far:9; --u-coil-open:4; }
 html[data-coil=a] { --lt-coil:a; } html[data-coil=b] { --lt-coil:b; }
 /* Phone: the same parts, stacked so that the buttons sit under the thumb. */

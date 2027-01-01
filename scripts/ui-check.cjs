@@ -2,7 +2,7 @@
 // 真有理由的，在同一行或上一行写一句“规矩例外：原因”，就不再提。
 // 拿最近的提交试：node scripts/ui-check.cjs 120
 const fs=require('node:fs'),path=require('node:path'),{execFileSync}=require('node:child_process'),{COLOR,linesOf}=require('./ui-rules.cjs');
-const FILE=/^(src|engine\/runtime)\/.*\.(css|[jt]sx?|mjs|html)$/,LAB=/(^|\/)ui-lab[^/]*$/,OWN=/^src\/components\/ui\//,REASON=/规矩例外[:：]\s*\S{2,}/;
+const FILE=/^(src|engine\/runtime)\/.*\.(css|[jt]sx?|mjs|html)$/,DESIGN=/(^|\/)site-design\.css$/,REASON=/规矩例外[:：]\s*\S{2,}/;
 const BUTTON=/<button\b[^>]{0,300}|createElement\(\s*['"]button['"]\s*\)?[^;\n]{0,160}/g,PAINT=/color$|^(background|border|outline)(-(top|right|bottom|left|image|block|inline))*$|^(fill|stroke)$/;
 /** 和变量算在一起的整段不算写死，比如 color-mix(in srgb,var(--page) 80%,#fff)。 */
 function loose(value){let was='',now=value.replace(/var\([^()]*\)/g,'§');while(was!==now){was=now;now=now.replace(/[\w-]*\([^()]*§[^()]*\)/g,'§');}return now;}
@@ -12,15 +12,36 @@ function found(file,text){
   text=text.replaceAll('\r\n','\n');const lines=text.split('\n'),out=[],add=(what,line,say)=>{if(!REASON.test(lines[line-1])&&!REASON.test(lines[line-2]??''))out.push({what,line,say,key:what+'|'+say});};
   if(/\.css$/.test(file))for(const {name,value,line} of linesOf(text)){
     if(PAINT.test(name)&&COLOR.test(loose(value)))add('颜色',line,`${name}:${value}`);else if(/radius$/.test(name)&&hardRound(value))add('圆角',line,`${name}:${value}`);
-  }else if(!OWN.test(file)){const known=knownOf();for(const {0:tag,index} of text.matchAll(BUTTON))if(!(tag.match(/[\w-]+/g)??[]).some(word=>known.has(word)||word.startsWith('ui-')))add('按钮',text.slice(0,index).split('\n').length,tag.replace(/\s+/g,' '));}
+  }else for(const {0:tag,index} of text.matchAll(BUTTON))if(!(tag.match(/[\w-]+/g)??[]).some(word=>KNOWN.has(word)))add('按钮',text.slice(0,index).split('\n').length,tag.replace(/\s+/g,' '));
   return out;
 }
-/** 工作台认得的组件用的 class，从名单里读，不另抄一份。 */
-let known=null;const knownOf=()=>known??=new Set([...fs.readFileSync(path.join(__dirname,'../engine/runtime/ui-lab-components.mjs'),'utf8').matchAll(/ at: '([^']+)'/g)].flatMap(([,css])=>css.match(/(?<=\.)[\w-]+/g)??[]));
+/** 网站已有的组件，和它们在网页上的写法。新做的组件加在这里。 */
+const PARTS={
+  'Button 按钮':'.gd-tool,.gd-native-nav,.lt-tool,.lt-overview,.lt-info,.pgr-back,.sr-gear,.sr-bar-actions button,.sr-book-controls button,.sr-listener button,.sfd-filter,.sfd-tools button,.so-more,.vn-client-actions button,.sr-float-full,.lt-era-go,.so-cast-key',
+  'Tabs 分类':'.so-tabs,.sfd-tabs,.lt-cycles,.lt-era-styles',
+  'Switch 开关':'.so-toggle',
+  'Slider 滑块':'.so-slide',
+  'Segmented control 几选一':'.so-pick',
+  'Stepper 加减':'.so-step',
+  'Swatch 纸色':'.so-papers',
+  'Setting row 一行设置':'.so-row',
+  'Search field 搜索框':'.sfd-field',
+  'Avatar 人物头像':'.sfd-person,.lt-person',
+  'Image card 地点图':'.sfd-place,.sfd-tile',
+  'Dialogue line 一句台词':'button.sfd-line',
+  'Section heading 小节标题':'.sfd-part,.sfd-sec',
+  'Close button 关闭键':'.sfd-close,.sr-close,.lt-close',
+  'Scrubber 进度条':'.lt-scrub',
+  'Toast 提示条':'.pgr-notice',
+  'Coach mark 第一次来的提示':'.lt-first',
+  'Panel 面板':'.sfd-box,.sfd-sheet,.sr-drawer,.gd-more,.lt-page,.lt-drawer,.sd-extras',
+  'Banner 章节牌':'.sr-book-banner',
+};
+const KNOWN=new Set(Object.values(PARTS).flatMap(css=>css.match(/(?<=\.)[\w-]+/g)));
 /** 新的比旧的多出来的。同样的写法挪个地方、和别的挤在一行都不算新写。 */
 function added(file,before,after){const had=new Map();for(const {key} of found(file,before))had.set(key,(had.get(key)??0)+1);return found(file,after).filter(({key})=>{const left=had.get(key)??0;had.set(key,left-1);return left<=0;}).map(one=>({...one,file}));}
-const wanted=file=>FILE.test(file)&&!LAB.test(file);
-const HELP={按钮:'先看工作台“组件”里的 Button，能用就用它的写法',颜色:'换成公共数值 --u-*（名字见 engine/runtime/ui-lab-tokens.mjs）',圆角:'按钮用 --u-key-round，面板用 --u-panel-round'};
+const wanted=file=>FILE.test(file)&&!DESIGN.test(file);
+const HELP={按钮:'先看能不能用已有的 Button，写法见这个文件里的 PARTS',颜色:'换成公共数值 --u-*（名字见 DESIGN.md）',圆角:'按钮用 --u-key-round，面板用 --u-panel-round'};
 /** files 是改过的文件；before、after 给文件名，回那一版的全文。没有要说的就回空字。 */
 function notes(files,before,after){
   const all=files.filter(wanted).flatMap(file=>added(file,before(file),after(file)));if(!all.length)return '';

@@ -21,8 +21,6 @@ function selectors(css){
   return [...clean.matchAll(/(?<=^|[{};])([^{};]*:has\([^{};]*)\{/g)].map(found=>({text:found[1].trim(),line:lineOf(clean,found.index+found[1].search(/\S/))}));
 }
 
-// 这六页在规矩之前就标了 extra，只许减，不许加。
-const EXTRA=new Set(['optionsWords','optionsPicture','optionsSound','found','lines','filter']);
 // 随时占着上下文的说明，各最多多少字节。写不下就把规矩改成检查，不是把数调大。
 const ALWAYS={'AGENTS.md':1900,'CLAUDE.md':12};
 // 对照实验里多给说明没有让活做得更好，所以说明文档只留这几份。
@@ -37,7 +35,6 @@ const RULES={
   不写减少动效:repo=>search(repo,file=>PAGE.test(file),/prefers-reduced-motion/g,'不写“减少动效”的选项和判断，删掉这一处'),
   整页的has:({files,read})=>files.filter(file=>PAGE.test(file)&&file.endsWith('.css')).flatMap(file=>selectors(read(file)).filter(({text})=>pageHas(text)).map(({line})=>`${file}:${line} 不从 html、body、#pgr-home 上用 :has() 管里面的东西，手机上会很慢。由脚本把状态写成 body 上的属性，再按属性写样式`)),
   从图标打开:repo=>search(repo,file=>PAGE.test(file)&&file!=='engine/runtime/phone-screen.js'&&!file.endsWith('.css'),/display-mode\s*:/g,'是不是从桌面图标打开的，看 PGRScreen.app；网页自己全屏时 display-mode 也会变'),
-  工作台的页面:({files,read})=>files.includes('ui-harness.json')?Object.entries(JSON.parse(read('ui-harness.json')).pages).filter(([name,page])=>page.extra&&!EXTRA.has(name)).map(([name])=>`ui-harness.json 页面 ${name} 标了 extra，在“看哪里”里翻不到，去掉它`):[],
   过程文件:repo=>search(repo,file=>/\.(md|[cm]?[jt]sx?|css|json|yml)$/.test(file)&&!/^AGENTS\.md$|repo-rules\.cjs$/.test(file),/\.scratch\//g,'不引用 .scratch/ 里的 spec 和 ticket，别人看不到'),
   文档里的路径({files,read}){
     const all=new Set(files),dirs=new Set(files.flatMap(file=>file.split('/').slice(0,-1).map((_,i,parts)=>parts.slice(0,i+1).join('/'))));
@@ -45,7 +42,7 @@ const RULES={
       const text=read(file),out=[],at=path.posix.dirname(file);
       for(const found of text.matchAll(/\]\((?!https?:|#|mailto:)([^)\s]+)\)|`((?:src|engine|scripts|docs|clients|sample)\/[\w./\u4e00-\u9fff-]+)`/g)){
         const to=(found[1]?path.posix.normalize(path.posix.join(at,decodeURI(found[1]).replace(/#.*/,''))):found[2]).replace(/\/$/,'');
-        if(!all.has(to)&&!dirs.has(to)&&!/^docs\/(adr|ui-lab-)/.test(to))out.push(`${file}:${lineOf(text,found.index)} 指向的 ${to} 不存在`);
+        if(!all.has(to)&&!dirs.has(to)&&!/^docs\/adr/.test(to))out.push(`${file}:${lineOf(text,found.index)} 指向的 ${to} 不存在`);
       }
       return out;
     });
@@ -76,21 +73,15 @@ const RULES={
   },
 };
 
-/** main 上的新组件都要用户在工作台点过“用它”。 */
-async function partsOf(dir){
-  const {openParts}=require('./ui-lab-parts.cjs'),parts=openParts({dir:path.join(dir,'src/components/ui'),said:path.join(dir,'docs/ui-lab-parts'),runtime:path.join(dir,'engine/runtime')});
-  return (await parts.read()).filter(part=>part.faults.length||part.say!=='yes').map(part=>`src/components/ui/${part.id} ${part.faults[0]??'用户还没有在工作台点“用它”，不能进 main。不替用户点'}`);
-}
-
-module.exports={RULES,SOFT,realDay,pageHas,partsOf};
-if(require.main===module)(async()=>{
+module.exports={RULES,SOFT,realDay,pageHas};
+if(require.main===module){
   const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8',maxBuffer:1<<26}),list=(...args)=>git(...args).split('\0').filter(Boolean),staged=process.argv.includes('--staged');
   // 同一个文件夹里别人改到一半的，不算进这次提交：改过没暂存的读暂存区里那份。
   const loose=new Set(staged?list('diff','--name-only','-z'):[]),files=staged?list('ls-files','-z','--cached'):list('ls-files','-z','--cached','--others','--exclude-standard').filter(file=>fs.existsSync(path.join(root,file))),kept=new Map();
   const read=file=>kept.get(file)??kept.set(file,loose.has(file)?git('show',':'+file):fs.readFileSync(path.join(root,file),'utf8')).get(file);
   const found=soft=>Object.entries(RULES).filter(([name])=>SOFT.has(name)===soft).flatMap(([,rule])=>rule({files,read})),changed=staged&&list('diff','--cached','--name-only','-z'),notes=found(true).filter(one=>!changed||changed.some(file=>one.startsWith(file+' ')));
   if(notes.length)console.error('提醒（不拦）：\n'+notes.map(one=>'- '+one).join('\n'));
-  const problems=[...found(false),...process.argv.includes('--main')?await partsOf(root):[]];
+  const problems=found(false);
   if(problems.length){console.error('仓库规矩没过：\n'+problems.map(one=>'- '+one).join('\n'));process.exit(1);}
   console.log(`PASS 仓库规矩：${Object.keys(RULES).length} 条，${files.length} 个文件`);
-})();
+}

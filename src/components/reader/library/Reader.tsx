@@ -117,7 +117,7 @@ function Section({ctx,stage,sound:settings,mixer,rain,listening,listen,print,upd
   const adding=useRef(false);
   const [closing,setClosing]=useState(false);
   const recap=useRecap(ctx);
-  // 工作台里能换：章末回顾和小节回顾的样子。
+  // 章末回顾和小节回顾的样子，用 <html data-end、data-sec> 换。
   const endLook=usePick("end"),partLook=usePick("sec");
   // 沉浸式没有开头那一行，用提示条说一次。
   useEffect(()=>{if(immersive&&missing)ctx.notify(missing);},[immersive,missing]);

@@ -112,7 +112,7 @@ body[data-find][data-find] [data-slot=select-item]:is([data-highlighted],:focus,
 /* 人物一排头像，地点一排图 */
 .sfd-persons{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px 6px;}
 .sfd button.sfd-person{display:grid;justify-items:center;align-content:start;gap:7px;min-height:104px;padding:0 4px;border-radius:var(--sfd-tile);text-align:center;}
-/* 列表里的头像是圆的（用户 2026-12-26 在工作台里拉定） */
+/* 列表里的头像是圆的（用户 2026-12-26 决定） */
 .sfd-person .sfd-face{width:56px;border-radius:50%;}
 /* 有图的头像后面不垫底色：图拉成圆的时，外面是透明的。没有图、只写一个字的还要底色。 */
 .sfd-person .sfd-face:has(>img){background:none;}

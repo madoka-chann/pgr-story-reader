@@ -112,7 +112,7 @@ export function openTour({ root, el, button, icon, opener, find, around, picture
     if (now !== stood) { stood = now; place(); }
     frame = requestAnimationFrame(follow);
   };
-  // 收起的动作由 ui-lab.mjs 的 PANELS 做。
+  // 收起的动作由 panel-leave.mjs 的 PANELS 做。
   function close() { dialog.close(); }
   dialog.addEventListener('cancel', event => event.stopPropagation());
   dialog.addEventListener('close', event => {

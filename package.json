@@ -19,6 +19,7 @@
     "test:back": "node scripts/test-back.cjs",
     "test:find": "node scripts/test-story-find.cjs",
     "test:look": "node scripts/test-site-look.cjs",
+    "test:design": "node scripts/test-design.cjs",
     "test:reading": "node scripts/test-line-voice.cjs && node scripts/test-reading-page.cjs && node scripts/test-person-thread.cjs",
     "test:maps": "node scripts/test-stage-moments.cjs && node scripts/test-map-original.cjs && node scripts/test-map-side.cjs && node scripts/test-map-tiles.cjs",
     "test:languages": "node scripts/test-languages.cjs",

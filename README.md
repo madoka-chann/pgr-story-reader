@@ -2,9 +2,17 @@
 
 [English](README.en.md)
 
-《战双帕弥什》剧情的网页阅读器：3D 章节目录、逐句播放的沉浸式舞台、连续阅读的小说模式、听书、搜索、书签和世界年表。界面有简中、繁中、日、韩、英五种语言。
+《战双帕弥什》剧情的网页阅读器。在浏览器里打开，手机和电脑都能用。
 
 > 这是玩家自己做的非官方项目，和库洛游戏没有关系。**仓库里没有游戏素材**，不含剧情正文、图片、音乐、配音和影片，也不提供下载。没有素材时，网站自动用一段自己写的示例章，可以直接跑起来改代码。
+
+## 有什么
+
+- **沉浸式**：像在游戏里一样逐句播放，有立绘、配音、选项和影片，能自动播放、快进和回顾。
+- **小说**：把一节剧情排成连续的正文，可以调字号、纸色和排版，也能听书。
+- **3D 目录和关卡地图**：按章节顺序往下走，读到哪里一眼看得到。
+- **找剧情**：按章节、人物、地点和台词搜索，能加书签，还有世界年表。
+- **五种语言**：简中、繁中、日、韩、英。界面能换，剧情能读一种，也能两种对照。
 
 ## 跑起来
 
@@ -58,7 +66,7 @@ npm run check:assets
 | 位置 | 内容 |
 | --- | --- |
 | `src/components/reader` | 小说和沉浸式的阅读界面（React） |
-| `engine/runtime` | 目录、地图、舞台演出 |
+| `engine/runtime` | 目录、地图、舞台演出。全站的颜色、圆角和动画在 `site-design.css` |
 | `engine/shell` | 网站外壳：剧情数据、书架、搜索和最底层的舞台。`ui.js`、`ui.css` 由 `engine/shell/ui` 构建，用 `pnpm install`、`pnpm build` |
 | `engine/i18n` | 界面译文 |
 | `sample` | 示例章 |
@@ -66,6 +74,14 @@ npm run check:assets
 | `clients` | Windows 和安卓客户端，打包要正式素材 |
 
 界面规矩在 [DESIGN.md](DESIGN.md)，产品约定在 [docs/product-rules.md](docs/product-rules.md)。
+
+## 一起来做
+
+发现问题就提 [issue](https://github.com/madoka-chann/pgr-story-reader/issues)，写清是哪一页、用的什么设备。想改代码的，在自己的分支上改完，跑过 `npm run check` 再提 PR，写明改了什么、哪些没试过。界面上的新字只写简中也行，在 PR 里说一声，译文可以一起补。
+
+## 贡献者
+
+<a href="https://github.com/madoka-chann/pgr-story-reader/graphs/contributors"><img src="https://contrib.rocks/image?repo=madoka-chann/pgr-story-reader" alt="贡献者头像"></a>
 
 ## 许可
 

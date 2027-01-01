@@ -10,7 +10,7 @@ import { placesIn } from './world-map.mjs';
 import './person-thread.mjs';
 import './site-music.mjs';
 import './site-news.mjs';
-import './ui-lab.mjs';
+import './panel-leave.mjs';
 
 (() => {
   'use strict';
@@ -281,7 +281,7 @@ import './ui-lab.mjs';
       }
       if(view==='roles')tools.append(tool('剧情目录','layers','map-link',()=>mode('tree'),'gd-role'));
       else tools.append(tool('角色剧情','users','roles',()=>mode('roles'),'gd-role'));
-      // 样片“收进菜单”用的键，平时不显示（ui-lab.css）。
+      // “收进菜单”那种摆法用的键，平时不显示（site-design.css）。
       if(view==='stage'){
         const turn=on=>{bar.toggleAttribute('data-more',on);more.setAttribute('aria-expanded',String(on));};
         const more=tool('更多','menu','more',()=>turn(!bar.hasAttribute('data-more')),'gd-more');

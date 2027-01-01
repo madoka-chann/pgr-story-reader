@@ -601,14 +601,13 @@ void main(){float h=(where_.y-base)/${SCALE.toFixed(2)},slot=clamp((h-span.x)/(s
     resize(w, h, r) { if (size.x === w && size.y === h && ratio === r) return; size.set(w, h); ratio = r; back.aspect.value = w / h; if (fitted) due = performance.now() + SETTLE; else fit(); },
     // `scene`: the picture of the storyboard at this place, from life-tree-board.mjs, or null. `ground` and `sill`: the
     // heights of the horizon beside the cards and of the card itself, from the top. `away`: the camera has stepped back.
-    render({ camera: from, time: now, cycle, region, line, reach, axis, horizon, yaw, sway, light, lights = [], behind = [], lamps: hung = null, rush, flash, inside = null, scene: tale = null, ground = .5, sill = .6, away = 0, readCount = 0, phone = false, resting = false, treeWay = '', treePace = 1, towerShade = 1 }) {
+    render({ camera: from, time: now, cycle, region, line, reach, axis, horizon, yaw, sway, light, lights = [], behind = [], lamps: hung = null, rush, flash, inside = null, scene: tale = null, ground = .5, sill = .6, away = 0, readCount = 0, phone = false, treeWay = '', treePace = 1, towerShade = 1 }) {
       if (disposed || renderer.getContext().isContextLost()) return;
       // Here and not on a timer: a canvas of a new size is empty until it is drawn.
       if (due && performance.now() >= due) fit();
-      // A device that cannot keep up gets fewer pixels, never fewer features. `resting`: the page draws seldom on purpose,
-      // so the time between two pictures says nothing about the device.
+      // A device that cannot keep up gets fewer pixels, never fewer features.
       const dt = now ? now - lastTime : 1;
-      if (now) { lastTime = now; slow = resting ? 0 : dt > .0215 && dt < 1.5 ? slow + Math.min(dt, .15) : Math.max(0, slow - dt * 2);
+      if (now) { lastTime = now; slow = dt > .0215 && dt < 1.5 ? slow + Math.min(dt, .15) : Math.max(0, slow - dt * 2);
         // Effects go first, then pixels. A display that runs at 30 frames keeps its pixels.
         if (slow > 1) {
           slow = 0;

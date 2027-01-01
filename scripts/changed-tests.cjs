@@ -8,7 +8,7 @@ const TABLE=[
   [/^(src|engine\/runtime)\//,['npm run build']],
   [/^(\.githooks\/|scripts\/(commit-rules|ui-check|ui-rules)\.cjs)/,['node scripts/test-commit-rules.cjs']],
   [/^scripts\/(check-leaks|test-leaks|check-quotes|shared-files)\.cjs$|^package(-lock)?\.json$/,['node scripts/check-leaks.cjs','node scripts/test-leaks.cjs']],
-  [/^(AGENTS|CLAUDE)\.md$|^docs\/|^ui-harness\.json$|^src\/components\/ui\/|^scripts\/(repo-rules|changed-tests|ui-lab-parts)\.cjs|\.css$/,['node scripts/repo-rules.cjs','node scripts/test-repo-rules.cjs']],
+  [/^(AGENTS|CLAUDE)\.md$|^docs\/|^scripts\/(repo-rules|changed-tests)\.cjs|\.css$/,['node scripts/repo-rules.cjs','node scripts/test-repo-rules.cjs']],
   [/^(docs|scripts\/test-|engine\/i18n)|\.md$|story-memory-data/,['npm run check:quotes']],
   [/^sample\/|^engine\/shell\/|^scripts\/(sample-release|missing-picture|own-text|release|serve|site-server|assemble)\.cjs/,['npm run test:sample']],
   [/^scripts\/private-path\.cjs/,['node scripts/test-private-path.cjs']],
@@ -34,7 +34,7 @@ const TABLE=[
   [/sound-prompt|useSpeech|BookPlayer|usePlayback|runtime\/(performance|integration)\.js/,['node scripts/test-ios-sound.cjs']],
   [/test-listen-follow|useSpeech|BookPlayer/,['npm run test:listen']],
   [/story-voices/,['node scripts/test-story-voices.cjs --browser']],
-  [/^engine\/runtime\/ui-lab|^scripts\/ui-lab|^src\/components\/ui\//,['node scripts/test-ui-lab.cjs']],
+  [/site-design|panel-leave/,['npm run test:design']],
   [/^src\/components\/reader\/(StoryStage|TurnTour|stage)|phone-screen/,['npm run test:browser','node scripts/test-browser.cjs reports/landscape --landscape']],
 ];
 // 要先开着一份预览，或者只给别的测试用。

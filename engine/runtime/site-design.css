@@ -1,56 +1,5 @@
-/* 样片的开关和各版样子，见 ui-lab.mjs。用户 2026-12-26 从四套里选定“细线”，网站一直穿着它；工作台自己的样子留着。 */
-.ul-lab{position:fixed;z-index:2147483000;left:0;top:42%;translate:0 -50%;font:14px/1.5 "Microsoft YaHei UI",system-ui,sans-serif;color:#eaf5fb;color-scheme:dark;letter-spacing:0;}
-.ul-lab button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:6px;background:#1b2b3a;min-height:36px;padding:0 12px;}
-html body .ul-lab button:not(#x,.ul-open,[aria-pressed=true]):hover{background:#2a4055;color:#eaf5fb;}
-html body .ul-lab button:is(.ul-open,[aria-pressed=true]):not(#x):hover{background:#ffc766;color:#1b1204;}
-.ul-lab button:focus-visible{outline:2px solid #67d9ff;outline-offset:1px;}
-.ul-lab .ul-open{position:absolute;left:0;top:50%;translate:0 -50%;writing-mode:vertical-rl;white-space:nowrap;min-height:0;padding:12px 5px;border-radius:0 7px 7px 0;background:#f7b84b;color:#1b1204;font-weight:600;letter-spacing:.15em;box-shadow:0 2px 10px #0008;}
-.ul-panel{margin-left:34px;width:min(300px,calc(100vw - 46px));max-height:80dvh;overflow:auto;box-sizing:border-box;padding:12px 14px;border-radius:9px;background:#0a141e;box-shadow:0 0 0 1px #47617a,0 12px 40px #000b;}
-.ul-panel[hidden]{display:none;}
-.ul-panel h3{margin:12px 0 6px;font-size:15px;font-weight:600;color:#fff;}
-.ul-panel p,.ul-panel small{display:block;margin:0;color:#a9bccb;font-size:13px;}
-.ul-panel small{margin-top:6px;}
-.ul-row{display:flex;flex-wrap:wrap;gap:6px;}
-.ul-row button[aria-pressed=true]{background:#f7b84b;color:#1b1204;font-weight:600;}
-/* 自己调 */
-.ul-try{position:relative;height:84px;margin-bottom:8px;overflow:hidden;border-radius:6px;background:#050b11;}
-.ul-try-card{position:absolute;inset:14px 14px 0 45%;display:grid;place-items:center;border-radius:6px 6px 0 0;background:#dfe9f0;color:#0f1a24;font-size:14px;animation:ul-come var(--go) both,ul-go var(--out) calc(var(--u-show) + .7s) forwards;}
-.ul-try-knob{position:absolute;left:18px;top:32px;width:44px;height:20px;border-radius:10px;background:#47617a;transition:background var(--tap);} .ul-try-knob::before{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:translate var(--tap);}
-.ul-try-knob[data-on]{background:#f7b84b;} .ul-try-knob[data-on]::before{translate:24px;}
-.ul-side{display:none;} .ul-lab:is([hidden],[data-held]),.ul-lab [hidden]{display:none!important;} .ul-place{margin-top:8px;}
-.ul-tune[hidden]{display:none;}
-/* 手机分区：只管手机的都在这一块里。写着“跟电脑”的是还没单独调过 */
-.ul-hand{margin:4px 0 14px;padding:8px 10px 10px;border:1px solid #6d89a3;border-radius:10px;background:#18304a;} .ul-hand h4{margin:0;font-size:15px;font-weight:600;color:#fff;} .ul-panel .ul-hand>small{margin:2px 0 6px;font-size:12px;}
-.ul-of[data-own] .ul-name::after{content:"单独调过";margin-left:8px;color:#f7b84b;font-size:11px;}
-.ul-lab .ul-of .ul-again:disabled{opacity:1;color:#a9bccb;font-size:11px;white-space:nowrap;cursor:default;}
-:is(.ul-tune,.ub-under) details{margin-top:8px;padding:0 10px;border:1px solid #47617a;border-radius:8px;background:#0e1c29;} :is(.ul-tune,.ub-under) details[open]{padding-bottom:6px;} :is(.ul-tune,.ub-under) details[open]>summary{margin-bottom:6px;border-bottom:1px solid #47617a;}
-:is(.ul-tune,.ub-under) summary{display:flex;align-items:center;justify-content:space-between;min-height:40px;cursor:pointer;font-weight:600;list-style:none;}
-:is(.ul-tune,.ub-under) summary::-webkit-details-marker{display:none;}
-:is(.ul-tune,.ub-under) summary[data-many]::before{content:attr(data-many);order:1;margin:0 10px 0 auto;color:#f7b84b;font-size:12px;font-weight:400;} :is(.ul-tune,.ub-under) summary::after{order:2;content:"";width:7px;height:7px;margin-right:4px;border:solid #a9bccb;border-width:0 1.5px 1.5px 0;rotate:45deg;translate:0 -2px;}
-:is(.ul-tune,.ub-under) details[open]>summary::after{rotate:225deg;translate:0 2px;}
-.ul-line{display:grid;grid-template-columns:36px minmax(0,1fr) 34px 44px;align-items:center;gap:0 8px;padding:4px 0 10px;}
-.ul-line .ul-name{grid-column:1/-1;font-size:14px;color:#eaf5fb;} .ul-line small{grid-column:1/-1;margin:0;font-size:12px;line-height:1.45;}
-.ul-lab .ul-line input[type=color]:not(#x):not(#x){appearance:none;box-sizing:border-box;width:36px;height:30px;padding:0;border:1px solid #6d89a3;border-radius:5px;background:none;cursor:pointer;}
-.ul-line input[type=color]::-webkit-color-swatch-wrapper{padding:0;} .ul-line input[type=color]::-webkit-color-swatch{border:0;border-radius:4px;} .ul-line input[type=color]::-moz-color-swatch{border:0;border-radius:4px;}
-.ul-line input[type=range]{width:100%;min-width:0;height:32px;margin:0;accent-color:#f7b84b;} .ul-line>.ul-name+input[type=range]{grid-column:1/3;}
-.ul-line output{font-size:12px;text-align:right;color:#a9bccb;font-variant-numeric:tabular-nums;}
-.ul-lab .ul-line .ul-again{min-height:28px;padding:0;background:none;font-size:12px;color:#f7b84b;}
-.ul-line .ul-name::before{content:"";display:none;width:6px;height:6px;margin-right:6px;border-radius:50%;background:#f7b84b;vertical-align:2px;} .ul-line[data-own] .ul-name::before{display:inline-block;}
-.ul-line input[type=number]{box-sizing:border-box;width:100%;height:28px;padding:0 2px;border:1px solid #2c4256;border-radius:5px;background:#050b11;color:#eaf5fb;font:12px/1 "Microsoft YaHei UI",system-ui,sans-serif;text-align:center;appearance:textfield;} .ul-line input[type=number]::-webkit-inner-spin-button{display:none;}
-.ul-part{grid-template-columns:minmax(0,1fr) 44px;} .ul-part .ul-name{grid-column:1;} .ul-part .ul-row{grid-column:1/-1;} .ul-part .ul-row{margin-top:6px;}
-:is(.ul-tune,.ub-under) textarea{box-sizing:border-box;width:100%;margin:8px 0;padding:8px;border:1px solid #47617a;border-radius:6px;background:#050b11;color:#eaf5fb;font:12px/1.5 Consolas,monospace;resize:vertical;}
-:is(.ul-tune,.ub-under) details>.ul-row{margin:8px 0;}
-.ul-said:empty{display:none;} .ul-said{color:#ffd591!important;} .ul-lab .ul-said button{min-height:0;margin-left:6px;padding:0 6px;background:none;color:#f7b84b;text-decoration:underline;}
-/* 手机竖着：靠在下面半屏，上面留着看效果；要看下面时挪上去 */
-@media(max-width:620px) and (orientation:portrait){
-  .ul-lab:has(>.ul-panel:not([hidden])){top:0;bottom:0;right:0;translate:none;pointer-events:none;} .ul-lab>*{pointer-events:auto;}
-  .ul-lab .ul-open{top:42%;}
-  .ul-panel{position:absolute;inset:auto 0 0;width:auto;margin:0;max-height:46dvh;padding:12px 16px max(12px,env(safe-area-inset-bottom));border-radius:12px 12px 0 0;overscroll-behavior:contain;}
-  .ul-lab[data-up] .ul-panel{inset:0 0 auto;border-radius:0 0 12px 12px;padding-top:max(12px,env(safe-area-inset-top));} .ul-lab[data-up] .ul-open{top:62%;}
-  .ul-side{display:inline-block;} .ul-panel>p{display:none;}
-}
-@media(pointer:coarse){.ul-lab button{min-height:44px;}.ul-lab .ul-open{min-height:0;padding:12px 3px;font-size:12px;}}
-
+/* 全站的样子：“细线”这一套（用户 2026-12-26 选定）。没有底板，只有字和线，选中的画一道红线。公共数值在“整套”一段，名字的意思见 DESIGN.md。
+   <html> 上的 data-* 由 scripts/site-server.cjs 写上。 */
 /* ===== 按钮 =====
    全站的键和阅读选项里的块读同一组变量。下面先是五个变量各版的值，再是哪里用它们。 */
 html:root[data-key]{--k-ink:#f4f6f7;--k-soft:#b0b8bf;--k-cell:transparent;--k-on:#f4f6f7;--k-on-ink:#0b0d10;--k-clip:none;--k-shade:none;--k-text:none;--k-blur:none;--k-gap:0px;}
@@ -496,12 +445,12 @@ html:root[data-kit=c][data-opt=c]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x
 
 /* ===== 整套 =====
    “细线”的数值都在这里，每样只写一次；下面和上面的规则只引用，不另写颜色和圆角。
-   名字的意思在 ui-lab-tokens.mjs。小条里的“自己调”改的就是这些；Claude Design 里那份元素库也是从这几行生成的（scripts/ui-lab-design.cjs）。
+   名字的意思见 DESIGN.md。
    规则：一套只有一种强调色、一种面板底，圆角只有键、面板、控件外框三档。 */
 html:root[data-sys=c]{--u-accent:#ff5a4f;--u-on-accent:#ffffff;--u-key:#ffffff00;--u-key-ink:#f4f6f7;--u-key-hover:#ffffff1f;--u-panel:#0d1115;--u-raise:#ffffff00;--u-lift:#ffffff14;--u-ink:#f4f6f7;--u-soft:#b0b8bf;--u-line:#ffffff2e;--u-off:#6f7a84;--u-box:#2a3037;--u-key-round:3.33px;--u-panel-round:5px;--u-box-round:3.33px;--u-cut:0px;--u-gap:5px;--u-knob:18px;--u-rail:3px;--u-blur:0px;--u-show:200ms;--u-hide:160ms;--u-slide:24px;--u-tap:160ms;--u-side:12px;--u-part:16px;--u-head:6px;--u-cell:8px;--u-row:5px;--u-filter:44px;--u-tab:44px;--u-tab-gap:2px;--u-col:232px;--u-face:68px;--u-cols:4;--u-cols-flat:4;--u-cols-up:2;--u-pic-round:3.33px;--u-cap-size:16px;--u-cap-gap:8px;}
 /* 圆角跟着四个数走：按钮、面板、外框、图。网站自己的样式里写成 var(--u-key-round,6px) 这样，没选设计时用后面那个数，选了就跟着换；新写的也照这样，不写死数字。
    有意不跟的：头像、单选点、地图上的灯本来就是正圆；开关和滑块的钮跟着“开关和滑块的样子”；地图上游戏原来的图；贴着屏幕边的整块面板，挨着边的角是直的。带 min() 的一行一行、小标签和提示条，太圆会切到字，所以到顶就停。
-   前面只写 data-opt、不写 data-sys 的那些固定圆角是更早的样片，选了哪一套都会被后面盖掉。 */
+   前面只写 data-opt、不写 data-sys 的那些固定圆角会被后面盖掉。 */
 html:root[data-sys]{--lab-map-round:min(var(--u-key-round),14px);}
 /* 网站原来是直角、没写圆角的几处 */
 html:root[data-sys] :is(.shell>.rail nav button,.shell .pager button,.reader-designs button):not(#x){border-radius:min(var(--u-key-round),16px);}
@@ -522,7 +471,7 @@ html:root[data-sys]{--lab-now:var(--sys-on);--lab-on-now:var(--sys-on-ink);--cut
 /* ===== 动画 =====
    同一类动作同样快慢：打开 --go，收起 --out，开关和变色 --tap。数是上面的 --u-show、--u-hide、--u-slide、--u-tap，缓急是 data-move。
    面板从哪边出来就往哪边收：贴边的整块滑进滑出（--go-far、--out-far），中间的窗口从 0.96 倍放大，再滑 --u-slide 的三分之一。演出、地图镜头、年表翻页不归这里管。
-   从页面上拿走的面板由 ui-lab.mjs 放回来收完，那时带 data-leaving。 */
+   从页面上拿走的面板由 panel-leave.mjs 放回来收完，那时带 data-leaving。 */
 html:root[data-sys]{--ease:cubic-bezier(.2,.8,.2,1);--ease-out:cubic-bezier(.4,0,1,1);--go:var(--u-show) var(--ease);--out:var(--u-hide) var(--ease-out);--tap:var(--u-tap) var(--ease);
   /* 整块走一大段的（贴边的面板、工具栏、换页）：路程长，久一点，一点就动、慢慢停。跟着上面两个数一起变。 */
   --ease-far:cubic-bezier(.32,.72,0,1);--far-in:calc(var(--u-show)*1.7);--far-out:calc(var(--u-hide)*1.7);--go-far:var(--far-in) var(--ease-far);--out-far:var(--far-out) var(--ease-far);}

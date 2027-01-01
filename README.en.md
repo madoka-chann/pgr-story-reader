@@ -2,9 +2,17 @@
 
 [简体中文](README.md)
 
-A web reader for the story of *Punishing: Gray Raven*: a 3D chapter directory, an immersive stage that plays line by line, a continuous novel mode, read-aloud, search, bookmarks and a world timeline. The interface comes in Simplified and Traditional Chinese, Japanese, Korean and English.
+A web reader for the story of *Punishing: Gray Raven*. It runs in the browser, on phones and on computers.
 
 > This is an unofficial fan project and is not affiliated with Kuro Games. **The repository contains no game assets**: no story text, pictures, music, voices or films, and no links to them. Without assets the site uses a short sample chapter written for this project, so you can run it and work on the code right away.
+
+## Features
+
+- **Immersive mode** plays the story line by line, as in the game, with character art, voices, choices and films. It has auto-play, fast-forward and a log.
+- **Novel mode** sets a section as continuous text. You can change the type size, paper colour and layout, or have it read aloud.
+- **3D directory and stage maps** follow the chapter order and show how far you have read.
+- **Search** covers chapters, characters, places and lines. There are also bookmarks and a world timeline.
+- **Five languages**: Simplified and Traditional Chinese, Japanese, Korean and English. You can switch the interface and read the story in one language or two side by side.
 
 ## Run it
 
@@ -43,6 +51,14 @@ Make sure that you have the right to use the assets you connect. Do not commit t
 
 - `npm run check` needs no assets. Run it before you open a pull request. GitHub runs the same checks.
 - `npm run check:assets` and the browser tests (`test:*`) need the full assets. The browser tests also need Edge and Playwright. If you have no assets, skip them and say so in the pull request.
+
+## Contributing
+
+Report problems in the [issues](https://github.com/madoka-chann/pgr-story-reader/issues) and say which page and device you used. To change code, work on your own branch, run `npm run check`, then open a pull request that says what you changed and what you did not test.
+
+## Contributors
+
+<a href="https://github.com/madoka-chann/pgr-story-reader/graphs/contributors"><img src="https://contrib.rocks/image?repo=madoka-chann/pgr-story-reader" alt="Contributors"></a>
 
 ## License
 

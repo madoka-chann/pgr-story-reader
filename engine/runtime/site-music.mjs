@@ -13,7 +13,7 @@ let place = null, cue = null, coming = null, audio = null, blob = '', turn = 0, 
 const films = new Set();
 
 const loud = film => film.isConnected && !film.paused && !film.ended && !film.muted && film.volume > 0;
-// 工作台里的预览是框里的页面，好几个一起开，都不出声。
+// 嵌在别的网页里时不出声。
 const wanted = () => on && loaded && window === parent && !document.hidden && body.dataset.pgrView === 'home' && data() && ![...films].some(loud) ?
   place === null ? data().login : data().maps[place] || data().main : null;
 

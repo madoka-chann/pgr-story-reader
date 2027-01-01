@@ -1,4 +1,4 @@
-/* 样片：手机上的搜索，三种摆法。结构见 story-find-phone.mjs。只在 .sfd[data-phone] 里起作用，电脑上没有。 */
+/* 手机上的搜索，三种摆法。结构见 story-find-phone.mjs。只在 .sfd[data-phone] 里起作用，电脑上没有。 */
 .sfd[data-phone]{inset:var(--sfd-above,0) 0 var(--sfd-under,0);height:auto;}
 .sfd[data-phone] .sfd-box{animation:none;}
 .sfd[data-phone] .sfd-top{padding:4px 4px 4px 14px;}
@@ -38,7 +38,7 @@ body[data-find][data-find][data-find-phone] .pgr-notices:not(#x){--notice-low:12
 /* 点一句以后的几个键：窄屏放得下，放不下时先收图标 */
 .sfd[data-phone] .sfd-tools{max-width:100%;} .sfd[data-phone] .sfd-row:not(:has(>.sfd-card)) .sfd-tools button{flex:1 1 auto;justify-content:center;min-width:44px;padding:0 9px;}
 @media(max-width:480px){.sfd[data-phone] .sfd-tools:has(button:nth-child(4):not([hidden])) svg{display:none;}}
-/* 从哪边出来就往哪边收。快慢和距离是全站同一份，见 ui-lab.css 的“动画” */
+/* 从哪边出来就往哪边收。快慢和距离是全站同一份，见 site-design.css 的“动画” */
 .sfd-sheet{transition:opacity var(--go-far),display var(--go-far) allow-discrete;} .sfd-sheet-in{transition:transform var(--go-far);}
 .sfd .sfd-sheet[hidden]{opacity:0;pointer-events:none;transition:opacity var(--out-far),display var(--out-far) allow-discrete;} .sfd-sheet[hidden] .sfd-sheet-in{transform:var(--sheet-from);transition:transform var(--out-far);}
 .sfd-sheet{--sheet-from:translateY(100%);}
@@ -50,7 +50,7 @@ body[data-find][data-find][data-find-phone] .pgr-notices:not(#x){--notice-low:12
 .sfd-sheet .sfd-looks{order:-1;margin-block:6px 10px;} .sfd-sheet .sfd-tabs{margin-block:6px 4px;}
 .sfd .sfd-sheet button:is(.sfd-read,.sfd-marks-key){order:0;display:flex;align-items:center;gap:10px;min-height:52px;margin:0!important;padding:0 2px;border-top:1px solid var(--lab-line);border-radius:0;color:var(--lab-ink);font-size:16px;}
 .sfd .sfd-sheet .sfd-read span:last-child{font-size:0;} .sfd-sheet .sfd-read span:last-child::before{content:attr(data-whole);font-size:16px;}
-/* 开关、几选一的样子在 ui-lab.css 的“控件成套”，和阅读选项是同一份 */
+/* 开关、几选一的样子在 site-design.css 的“控件成套”，和阅读选项是同一份 */
 .sfd-read i{display:none;} .sfd-sheet .sfd-read i{display:block;order:1;flex:none;} .sfd-sheet :is(.sfd-read,.sfd-marks-key)>svg{display:none;} .sfd-sheet .sfd-read span{flex:1;}
 .sfd-sheet .sfd-marks-key::after{content:"";width:8px;height:8px;margin:0 8px 0 auto;border:solid var(--lab-soft);border-width:2px 2px 0 0;rotate:45deg;}
 .sfd .sfd-sheet .sfd-conds{display:flex;flex:none;order:3;flex-direction:column;align-items:stretch;gap:0!important;margin:0;overflow:visible;}

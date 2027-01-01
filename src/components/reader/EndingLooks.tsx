@@ -5,7 +5,7 @@ import { StyledLine } from "./ScriptLine";
 import { ControlIcon } from "./ControlIcon";
 import type { Ending, Followed, Place, Reading } from "./library/model";
 
-/* 章末页的另外三种样子，在工作台的“章末回顾”里换，等用户挑。挑定以后留一种，别的连同开关一起删。 */
+/* 章末页的另外三种样子，用 <html data-end> 换，还没选定。挑定以后留一种，别的连同开关一起删。 */
 
 type Props={kind:string; ctx:Reading; place:Place; ending:Ending; screen:boolean; forward:()=>unknown; back:()=>void};
 

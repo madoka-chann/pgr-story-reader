@@ -25,7 +25,7 @@ function read(list) {
 function visit(value) { try { sessionStorage.setItem(VISIT, value); return true; } catch { return false; } }
 /** 这次进来还要不要弹。 */
 function due() {
-  // 工作台里的预览是框里的页面，好几个一起开，不弹。
+  // 嵌在别的网页里时不弹。
   if (!latest || window !== parent) return false;
   let mark = null;
   try { mark = sessionStorage.getItem(VISIT); } catch { /* 下面按存不了算 */ }
@@ -85,7 +85,7 @@ const updates = day => el('article', 'pn-day', el('h3', '', dateOf(day.date)), .
 function open(all = true) {
   if (document.querySelector('dialog.pgr-news[open]')) return;
   const dialog = el('dialog', 'pgr-news'), title = el('h2'), list = el('div', 'pn-list'), keys = el('div', 'pn-keys'), before = document.activeElement;
-  // 关掉和拿走一起做，不等浏览器的 close 事件。Esc 走 close 事件。只做一次：拿走后 ui-lab.mjs 会放回来收起，不能再碰。
+  // 关掉和拿走一起做，不等浏览器的 close 事件。Esc 走 close 事件。只做一次：拿走后 panel-leave.mjs 会放回来收起，不能再碰。
   let off = false;
   const gone = () => { if (off) return; off = true; dialog.remove(); before?.focus({ preventScroll: true }); };
   const close = () => { try { dialog.close(); } finally { gone(); } }, done = () => key('pn-main', '', close, '知道了');

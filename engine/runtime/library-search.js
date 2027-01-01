@@ -145,8 +145,7 @@ const FINDER = STORY_FINDER;
   const returning=at=>Boolean(trip&&!trip.from&&endTrip(at.book,at.section));
   // / and Ctrl+K open it on every page. This listener stands before those of the pages.
   window.addEventListener('keydown',event=>{
-    // 样片写字的小框（.um-card）自己管按键；选定样片后和 ui-lab 一起删
-    if(live&&!event.target.closest?.('.um-card')){live.key(event);return;}
+    if(live){live.key(event);return;}
     const quick=(event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k';
     if(event.isComposing||event.altKey||!quick&&(event.key!=='/'||event.ctrlKey||event.metaKey)||
       event.target.closest?.('input,textarea,select,[contenteditable=true]')||document.querySelector('dialog[open],pgr-dialog[open]'))return;

@@ -49,7 +49,7 @@ jobs:
         run: node scripts/test-commit-rules.cjs
       - name: 仓库规矩
         if: ${{ !cancelled() }}
-        run: node scripts/repo-rules.cjs ${{ github.ref_name == 'main' && '--main' || '' }} && node scripts/test-repo-rules.cjs
+        run: node scripts/repo-rules.cjs && node scripts/test-repo-rules.cjs
       - name: 用示例章构建和检查
         if: ${{ !cancelled() }}
         run: npm run build -- --sample && npm run test:sample

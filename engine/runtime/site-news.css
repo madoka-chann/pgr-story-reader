@@ -1,4 +1,4 @@
-/* 公告（site-news.mjs）。弹窗和公告板是同一个框，在哪一页都能开，所以不挂在目录下面。打开和收起的动作在 ui-lab.css。 */
+/* 公告（site-news.mjs）。弹窗和公告板是同一个框，在哪一页都能开，所以不挂在目录下面。打开和收起的动作在 site-design.css。 */
 html:root dialog.pgr-news:not(#x){box-sizing:border-box;width:min(456px,100% - 32px);max-width:none;height:fit-content;max-height:min(620px,100dvh - 32px);margin:auto;padding:0;border:1px solid var(--u-line);overflow:hidden;color-scheme:dark;border-radius:var(--u-panel-round);background:rgb(from var(--u-panel) r g b/max(alpha,.96));color:var(--u-ink);box-shadow:var(--lab-shadow);font:400 15px/1.7 var(--lab-font);letter-spacing:0;text-align:start;}
 /* 旧浏览器不认 rgb(from …)，不补这一条底就是透的 */
 @supports not (color:rgb(from red r g b)){html:root dialog.pgr-news:not(#x){background:var(--u-panel);}}

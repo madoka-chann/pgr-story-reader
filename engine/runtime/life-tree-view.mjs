@@ -513,7 +513,7 @@ export function mountLifeTree({ shell, ctx, stats, state = {}, openStory, openBo
     // The timeline is read along the trunk of the Tree of Life, which turns as the reader moves through the ages.
     const past = view.era > .5, trunk = past && { ...line, coil: null, current: view.time * 16, step: .3, count: 0, part: view.time };
     stage?.render({ camera, time: now / 1000, cycle: past ? 2 : cycle, region: past ? era_?.scene || 'weiyang' : regionPicture(seen_.regionId), line: trunk || line, reach: Math.max(.01, mix(coil ? coil.far * 1.2 : layout.phone ? 11 : 15, line.count * 2.4, k) * dim * (1 - .97 * Math.max(scene?.back || 0, view.gate ? smooth(0, .4, view.dive) : 0))), axis: view.axis, horizon, yaw: view.yaw, sway: Math.sin(now / 5200) * .035, light: past ? era_?.light : moodOf(seen_) || moodOf(selected), scene, lights: past ? [] : lights, behind: past ? [] : behind, lamps: lampsNow(line), rush: rush * near * (across ? .5 : 1), flash: across ? 0 : view.flash, inside: gated(selected) ? view.gate ? Math.max(.001, view.dive) : 0 : null,
-      ground: (layout.sill - layout.card * (layout.phone ? .33 : .16)) / size.h, sill: layout.sill / size.h, away: scene?.back || 0, phone: layout.phone, resting: Boolean(window.PGRResting), treeWay: past ? '' : treeWay, treePace, towerShade, readCount: cycle === 3 ? 0 : cycles[cycle].nodes.filter(node => node.status === 'complete').length });
+      ground: (layout.sill - layout.card * (layout.phone ? .33 : .16)) / size.h, sill: layout.sill / size.h, away: scene?.back || 0, phone: layout.phone, treeWay: past ? '' : treeWay, treePace, towerShade, readCount: cycle === 3 ? 0 : cycles[cycle].nodes.filter(node => node.status === 'complete').length });
   }
 
   // --- Selection ---
