@@ -517,12 +517,14 @@ void main(){float h=(where_.y-base)/${SCALE.toFixed(2)},slot=clamp((h-span.x)/(s
     if (fruits || !story) return;
     const COLS = 6, urls = fruit().slice(0, COLS * COLS); if (!urls.length) { fruits = new Points(); return; }
     const sheet = document.createElement('canvas'); sheet.width = sheet.height = COLS * 192; const g = sheet.getContext('2d'), texture = new Texture(sheet); texture.colorSpace = SRGBColorSpace;
-    // The sheet goes to the graphics card once for a batch of covers, not once for each.
+    // Decoded in the background and one at a time. Drawn from an <img>, all of them are decoded by the page in one frame.
     let batch = 0; const send = () => { batch = 0; if (disposed) return; texture.needsUpdate = true; onChange(); };
-    urls.forEach(async (url, i) => {
-      const img = new Image(); img.src = url; try { await img.decode(); } catch { return; }
-      const side = Math.min(img.naturalWidth, img.naturalHeight * 1.5), high = side / 1.5; g.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - high) / 2, side, high, i % COLS * 192 + 2, Math.floor(i / COLS) * 192 + 34, 188, 124); batch ||= setTimeout(send, 250);
-    });
+    (async () => {
+      for (const [i, url] of urls.entries()) {
+        const img = await fetch(url).then(file => file.blob()).then(file => createImageBitmap(file)).catch(() => null); if (disposed) return; if (!img) continue;
+        const side = Math.min(img.width, img.height * 1.5), high = side / 1.5; g.drawImage(img, (img.width - side) / 2, (img.height - high) / 2, side, high, i % COLS * 192 + 2, Math.floor(i / COLS) * 192 + 34, 188, 124); img.close(); batch ||= setTimeout(send, 250);
+      }
+    })();
     // Places on the crown, apart from each other and from the trunk, the outer ones first.
     const from = story.points(5000, random), kept = [];
     for (let i = 0; i < from.length && kept.length < 46; i += 3) { const p = [from[i], from[i + 1], from[i + 2]]; if (p[1] > 250 && p[1] < 560 && Math.hypot(p[0], p[2]) > 60 && kept.every(q => Math.hypot(q[0] - p[0], q[1] - p[1]) > 52)) kept.push(p); }
@@ -531,11 +533,12 @@ void main(){float h=(where_.y-base)/${SCALE.toFixed(2)},slot=clamp((h-span.x)/(s
     fruits = new Points(shape, new ShaderMaterial({ uniforms, transparent: true, depthTest: false, depthWrite: false,
       vertexShader: 'attribute vec2 own;uniform vec4 aim[4];uniform float ripe,height,time;varying vec2 cell;varying float k;void main(){vec4 q=aim[0]*position.x+aim[1]*(position.y-14.-3.*sin(time*.8+own.y*40.))+aim[2]*position.z+aim[3];gl_Position=q;k=smoothstep(own.y*.8,own.y*.8+.2,ripe);cell=vec2(mod(own.x,6.),floor(own.x/6.));gl_PointSize=height*.088*k*(.75+.5*fract(own.y*7.3));}',
       fragmentShader: 'uniform sampler2D sheet;varying vec2 cell;varying float k;void main(){vec2 p=gl_PointCoord,q=abs(p-.5)-vec2(.30,.20);float d=length(max(q,0.))+min(max(q.x,q.y),0.);if(d>.2)discard;vec2 in_=(p-.5)/vec2(.60,.40)+.5;vec3 c=texture2D(sheet,vec2((cell.x+.0104+in_.x*.979)/6.,1.-(cell.y+.177+in_.y*.646)/6.)).rgb;float face=smoothstep(.006,-.006,d),rim=smoothstep(.022,.010,abs(d-.008));vec3 gold=vec3(1.5,.92,.36);gl_FragColor=vec4(c*face*.85+gold*(rim*.8+exp(-max(d,0.)*24.)*.34*(1.-face)),max(face,max(rim,exp(-max(d,0.)*24.)*.4)))*k;}' }));
-    fruits.frustumCulled = false; fruits.renderOrder = 4; fruits.visible = false; scene.add(fruits); ready(fruits);
+    fruits.frustumCulled = false; fruits.renderOrder = 4; scene.add(fruits); ready(fruits);
   }
   // A model that waits behind the scenes is prepared there, so that its first picture does not stall the way across.
+  // One in sight too: parts of it may come later, as the debris around the tower does when it first turns red.
   function ready(holder) {
-    if (disposed || holder.visible) return;
+    if (disposed) return;
     const before = renderer.getRenderTarget(); renderer.setRenderTarget(composer.readBuffer);
     renderer.compileAsync(holder, camera, scene).catch(() => {}); renderer.setRenderTarget(before);
   }

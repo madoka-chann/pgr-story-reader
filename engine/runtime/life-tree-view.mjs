@@ -725,9 +725,7 @@ export function mountLifeTree({ shell, ctx, stats, state = {}, openStory, openBo
   function moodOf(node) {
     if (moods.has(node)) return moods.get(node);
     moods.set(node, null);
-    // Decoded first: drawing a cover that is not makes the page wait for it in the middle of a scroll.
-    const img = new Image(), src = coverOf(node, img, async () => {
-      await img.decode().catch(() => {});
+    const img = new Image(), src = coverOf(node, img, () => {
       const c = el('canvas'); c.width = c.height = 14;
       const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, 14, 14);
       const d = x.getImageData(0, 0, 14, 14).data, sum = [0, 0, 0]; let weight = 0;
