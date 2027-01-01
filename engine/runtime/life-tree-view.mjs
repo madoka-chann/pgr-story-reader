@@ -715,10 +715,20 @@ export function mountLifeTree({ shell, ctx, stats, state = {}, openStory, openBo
   }
 
   // --- Region name behind the cards ---
+  // Width in em, with `gap` between the letters. Chinese names have two letters, an English word has ten.
+  const ruler = document.createElement('canvas').getContext('2d');
+  const wide = (text, gap) => ruler.measureText(text).width / 100 + ([...text].length - 1) * gap;
   function showPlate() {
     const region = cycles[cycle].regions.find(item => item.id === selected.regionId);
     const next = el('h2', 'lt-plate lt-plate-on', el('strong', '', region.name), region.range && region.range !== region.name && el('span', '', region.range), region.subtitle && el('span', '', region.subtitle));
+    ruler.font = `900 100px ${getComputedStyle(root).fontFamily}`;
+    next.style.setProperty('--long', Math.max(...region.name.split(/\s+/).map(word => wide(word, .2))).toFixed(2));
     plate.replaceWith(next); plate = next;
+    // The letters come in from far apart only where that fits on one line. Otherwise they would be cut, or change lines on the way.
+    const name = next.firstChild, size = parseFloat(getComputedStyle(name).fontSize); next.classList.toggle('lt-plate-long', size * wide(region.name, .9) > next.clientWidth - 24);
+    // A name of several lines also has to fit between the bars.
+    const over = [...next.children].reduce((sum, part) => sum + part.offsetHeight, 0) - next.clientHeight;
+    if (over > 0) name.style.fontSize = `${Math.floor(size * (1 - over / name.offsetHeight))}px`;
   }
   // The main colour of a chapter's cover, for the light in the scene. Strong colours count for more than grey.
   const moods = new Map();

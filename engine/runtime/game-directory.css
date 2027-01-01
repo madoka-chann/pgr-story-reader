@@ -194,15 +194,17 @@ dialog:has(.gd-shell) .dialoghead, #dialog:has(.gd-shell) .dialoghead { display:
 .gd-shell .lt-root .lt-cards .lt-small:focus-visible { outline-width:1px; }
 
 /* Region name: passes in front of the picture when the reader crosses into a region, then clears */
-.lt-plate { position:absolute; z-index:2; left:0; right:var(--lt-right,0px); top:var(--lt-top,80px); bottom:var(--lt-low,90px); display:grid; align-content:center; justify-items:center; pointer-events:none; text-align:center; opacity:0; background:linear-gradient(transparent,#03070dcc 28% 72%,transparent); }
+.lt-plate { --side:12px; --fit:calc((100cqw - var(--lt-right,0px) - var(--side)*2)/var(--long,1)); position:absolute; z-index:2; left:0; right:var(--lt-right,0px); top:var(--lt-top,80px); bottom:var(--lt-low,90px); padding:0 var(--side); display:grid; grid-template-columns:minmax(0,1fr); align-content:center; justify-items:center; pointer-events:none; text-align:center; opacity:0; background:linear-gradient(transparent,#03070dcc 28% 72%,transparent); }
 .lt-plate-on { animation:lt-plate-in 1.5s both; }
-.lt-plate strong { font-size:min(24cqh,19cqw); line-height:1.1; font-weight:900; letter-spacing:.2em; margin-right:-.2em; color:#fff; }
+.lt-plate strong { font-size:min(24cqh,19cqw,var(--fit)); word-break:keep-all; line-height:1.1; font-weight:900; letter-spacing:.2em; margin-right:-.2em; color:#fff; }
 .lt-plate-on strong { animation:lt-plate 1.5s cubic-bezier(.16,1,.3,1) both; }
-.lt-plate span { font-size:clamp(14px,2.2cqh,19px); color:#d6e6f0; }
+.lt-plate span { font-size:clamp(14px,2.2cqh,19px); color:#d6e6f0; text-wrap:balance; }
 .lt-plate span:nth-of-type(1) { font-weight:700; color:var(--lt-now); }
 .lt-far .lt-plate { display:none; }
 @keyframes lt-plate-in { 0%,100% { opacity:0; } 14%,66% { opacity:1; } }
 @keyframes lt-plate { from { letter-spacing:.9em; margin-right:-.9em; } }
+@keyframes lt-plate-near { from { scale:.96; } }
+.lt-plate-long strong { animation-name:lt-plate-near; }
 
 /* The way between the cycles. Its light covers the picture and fades out above the buttons. */
 .lt-pass { position:absolute; z-index:3; inset:0; pointer-events:none; }
@@ -545,7 +547,7 @@ html[data-coil=a] { --lt-coil:a; } html[data-coil=b] { --lt-coil:b; }
   .gd-shell .lt-root .lt-tool { width:44px; padding:0; } .gd-shell .lt-root .lt-tool > span { display:none; }
   .lt-search { top:64px; }
   .lt-group { font-size:17px; gap:8px; } .lt-group span { font-size:12.5px; }
-  .lt-plate strong { font-size:27cqw; }
+  .lt-plate strong { font-size:min(27cqw,var(--fit)); }
   .lt-dock { grid-template-columns:44px 0 minmax(0,1fr) 0 44px; column-gap:4px; row-gap:8px; padding:0 14px calc(10px + env(safe-area-inset-bottom)); }
   .lt-tags { font-size:13px; }
   .lt-head h3 { --size:clamp(26px,8.2cqw,36px); --beside:136px; }
