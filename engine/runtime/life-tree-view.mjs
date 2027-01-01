@@ -44,8 +44,6 @@ const RANGE = 13, BASE_PITCH = .07;
 const PLAY = 8;
 // Chapters on either side of the current one whose covers are fetched before they come into view.
 const AHEAD = 7;
-// What happens again in the second cycle, and the chapter of the first that told it before.
-const AGAIN = { 35: '20', 36: '31' };
 const CYCLES = { 1: '一周目', 2: '二周目', 3: '番外' }, REALMS = [1, 2, 3];
 
 
@@ -230,7 +228,7 @@ export function mountLifeTree({ shell, ctx, stats, state = {}, openStory, openBo
     return img;
   }
   function card(node) {
-    const theatre = theatres.indexOf(node) + 1, done = percentOf(node), cover = picture(''), first = node.cycle === 2 && AGAIN[node.code] && cycles[1].nodes.find(other => other.code === AGAIN[node.code])?.coverUrl, art = el('span', 'lt-card-art', cover, first && picture(first, 'lt-echo'), done > 0 && el('i', 'lt-card-read'));
+    const theatre = theatres.indexOf(node) + 1, done = percentOf(node), cover = picture(''), art = el('span', 'lt-card-art', cover, done > 0 && el('i', 'lt-card-read'));
     const box = button(`lt-card ${node.isMain ? 'lt-main' : 'lt-strip'}`, '', event => {
       if (moved) return;
       if (node === selected && !view.wide) goIn(node); else if (view.wide) { select(node); setWide(false); } else select(node, { focus: event.detail === 0 });

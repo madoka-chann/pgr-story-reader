@@ -208,8 +208,6 @@ dialog:has(.gd-shell) .dialoghead, #dialog:has(.gd-shell) .dialoghead { display:
 .lt-pass { position:absolute; z-index:3; inset:0; pointer-events:none; }
 .lt-pass > * { position:absolute; opacity:0; }
 .lt-days { position:absolute; z-index:3; left:2.5cqw; top:calc(var(--lt-top,80px) + 2cqh); margin:0; pointer-events:none; opacity:0; transition:opacity .3s; font-size:clamp(26px,min(7cqh,7.5cqw),64px); line-height:1.2; font-weight:800; font-variant-numeric:tabular-nums; color:#fff; text-shadow:0 2px 16px #000c; } .lt-days.lt-on { opacity:1; }
-/* What happens a second time: the first cover shows faintly through the new one. */
-.lt-card-art .lt-echo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.30; mix-blend-mode:screen; filter:grayscale(.7); -webkit-mask:linear-gradient(100deg,#000 8%,transparent 62%); mask:linear-gradient(100deg,#000 8%,transparent 62%); }
 .lt-pass-year,.lt-pass-words { left:0; right:var(--lt-right,0px); text-align:center; }
 .lt-pass-year { top:calc(var(--lt-top,80px) + 3cqh); font-size:clamp(30px,7cqh,64px); line-height:1.2; font-weight:800; color:#fff; text-shadow:0 0 34px var(--lt-now),0 2px 14px #000c; }
 .lt-pass-words { top:42%; translate:0 -50%; display:grid; gap:6px; color:#122136; }
