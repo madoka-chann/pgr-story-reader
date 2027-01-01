@@ -123,7 +123,10 @@ async function main(){
     },
   });
   const bad=[];
-  await Promise.all(Object.entries(runs).filter(([name])=>!process.env.PGR_TEST_ONLY||process.env.PGR_TEST_ONLY.split(',').some(part=>name.includes(part))).map(async([name,run])=>{try{await run();console.log('通过',name);}catch(error){bad.push(name);console.log('没过',name,String(error.stack).slice(0,500));}}));
+  // 每项都要开一个立体的首页。十项一起开，电脑忙不过来就会等过头，所以同时只跑四项。
+  const queue=Object.entries(runs).filter(([name])=>!process.env.PGR_TEST_ONLY||process.env.PGR_TEST_ONLY.split(',').some(part=>name.includes(part)));
+  const work=async()=>{for(let next;next=queue.shift();){const [name,run]=next;try{await run();console.log('通过',name);}catch(error){bad.push(name);console.log('没过',name,String(error.stack).slice(0,500));}}};
+  await Promise.all([work(),work(),work(),work()]);
   await Promise.all([strict.close(),free.close()]);server?.close();
   assert.deepEqual(bad,[]);
 }

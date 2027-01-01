@@ -45,6 +45,8 @@ const {LOOK}=require('./site-server.cjs');
     const wrong=[];
     await Promise.all([[390,844],[360,740],[768,1024]].map(async([width,height])=>{
       const context=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true}),p=await context.newPage(),errors=[];p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.message));
+      // 头一次放音乐时会说一声，量排版时先当作听过
+      await p.addInitScript(()=>{localStorage.setItem('pgr-music-told','1');});
       const top=()=>p.frames().find(f=>f!==p.mainFrame()&&f.url().startsWith(url))||p.mainFrame();
       for(const id of ['pgr-1001','pgr-1010','pgr-1031','pgr-1042']){
         await p.goto(url+'/book/'+id);await p.waitForTimeout(600);let f=top();await f.locator('.sd-original .sd-heading h2').waitFor();await p.waitForTimeout(700);f=top();
@@ -65,6 +67,9 @@ const {LOOK}=require('./site-server.cjs');
           // 电脑忙的时候菜单收得慢，没摆好就再量；三秒还不对才算错
           let found=await look();for(let i=0;found.length&&i<12;i++){await p.waitForTimeout(250);found=await look();}
           if(found.length)wrong.push(width+' '+id+' '+lay+': '+found.join('、'));
+          // 提示条出来时，底下那排键都还点得到
+          const hidden=await f.evaluate(async()=>{const close=window.PGRNotice.show('背景音乐已开启，点右上角的声音图标可以关掉。');await new Promise(done=>setTimeout(done,350));const own=document.querySelector('.pgr-notice:not([data-leaving])').getBoundingClientRect(),out=[...document.querySelectorAll('.gd-top button')].filter(e=>{const r=e.getBoundingClientRect();return e.checkVisibility()&&r.width>1&&r.left<own.right&&r.right>own.left&&r.top<own.bottom&&r.bottom>own.top}).map(e=>e.getAttribute('aria-label')||e.innerText);close(true);return out;});
+          if(hidden.length)wrong.push(width+' '+id+' 提示条压住 '+hidden.join('、'));
         }
       }
       assert.deepEqual(errors,[]);await context.close();
@@ -106,7 +111,8 @@ const {LOOK}=require('./site-server.cjs');
           const over=(a,b)=>[0,1,2].map(i=>a[i]*a[3]+b[i]*(1-a[3])),out=[];
           for(const box of document.querySelectorAll(where))for(const e of [box,...box.querySelectorAll('*')]){
             if(![...e.childNodes].some(n=>n.nodeType===3&&n.data.trim())||!e.checkVisibility({visibilityProperty:true,opacityProperty:true})||e.closest('.so-papers,.so-try,:disabled,.sfd-face,kbd,.key-face')||e.getBoundingClientRect().width<2||getComputedStyle(e).fontSize==='0px')continue;
-            const stack=[];let solid;for(let n=e;n;n=n.parentElement){const s=getComputedStyle(n),b=rgba(s.backgroundColor);if(b[3]>.02)stack.push(b);if(b[3]>.6){solid=true;break}if(s.backgroundImage!=='none')break}
+            // 半透明的底要接着往下找，到不透明的那层为止；垫着图片就按中灰算
+            const stack=[];let solid=false;for(let n=e;n;n=n.parentElement){const s=getComputedStyle(n),b=rgba(s.backgroundColor);if(b[3]>.02)stack.push(b);solid||=b[3]>.6;if(b[3]>.98||s.backgroundImage!=='none')break}
             if(!solid)continue;let back=[90,90,90];for(const b of stack.reverse())back=over(b,back);
             const ink=over(rgba(getComputedStyle(e).color),back),[x,y]=[light(ink),light(back)].sort((a,b)=>b-a),ratio=(x+.05)/(y+.05);if(ratio<4)out.push(e.textContent.trim().slice(0,10)+' '+ratio.toFixed(1));
           }
