@@ -307,6 +307,8 @@ async function assemble({scripts,styles,directory},read,reader,voiceChapters={},
   }
   // Which music plays on the directory and on each map (site-music.mjs) comes with the data of the maps.
   if (music?.site) moved.push("window.PGRSiteMusicData="+JSON.stringify(music.site)+";\n");
+  // The clips of the reading guide (guide-modes.mjs).
+  if (music?.guide) moved.push("window.PGRGuideClips="+JSON.stringify(music.guide)+";\n");
   if (directory) buildAsset(directory,Buffer.from([(await read(directory)).toString("utf8").trimEnd(),...moved].join("\n;\n")));
   for (const key of editable) if (!seen.has(key)) throw Error("Runtime module missing: "+key);
   return {built,files,retired,screen,language,texts,version:digest([...files.keys()].join("\n"))};

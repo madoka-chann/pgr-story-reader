@@ -1,6 +1,7 @@
 // 阅读指南：在真的首页上带着走一遍，整页压暗，只亮着正在说的那一处。样子在 game-directory.css。
 // 是模态对话框：焦点出不去，按键也不传到后面的目录。
 import { GUIDE } from './reading-guide.mjs';
+import { modesOf } from './guide-modes.mjs';
 import { STATION } from './story-station-meta.mjs';
 
 function stepsOf() {
@@ -24,7 +25,7 @@ export function openTour({ root, el, button, icon, opener, find, around, picture
   sheet.setAttribute('aria-hidden', 'true'); shade.setAttribute('fill-rule', 'evenodd'); sheet.append(shade, marks);
   const words = el('div', 'lt-tour-words');
   dialog.append(back, sheet, words);
-  let at = 0;
+  let at = 0, modes = null;
   const go = to => { if (to >= steps.length) close(); else if (to >= 0 && to !== at) { at = to; show(); } };
   const seen = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== 'hidden' ? node : null;
   // 要照亮的地方。收在菜单里的入口换成菜单按钮。
@@ -33,10 +34,14 @@ export function openTour({ root, el, button, icon, opener, find, around, picture
     const step = steps[at], next = button('lt-tour-next', '', () => go(at + 1), el('span', '', at === steps.length - 1 ? '知道了' : '下一步'), icon('next', 18));
     const prior = at > 0 && button('lt-tour-back', '', () => go(at - 1), el('span', '', '上一步'));
     const skip = at < steps.length - 1 && button('lt-tour-skip', '', () => close(), el('span', '', '跳过'));
+    modes?.stop(); modes = step.modes ? modesOf({ el, button, icon, modes: step.modes }) : null;
     const said = el('div', 'lt-tour-said', el('p', 'lt-tour-part', step.part),
       ...step.items.map(([name, text]) => el('section', '', el('h2', '', name), el('p', '', text))),
+      modes?.node,
       at === steps.length - 1 && el('p', 'lt-tour-credit', `阅读顺序参考自${STATION.name}（${STATION.author}），感谢整理。`));
-    said.setAttribute('aria-live', 'polite');
+    // 读法会自己往下换，换一次念一遍太吵。
+    said.setAttribute('aria-live', modes ? 'off' : 'polite');
+    dialog.toggleAttribute('data-modes', Boolean(modes));
     words.replaceChildren(said, el('div', 'lt-tour-keys', ...[prior, next, skip].filter(Boolean)));
     const src = step.picture && picture(step.picture);
     if (src) back.style.backgroundImage = `url("${src}")`;
@@ -116,7 +121,7 @@ export function openTour({ root, el, button, icon, opener, find, around, picture
   function close() { dialog.close(); }
   dialog.addEventListener('cancel', event => event.stopPropagation());
   dialog.addEventListener('close', event => {
-    event.stopPropagation(); cancelAnimationFrame(frame); dialog.remove(); closed?.();
+    event.stopPropagation(); modes?.stop(); cancelAnimationFrame(frame); dialog.remove(); closed?.();
     // 手机上“指南”收在菜单里，焦点交给菜单按钮。
     (opener?.offsetParent ? opener : find('menu')).focus({ preventScroll: true });
   });

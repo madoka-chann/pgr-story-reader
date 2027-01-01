@@ -621,6 +621,17 @@ const PHONES=[['iPhone SE'],...['tw','ja','ko','en'].map(lang=>['iPhone SE',{nam
   ['iPad Mini',{app:true}],['iPad Mini landscape'],['iPad Pro 11',{app:true}],['iPad Pro 11 landscape'],['Galaxy Tab S4',{app:true}],['Galaxy Tab S4 landscape']];
 // What each step lights up. The way to the guide itself, on a phone, is inside the menu.
 const LIT=[['.lt-current .lt-card-art'],['.lt-cycles'],[],['.lt-current .lt-card-art','.lt-rail'],[],['.lt-menu-open'],['.lt-search-open'],['.lt-info','.lt-era-open']];
+// 五种读法：一次放一种的短片，跟着语言和屏幕换；按名字换，按短片停和放，放完自己换下一种。没有那包素材时只有文字。
+async function ways(p,label,lang){
+  const names=p.locator('.lt-tour-mode'),film=p.locator('.lt-tour-clip video');assert.equal(await names.count(),5,label);
+  const clips=await p.evaluate(()=>window.PGRGuideClips);
+  if(!clips){assert(!await p.locator('.lt-tour-clip').isVisible(),label+' has words only');return}
+  const upright=await p.evaluate(()=>innerWidth<=760&&innerHeight>innerWidth),mine=clips[lang][upright?'phone':'wide'];
+  const plays=async id=>{await p.waitForFunction(id=>{const v=document.querySelector('.lt-tour-clip video');return v?.dataset.clip===id&&v.currentTime>.1&&!v.paused},id);assert((await film.getAttribute('src')).endsWith(mine[id]),label+' '+id+' in the language of the page')};
+  await plays('stage');await names.nth(3).tap();await plays('chat');
+  await p.locator('.lt-tour-clip').tap();assert(await film.evaluate(v=>v.paused),label+' stops');await p.locator('.lt-tour-clip').tap();await plays('chat');
+  await film.evaluate(v=>{v.currentTime=v.duration-.2});await plays('listen');assert.equal(await p.locator('.lt-tour video').count(),1,label);
+}
 async function tour(device,{app=false,name=device.toLowerCase().replace(/\W+/g,'-'),agent='',lang='zh'}={}){
   const {viewport,screen,userAgent,deviceScaleFactor}=devices[device],p=await visit('tour-'+name,{...viewport,touch:true,screen:screen||viewport,userAgent:userAgent+agent,deviceScaleFactor:Math.min(2,deviceScaleFactor),app}),box=p.locator('.lt-tour');
   if(app&&/iP/.test(device))await p.addInitScript(()=>Object.defineProperty(Navigator.prototype,'standalone',{get:()=>true}));
@@ -638,6 +649,7 @@ async function tour(device,{app=false,name=device.toLowerCase().replace(/\W+/g,'
     for(const b of [seen.words,...seen.keys])assert(b.x>=0&&b.y>=0&&b.r<=seen.view[0]&&b.b<=seen.view[1],label+' fits '+JSON.stringify(b));
     for(const b of seen.keys)assert(b.r-b.x>=44&&b.b-b.y>=44,label+' is easy to hit');
     for(const h of seen.holes)assert(seen.words.r<=h.x||seen.words.x>=h.r||seen.words.b<=h.y||seen.words.y>=h.b,label+' does not cover what it shows');
+    if(at===4)await ways(p,label,lang);
     await p.screenshot({path:path.join(out,'tour-'+name+'-'+(at+1)+'.png')});await p.locator('.lt-tour-next').tap();
   }
   await box.waitFor({state:'detached'});await p.reload();await p.locator('.lt-current').waitFor();assert.equal(await p.locator('.lt-first').count(),0,name+' is told once');

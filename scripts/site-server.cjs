@@ -164,12 +164,13 @@ async function openRelease(dir, reader, {dev=false,online=false,slices=true,plac
   const storyVoices=await require('./story-voices.cjs').openStoryVoices();
   const videos=await require('./videos.cjs').openVideos();
   const siteMusic=await require('./site-music.cjs').openSiteMusic();
+  const guideClips=await require('./guide-clips.cjs').openGuideClips();
   const voiceLanguages=await require('./voice-languages.cjs').openVoiceLanguages();
   const dramaStage=await require('./drama-stage.cjs').openDramaStage();
   // What each file was before it was packed: the packed text no longer reads as data.
   const plain=new Map();
   const assembled=await require('./assemble.cjs').assemble({scripts,styles,directory},read,reader,storyVoices.chapters,officialFx,
-    {name:routes['audio-manifest.js'],files:storyVoices.music,site:siteMusic.list,films:videos.voices,clientVideos:videos.client,voices:voiceLanguages.voices,english:voiceLanguages.films,battle:voiceLanguages.battle},(name,body)=>{plain.set(name,body);return online?require('./compact.cjs').compact(name,body):body});
+    {name:routes['audio-manifest.js'],files:storyVoices.music,site:siteMusic.list,guide:guideClips.list,films:videos.voices,clientVideos:videos.client,voices:voiceLanguages.voices,english:voiceLanguages.films,battle:voiceLanguages.battle},(name,body)=>{plain.set(name,body);return online?require('./compact.cjs').compact(name,body):body});
   const overrides=new Map([...assembled.files].map(([name,body])=>
     [name,buffered(body,media[path.extname(name)])]));
   if(online)for(const name of [...scripts,...styles,directory])
@@ -344,7 +345,7 @@ async function openRelease(dir, reader, {dev=false,online=false,slices=true,plac
     }
     await Promise.all(Array.from({length:3},checkMovies));
     return {version,files:checked,bytes:size,books:books.size,movies:movies.size,
-      storyVoices:await storyVoices.verify(),videos:await videos.verify(),siteMusic:await siteMusic.verify(),voiceLanguages:await voiceLanguages.verify(),dramaStage:await dramaStage.verify(),officialFx:await officialFx?.verify(),languages:await languages.verify()};
+      storyVoices:await storyVoices.verify(),videos:await videos.verify(),siteMusic:await siteMusic.verify(),guideClips:await guideClips.verify(),voiceLanguages:await voiceLanguages.verify(),dramaStage:await dramaStage.verify(),officialFx:await officialFx?.verify(),languages:await languages.verify()};
   }
   async function handle(req,res){
     if(req.method!=='GET'&&req.method!=='HEAD')return finish(res,405,{Allow:'GET, HEAD'});
@@ -372,6 +373,8 @@ async function openRelease(dir, reader, {dev=false,online=false,slices=true,plac
     if(recording)return send(req,res,{type:media[path.extname(name)],...recording,immutable:true});
     const track=await siteMusic.find(name);
     if(track)return send(req,res,{type:media['.ogg'],...track,immutable:true});
+    const shown=await guideClips.find(name);
+    if(shown)return send(req,res,{type:media['.mp4'],...shown,immutable:true});
     const spokenLine=await voiceLanguages.find(name);
     if(spokenLine)return send(req,res,{type:media['.m4a'],...spokenLine,immutable:true});
     const staged=await dramaStage.find(name);

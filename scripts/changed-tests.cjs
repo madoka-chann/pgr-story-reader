@@ -21,7 +21,7 @@ const TABLE=[
   [/site-worker/,['node scripts/test-site-worker.cjs']],
   [/story-graph|^assets\.lock\.json/,['npm run test:story-walk']],
   [/story-memory|StoryRecap|^assets\.lock\.json/,['npm run test:memory']],
-  [/life-tree|game-directory|story-station-meta|reading-guide|home-tour|install-ask|reading-order|chapter-ending|ChapterEnding|About|Cast|voice-cast/,['npm run test:life-tree']],
+  [/life-tree|game-directory|story-station-meta|reading-guide|guide-modes|guide-clips|home-tour|install-ask|reading-order|chapter-ending|ChapterEnding|About|Cast|voice-cast/,['npm run test:life-tree']],
   [/engine\/runtime\/(home|game-directory|stage-directory|game-side)\.js/,['npm run test:back']],
   [/story-find|library-search/,['npm run test:find']],
   [/site-look|key-face|library\/(Options|options)/,['npm run test:look']],
