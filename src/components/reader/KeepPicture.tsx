@@ -3,6 +3,7 @@ import type { StoryFrame } from "@/lib/storyReader";
 import type { Figures } from "@/lib/story44Reading";
 import { Magnify } from "./SceneStill";
 import type { Line, Reading } from "./library/model";
+import { withoutMarks } from "@/lib/storyText";
 import { colon, nameOf, tag, titleOf } from "@/lib/tongue";
 
 /** 把这一句的画面（背景和立绘）照舞台的摆法画成一张图。 */
@@ -52,7 +53,7 @@ function wrap(pen:CanvasRenderingContext2D,text:string,wide:number){
 export default function KeepPicture({ctx,frame,index,art,close}:{ctx:Reading; frame:StoryFrame; index:number; art:Figures; close:()=>void}){
   const paper=useRef<HTMLCanvasElement>(null);
   const [ready,done]=useState(false);
-  const text=frame.text.replace(/<[^<>]*>/g,"").trim();
+  const text=withoutMarks(frame.text).trim();
   const speaker=nameOf(frame);
   useEffect(()=>{
     let gone=false;

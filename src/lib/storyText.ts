@@ -15,6 +15,9 @@ export function readable(value: string, pronoun: "他" | "她" = "他") {
     .replace(/<\/?(?:ud|link|o|s)(?:=[^<>]*)?>/g, "");
 }
 
+/** 只去掉认识的排版标记，注音留正文。<//收割者>、死刑<execution>、<身影>、<Alpha> 是剧情原文，游戏里也照样显示，所以不能见到尖括号就删，也不能忽略大小写。 */
+export const withoutMarks = (text: string) => text.replace(/<\/?(?:phonetic|link|color|size|ud|[bisuoMW])(?:=[^<>]*)?>/g, "");
+
 // 同一屏幕题字可能紧跟一条只为回看保存的副本。仅合并紧邻且能严格对上的题字，
 // 普通对白之间即使完全相同也保留。返回小说与记录面板用的行号映射，不改变剧情节点。
 const prose = (s:string) => s.replace(/\s/g,"").replace(/^[“「『]([\s\S]*?)[”」』]$/,"$1");

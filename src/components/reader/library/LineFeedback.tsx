@@ -2,6 +2,7 @@ import { useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { LocalVoice } from "@/lib/localVoice";
 import type { PrintSettings } from "@/lib/storyProgress";
 import type { StoryFrame } from "@/lib/storyReader";
+import { withoutMarks } from "@/lib/storyText";
 import { nameOf, tag, titleOf } from "@/lib/tongue";
 import { ControlIcon } from "../ControlIcon";
 import { useBodyMark } from "../useBodyMark";
@@ -87,7 +88,7 @@ const CATEGORIES: CategoryDef[] = [
   { id: "other", num: "05", label: () => siteText("其他"), raw: /* 不译 */ "其他", hint: () => siteText("其他阅读或体验问题") },
 ];
 
-const stripTags = (text?: string) => (text ?? "").replace(/<[^<>]*>/g, "").trim();
+const stripTags = (text?: string) => withoutMarks(text ?? "").trim();
 
 export type FeedbackReportInput = {
   ctx: Reading;

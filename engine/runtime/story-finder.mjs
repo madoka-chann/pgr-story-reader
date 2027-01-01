@@ -1,6 +1,7 @@
 // 搜索要用的出场索引，和“顺着一个人读”。用到时才下载，见 assemble.cjs 的 STORY_FINDER。
 import { MOVIES, SEEN, STORIES, TITLES } from './story-finder-index.mjs';
 import { IMAGE_ROOT, PLACES, THREADS } from './story-finder-lists.mjs';
+import { withoutMarks } from '../../src/lib/storyText';
 import { at, progress, threadRules } from './person-thread-rules.mjs';
 export { mountFind } from './story-find.mjs';
 
@@ -104,8 +105,8 @@ export const visitedPlaces = about => new Set(placesOf(moments('', null, about).
 // The words of a line as the reader sees them: with their own form of address and without the game's marks.
 // A line without a translation is shown as it was written.
 const own = (text, lang) => text?.[lang] || text?.zh || '';
-export const plain = (text, lang) => own(PGRIntegration.addressed(text, PGRHome.settings.commanderGender), lang)
-  .replace(/<phonetic=[^<>]+>([\s\S]*?)<\/phonetic>/gi, '$1').replace(/<[^<>]+>/g, '').replace(/\s+/g, ' ').trim();
+export const plain = (text, lang) => withoutMarks(own(PGRIntegration.addressed(text, PGRHome.settings.commanderGender), lang))
+  .replace(/\s+/g, ' ').trim();
 // What is said at a line, for a reader who has been there.
 export async function quoteOf(movie, id, lang) {
   const line = (await PGRLocal.scene(movie)).lines.find(line => line.id === id), text = plain(line?.text, lang);

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type UIEvent } from "react";
 import { isPrompt, mediaUrl, type StoryFrame } from "@/lib/storyReader";
 import { findRows, response as nameOf, reviewRows } from "@/lib/story44Reading";
+import { withoutMarks } from "@/lib/storyText";
 import { colon, tag } from "@/lib/tongue";
 import { Also } from "./StoryBook";
 import { speechKey, type ReaderSound } from "./useSceneAudio";
@@ -19,7 +20,6 @@ type Props={
 type Row=ReturnType<typeof reviewRows>[number];
 /** 台词、一墙画面、点开的那一幅。 */
 type View="lines"|"wall"|"scene";
-const bare=(text:string)=>text.replace(/<[^<>]*>/g,"");
 
 /** 点了才播。同一时间只有一句，再点一次停下。 */
 export function useVoice(sound:ReaderSound,frames:StoryFrame[]){
@@ -43,7 +43,7 @@ function Listen({voice,row}:{voice:ReturnType<typeof useVoice>; row:Row}){
   if(!voice.has(row.heard))return <span className="rv-voice"/>;
   const state=voice.at===row.heard?voice.status:"";
   const words=state==="playing"?"停下":state==="error"||state==="blocked"?"重试":"听这一句";
-  return <button className="rv-voice" data-state={state||undefined} aria-label={words+"："+bare(row.text).slice(0,24)} title={words}
+  return <button className="rv-voice" data-state={state||undefined} aria-label={words+"："+withoutMarks(row.text).slice(0,24)} title={words}
     onClick={event=>{event.stopPropagation();voice.toggle(row.heard);}}>
     <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 18h8l11-9v30l-11-9H9z" fill="currentColor"/>
       <path className="rv-wave" d="M32 18q5 6 0 12M37 13q9 11 0 22" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/></svg>
@@ -201,7 +201,7 @@ export default function StoryReview({ctx,frames,sound,jump,close,bookmark,still,
       {scenes.map((part,i)=><button key={part.at} data-scene={i} aria-current={i===scenes.length-1||undefined} onClick={()=>toScene(i,true)}>
         <Lazy>{()=>still(ctx.lines[part.at])}</Lazy>
         <span>{i===scenes.length-1&&<em>正在读</em>}{window.PGRText.list(part.people)||siteText("旁白")}</span>
-        <small>{bare(part.rows[0].text)}</small></button>)}
+        <small>{withoutMarks(part.rows[0].text)}</small></button>)}
     </div>}</div>
     <div className="rv-pane" {...pane("scene")}>{!!visit&&scene&&<div className="rv-scene">
       <div className="rv-shot"><div ref={shot}><ScenePicture key={visit} line={ctx.lines[now]} fade/></div>

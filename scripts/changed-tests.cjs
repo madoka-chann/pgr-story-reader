@@ -14,6 +14,7 @@ const TABLE=[
   [/^sample\/|^engine\/shell\/|^scripts\/(sample-release|missing-picture|own-text|release|serve|site-server|assemble)\.cjs/,['npm run test:sample']],
   [/^scripts\/private-path\.cjs/,['node scripts/test-private-path.cjs']],
   [/voiceCache|voice-cache|opusCaf/i,['npm run test:voice']],
+  [/storyText|test-plain-line/,['node scripts/test-plain-line.cjs']],
   [/particle-timeline|fx-particles/,['npm run test:particles']],
   [/^scripts\/(site-server|assemble|release|drama-stage)\.cjs|^src\/index\.html|^assets\.lock\.json/,['npm run test:routes','npm run test:contract','npm run test:browser']],
   [/scene-assets|site-server|^engine\/runtime\/(audio|sound|local|integration)[^/]*\.js/,['node scripts/test-scene-assets.cjs 20']],
