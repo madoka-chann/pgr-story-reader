@@ -35,7 +35,7 @@
 
 ## 构建
 
-工具和成品放在仓库外面：`<主仓库的上一级>/client-tools` 与 `client-builds`。用 `PGR_CLIENT_TOOLS`、`PGR_CLIENT_BUILDS` 可以换位置。需要 Node 22 以上、仓库已执行 `npm ci`，以及 `assets.lock.json` 指定的资源包。
+工具和成品放在仓库外面：`<主仓库的上一级>/client-tools` 与 `client-builds`。用 `PGR_CLIENT_TOOLS`、`PGR_CLIENT_BUILDS` 可以换位置。需要 Node 24 以上、仓库已执行 `npm ci`，以及 `assets.lock.json` 指定的资源包。
 
 Windows：
 

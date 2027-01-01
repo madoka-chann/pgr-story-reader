@@ -8,7 +8,7 @@ A web reader for the story of *Punishing: Gray Raven*: a 3D chapter directory, a
 
 ## Run it
 
-You need Node.js 22.18 or later.
+You need Node.js 24 or later.
 
 ```powershell
 npm ci

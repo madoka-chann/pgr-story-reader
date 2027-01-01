@@ -8,7 +8,7 @@
 
 ## 跑起来
 
-要 Node.js 22.18 以上。
+要 Node.js 24 以上。
 
 ```powershell
 npm ci
