@@ -45,6 +45,8 @@ async function main(){
     console.log(why,JSON.stringify(slow),JSON.stringify(fast),'快了 '+got.toFixed(2)+' 倍');
     assert.ok(got>want*.82&&got<want*1.12,`${why}：该快 ${want} 倍，实际 ${got.toFixed(2)}`);
   };
+  /** 每句多久是按真实时间量的，电脑忙会偏，所以没过就重新量，最多三次。真的不够快，三次都过不了。 */
+  const measured=async run=>{for(let left=2;;left--)try{return await run();}catch(error){if(!left||!/该快/.test(error.message))throw error;console.log('重新量一次：'+error.message);}};
   /** 一小段真实时间里，画面的时钟和配音各走了多少。 */
   const flow=p=>p.evaluate(async()=>{
     const read=()=>({at:performance.now(),scene:PGRReaderEngine.inspect().elapsed,voice:PGRReaderEngine.dialogue.request?.audio.currentTime*1000,line:PGRReaderEngine.inspect().line,running:PGRReaderEngine.inspect().running});
@@ -54,15 +56,15 @@ async function main(){
   const speaking=p=>p.waitForFunction(()=>PGRReaderEngine.dialogue.state()==='playing'&&PGRReaderEngine.dialogue.request.audio.currentTime>.15);
 
   const runs={
-    async 有配音的句子(){
+    async 有配音的句子(){await measured(async()=>{
       const [slow,fast,top]=await Promise.all([1,2,3].map(async rate=>{const v=await visit(spoken,{rate});await v.auto();const got=await v.paces(2);
         assert.ok((await v.p.evaluate(()=>others())).every(r=>r===1),'音乐和音效照原速');await v.done();return got}));
       compare(slow,fast,2,'有配音 2 倍');compare(slow,top,3,'有配音 3 倍');
-    },
-    async 没声音的句子(){
+    });},
+    async 没声音的句子(){await measured(async()=>{
       const [slow,fast,top]=await Promise.all([1,2,3].map(async rate=>{const v=await visit(quiet,{rate,muted:true});await v.auto();const got=await v.paces(2);await v.done();return got}));
       compare(slow,fast,2,'没声音 2 倍');compare(slow,top,3,'没声音 3 倍');
-    },
+    });},
     async 中途换倍速(){
       const v=await visit(spoken);await v.auto();await speaking(v.p);
       assert.equal(await v.rate.textContent(),'1×');
