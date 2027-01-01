@@ -31,7 +31,7 @@ const {LOOK}=require('./site-server.cjs');
             if(!e.checkVisibility())continue;e.scrollIntoView({block:'center',inline:'center'});const r=e.getBoundingClientRect(),v=body.getBoundingClientRect(),n=e.getAttribute('aria-label')||e.innerText;
             if(r.left<v.left-1||r.right>v.right+1)out.push('cut '+n);
             if(!e.disabled&&e.type!=='color'&&!seen(e))out.push('covered '+n);
-            if(matchMedia('(pointer:coarse)').matches&&r.height<35.5)out.push('small '+n+' '+Math.round(r.height));
+            if(matchMedia('(pointer:coarse)').matches&&r.height<(e.closest('.so-papers')?35.5:43.5))out.push('small '+n+' '+Math.round(r.height));
           }
           if(!strip&&body.scrollWidth>body.clientWidth+1)out.push('sideways');body.scrollTo(0,0);return out;
         });

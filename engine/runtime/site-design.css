@@ -407,6 +407,7 @@ html:root[data-kit][data-opt]:not(#x):not(#x):not(#x):not(#x):not(#x):not(#x) :i
   .so .so-slide input::-moz-range-thumb{box-sizing:border-box;width:var(--coin-w);height:var(--coin);border:var(--rim) solid var(--on);border-radius:var(--r-coin);background:var(--so-pane);box-shadow:none;}
   :is(:is(.so,.lt-speak) :is(.so-pick,.so-step),.sfd-looks,.sfd-tabs){padding:3px;border-radius:var(--r);background:var(--box);}
   :is(:is(.so,.lt-speak) :is(.so-pick,.so-step),.sfd-looks,.sfd-tabs) :is(button,output){min-height:38px;border-radius:var(--r-in);background:none;color:var(--lab-ink);box-shadow:none;clip-path:none;font-weight:500;}
+  @media(pointer:coarse){:is(:is(.so,.lt-speak) :is(.so-pick,.so-step)) :is(button,output){min-height:44px;}}
   :is(:is(.so,.lt-speak) :is(.so-pick,.so-step)) button:hover:not(:disabled,[aria-pressed=true]){background:color-mix(in srgb,var(--lab-ink) 9%,transparent);}
   :is(:is(.so,.lt-speak) .so-pick,.sfd-looks,.sfd-tabs) button[aria-pressed=true],.so .so-tabs button[aria-pressed=true]:is(*,:hover){background:var(--on);color:var(--on-ink);border-radius:var(--r-in);box-shadow:none;font-weight:600;}
   .so .so-papers :is(button,label){border-radius:var(--r-dot);}
