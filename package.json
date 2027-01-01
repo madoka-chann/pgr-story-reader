@@ -55,7 +55,7 @@
   "devDependencies": {
     "@secretlint/core": "15.5.0",
     "@secretlint/secretlint-rule-preset-recommend": "13.1.0",
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "esbuild": "0.28.2",
