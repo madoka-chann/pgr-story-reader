@@ -7,9 +7,11 @@
     "dev:sample": "node --watch-path=src --watch-path=engine --watch-path=scripts --watch-path=assets.lock.json scripts/serve.cjs --dev --sample",
     "build": "node scripts/serve.cjs --build",
     "preview": "node scripts/serve.cjs",
-    "check:types": "tsc --noEmit",
+    "check:types": "tsc --noEmit && node scripts/check-js-types.cjs",
+    "check:lint": "oxlint",
     "test:voice": "node scripts/test-voice-cache.cjs",
     "test:sample": "node scripts/test-sample.cjs",
+    "test:sample-browser": "node scripts/test-sample-browser.cjs",
     "test:routes": "node scripts/test-site.cjs",
     "test:contract": "node scripts/test-story-contract.cjs",
     "check:leaks": "node scripts/check-leaks.cjs && node scripts/test-leaks.cjs",
@@ -35,7 +37,7 @@
     "test:particles": "node scripts/test-particle-timeline.mjs",
     "check:rules": "node scripts/repo-rules.cjs && node scripts/test-repo-rules.cjs",
     "check:changed": "node scripts/changed-tests.cjs --run",
-    "check": "npm run check:types && npm run check:leaks && node scripts/test-private-path.cjs && npm run test:voice && npm run check:rules && node scripts/test-commit-rules.cjs && npm run build -- --sample && npm run test:sample",
+    "check": "npm run check:types && npm run check:lint && npm run check:leaks && node scripts/test-private-path.cjs && npm run test:voice && npm run check:rules && node scripts/test-commit-rules.cjs && npm run build -- --sample && npm run test:sample",
     "check:assets": "npm run test:particles && npm run test:routes && npm run test:contract && npm run check:quotes",
     "assets:check": "node scripts/serve.cjs --check"
   },
@@ -57,6 +59,8 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "esbuild": "0.28.2",
+    "oxlint": "1.99.0",
+    "playwright": "1.66.1",
     "typescript": "^5.7.0"
   },
   "engines": {

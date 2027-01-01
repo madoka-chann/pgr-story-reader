@@ -1,0 +1,41 @@
+{
+  // 代码检查只找真的写错了的地方，不管写法。要加规则，先确认它在现有代码里报的都是真问题。
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "react", "oxc"],
+  "categories": {"correctness": "error"},
+  "rules": {
+    "no-unused-vars": ["error", {"args": "none", "caughtErrors": "none", "ignoreRestSiblings": true}],
+    "no-cond-assign": "off",
+    "no-control-regex": "off",
+    "no-irregular-whitespace": "off",
+    "no-sparse-arrays": "off",
+    "no-unused-expressions": "off",
+    "no-useless-escape": "off",
+    "react-hooks/exhaustive-deps": "off",
+    "react/immutability": "off",
+    "react/refs": "off",
+    "react/set-state-in-effect": "off",
+    "react/static-components": "off"
+  },
+  "overrides": [
+    {
+      // 用了没有的名字，页面打开才会坏，所以在这里先查出来。真的新加了全站共用的名字，再写进下面。
+      "files": ["engine/runtime/**"],
+      "env": {"browser": true, "es2024": true, "serviceworker": true, "node": true},
+      "rules": {"no-undef": "error"},
+      "globals": {
+        "PGRActors": "readonly", "PGRArchiveStage": "readonly", "PGRArt": "readonly", "PGRAvatars": "readonly", "PGRBattleReader": "readonly",
+        "PGRCatalog": "readonly", "PGRDom": "readonly", "PGRGameDirectory": "readonly", "PGRGameDirectoryData": "readonly", "PGRGameRoles": "readonly", "PGRGameSide":
+        "readonly", "PGRHome": "readonly", "PGRInlineCG": "readonly", "PGRIntegration": "readonly", "PGRKeyFace": "readonly", "PGRLibrarySearch":
+        "readonly", "PGRLocal": "readonly", "PGRNarration": "readonly", "PGRNativeStageDetail": "readonly", "PGRNotice": "readonly", "PGRPerformance":
+        "readonly", "PGRPersonProfile": "readonly", "PGRReader": "readonly", "PGRReaderControls": "readonly", "PGRReaderInteractions": "readonly",
+        "PGRReaderRail": "readonly", "PGRReaderVideo": "readonly", "PGRReadingLayout": "readonly", "PGRReadingSettings": "readonly", "PGRScreen":
+        "readonly", "PGRSiteMusic": "readonly", "PGRSiteNews": "readonly", "PGRSoundPrompt": "readonly", "PGRStageCinematics": "readonly",
+        "PGRStageSettings": "readonly", "PGRStoryGraph": "readonly", "PGRStoryGuide": "readonly", "PGRText": "readonly", "PGRUI": "readonly",
+        "ReaderJapanese": "readonly", "ReaderTheaterParity": "readonly", "SITE_ASSETS": "readonly", "SITE_SHELL": "readonly", "SITE_VERSION":
+        "readonly", "STAGE_TIMELINE": "readonly", "STORY_FINDER": "readonly", "siteText": "readonly", "spine": "readonly"
+      }
+    }
+  ],
+  "ignorePatterns": ["dist", "private", "reports", "engine/shell"]
+}

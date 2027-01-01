@@ -1,0 +1,20 @@
+# 每月看一次依赖有没有新版，合成一个 PR。新版发布满 7 天才提，避开刚发出来就被发现有问题的。
+# 安全更新不受这里的时间限制，有了就提。
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories: ["/", "/clients/windows", "/engine/shell/ui"]
+    schedule: {interval: monthly}
+    cooldown: {default-days: 7}
+    open-pull-requests-limit: 3
+    commit-message: {prefix: build, include: scope}
+    groups:
+      npm-small:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule: {interval: monthly}
+    cooldown: {default-days: 7}
+    commit-message: {prefix: ci}
+    groups:
+      actions: {patterns: ["*"]}

@@ -146,7 +146,7 @@ npm run check
 npm run check:assets
 ```
 
-这些要正式素材，没有就会停下说明原因。其余 `test:*` 是浏览器测试，要正式素材、Edge 和 Playwright（`npm install --no-save playwright`）。没有素材的贡献者不用跑，提 PR 时写明没跑就行。参与方法见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+这些要正式素材，没有就会停下说明原因。其余 `test:*` 是浏览器测试，要正式素材和 Edge。只有 `npm run test:sample-browser` 不用素材，它用示例章在浏览器里走一遍，GitHub 上也会跑。没有素材的贡献者不用跑，提 PR 时写明没跑就行。参与方法见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 代码在哪
 

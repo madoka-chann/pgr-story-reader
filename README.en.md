@@ -146,7 +146,7 @@ This needs no assets. Run it before you commit or open a pull request; GitHub ru
 npm run check:assets
 ```
 
-This needs the real assets, and stops with a reason if they are missing. The other `test:*` commands are browser tests and need the real assets, Edge and Playwright (`npm install --no-save playwright`). If you have no assets, skip them and say so in the pull request. See [CONTRIBUTING.md](CONTRIBUTING.md) (Chinese) for how to take part.
+This needs the real assets, and stops with a reason if they are missing. The other `test:*` commands are browser tests and need the real assets and Edge. Only `npm run test:sample-browser` needs no assets: it walks the sample chapter in a browser, and GitHub runs it too. If you have no assets, skip them and say so in the pull request. See [CONTRIBUTING.md](CONTRIBUTING.md) (Chinese) for how to take part.
 
 ## Where the code is
 

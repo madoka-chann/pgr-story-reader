@@ -1,5 +1,5 @@
 # 本机的 .githooks 要每个人自己打开，这里在推送和提 PR 时统一再查一遍。
-# 正式素材不在仓库里，这里只跑不带素材的检查（npm run check 的内容）；npm run check:assets 和浏览器测试要在有素材的电脑上跑。
+# 正式素材不在仓库里，这里只跑不带素材的检查：npm run check 的内容，加上用示例章打开网页走一遍；npm run check:assets 和其余浏览器测试要在有素材的电脑上跑。
 name: 检查
 
 on:
@@ -41,6 +41,9 @@ jobs:
       - name: 类型检查
         if: ${{ !cancelled() }}
         run: npm run check:types
+      - name: 找写错的代码
+        if: ${{ !cancelled() }}
+        run: npm run check:lint
       - name: 语音缓存测试
         if: ${{ !cancelled() }}
         run: npm run test:voice
@@ -53,6 +56,9 @@ jobs:
       - name: 用示例章构建和检查
         if: ${{ !cancelled() }}
         run: npm run build -- --sample && npm run test:sample
+      - name: 在浏览器里走一遍示例章
+        if: ${{ !cancelled() }}
+        run: npx playwright install --with-deps --only-shell chromium && npm run test:sample-browser
       - name: 素材位置
         if: ${{ !cancelled() }}
         run: node scripts/test-private-path.cjs

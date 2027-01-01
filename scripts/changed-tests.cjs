@@ -4,7 +4,8 @@ const {execFileSync,spawn}=require('node:child_process'),fs=require('node:fs'),p
 const TABLE=[
   [/test-story-archive|story-archive|engine\/runtime\/local\.js|site-server|^assets\.lock\.json/,['node scripts/test-story-archive.cjs']],
   [/story-asset-lock|life-tree-assets|stage-map-assets|story-languages|^assets\.lock\.json/,['node scripts/test-story-asset-lock.cjs']],
-  [/^(src|engine)\/.*\.tsx?$/,['npm run check:types']],
+  [/^(src|engine|scripts|clients|sample)\/.*\.([cm]?js|tsx?)$|js-types-todo|oxlintrc/,['npm run check:types','npm run check:lint']],
+  [/^(src|engine\/runtime|sample)\/|test-sample-browser/,['npm run test:sample-browser']],
   [/^(src|engine\/runtime)\//,['npm run build']],
   [/^(\.githooks\/|scripts\/(commit-rules|ui-check|ui-rules)\.cjs)/,['node scripts/test-commit-rules.cjs']],
   [/^scripts\/(check-leaks|test-leaks|check-quotes|shared-files)\.cjs$|^package(-lock)?\.json$/,['node scripts/check-leaks.cjs','node scripts/test-leaks.cjs']],

@@ -146,7 +146,7 @@ npm run check
 npm run check:assets
 ```
 
-こちらは正式な素材が必要で、ないときは理由を表示して止まります。そのほかの `test:*` はブラウザテストで、正式な素材、Edge、Playwright（`npm install --no-save playwright`）が必要です。素材がない場合は実行しなくてかまいません。プルリクエストにそう書いてください。参加のしかたは [CONTRIBUTING.md](CONTRIBUTING.md)（中国語）にあります。
+こちらは正式な素材が必要で、ないときは理由を表示して止まります。そのほかの `test:*` はブラウザテストで、正式な素材と Edge が必要です。`npm run test:sample-browser` だけは素材がなくても動きます。素材がない場合は実行しなくてかまいません。プルリクエストにそう書いてください。参加のしかたは [CONTRIBUTING.md](CONTRIBUTING.md)（中国語）にあります。
 
 ## コードの場所
 

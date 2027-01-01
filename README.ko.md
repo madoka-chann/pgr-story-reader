@@ -146,7 +146,7 @@ npm run check
 npm run check:assets
 ```
 
-정식 리소스가 필요하며, 없으면 이유를 알려 주고 멈춥니다. 나머지 `test:*`는 브라우저 테스트이며 정식 리소스, Edge, Playwright(`npm install --no-save playwright`)가 필요합니다. 리소스가 없다면 실행하지 않아도 됩니다. PR에 그렇게 적어 주세요. 참여 방법은 [CONTRIBUTING.md](CONTRIBUTING.md)(중국어)에 있습니다.
+정식 리소스가 필요하며, 없으면 이유를 알려 주고 멈춥니다. 나머지 `test:*`는 브라우저 테스트이며 정식 리소스와 Edge가 필요합니다. `npm run test:sample-browser`만은 리소스 없이도 실행됩니다. 리소스가 없다면 실행하지 않아도 됩니다. PR에 그렇게 적어 주세요. 참여 방법은 [CONTRIBUTING.md](CONTRIBUTING.md)(중국어)에 있습니다.
 
 ## 코드 위치
 
