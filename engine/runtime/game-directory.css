@@ -459,7 +459,6 @@ html:root .lt-root dialog.lt-page[data-page]:not(#x):not(#x):not(#x):not(#x) {
     &[data-page=about] .so-go b { font-size:16px; }
   }
 }
-html body[data-lt-page][data-lt-page=about] .pgr-notices:not(#x) { --notice-low:96px; }
 /* 阅读指南（home-tour.mjs）：首页压暗，只留正在说的那一处。:not(#x) 用来盖过 site-design.css 里目录按钮的样子。 */
 .lt-root dialog.lt-tour { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; border:0; background:none; color:var(--u-ink); font-family:var(--lab-font); overflow:hidden; cursor:pointer; }
 .lt-root dialog.lt-tour[data-leaving] { display:block; }

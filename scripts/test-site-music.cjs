@@ -83,8 +83,8 @@ async function main(){
       await v.p.waitForFunction(from=>!tune.paused&&tune.currentTime>=from&&tune.currentTime<from+4,track.loop,{timeout:8000});await v.close();
     },
   };
-  // 头一次响起来说一声在哪关：等指南和公告都走完，只说一次，不和安装提醒叠在一起。
-  const LANGS={'zh-CN':/背景音乐已开启.*菜单/,'zh-TW':/背景音樂已開啟.*選單/,ja:/BGM.*右上のメニュー/,ko:/배경 음악.*메뉴/,en:/music is on.*menu/};
+  // 头一次响起来说一声，带“关掉”：等指南和公告都走完，只说一次，不和安装提醒叠在一起。
+  const LANGS={'zh-CN':/背景音乐已开启\s*关掉/,'zh-TW':/背景音樂已開啟\s*關掉/,ja:/BGM[^]*オフにする/,ko:/배경 음악[^]*끄기/,en:/music is on\s*Turn off/};
   const tip=p=>p.locator('.pgr-notice').filter({hasText:/背景音|BGM|배경 음악|Background music/});
   const shots=process.env.PGR_TEST_SHOTS;if(shots)fs.mkdirSync(shots,{recursive:true});
   const shot=(p,name)=>shots&&p.screenshot({path:path.join(shots,name+'.png')});
@@ -102,7 +102,7 @@ async function main(){
     return v;
   }
   Object.assign(runs,{
-    async 第一次说在哪关(){
+    async 第一次说一声(){
       const v=await first('zh-CN',{width:1280,height:720}),{p}=v;
       await tip(p).waitFor({state:'detached',timeout:12000});
       await p.reload();await p.locator('.lt-menu-open').waitFor();await p.mouse.click(640,5);await v.plays(pack.login,'刷新');await p.waitForTimeout(2500);
@@ -111,10 +111,11 @@ async function main(){
     async 各种语言和手机(){
       for(const [locale,size] of [['zh-TW',{width:390,height:844}],['ja',{width:360,height:740}],['ko',{width:844,height:390}],['en',{width:360,height:740}]])await (await first(locale,size)).close();
     },
-    async 地图上指着开关(){
+    async 地图上直接关掉(){
       const v=await visit(free,'/book/pgr-1030',{locale:'zh-CN',told:false,width:390,height:844}),{p}=v;await v.plays(pack.maps['fubennor30-1030'],'地图');
       const news=p.locator('dialog.pgr-news[open]');await news.waitFor({timeout:20000});await p.keyboard.press('Escape');
-      await tip(p).waitFor({timeout:20000});assert.match(await tip(p).innerText(),/声音图标/);assert(await p.locator('.gd-music').isVisible());await p.waitForTimeout(400);await shot(p,'map-390');await v.close();
+      await tip(p).waitFor({timeout:20000});assert.equal(await p.locator('.gd-music').getAttribute('aria-checked'),'true');await p.waitForTimeout(400);await shot(p,'map-390');
+      await tip(p).locator('.pgr-notice-more').click();await tip(p).waitFor({state:'detached'});assert.equal(await p.locator('.gd-music').getAttribute('aria-checked'),'false','地图顶上的开关没跟着变');assert.equal(await p.evaluate(()=>localStorage.getItem('pgr-site-music')),'off');await v.close();
     },
     // Edge 冒充 iPhone，只能查走的是另一条路、点一下能响；真机上多响要用真机听。
     async 苹果手机另走一条路(){

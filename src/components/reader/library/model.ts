@@ -118,7 +118,7 @@ declare global {
     };
     PGRNativeStageDetail:{ backKey:(button:HTMLButtonElement)=>void };
     PGRReaderControls?:{ avatar:(line:Line)=>HTMLImageElement|undefined };
-    /** 全站统一的提示条，见 engine/runtime/notice.js。 */
+    /** 全站统一的提示条，见 Notices.tsx。 */
     PGRNotice?:{ clear:()=>void; show:(text:string,options?:{undo?:()=>void;more?:[string,()=>void];ms?:number})=>()=>void };
     PGRHome?:{
       keepBookmark:(item:Favorite)=>()=>void; readonly favorites:Favorite[];

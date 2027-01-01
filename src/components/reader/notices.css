@@ -1,0 +1,26 @@
+/* 全站的提示条，见 Notices.tsx。位置由那里的 place 算，别的样式表不写。 */
+.pgr-notices{position:fixed;z-index:2147482500;inset:auto auto calc(var(--notice-up,16px) + env(safe-area-inset-bottom)) var(--notice-x,50%);height:auto;margin:0;padding:0;border:0;outline:0;overflow:visible;background:none;color:inherit;translate:-50%;display:grid;align-items:end;justify-items:center;width:max-content;max-width:min(560px,var(--notice-room,calc(100vw - 24px)));pointer-events:none}
+.pgr-notice{--lab-bg:var(--u-panel);--lab-ink:var(--u-ink);position:relative;grid-area:1/1;display:flex;align-items:center;gap:4px;box-sizing:border-box;max-width:100%;min-height:48px;padding:2px 4px 2px 18px;overflow:hidden;border:0;border-radius:var(--u-panel-round);outline:0;background:var(--u-panel);color:var(--u-ink);box-shadow:0 0 0 1px var(--u-line),0 10px 30px #0009;color-scheme:dark;font:16px/1.5 "Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;letter-spacing:0;text-align:start;pointer-events:auto;user-select:none;-webkit-user-select:none;touch-action:none;transform:translate(var(--toast-swipe-movement-x,0),var(--toast-swipe-movement-y,0));transition:opacity var(--go),transform var(--go)}
+.pgr-notice>span{flex:1 1 auto;min-width:0;padding:8px 14px 8px 0;overflow-wrap:anywhere}
+.pgr-notice[data-starting-style]{opacity:0;transform:translateY(12px)}
+.pgr-notice[data-leaving]{opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity var(--out),transform var(--out)}
+.pgr-notice[data-leaving][data-swipe-direction=down]{transform:translateY(calc(var(--toast-swipe-movement-y) + 60px))}
+.pgr-notice[data-leaving][data-swipe-direction=left]{transform:translateX(calc(var(--toast-swipe-movement-x) - 50%))}
+.pgr-notice[data-leaving][data-swipe-direction=right]{transform:translateX(calc(var(--toast-swipe-movement-x) + 50%))}
+/* 被新的一条盖住，还在走时间。 */
+.pgr-notice[data-limited]{position:absolute;inset:auto auto 0;visibility:hidden;opacity:0}
+.pgr-notice button.pgr-notice-more,.pgr-notice button.pgr-notice-undo{flex:none;min-width:44px;min-height:44px;margin:0;padding:0 14px;border:0;border-radius:var(--u-key-round);background:none;box-shadow:none;color:var(--u-ink);font:600 16px/1.2 "Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;letter-spacing:0;white-space:nowrap;cursor:pointer}
+.pgr-notice button.pgr-notice-undo{color:var(--u-accent)}
+@media(hover:hover){.pgr-notice button:is(.pgr-notice-more,.pgr-notice-undo):hover{background:var(--u-key-hover)}}
+.pgr-notice button:focus-visible{outline:2px solid var(--lab-focus);outline-offset:-3px}
+.pgr-notice-time{position:absolute;inset:auto 0 0;height:2px;background:var(--u-accent);transform-origin:0 50%;animation:pgr-notice-time linear forwards}
+.pgr-notices[data-expanded] .pgr-notice-time{animation-play-state:paused}
+@keyframes pgr-notice-time{to{scale:0 1}}
+@media(max-width:480px){
+  /* 竖屏占满一行，左右留一样的边，按钮总在右手边。一行放不下的，键换到下一行。 */
+  .pgr-notices{width:calc(100vw - 24px);justify-items:stretch}
+  .pgr-notice{width:100%;padding-inline-start:14px}
+  .pgr-notice>span{padding-inline-end:4px}
+  .pgr-notice button:is(.pgr-notice-more,.pgr-notice-undo){padding-inline:12px}
+  .pgr-notice:has(.pgr-notice-more){flex-wrap:wrap;justify-content:flex-end}
+}

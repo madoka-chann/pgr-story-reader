@@ -463,11 +463,6 @@ html[data-visitor] .modebar .langs[hidden]{display:none!important}
   bottom: max(14px, env(safe-area-inset-bottom));
   z-index: 11;
 }
-/* 提示放在底部工具栏和听书栏上方。窄屏上听书栏有两行，再高一点。 */
-body[data-library="novel"] .pgr-notices { --notice-low: 76px; }
-@media (max-width: 55rem) and (min-height: 501px), (max-width: 585px) {
-  body[data-library="novel"][data-reader-listener] .pgr-notices { --notice-low: 116px; }
-}
 #story-reader .sr-float-full {
   min-height: 44px;
   min-width: 44px;

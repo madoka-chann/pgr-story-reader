@@ -238,7 +238,19 @@ const {LOOK}=require('./site-server.cjs');
     const show=()=>p.evaluate(()=>{window.PGRNotice.show('试一试这条提示',{ms:1500});});await show();const k=await tip.boundingBox(),x=k.x+k.width/2,y=k.y+k.height/2;
     await p.mouse.move(x,y);await tip.waitFor({state:'detached'});await show();await tip.waitFor({state:'detached',timeout:4000});
     await p.mouse.move(5,300);await show();await p.mouse.move(x-20,y);await p.mouse.move(x,y);await p.waitForTimeout(2500);assert.equal(await tip.count(),1,'鼠标在上面时要留住');
-    await p.mouse.move(5,300);await tip.waitFor({state:'detached',timeout:4000});await context.close();
+    await p.mouse.move(5,300);await tip.waitFor({state:'detached',timeout:4000});
+    // 同时只看得见一条：能撤销的被“已复制”盖住时还在走时间，说完再露出来，Ctrl+Z 也能用；新的能撤销的换掉旧的。
+    const seen=()=>p.locator('.pgr-notice:not([data-leaving],[data-limited])').allInnerTexts(),undo=words=>p.evaluate(words=>{window.PGRNotice.show(words,{undo(){(window.undone??=[]).push(words);}});},words);
+    await undo('第一件');await undo('第二件');await show();assert.deepEqual(await seen(),['试一试这条提示']);assert(!await p.locator('.pgr-notice[data-limited]').isVisible());
+    await p.waitForFunction(()=>/第二件/.test(document.querySelector('.pgr-notice:not([data-leaving],[data-limited])')?.innerText));await show();await p.keyboard.press('Control+z');assert.deepEqual(await p.evaluate(()=>window.undone),['第二件']);
+    // 换了页就收起；刚说完那一下的地址变化不算。
+    await undo('第三件');await p.waitForTimeout(700);await p.evaluate(()=>history.pushState(null,'','?view=roles'));await tip.waitFor({state:'detached',timeout:1500});
+    await context.close();
+    // 手指往下、往旁边滑就收起，往上滑不收；点一下不收，也不点到下面的页面。
+    const hand=await browser.newContext(SIZES.upright),q=await hand.newPage(),one=q.locator('.pgr-notice:not([data-leaving])');q.setDefaultTimeout(12000);await q.addInitScript(()=>{localStorage.setItem('pgr-music-told','1');});await q.goto(url+'/');await q.locator('.lt-current').waitFor();
+    const cdp=await hand.newCDPSession(q),swipe=async(dx,dy)=>{const r=await one.boundingBox(),x=r.x+60,y=r.y+r.height/2,at=(type,k)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:x+dx*k,y:y+dy*k}]});await at('touchStart',0);for(const k of [.25,.5,.75,1]){await at('touchMove',k);await q.waitForTimeout(16);}await at('touchEnd');};
+    for(const [dx,dy,goes] of [[0,70,true],[120,0,true],[-120,0,true],[0,-60,false],[0,0,false]]){await q.evaluate(()=>{window.PGRNotice.show('滑一下试试',{undo(){}});});await one.waitFor();await q.waitForTimeout(350);await swipe(dx,dy);if(goes)await one.waitFor({state:'detached',timeout:1500});else{await q.waitForTimeout(400);assert.equal(await one.count(),1,'不该收起 '+[dx,dy]);}}
+    await hand.close();
   }
   const RUNS={dock,tips,pc:()=>size('pc'),upright:()=>size('upright'),sideways:()=>size('sideways'),kits,finds,words,maps,moves},only=process.env.PGR_TEST_ONLY?.split(','),queue=Object.entries(RUNS).filter(([name])=>!only||only.includes(name));
   await Promise.all([1,2].map(async()=>{for(let next;next=queue.shift();)await next[1]().then(()=>console.log('ok',next[0]),e=>{process.exitCode=1;console.error('FAIL',next[0],e.message.slice(0,1500),e.stack.match(/test-design.cjs:\d+:\d+/g)?.slice(0,3).join(' '))});}));

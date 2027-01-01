@@ -1,7 +1,7 @@
 import "@/lib/translated";
 import { createRoot, type Root } from "react-dom/client";
 import Reader from "./Reader";
-import { readerTip } from "../readerTip";
+import { mountNotices } from "../Notices";
 import { titleOf } from "@/lib/tongue";
 import { resumePins, shelf } from "@/lib/storyProgress";
 import type { Reading, Theater } from "./model";
@@ -32,6 +32,7 @@ import "./language.css";
 
 const host=document.getElementById("story-reader")!;
 let mounted:Root|undefined;
+mountNotices();
 host.classList.add("story-reader");
 host.setAttribute("role","region");
 host.setAttribute("aria-labelledby","name-section");
@@ -51,7 +52,6 @@ window.PGRReader={
     document.getElementById("name-section")!.textContent=titleOf(ctx.chapter);
     const root=mounted??=createRoot(host);
     root.render(<Reader ctx={ctx} stage={stage}/>);
-    readerTip();
   },
   about(box){
     const root=createRoot(box);root.render(<About/>);

@@ -31,10 +31,6 @@
 .sfd[data-phone] .sfd-index header{min-height:56px;padding:8px 16px 0;font-size:18px;} .sfd[data-phone] .sfd-index header .sfd-close{position:absolute;width:1px;height:1px;min-width:0;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%);}
 .sfd[data-phone] .sfd-index .sfd-tree{padding:0 6px calc(16px + env(safe-area-inset-bottom));}
 @media(max-width:374px){.sfd[data-phone] .sfd-strip-ask,.sfd[data-phone] .sfd-strip-ask>.sfd-key{gap:6px;font-size:14px;} .sfd[data-phone] .sfd-strip-ask>.sfd-key{padding:0 2px;}}
-/* 提示条贴着底边。搜索框在底下的让开它；左右分栏的，在右边那一栏里居中，不骑在分界线上 */
-body[data-find][data-find][data-find-phone] .pgr-notices:not(#x){--notice-low:12px;}
-@media(orientation:portrait){body[data-find][data-find][data-find-phone=b] .pgr-notices:not(#x){--notice-low:62px;} body[data-find][data-find][data-find-phone=b][data-find-bar][data-find-bar] .pgr-notices:not(#x){--notice-low:104px;}}
-@media(orientation:landscape) and (max-height:500px){body[data-find][data-find][data-find-phone=b] .pgr-notices:not(#x){left:calc(50% + (232px + env(safe-area-inset-left))/2);max-width:min(560px,calc(100vw - 256px - env(safe-area-inset-left)));}}
 /* 点一句以后的几个键：窄屏放得下，放不下时先收图标 */
 .sfd[data-phone] .sfd-tools{max-width:100%;} .sfd[data-phone] .sfd-row:not(:has(>.sfd-card)) .sfd-tools button{flex:1 1 auto;justify-content:center;min-width:44px;padding:0 9px;}
 @media(max-width:480px){.sfd[data-phone] .sfd-tools:has(button:nth-child(4):not([hidden])) svg{display:none;}}

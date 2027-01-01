@@ -34,7 +34,7 @@ export function PhoneGuide({ immersive, idle }: { immersive: boolean; idle: bool
   const leave = () => { show(false); answered(); };
   // 横过来了就是看懂了。
   useLayoutEffect(() => { if (on && immersive && !upright) leave(); }, [upright]);
-  // 画面和对白让出卡片的高度，提示条也停在它上面。
+  // 画面和对白让出卡片的高度。
   useLayoutEffect(() => {
     if (!open || !card) return;
     const { dataset, style } = document.body;

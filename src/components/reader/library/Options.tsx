@@ -7,6 +7,7 @@ import type { ReaderSound } from "../useSceneAudio";
 import { soundSwitches, type Mix } from "../ReaderSettings";
 import { About } from "./About";
 import { Language } from "./Language";
+import { mine } from "../TurnTour";
 import type { Reading, VoiceTongue } from "./model";
 
 /* 阅读选项：贴着边的一条，改了马上在正文里看到。每个设置是一块牌，控件贴着右边，选中的整块变白，和全站按键同一种（site-look.css）。
@@ -72,6 +73,8 @@ function Text({print:s,update,immersive,sample}:{print:PrintSettings;update:Upda
       <Slide label="页边距" min={3} max={16} unit="%" value={s.margin} change={margin=>update({margin})}/>
       <button type="button" className="so-reset" onClick={()=>{const {size,font,spacing,leading,gap,margin}=defaultPrint;update({size,font,spacing,leading,gap,margin,indent:false,high:false});}}>恢复默认排版</button>
     </details>}
+    {/* 苹果 Safari 会自己进阅读器，只剩文字，网页关不掉它，进去以后也看不到本站的话，所以写在这里。 */}
+    {!window.PGRScreen.app&&mine()==="safari"&&<p className="so-note">页面自己变成只有文字时：点地址栏里的图标，进“网站设置”，关掉“自动使用阅读器”。</p>}
   </>;
 }
 

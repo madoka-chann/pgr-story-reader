@@ -50,7 +50,7 @@ function start() {
     // 浏览器要等读者点过页面才放声音。先记着，点了再放。
     error => { if (mine === turn) blocked = error.name === 'NotAllowedError'; });
 }
-// 头一次响起来时说一声已经开了、在哪关，只说一次。排在公告、第一次来的提示和别的窗口后面；安装提醒等它说完（life-tree-view.mjs 的 remind）。
+// 头一次响起来时说一声已经开了，带“关掉”，只说一次。排在公告、第一次来的提示和别的窗口后面；安装提醒等它说完（life-tree-view.mjs 的 remind）。
 const BUSY = 'dialog[open],pgr-dialog[open],.lt-root[data-stride],.lt-root[data-era=true],.lt-gate,.lt-first,.lt-menu,.lt-drawer:not(.lt-closed),.sfd,.pgr-notice:not([data-leaving])';
 const heard = () => on && !!audio && !audio.paused && !blocked;
 let telling = 0;
@@ -59,10 +59,10 @@ function tell() {
   clearTimeout(telling);
   if (told || !heard()) return;
   const shown = name => document.querySelector(name)?.checkVisibility();
-  // 目录里在右上角的菜单里关，地图顶上直接有开关。
-  const words = shown('.gd-top .gd-music') ? '背景音乐已开启，点右上角的声音图标可以关掉。' : shown('.lt-menu-open') ? '背景音乐已开启，可以在右上角的菜单里关掉。' : '';
-  if (!words || document.hidden || window.PGRSiteNews?.waiting || document.querySelector(BUSY)) { telling = setTimeout(tell, 500); return; }
-  known(); PGRNotice.show(words, { ms: 8000 });
+  if (!shown('.gd-top .gd-music') && !shown('.lt-menu-open') || document.hidden || window.PGRSiteNews?.waiting || document.querySelector(BUSY)) { telling = setTimeout(tell, 500); return; }
+  known();
+  // 地图顶上的开关要跟着变，所以有它就点它。
+  PGRNotice.show('背景音乐已开启', { more: ['关掉', () => { const key = document.querySelector('.gd-top .gd-music'); if (key) { if (on) key.click(); } else PGRSiteMusic.turn(false); }] });
 }
 // 音乐一下载就占满线路，图要晚一两秒才齐。所以让图先下，但等得有限。看过的图在浏览器里，不用等。
 // 首页的立体塔有近 2 MB，也等它到。

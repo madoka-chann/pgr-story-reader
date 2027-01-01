@@ -104,10 +104,3 @@
 #story-reader .sr-margin-mark:is(:hover, [data-marked]) { color: var(--bookmark); }
 #story-reader .sr-margin-mark[data-marked] path { fill: currentColor; }
 
-/* 听书时小条停在播放栏上面，提示再往上让。 */
-body[data-library="novel"][data-reader-listening][data-reader-dock][data-reader-dock] .pgr-notices { --notice-low: 180px; }
-/* 手机竖着小条有两三排，提示也让开。 */
-@media (max-width: 35rem) {
-  body[data-library="novel"][data-reader-dock] .pgr-notices { --notice-low: 146px; }
-  body[data-library="novel"][data-reader-listening][data-reader-dock][data-reader-dock] .pgr-notices { --notice-low: 230px; }
-}

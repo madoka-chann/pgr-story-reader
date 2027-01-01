@@ -9,6 +9,4 @@
 .sr-line-voice button[data-state=loading] svg { animation: sr-line-wait .8s ease-in-out infinite alternate; }
 @keyframes sr-line-wait { to { opacity: .35; } }
 #story-reader .sr-book-scroll[data-asking] .sr-book [data-row] > p { cursor: pointer; }
-/* 提示停在它上面。 */
-@media (max-width: 47.49rem) { body[data-library=novel][data-reader-asks] .pgr-notices { --notice-low: 118px; } }
 @media (min-width: 47.5rem) { #story-reader .sr-line-voice { grid-area: 3 / 1; align-self: center; z-index: 6; background: none; } }
