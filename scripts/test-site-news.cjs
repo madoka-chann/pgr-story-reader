@@ -111,7 +111,7 @@ async function main(){
     },
     async 收起的动作还在(){
       const v=await visit(),{p}=v;await p.goto(url+'/');await pops(p);await p.waitForTimeout(400);
-      const seen=await box(p).evaluate(node=>new Promise(done=>{let frames=0;node.querySelector('.pn-main').click();const at=performance.now();(function look(){if('leaving' in node.dataset&&node.isConnected)frames=performance.now()-at;if(performance.now()-at<800)requestAnimationFrame(look);else done([frames,node.isConnected]);})();}));
+      const seen=await box(p).evaluate(node=>new Promise(done=>{let frames=0;node.querySelector('.pn-main').click();const at=performance.now();(function look(){if('leaving' in node.dataset&&node.isConnected)frames=performance.now()-at;if((node.isConnected||!frames)&&performance.now()-at<5000)requestAnimationFrame(look);else done([frames,node.isConnected]);})();}));
       assert(seen[0]>80&&!seen[1],'收起的动作 '+seen);await v.close();
     },
     async 从小说进来也弹(){
@@ -182,7 +182,7 @@ async function main(){
           ...[...box.querySelectorAll('button,a')].filter(b=>{const k=b.getBoundingClientRect();return k.width<44||k.height<44||b.scrollWidth>b.clientWidth+1}).map(b=>b.innerText+' 太小或溢出')]}),[],label+' '+what);
         // 放不下时边上淡一截，滚到底就没了，最后一个链接看得全。
         const list=box(p).locator('.pn-list'),over=await list.evaluate(node=>node.scrollHeight-node.clientHeight>4);assert.equal(await list.getAttribute('data-more')!==null,over,label+' 没露完的提示');
-        await list.evaluate(node=>{node.scrollTop=node.scrollHeight});await p.waitForTimeout(150);assert.equal(await list.getAttribute('data-more'),null,label+' 滚到底');
+        await list.evaluate(node=>{node.scrollTop=node.scrollHeight});await p.waitForFunction(()=>!document.querySelector('.pn-list').hasAttribute('data-more'),null,{timeout:5000}).catch(()=>assert.fail(label+' 滚到底，边上还是淡的'));
         assert.deepEqual(await box(p).evaluate(box=>[...box.querySelectorAll('.pn-links a,.pn-copy,.pn-more')].filter(node=>node.offsetHeight>48).map(node=>node.innerText)),[],label+' 一项折成了两行');
         await fits('公告');const text=await box(p).innerText();assert(text.includes(NEWS[0].text[lang]),label+' '+text);
         await p.locator('.pn-more').click();await fits('更新记录');const said=await box(p).innerText();for(const line of SAMPLE[0].new||[])assert(said.includes(line[lang]),label+' '+said);

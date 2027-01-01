@@ -16,7 +16,8 @@ async function page({width=1920,height=1080,touch=false,without=false,read=null}
   p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.message));
   p.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(url+'/'))errors.push('Offsite: '+r.url())});
   if(without)await context.route('**/api/v1/stage-map-assets/**',r=>r.fulfill({status:204}));
-  await p.goto(url+'/');
+  // 目录摆好时会记一次自己在哪，等它记完再改，不然后面写进去的地图会被它盖掉
+  await p.goto(url+'/');await p.locator('.gd-shell .lt-root,.gd-shell .gd-top').first().waitFor();
   if(read)await p.evaluate(async links=>{
     const edition=/id="published-library"[^>]*>\s*(\{[^<]*\})/.exec(await(await fetch('/')).text())?.[1];
     localStorage.setItem('folio-reader-state-v1'+(edition?JSON.parse(edition).edition||'':''),JSON.stringify({pos:Object.fromEntries(links.map(l=>[JSON.stringify([l.book,l.section]),{line:'',choices:{},readToEnd:true}]))}));
