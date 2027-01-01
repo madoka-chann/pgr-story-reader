@@ -109,7 +109,7 @@ async function options(){
       if(mode==='novel'){const key=box.getByRole('switch',{name:'连续阅读'});await key.click();assert.equal(await key.getAttribute('aria-checked'),'true');await key.click();}
       else{await press('原比例');assert.equal(await box.getByRole('button',{name:'原比例',exact:true}).getAttribute('aria-pressed'),'true');await press('铺满');}
       await part('关于');assert.match(await box.locator('.so-about').innerText(),/731668751[^]*灰鸦同好会[^]*小圆[^]*本站开发/);
-      assert.equal(await box.locator('.so-about a[href="https://github.com/Gray-Raven-Fan-Club"]').getAttribute('target'),'_blank');
+      assert.equal(await box.locator('.so-about a[href="https://github.com/madoka-chann/pgr-story-reader"]').getAttribute('target'),'_blank');
       // 往里一层再回来
       await part('声音');await box.getByRole('button',{name:/^配音来源/}).click();await p.locator('.sr-pack').first().waitFor();
       await p.getByRole('button',{name:/返回阅读选项/}).click();await box.waitFor();

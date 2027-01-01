@@ -4,7 +4,7 @@ import { ControlIcon } from "../ControlIcon";
 import { Cast } from "./Cast";
 
 /* “关于”：谁做的、怎么联系、用了谁的东西。名字和说法由用户 2026-12-24、12-26 定，改动前先问。 */
-const GROUP="731668751",OWNER="1691914478",ORG="https://github.com/Gray-Raven-Fan-Club",STATION="https://pgr-story-931206.bolt.host/";
+const GROUP="731668751",OWNER="1691914478",REPO="https://github.com/madoka-chann/pgr-story-reader",STATION="https://pgr-story-931206.bolt.host/";
 /** Discord 群组的邀请链接，永不过期。要换的话，先确认新的也不会过期。 */
 const SERVER="https://discord.gg/24hawEmBMs";
 /** Discord 的个人页只认数字 ID，不认用户名。 */
@@ -39,7 +39,7 @@ export function About(){
       <Go href={SERVER} name="Discord 群组" note="点开就能加入"/>
       <Copy number={OWNER} kind="QQ" note="开发者 QQ"/>
       <Go href={"https://discord.com/users/"+DISCORD.id} name="Discord" note={"开发者 "+DISCORD.name}/>
-      <Go href={ORG} name="灰鸦同好会" note="GitHub 组织，看项目、报名、提建议"/>
+      <Go href={REPO} name="灰鸦同好会" note="GitHub 仓库，看源码、报问题、提建议"/>
     </div>
     <div className="so-who">
       <ul>{PEOPLE.map(([name,work,link])=><li key={name}><b>{link&&!link.name?<a href={link.href} target="_blank" rel="noopener noreferrer" lang={link.lang??"zh-CN"}>{name}</a>:<span lang="zh-CN">{name}</span>}</b><small>{work}{link?.name&&<>{" "}<a href={link.href} target="_blank" rel="noopener noreferrer">{link.name}</a></>}</small></li>)}</ul>
