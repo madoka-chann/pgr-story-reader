@@ -38,6 +38,7 @@ export function openTour({ root, el, button, icon, opener, find, around, picture
     const said = el('div', 'lt-tour-said', el('p', 'lt-tour-part', step.part),
       ...step.items.map(([name, text]) => el('section', '', el('h2', '', name), el('p', '', text))),
       modes?.node,
+      step.promise && el('p', 'lt-tour-promise', el('strong', '', step.promise[0]), el('small', '', step.promise[1])),
       at === steps.length - 1 && el('p', 'lt-tour-credit', `阅读顺序参考自${STATION.name}（${STATION.author}），感谢整理。`));
     // 读法会自己往下换，换一次念一遍太吵。
     said.setAttribute('aria-live', modes ? 'off' : 'polite');
