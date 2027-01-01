@@ -239,7 +239,7 @@ async function assemble({scripts,styles,directory},read,reader,voiceChapters={},
     }
     // The first 7.0.11 release packaged the voice wave as a standalone script. Nothing of it is used.
     if (text.startsWith("/* The original UiDrama Wave particle program follows actual dialogue audio playback. */\n")) {
-      buildAsset(name,Buffer.from(""));
+      buildAsset(name,Buffer.from("/* unused */\n"));
       continue;
     }
     const blocks = [...text.matchAll(/^\/\* pgr\/([\w.-]+) \*\/\n/gm)];
