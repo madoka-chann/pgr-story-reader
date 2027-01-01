@@ -3,7 +3,7 @@ import { isPrompt, mediaUrl, type StoryFrame } from "@/lib/storyReader";
 import { setChapterQuiet } from "../readerLevels";
 import { useReaderSound, speechKey, type ReaderSound, type Track } from "../useSceneAudio";
 import { localClip } from "@/lib/localVoice";
-import { story44Clip } from "@/lib/story44Audio";
+import { clipSeconds, lineClip, prepareClip, story44Clip, voiceKey } from "@/lib/story44Audio";
 import { isRaining, type RainSound } from "@/lib/rainSound";
 import { chapterCode, type Reading, type Theater } from "./model";
 
@@ -59,7 +59,7 @@ export function usePlayback(ctx:Reading,stage:Theater,frame:StoryFrame,sound:Rea
       if(missing && dialogue.defer){dialogue.defer(line);return;}
       dialogue.select(line);return;
     }
-    if(selected==="original"){dialogue.select(line,"original");return;}
+    if(selected==="original"){dialogue.select(line,"original",signal=>lineClip(src,signal,undefined));return;}
     const id=src.slice(src.lastIndexOf("/")+1,-4);
     dialogue.select(line,"voice",signal=>local?localClip(local,id,signal):story44Clip(id,signal,speechIndex));
   },[dialogue,line,immersive,selected,src,local,speechIndex,missing]);
@@ -78,34 +78,39 @@ export function usePlayback(ctx:Reading,stage:Theater,frame:StoryFrame,sound:Rea
     rain?.mix(line,isRaining(ctx.chapter.movie,line),ambience);
   },[rain,line,ctx.chapter.movie,ambience]);
 
-  // Prepare at most the next two eligible recordings, never crossing an
-  // unresolved choice, a film, a chapter, or a reader-selected local archive.
+  // 提前下好后面的录音，不越过没选的选项和影片。连着放时备足一分钟的量：3 倍速也有 20 秒，手机信号断一下还来得及重来。
+  // 手动翻只备三句。省流量时手动翻不提前下；连着放的反正都要下，只是早一点。
   const index=frames.indexOf(frame);
-  const localArchive=!!sound.local;
-  const {narration}=levels;
+  const localArchive=!!sound.local,running=listening||mode==="auto";
   useEffect(()=>{
-    if(!online || localArchive || hold || muted || mode==="fast" || document.hidden ||
-       (!immersive&&!listening) || (!listening&&(!track||track==="original")) || isPrompt(frame) ||
-       ctx.lines[index]?.video || ctx.lines[index]?.videos?.length ||
-       (navigator as Navigator & {connection?:{saveData?:boolean}}).connection?.saveData)return;
+    if(hold || muted || mode==="fast" || document.hidden || (!immersive&&!listening) || (!listening&&!track) || isPrompt(frame) ||
+       (!running&&(navigator as Navigator & {connection?:{saveData?:boolean}}).connection?.saveData))return;
+    const films=(i:number)=>!listening&&!!(ctx.lines[i]?.video||ctx.lines[i]?.videos?.length);
     const ahead:string[]=[];
-    for(let i=index+1;i<frames.length && i<=index+6 && ahead.length<2;i++){
-      const next=frames[i],raw=ctx.lines[i];
-      if(isPrompt(next)||raw?.video||raw?.videos?.length)break;
-      if(!next.voice || (!narration && (!next.speaker || next.speaker==="旁白")) ||
-          ((listening||track==="mixed") && next.original))continue;
-      ahead.push(next.voice.slice(0,-4));
+    let seconds=0;
+    for(let i=index;i<frames.length && i<=index+(running?40:8) && ahead.length<(running?16:3) && seconds<60;i++){
+      const next=frames[i],key=speechKey(next,track,sound);
+      if(isPrompt(next)||films(i))break;
+      if(i===index)continue;
+      const url=mediaUrl(listening?(next.kind==="choice"?next.said:next.original??next.voice):key&&next[key]);
+      if(!url)continue;
+      const voice=voiceKey(url);
+      if(voice && (localArchive||!online))continue;
+      seconds+=voice?clipSeconds(voice,online):(ctx.lines[i]?.voiceMs??4000)/1000;
+      ahead.push(url);
     }
     if(!ahead.length)return;
-    const controller=new AbortController();
-    const timer=window.setTimeout(async()=>{
-      for(const id of ahead){
-        if(controller.signal.aborted||document.hidden)return;
-        try{await story44Clip(id,controller.signal,online);}catch{return;}
+    const controller=new AbortController(),{signal}=controller,queue=ahead.values();
+    const fetchNext=async()=>{
+      for(const url of queue){
+        if(signal.aborted||document.hidden)return;
+        try{await prepareClip(url,signal,online);}catch{/* 轮到这一句时会再试。 */}
       }
-    },250);
+    };
+    // 手动连着翻时，翻过去的不用下。
+    const timer=window.setTimeout(()=>{void fetchNext();void fetchNext();},running?0:250);
     return ()=>{window.clearTimeout(timer);controller.abort();};
-  },[online,localArchive,hold,muted,mode,immersive,listening,track,line,index,frame,frames,ctx.lines,narration]);
+  },[online,localArchive,hold,muted,mode,running,immersive,listening,track,index,frame,frames,ctx.lines,levels.narration]);
 
   const manual=useCallback(()=>setMode("manual"),[]);
   const fast=useCallback((on:boolean)=>setMode(v=>on?"fast":v==="fast"?"manual":v),[]);

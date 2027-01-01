@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
-const { plain, told: newsTold } = require('./test-phone.cjs');
+const { plain, soundNames, told: newsTold } = require('./test-phone.cjs');
 const { resolveRelease } = require('./release.cjs');
 const site = path.join(process.env.PGR_TEST_RELEASE ? path.resolve(process.env.PGR_TEST_RELEASE) : resolveRelease(), 'site');
 const out = path.resolve(process.argv[2] || 'reports/browser');
@@ -59,6 +59,7 @@ const goto = async(p,scene,line,mode='immersive')=>{
 };
 
 async function instruments(p) {
+  await soundNames(p);
   await p.addInitScript(()=>{
     window.spoken=[];window.concurrent=[];
     const observed=new WeakSet();
@@ -69,16 +70,16 @@ async function instruments(p) {
         if(!observed.has(this)){
           observed.add(this);
           this.addEventListener('playing',()=>{
-            window.concurrent.push([...audio].filter(a=>a.src&&!a.paused&&!a.ended).map(a=>a.src));
+            window.concurrent.push([...audio].filter(a=>a.src&&!a.paused&&!a.ended).map(a=>soundName(a.src)));
           });
         }
         const clock=window.PGRReaderEngine?.dialogue?.inspect();
-        window.spoken.push({src:this.src,clock,time:this.currentTime});
+        window.spoken.push({src:soundName(this.src),clock,time:this.currentTime});
       }
       return play.apply(this,args);
     };
     window.samples=()=>Array.from(audio).filter(el=>el.src).map(el=>({
-      src:el.src,t:el.currentTime,playing:!el.paused && !el.ended,volume:el.volume,rate:el.playbackRate,
+      src:soundName(el.src),t:el.currentTime,playing:!el.paused && !el.ended,volume:el.volume,rate:el.playbackRate,
     }));
   });
 }
@@ -104,7 +105,7 @@ async function firstSound() {
       const p=await page(browser);await instruments(p);
       // Playwright 每次在页面里执行代码都算读者点过，所以被拦下之前只听控制台。
       await p.addInitScript(()=>{const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){
-        const result=play.call(this);result.catch(e=>{if(e.name==='NotAllowedError')console.debug('held '+this.src);});return result;};});
+        const result=play.call(this);result.catch(e=>{if(e.name==='NotAllowedError')console.debug('held '+soundName(this.src));});return result;};});
       await Promise.all([p.waitForEvent('console',m=>/^held .*f502e6a4e521a0a17862c849/.test(m.text())),p.goto(url+'/movie/CS3D001BA?line=a14&mode=immersive')]);
       await p.waitForFunction(()=>PGRReaderEngine.dialogue.state()==='blocked');
       assert.equal(await p.locator('.vn-unlock:visible,.pgr-sound-prompt:visible').count(),0);

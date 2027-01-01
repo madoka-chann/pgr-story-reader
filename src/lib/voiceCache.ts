@@ -48,11 +48,32 @@ export class VoiceCache<T> {
   }
 }
 
+/** 手机换信号时，请求会断在半路又不报错，一等就是十几秒。隔一会儿没有新内容就丢掉重来；一直有内容进来的，再慢也等。 */
+export async function steady<T>(signal:AbortSignal, load:(signal:AbortSignal,alive:()=>void)=>Promise<T>, patience=[4000,6000,8000]):Promise<T> {
+  for(let turn=0;;turn++){
+    signal.throwIfAborted();
+    const controller=new AbortController(),leave=()=>controller.abort(signal.reason);
+    signal.addEventListener("abort",leave,{once:true});
+    let timer:ReturnType<typeof setTimeout>|undefined;
+    const alive=()=>{clearTimeout(timer);timer=setTimeout(()=>controller.abort(),patience[turn]);};
+    alive();
+    try{return await load(controller.signal,alive);}
+    catch(error){
+      signal.throwIfAborted();
+      if(error instanceof Refused || turn===patience.length-1)throw error;
+    }finally{clearTimeout(timer);signal.removeEventListener("abort",leave);}
+    await new Promise(done=>setTimeout(done,300*(turn+1)));
+  }
+}
+/** 服务器说没有这个文件，再问也一样。 */
+export class Refused extends Error {}
+
 /** arrived 每收到一段就拿到目前为止的全部内容，这时整个文件还没有核对完。 */
 export async function checkedVoiceFile(url:string, hash:string, signal:AbortSignal, limit:number, arrived?:(chunks:BlobPart[],size:number)=>void) {
   if(!/^[a-f0-9]{24}$/.test(hash))throw Error("配音资源标识无效");
   if(!globalThis.crypto?.subtle)throw Error("请通过安全连接读取配音资源");
   const response=await fetch(url,{signal});
+  if(response.status>=400 && response.status<500)throw new Refused("配音资源载入失败");
   if(!response.ok || !response.body || Number(response.headers.get("content-length"))>limit)
     throw Error("配音资源载入失败");
   const source=response.body.getReader();

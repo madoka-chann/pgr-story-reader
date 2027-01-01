@@ -132,7 +132,6 @@
       loader;
       gain = 1;
       request;
-      originalPreloads = new Map();
       status = 'silent';
       listeners = new Set();
       watchdog;
@@ -157,50 +156,7 @@
       inspect() {
           return { line: this.line?.id, at: this.at, until: Number.isFinite(this.until) ? this.until : null,
               elapsed: this.elapsed, source: this.source, status: this.status, held: this.frozen, static: this.still,
-              preloaded: this.request?.preloaded || false, preloadCount: this.originalPreloads.size,
               selectionPending: this.selectionPending };
-      }
-      prepareOriginal(lines, index) {
-          const keep = new Set();
-          if (lines?.[index] && !lines[index].choices?.length && !lines[index].videos?.length) {
-              for (let i = index + 1; i < lines.length && i <= index + 8 && keep.size < 3; i++) {
-                  const line = lines[i];
-                  if (line.choices?.length || line.videos?.length || line.video)
-                      break;
-                  if (line.voice)
-                      keep.add(new URL(line.voice, document.baseURI).href);
-              }
-          }
-          for (const [url, audio] of this.originalPreloads) {
-              if (keep.has(url)) continue;
-              this.originalPreloads.delete(url);
-              audio.onerror = null;
-              audio.removeAttribute('src');
-              audio.load();
-              PGRSoundPrompt.giveBack(audio);
-          }
-          for (const url of keep) {
-              if (this.originalPreloads.has(url) || this.request?.audio.src === url) continue;
-              const audio = PGRSoundPrompt.speaker();
-              audio.preload = 'auto';
-              audio.onerror = () => {
-                  if (this.originalPreloads.get(url) === audio)
-                      this.originalPreloads.delete(url);
-                  audio.onerror = null;
-              };
-              this.originalPreloads.set(url, audio);
-              audio.src = url;
-              audio.load();
-          }
-      }
-      takeOriginal(source) {
-          const url = new URL(source, document.baseURI).href;
-          const audio = this.originalPreloads.get(url);
-          if (!audio) return null;
-          this.originalPreloads.delete(url);
-          audio.onerror = null;
-          // Fetched before the reader first tapped: an iPhone would refuse to play it, and an opened one is at hand.
-          return PGRSoundPrompt.canSpeak(audio) ? audio : null;
       }
       enter(line, rows, scope) {
           if (this.line === line && this.scope === scope)
@@ -327,9 +283,8 @@
               this.publish('ended');
               return;
           }
-          const prepared = this.source === 'original' && this.line.voice ? this.takeOriginal(this.line.voice) : null;
-          const audio = prepared || PGRSoundPrompt.speaker(), controller = new AbortController();
-          const req = { audio, controller, attempt: 0, preloaded: !!prepared };
+          const audio = PGRSoundPrompt.speaker(), controller = new AbortController();
+          const req = { audio, controller, attempt: 0 };
           this.request = req;
           this.publish(this.frozen ? 'paused' : 'loading');
           this.adopt(req, audio);
@@ -337,19 +292,18 @@
               if (this.request !== req)
                   return;
               req.url = typeof url === 'string' ? url : URL.createObjectURL(url);
-              if (!prepared || typeof url !== 'string')
-                  audio.src = req.url;
+              audio.src = req.url;
               this.advance();
           };
-          if (this.source === 'original' && this.line.voice)
-              ready(this.line.voice);
-          else if (this.source === 'voice' && this.loader) {
+          if (this.loader) {
               this.watch(req);
               void this.loader(controller.signal).then(ready).catch(() => {
                   if (this.request === req)
                       this.finish('error');
               });
           }
+          else if (this.source === 'original' && this.line.voice)
+              ready(this.line.voice);
           else
               this.finish('error');
       }
@@ -1441,7 +1395,6 @@
   }
   function releaseResources(){
     resources.clear();
-    dialogue.prepareOriginal([],0);
     if(runs.size)return;
     images.clear();
     window.PGRStorySpine?.release?.();

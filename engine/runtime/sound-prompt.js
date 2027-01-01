@@ -137,7 +137,6 @@
     const at=FIXED?spare.findLastIndex(audio=>nodes.has(audio)===running()):-1;
     return (at<0?spare.pop():spare.splice(at,1)[0])||new Audio();
   }
-  const canSpeak=audio=>opened.has(audio)||!spare.length;
   /** 用完还回来。用 addEventListener 听过的、接进别处 Web Audio 的不能还，下一个用的人会受影响。 */
   function giveBack(audio){
     used.delete(audio);
@@ -150,5 +149,5 @@
   }
   for(const type of ['click','keydown']){window.addEventListener(type,open,true);window.addEventListener(type,wake,true);}
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sound)resume();});
-  window.PGRSoundPrompt={mount,stop,attempt,retry,isBlocked,refresh,clear,speaker,canSpeak,giveBack,setVolume,getVolume,ready,audioNode};
+  window.PGRSoundPrompt={mount,stop,attempt,retry,isBlocked,refresh,clear,speaker,giveBack,setVolume,getVolume,ready,audioNode};
 })();

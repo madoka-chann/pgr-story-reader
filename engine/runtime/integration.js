@@ -152,7 +152,6 @@
     const options={movie:ctx.chapter.movie,carry,phases,step:ctx.mode==='theater'&&pref.playback==='step',art:pref.art,portraits:pref.portraits,background:pref.background,enabled:pref.sceneEffects!==false,seek:seek||!moving,replay:moving&&!seek,actors:(slot)=>window.PGRActors?.actorElement?.(frame,slot)||frame.querySelector('[data-slot="'+Number(slot)+'"],[data-pgr-slot="'+Number(slot)+'"]'),resolveAsset:k=>window.PGRActors?.media(k,art(),'art/manifest.js')?.src||''};
     ownedFx=window.PGRPerformance?.mount(frame,line,options);
     if(!ownedFx && options.step)window.PGRReaderEngine?.dialogue.fallback(line);
-    if(ctx.mode==='theater')window.PGRReaderEngine?.dialogue.prepareOriginal(ctx.lines,idx);
     if(ctx.mode==='theater'&&window.PGRActors&&ctx.lines?.[idx]){
       window.PGRReaderEngine?.prepare(ctx.lines,idx,pref,{
         actor:c=>window.PGRActors.actor(c,art(),'art/manifest.js'),

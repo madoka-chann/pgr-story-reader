@@ -3,7 +3,7 @@
 // 看的是播放器放了哪个文件，不是真人听。资源没有安装时跳过。
 const assert=require('node:assert/strict'),{once}=require('node:events'),{createHash}=require('node:crypto');
 const {openVoiceLanguages}=require('./voice-languages.cjs'),{openRelease}=require('./site-server.cjs'),{resolveRelease}=require('./release.cjs');
-const {buildReader}=require('./assemble.cjs'),{plain}=require('./test-phone.cjs');
+const {buildReader}=require('./assemble.cjs'),{plain,soundNames}=require('./test-phone.cjs');
 const FIELD={301:18,304:5,310:3,708:4};
 
 async function main(){
@@ -27,9 +27,9 @@ async function main(){
 
     async function visit(address,options={}){
       const context=await browser.newContext(options),p=await context.newPage(),errors=[];
-      p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(String(e.stack||e).slice(0,400)));await plain(p);
+      p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(String(e.stack||e).slice(0,400)));await plain(p);await soundNames(p);
       await p.addInitScript(()=>{const all=window.played=[],play=HTMLMediaElement.prototype.play;
-        HTMLMediaElement.prototype.play=function(){if(!all.includes(this.src))all.push(this.src);return play.call(this)}});
+        HTMLMediaElement.prototype.play=function(){const src=soundName(this.src);if(!all.includes(src))all.push(src);return play.call(this)}});
       await p.goto(address);
       const plays=file=>p.waitForFunction(file=>played.some(src=>src.endsWith('/'+file)),file).catch(()=>assert.fail('没有放 '+file));
       const options_=async()=>{await p.locator('.vn-client-actions button[title="设置"]:visible,.sr-gear:visible').click();await p.locator('.so-tabs').getByRole('button',{name:'声音',exact:true}).click()};

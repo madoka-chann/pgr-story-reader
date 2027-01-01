@@ -34,6 +34,7 @@ const TABLE=[
   [/storyProgress|autoRate|useStoryClock|typewriter/,['npm run test:auto']],
   [/sound-prompt|useSpeech|BookPlayer|usePlayback|runtime\/(performance|integration)\.js/,['node scripts/test-ios-sound.cjs']],
   [/test-listen-follow|useSpeech|BookPlayer/,['npm run test:listen']],
+  [/test-slow-voice|voiceCache|story44Audio|useSpeech|BookPlayer|usePlayback/,['node scripts/test-slow-voice.cjs','npm run test:voice-languages','npm run test:browser']],
   [/story-voices/,['node scripts/test-story-voices.cjs --browser']],
   [/site-design|panel-leave/,['npm run test:design']],
   [/runtime\/notice\./,['npm run test:design','npm run test:browser','npm run test:news','npm run test:life-tree']],

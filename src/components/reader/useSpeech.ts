@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useRef, useState, type RefObject } from "react";
-import { story44Clip, type VoiceIndex } from "@/lib/story44Audio";
+import { lineClip, voiceKey, type VoiceIndex } from "@/lib/story44Audio";
 import { localClip, type LocalVoice } from "@/lib/localVoice";
 
 type Playback = "silent" | "loading" | "playing" | "paused" | "ended" | "error" | "blocked";
@@ -104,16 +104,12 @@ export function useSpeech(element: RefObject<HTMLAudioElement | null>, local?: L
       if (manual || frozen.current) indicate("paused");
       else resume();
     }
-    const match = /^\/story-data\/media\/([0-9a-f]{64})\.wav$/.exec(url);
-    if (match) {
-      indicate("loading");
-      const clip = local ? localClip(local, match[1], signal) : story44Clip(match[1], signal, online);
-      void clip.then(blob => {
-        if (!signal.aborted) start(URL.createObjectURL(blob));
-      }).catch(fail);
-    } else {
-      start(url);
-    }
+    const key = voiceKey(url);
+    indicate("loading");
+    const clip = local && key ? localClip(local, key, signal) : lineClip(url, signal, online);
+    void clip.then(blob => {
+      if (!signal.aborted) start(URL.createObjectURL(blob));
+    }).catch(fail);
   }, [element, local, online, reset]);
   const suspend = useCallback((pause: boolean) => {
     if (frozen.current === pause) return;

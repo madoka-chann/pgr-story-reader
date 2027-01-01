@@ -98,6 +98,12 @@ export default function BookPlayer({frames,rows,index,move,voice,sound,hidden,dr
     el.playbackRate=rate;
   },[rate,voice,index,status]);
   const failed=!!url && (status==="error" || status==="blocked");
+  // 一句下载不了就和没有录音一样，停一会儿接着往下；连着三句都不行，多半是断网了，停下来等读者。
+  const [misses,setMisses]=useState(0);
+  useLayoutEffect(()=>{
+    if(status==="error")setMisses(n=>n+1);
+    else if(status==="playing")setMisses(0);
+  },[status]);
   function onward() {
     if (following!==undefined) move(following);
     else if (next && timer!==-1) next();
@@ -105,7 +111,7 @@ export default function BookPlayer({frames,rows,index,move,voice,sound,hidden,dr
   }
   // 由本句 ended 驱动，不以字数估计录音时长。跳转后取消旧的等待。
   const delay=question ? 600 :
-    url ? (status==="ended" ? 250/rate : undefined) :
+    url ? (status==="ended" ? 250/rate : status==="error" && misses<3 ? readingTime(current.text)/rate : undefined) :
     cue?.text ? readingTime(current.text)/rate : 0;
   useAdvance(index,delay,hold || finished,question ? respond : onward);
 
