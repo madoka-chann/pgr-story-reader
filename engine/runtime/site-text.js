@@ -194,6 +194,12 @@
   }
   try{const ink=sessionStorage.getItem(VEIL);if(ink){sessionStorage.removeItem(VEIL);drape(ink);arrive();}}catch{/* the page just appears */}
   window.siteText=siteText;
+  // 各处建元素、建键都用这一份。raw 照写，text 先按界面语言换字。
+  const dom=say=>{
+    const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!=null)node.textContent=say(text);return node};
+    return {el,button(text,cls,run){const node=el('button',cls,text);node.type='button';node.onclick=run||null;return node}};
+  };
+  window.PGRDom={raw:dom(text=>text),text:dom(siteText)};
   root.lang=TAGS[lang];
   const appManifest=document.querySelector('link[rel="manifest"]');
   if(appManifest)appManifest.setAttribute('href','/app.webmanifest?lang='+lang);

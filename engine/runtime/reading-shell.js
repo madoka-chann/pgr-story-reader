@@ -1,7 +1,7 @@
 "use strict";
 (() => {
   const $ = id => document.getElementById(id);
-  const el = (tag, cls, text) => { const node = document.createElement(tag); if (cls) node.className = cls; if (text != null) node.textContent = text; return node; };
+  const {el} = PGRDom.raw;
   const looks={primary:["default","default"],"selection-btn":["default","sm"],"character-link":["link","xs"],star:["ghost","icon-sm"],reveal:["ghost","xs"],"split-handle":["ghost","icon-xs"],"width-handle":["ghost","icon-xs"]};
   function button(text, fn, cls) { const [variant,size]=looks[cls]||["outline","default"]; return PGRUI.button(text,fn,{cls:cls||"",variant,size}); }
   function option(select, value, title) { select.add(new Option(title,value)); }

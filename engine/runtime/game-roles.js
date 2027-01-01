@@ -2,23 +2,13 @@
   'use strict';
   const media = new URL('game-directory-art/', document.currentScript.src);
   const active = new WeakMap();
-  const node = (tag, cls, text) => {
-    const e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
-    return e;
-  };
+  const {el: node, button} = PGRDom.raw;
   function image(file, cls) {
     if (!file) return null;
     const e = node('img', cls);
     e.alt = ''; e.draggable = false; e.loading = 'lazy';
     e.src = new URL(file, media).href;
     return e;
-  }
-  function button(label, cls, handler) {
-    const b = node('button', cls, label);
-    b.type = 'button'; b.onclick = handler;
-    return b;
   }
   function preferredCover(id) {
     try { return localStorage.getItem('pgr-plot-cover/'+id); } catch { return null; }

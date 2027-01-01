@@ -14,16 +14,8 @@
     if (value) memory.set(key,true); else memory.delete(key);
     try { if (value) localStorage.setItem(prefix+key,'1'); else localStorage.removeItem(prefix+key); } catch {}
   }
-  function element(tag, cls, value) {
-    const n=document.createElement(tag);
-    if(cls)n.className=cls;
-    if(value!=null)n.textContent=siteText(value);
-    return n;
-  }
-  function button(cls,label,action) {
-    const b=element('button',cls,label);
-    b.type='button';b.onclick=action;return b;
-  }
+  const {el: element} = PGRDom.text;
+  const button = (cls,label,action) => PGRDom.text.button(label,cls,action);
   function img(name) {
     const i=element('img');i.src=new URL(name,art).href;i.alt='';return i;
   }

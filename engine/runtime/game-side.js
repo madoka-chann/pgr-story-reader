@@ -1,12 +1,7 @@
 (() => {
   'use strict';
   const art = new URL('game-directory-art/', document.currentScript.src);
-  const element = (tag, cls, text) => {
-    const node = document.createElement(tag);
-    if (cls) node.className = cls;
-    if (text != null) node.textContent = siteText(text);
-    return node;
-  };
+  const {el: element} = PGRDom.text;
   function button(text, id, run) {
     const node = element('button', '', text);
     node.type = 'button'; node.dataset.side = id; node.onclick = run;

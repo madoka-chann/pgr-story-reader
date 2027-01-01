@@ -4,7 +4,7 @@
 // 五种语言写在同一条里，各语言都一样的只写 zh。样子在 site-news.css，检查用 npm run test:news。
 import NEWS from '../i18n/site-news.json';
 import UPDATES from '../i18n/site-updates.json';
-import { icon } from './life-tree-view.mjs';
+import { el, icon } from './life-tree-view.mjs';
 
 // 看过哪几条，长期记着，管小红点。
 const SEEN = 'pgr-news-seen';
@@ -48,7 +48,6 @@ function free() {
   return !document.activeElement?.matches('input:not([type=range]),textarea') && ![...document.querySelectorAll('video')].some(playing);
 }
 
-const el = (tag, cls, ...content) => { const node = document.createElement(tag); if (cls) node.className = cls; node.append(...content.filter(Boolean)); return node; };
 function key(cls, name, run, ...content) {
   const node = el('button', cls, ...content);
   // data-slot：不要全站按钮指到时的强调色。

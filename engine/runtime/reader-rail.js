@@ -238,12 +238,7 @@
     if(!route)return;
     const {lines,index,settings,openDialog,closeDialog,setIndex}=route;
     const body=openDialog('本节定位');
-    const make=(tag,cls,text)=>{
-      const node=document.createElement(tag);
-      node.className=cls;
-      if(text)node.textContent=text;
-      return node;
-    };
+    const make=PGRDom.raw.el;
     const heading=make('div','raven-where',route.title || document.getElementById('chapterTitle')?.textContent || document.title);
     const status=make('span','raven-hits');
     status.setAttribute('role','status');

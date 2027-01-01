@@ -4,15 +4,7 @@
   const asset=name=>name?new URL(name,root).href:'';
   const instances=new WeakMap();
   const unity=window.PGRUnityLayout;
-  const make=(tag,cls,txt)=>{
-    const node=document.createElement(tag);
-    if(cls)node.className=cls;
-    if(txt!=null)node.textContent=txt;
-    return node;
-  };
-  const button=(label,cls,fn)=>{
-    const b=make('button',cls,label);b.type='button';b.onclick=fn;return b;
-  };
+  const {el:make,button}=PGRDom.raw;
   function image(name,cls){
     const i=make('img',cls);i.alt='';i.draggable=false;i.src=asset(name);return i;
   }

@@ -7,12 +7,7 @@
   const has = id => Object.hasOwn(data()?.books || {}, id);
   const picture = name => 'url("' + new URL(name, artRoot).href + '")';
 
-  function el(tag, cls, text) {
-    const node = document.createElement(tag);
-    node.className = cls;
-    if (text) node.textContent = siteText(text);
-    return node;
-  }
+  const {el} = PGRDom.text;
 
   // RectTransform centers use positive Y upwards. The DOM uses the upper left corner.
   function position(node, rect, parent) {

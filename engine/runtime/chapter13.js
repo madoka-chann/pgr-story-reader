@@ -4,12 +4,7 @@
   const running = new WeakMap();
   const unity = window.PGRUnityLayout;
   const savedKey = 'pgr-chapter13-return-v1';
-  const el = (tag, cls, text) => {
-    const node = document.createElement(tag);
-    if (cls) node.className = cls;
-    if (text != null) node.textContent = siteText(text);
-    return node;
-  };
+  const {el} = PGRDom.text;
   function button(text, key, run, cls) {
     const b = el('button', cls, text);
     b.type = 'button'; b.dataset.c13 = String(key); b.onclick = run;

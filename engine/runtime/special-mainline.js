@@ -2,17 +2,7 @@
   'use strict';
   const art = new URL('game-directory-art/', document.currentScript.src);
   const controllers = new WeakMap();
-  const elem = (tag, cls, text) => {
-    const e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = siteText(text);
-    return e;
-  };
-  function button(text, cls, action) {
-    const b = elem('button', cls, text);
-    b.type = 'button'; b.onclick = action;
-    return b;
-  }
+  const {el: elem, button} = PGRDom.text;
   const src = name => new URL(name, art).href;
   function label(row, lang) { return row?.regionalNames?.[lang] || row?.title || ''; }
   function place(el, coords) {

@@ -1,12 +1,7 @@
 (() => {
   'use strict';
   const states=new WeakMap();
-  function make(tag,cls,text) {
-    const el=document.createElement(tag);
-    if(cls)el.className=cls;
-    if(text)el.textContent=text;
-    return el;
-  }
+  const make=PGRDom.raw.el;
   // shadcn ghost Buttons (PGRUI), like the toolbar row they sit in (reader-toolbar.js).
   function button(text,cls) {
     return PGRUI.button(text,null,{variant:'ghost',size:'sm',cls});

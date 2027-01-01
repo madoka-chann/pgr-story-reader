@@ -426,8 +426,6 @@ export function buildLifeTreeModel(ctxBooks, statsFn) {
         charList,
         wordCount: stationMeta?.wordCount || '',
         readTime: stationMeta?.readTime || ch.hours || '',
-        videosBefore: stationMeta?.videosBefore || [],
-        videosAfter: stationMeta?.videosAfter || [],
         tips: stationMeta?.tips || [],
         // The Golden Vortex is one chapter in the order but four books in the library.
         bookIds: !book ? [] : book.category === '黄金之涡' ? books.filter(b => b.category === book.category).map(b => b.id) : [book.id],
@@ -455,7 +453,7 @@ export function buildLifeTreeModel(ctxBooks, statsFn) {
     const regionIndex = regions.length + extraRegions.length;
     const add = (fields, book, story) => {
       const node = finish({ cycle: 3, cycleLabel: region.cycleLabel, regionId: region.id, regionName: region.name, regionIndex, extra: true, kind: '番外', isMain: false,
-        charList: [], wordCount: '', readTime: '', videosBefore: [], videosAfter: [], tips: [], bookIds: book ? [book.id] : [], ...fields }, book, story);
+        charList: [], wordCount: '', readTime: '', tips: [], bookIds: book ? [book.id] : [], ...fields }, book, story);
       node.id = `${region.id}-${book?.id || story.item.id}`; node.shortTitle = suffixAfterColon(node.title); node.globalOrder = extras.push(node);
       return node;
     };

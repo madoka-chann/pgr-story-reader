@@ -123,12 +123,7 @@
     const {option, previous, next} = row;
     const size = x => Number.isSafeInteger(x) && x >= 2 ? x : 2;
     let before = size(options.before), after = size(options.after);
-    const make = (tag, cls, text) => {
-      const e = document.createElement(tag);
-      e.className = cls;
-      if (text != null) e.textContent = text;
-      return e;
-    };
+    const make = PGRDom.raw.el;
     function sentence(line, current = false) {
       const p = make('p', 'ls-context-line' + (current ? ' ls-context-current' : ''));
       p.dataset.lineId = line.id;

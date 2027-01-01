@@ -49,7 +49,7 @@ const AGAIN = { 35: '20', 36: '31' };
 const CYCLES = { 1: '一周目', 2: '二周目', 3: '番外' }, REALMS = [1, 2, 3];
 
 
-function el(tag, cls, ...content) {
+export function el(tag, cls, ...content) {
   const node = document.createElement(tag);
   if (cls) node.className = cls;
   node.append(...content.filter(item => item != null && item !== false));
@@ -783,14 +783,6 @@ export function mountLifeTree({ shell, ctx, stats, state = {}, openStory, openBo
     (open ? drawer.querySelector('.lt-close') : info).focus({ preventScroll: true });
   }
   const block = (name, title, tone, ...content) => el('section', 'lt-block', el('h4', tone, icon(name, 16), title), ...content);
-  function videos(title, tone, list) {
-    if (!list.length) return null;
-    return block('play', title, tone, ...list.map(video => {
-      const row = el('a', 'lt-video', el('b', `lt-${video.type}`, { OF: '官方', EP: 'EP' }[video.type] || '同人'), el('span', '', video.title), icon('external', 16));
-      row.href = video.url; row.target = '_blank'; row.rel = 'noopener noreferrer'; row.title = `在哔哩哔哩打开：${video.title}`;
-      return row;
-    }));
-  }
   function tips(node) {
     if (!node.tips.length) return null;
     const many = node.tips.length > 1;
@@ -838,7 +830,7 @@ export function mountLifeTree({ shell, ctx, stats, state = {}, openStory, openBo
     });
     const where = (place || places.length > 0) && block('compass', '故事里的地点', '', place, places.length > 0 && el('div', 'lt-spots', ...places));
     const about = node.note && el('p', 'lt-none', node.note);
-    const parts = [added, tips(node), when, where, about, people, videos('章节前可观看', 'lt-before', node.videosBefore), videos('章节后可观看', 'lt-after', node.videosAfter)].filter(Boolean);
+    const parts = [added, tips(node), when, where, about, people].filter(Boolean);
     const credit = el('p', 'lt-credit', `阅读顺序参考自${STATION.name}（${STATION.author}），感谢整理。`, stationLink('', '打开剧情小站', icon('external', 14)));
     const body = el('div', 'lt-body', ...parts.length ? parts : [el('p', 'lt-none', '这一章没有更多资料。')], credit);
     body.tabIndex = 0; body.setAttribute('role', 'region'); body.setAttribute('aria-label', `${nameOf(node)}的资料`);

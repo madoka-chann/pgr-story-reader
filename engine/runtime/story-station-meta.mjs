@@ -15,5 +15,5 @@ export function getStoryStationMeta(title) {
   const colonIdx = Math.max(raw.lastIndexOf('：'), raw.lastIndexOf(':'));
   const names = [raw, stripped, colonIdx >= 0 ? raw.slice(colonIdx + 1).trim() : ''].filter(Boolean);
   const rec = names.map(name => RAW_META[name]).find(Boolean);
-  return { wordCount: rec?.w || '', readTime: rec?.r || '', videosBefore: [], videosAfter: [], tips: [], ...notes?.of(names) };
+  return { wordCount: rec?.w || '', readTime: rec?.r || '', tips: [], ...notes?.of(names) };
 }

@@ -17,12 +17,7 @@ import './panel-leave.mjs';
   if (window.ReaderStage) followReadingOrder();
   const artRoot = new URL('game-directory-art/', document.currentScript.src);
   const imageUrl = name => new URL(name, artRoot).href;
-  const el = (tag, cls, text) => {
-    const node = document.createElement(tag);
-    if (cls) node.className = cls;
-    if (text != null) node.textContent = text;
-    return node;
-  };
+  const {el} = PGRDom.raw;
   function action(text, id, run, cls = '') {
     const b = el('button', cls, text);
     b.type = 'button'; b.dataset.gd = id; b.onclick = run;

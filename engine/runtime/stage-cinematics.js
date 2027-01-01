@@ -10,17 +10,8 @@
   const eventOf = clip => auditOf(clip)?.status === 'event' && clip.battleEvent.label ? clip.battleEvent : null;
   const phaseNames = {open:'战斗开场',mid:'战斗中',end:'战斗收尾',optional:'条件触发'};
   const sectionId = id => 'stage-video-' + id;
-  function node(tag, cls, label) {
-    const el = document.createElement(tag);
-    if (cls) el.className = cls;
-    if (label) el.textContent = siteText(label);
-    return el;
-  }
-  function button(label, click, cls) {
-    const el = node('button', cls, label);
-    el.type = 'button'; el.onclick = click;
-    return el;
-  }
+  const {el: node} = PGRDom.text;
+  const button = (label, click, cls) => PGRDom.text.button(label, cls, click);
   function associate(movie, stage) {
     if (!movie) return;
     if (!byMovie.has(movie)) byMovie.set(movie, new Set());

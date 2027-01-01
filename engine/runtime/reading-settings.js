@@ -6,9 +6,7 @@
   const fonts=[['serif','宋体 / 衬线'],['sans','黑体 / 无衬线'],['system','系统']];
   const layouts=[['auto','自动'],['side','左右并排'],['stack','上下排列']];
   const spacing=[[1.45,'紧凑'],[1.7,'标准'],[2,'宽松']];
-  function node(tag,cls,text){
-    const e=document.createElement(tag);e.className=cls;e.textContent=text??'';return e;
-  }
+  const node=PGRDom.raw.el;
   function section(form,id,title){
     const group=node('fieldset','pr-section');group.dataset.group=id;
     group.append(node('legend','pr-legend',title));form.append(group);return group;
