@@ -26,7 +26,7 @@ const EXTRA=new Set(['optionsWords','optionsPicture','optionsSound','found','lin
 // 随时占着上下文的说明，各最多多少字节。写不下就把规矩改成检查，不是把数调大。
 const ALWAYS={'AGENTS.md':1900,'CLAUDE.md':12};
 // 对照实验里多给说明没有让活做得更好，所以说明文档只留这几份。
-const DOCS=new Set(['README.md','AGENTS.md','CLAUDE.md','DESIGN.md','README.en.md','THIRD-PARTY.md','docs/product-rules.md','docs/资源与接入.md']);
+const DOCS=new Set(['README.md','CONTRIBUTING.md','SECURITY.md','AGENTS.md','CLAUDE.md','DESIGN.md','README.en.md','THIRD-PARTY.md','docs/product-rules.md','docs/资源与接入.md']);
 /** 日历上真有的日子，写成 2026-01-31。 */
 const realDay=text=>/^\d{4}-\d\d-\d\d$/.test(text)&&new Date(text+'T00:00Z').toJSON()?.startsWith(text)===true;
 

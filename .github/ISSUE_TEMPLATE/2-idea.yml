@@ -1,0 +1,20 @@
+name: 提建议 / Suggestion
+description: 想要的功能，或者哪里可以更好用
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 现在哪里不方便 / What is inconvenient now
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 你希望怎样 / What you would like
+  - type: checkboxes
+    id: help
+    attributes:
+      label: 参与 / Help
+      options:
+        - label: 我愿意自己来改 / I would like to work on this

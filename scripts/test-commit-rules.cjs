@@ -106,7 +106,7 @@ try {
   nudge("写长了的说明", {"AGENTS.md": "长".repeat(1900)}, ok, /AGENTS\.md 超过/);
   nudge("没登记的文档", {"NOTES.md": "1"}, ok, /NOTES\.md 是新的说明文档/);
   // GitHub 上的检查：本机没开检查、直接提交的，也要查出来。
-  const range = base => spawnSync(process.execPath, ["scripts/commit-rules.cjs", "range", base], {cwd: repo, env, encoding: "utf8"});
+  const range = (base, ...more) => spawnSync(process.execPath, ["scripts/commit-rules.cjs", "range", base, ...more], {cwd: repo, env, encoding: "utf8"});
   const head = () => git("rev-parse", "HEAD").stdout.trim();
   const unchecked = (files, message) => {
     for (const [name, text] of Object.entries(files)) write(name, text);
@@ -126,6 +126,14 @@ try {
   git("checkout", "-q", "-b", "side");unchecked({"docs/side.md": "1"}, ok);git("checkout", "-q", "main");
   git("-c", "core.hooksPath=none", "merge", "-q", "--no-ff", "-m", "Merge side", "side");
   result = push(straight);assert.equal(result.status, 0);assert.match(result.stderr, /直线历史/, "合并提交只提醒");
+  git("reset", "-q", "--hard", straight);
+  // 外人的 PR 带 AI 署名只提醒，别的照样拦；自己的和进 main 的还是拦。
+  unchecked({"docs/signed.md": "1"}, ok + "\n\nCo-Authored-By: Claude <noreply@anthropic.com>");
+  result = range(straight, "--fork");assert.equal(result.status, 0, result.stderr);assert.match(result.stderr, /提醒（不拦）[^]*AI 署名/);
+  for (const more of [[], ["--main"]]) {result = range(straight, ...more);assert.notEqual(result.status, 0);assert.match(result.stderr, /不加 AI 署名/);}
+  assert.notEqual(push(straight).status, 0, "带署名的推不上 main");
+  unchecked({"engine/i18n/site-updates.json": "[ ]"}, ok + "\n\nCo-Authored-By: Claude <noreply@anthropic.com>");
+  result = range(straight, "--fork");assert.notEqual(result.status, 0);assert.match(result.stderr, /只有维护者这次明说要发/);
   git("reset", "-q", "--hard", straight);
   const bad = head();
   unchecked({"docs/leak.glb": "1"}, ok);

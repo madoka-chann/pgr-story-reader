@@ -1,0 +1,33 @@
+name: 报问题 / Bug report
+description: 哪里不对、打不开、显示错了
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: 请不要上传游戏素材文件，也不要贴成段的剧情。出错那一页的截图可以贴。
+  - type: textarea
+    id: what
+    attributes:
+      label: 哪里不对 / What went wrong
+      description: 你做了什么，看到了什么，本来应该怎样。
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: 哪一页 / Where
+      description: 网址，或者章节和关卡号。
+      placeholder: 第 12 章 12-3，小说模式
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 设备和浏览器 / Device and browser
+      placeholder: iPhone 15，Safari
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: 截图和其他 / Screenshots and anything else

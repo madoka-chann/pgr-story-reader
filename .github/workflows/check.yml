@@ -30,7 +30,7 @@ jobs:
       - name: 文件类型和大小
         env:
           BASE: ${{ github.event.pull_request.base.sha || (github.ref_name == 'main' && github.event.before) || 'origin/main' }}
-        run: node scripts/commit-rules.cjs range "$BASE" ${{ github.ref_name == 'main' && '--main' || '' }}
+        run: node scripts/commit-rules.cjs range "$BASE" ${{ github.event.pull_request.head.repo.fork && '--fork' || github.ref_name == 'main' && '--main' || '' }}
       - run: npm ci
         if: ${{ !cancelled() }}
       - name: 素材、密钥和私人信息

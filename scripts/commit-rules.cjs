@@ -96,7 +96,7 @@ const since = (commit, file) => spawnSync("git", ["cat-file", "-e", `${commit}^:
 const changedIn = commit => git("diff-tree", "--root", "--no-commit-id", "--name-only", "-r", "-z", "--diff-filter=ACMR", commit).split("\0").filter(Boolean);
 
 // 没开本机检查的人也绕不过：逐个查 base 之后的提交。规则出现之前的旧提交不补查。
-function checkRange(base, onMain) {
+function checkRange(base, onMain, fromFork = false) {
   // 新仓库的第一次推送没有上一个提交，从头查。
   const range = /^0+$/.test(base) ? "HEAD" : base + "..HEAD";
   const commits = git("rev-list", "--reverse", "--no-merges", range).split("\n").filter(Boolean);
@@ -109,7 +109,10 @@ function checkRange(base, onMain) {
     const changed = changedIn(commit);
     if (since(commit, "scripts/repo-rules.cjs")) {
       const message = git("log", "-1", "--format=%B", commit), named = line => commit.slice(0, 7) + "：" + line;
-      problems.push(...checkMessage(message, changed).map(named));
+      const signed = fromFork && SIGNED.test(message);
+      // 外人的 PR 合并时压成一个提交，署名到那时删，不让他们回头改历史。
+      if (signed) notes.push(named("带了 AI 署名，合并时从提交正文里删掉。"));
+      problems.push(...checkMessage(signed ? message.split("\n").filter(line => !SIGNED.test(line)).join("\n") : message, changed).map(named));
       if (onMain) notes.push(...titleNotes(message).map(named));
     }
     problems.push(...checkFiles(changed, commit).map(problem => commit.slice(0, 7) + "：" + problem));
@@ -154,7 +157,7 @@ if (mode === "pre-commit") {
     if (remote === "refs/heads/main" && !/^0+$/.test(had)) checkRange(had, true);
   }
 } else if (mode === "range" && argument) {
-  checkRange(argument, rest.includes("--main"));
+  checkRange(argument, rest.includes("--main"), rest.includes("--fork"));
 } else {
-  throw Error("Usage: commit-rules.cjs pre-commit | commit-msg <file> | pre-push | range <base> [--main]");
+  throw Error("Usage: commit-rules.cjs pre-commit | commit-msg <file> | pre-push | range <base> [--main | --fork]");
 }
