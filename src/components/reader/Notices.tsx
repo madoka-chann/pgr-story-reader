@@ -42,7 +42,7 @@ const host = document.createElement("div");
 const box = () => host.querySelector<HTMLElement>(".pgr-notices");
 const live = ".pgr-notice:not([data-leaving],[data-limited])";
 
-/** 提示条停在底部正中。压住了键、台词或引导卡，就往上挪到压得最少、离底边最近的地方。 */
+/** 提示条停在底部正中。压住了键、台词、关卡说明或引导卡，就往上挪到压得最少、离底边最近的地方。 */
 function place() {
   const notices = box(), card = notices?.querySelector<HTMLElement>(live);
   if (!notices || !card) return;
@@ -54,15 +54,22 @@ function place() {
   const up = parseFloat(notices.style.getPropertyValue("--notice-up")) || LOW, area = notices.getBoundingClientRect();
   const own = { left: area.left, right: area.right, bottom: area.bottom + up - LOW, height: card.offsetHeight };
   const keys: DOMRect[] = [];
-  const inside = [...document.querySelectorAll("dialog[open],pgr-dialog[open]")].at(-1) ?? document;
-  for (const node of inside.querySelectorAll("button,a[href],input,select,[role=button],.sr-dialogue,.rs-stage-dialogue,.sr-guide")) {
+  // 弹窗和搜索盖住了下面那页，下面的键不用让。
+  const inside = [...document.querySelectorAll("dialog[open],pgr-dialog[open]")].at(-1) ?? document.querySelector(".sfd") ?? document;
+  for (const node of inside.querySelectorAll("button,a[href],input,select,[role=button],.sr-dialogue,.rs-stage-dialogue,.sr-guide,.sd-detail")) {
     // 能滚动的长列表和小说正文里到处都是键，滚一下就让开了。
     if (host.contains(node) || node.closest(".sfd-scroll,.sr-book-scroll,.sr-retiring")) continue;
     const key = node.getBoundingClientRect();
     if (key.width > 1 && key.height > 1 && key.height < innerHeight / 2 && key.right > own.left && key.left < own.right && key.bottom > 0 && key.top < innerHeight
       && (node.checkVisibility?.({ visibilityProperty: true, opacityProperty: true }) ?? true)) keys.push(key);
   }
-  const covers = (lift: number) => keys.filter(key => key.bottom > own.bottom - lift - own.height && key.top < own.bottom - lift).length;
+  // 每个键按被压住的比例算，擦到大封面的边比整个盖住一颗键轻。
+  const size = (own.right - own.left) * own.height;
+  const covers = (lift: number) => keys.reduce((sum, key) => {
+    const high = Math.min(key.bottom, own.bottom - lift) - Math.max(key.top, own.bottom - lift - own.height);
+    const wide = Math.min(key.right, own.right) - Math.max(key.left, own.left);
+    return high > 0 ? sum + high * wide / Math.min(size, key.width * key.height) : sum;
+  }, 0);
   if (up !== LOW && !covers(up - LOW)) return;
   let best = 0, least = covers(0);
   for (const lift of keys.map(key => own.bottom - key.top + 8).sort((a, b) => a - b)) {

@@ -251,8 +251,9 @@ async function follow(){
 // What the reader read elsewhere: the page for it, the strip above the results, the key beside a covered line, and taking it back.
 async function marks(){
   // 能撤销的提示条 8 秒就走，电脑忙时来不及点。这里让它留久一点，只有专门试它自己走的那一段用原来的时间。
-  const calm=async size=>{const v=await visit(size);await v.p.addInitScript(()=>{const animate=Element.prototype.animate;Element.prototype.animate=function(frames,how){return animate.call(this,frames,this.matches('.pgr-notice-time')&&how.duration>=8000&&!window.noticeLeaves?{...how,duration:how.duration*10}:how);};});return v;};
-  const open=async p=>{await p.locator('.sfd-filter').click();await p.locator('.sfd-marks-key').click();},tile=(p,name)=>p.locator('.sfd-tile').filter({hasText:name}),undo=p=>p.locator('.pgr-notice').getByRole('button',{name:'撤销'});
+  // 能撤销的提示在测试里留久一点，免得电脑慢时先走掉。
+  const calm=async size=>{const v=await visit(size);await v.p.addInitScript(()=>{let notice;Object.defineProperty(window,'PGRNotice',{get:()=>notice,set(own){notice={...own,show:(text,how={})=>own.show(text,(how.undo||how.more)&&!window.noticeLeaves?{...how,ms:80000}:how)};}});});return v;};
+  const open=async p=>{await p.locator('.sfd-filter').click();await p.locator('.sfd-marks-key').click();},tile=(p,name)=>p.locator('.sfd-tile').filter({hasText:name}),undo=p=>p.locator('.pgr-notice:not([data-leaving],[data-limited])').getByRole('button',{name:'撤销'});
   const marked=p=>p.evaluate(()=>Object.entries(PGRHome.positions).filter(([,at])=>at.readConfirmed).map(([key])=>JSON.parse(key)[0]).sort());
   const rest=p=>p.evaluate(()=>JSON.stringify(Object.entries(PGRHome.positions).filter(([key])=>JSON.parse(key).length===2)));
   const covered=async(v,want)=>{await v.say('空中花园');await v.p.waitForFunction(want=>document.querySelector('.sfd-line')&&Boolean(document.querySelector('.sfd-line.sfd-secret'))===want,want);};
