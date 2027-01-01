@@ -586,7 +586,7 @@
         const stageFinished=b.dataset.sdFinished==='true';
         if(s.stars?.length && variant.ui?.star){
           const stars=make('span','sd-stars');stars.classList.toggle('sd-earned',stageFinished);
-          for(const goal of s.stars)stars.append(image(variant.ui.star,''));
+          for(let left=s.stars.length;left;left--)stars.append(image(variant.ui.star,''));
           stars.setAttribute('aria-label',s.stars.length+' 项关卡目标');b.append(stars);
         }
         if(stageFinished){

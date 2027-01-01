@@ -16,7 +16,7 @@
   const storageKey="folio-reader-state-v1"+edition;
   const initialPage=document.documentElement.dataset.portable?"<!doctype html>"+document.documentElement.outerHTML:"";
   const state={settings:{...defaults},library:[],pos:{},favorites:[],current:"",session:""};
-  let db=null, book, chapter, visible=[], cursor=0, lastToast, selectionButton, dialogOrigin, persistTimer;
+  let db=null, book, chapter, visible=[], cursor=0, selectionButton, dialogOrigin, persistTimer;
   let revealed=new Set(), focused=false, rendering=false, scrollTick=0, pendingLine=null;
   const paper=$("reading"), dialog=$("dialog");
   const idFor=(...a)=>JSON.stringify(a);
@@ -163,7 +163,6 @@
   function render(){
     if(state.settings.mode==="text")state.settings.mode="illustrated";
     adjustLanguages();applyStyle();
-    const s=state.settings;
     if(chapter.movie)visible=visibleLines();
     renderBody();
     document.title=PGRLocal.title(chapter,PGRText.lang)+" · 战双剧情文库";

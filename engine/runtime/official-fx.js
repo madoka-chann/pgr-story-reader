@@ -58,7 +58,7 @@ function unpack(buf,c){
  const offsets=[]
  for(let j=0;j<=c.rate*c.seconds;j++){
  offsets.push(o);o+=41*c.nodes.length
- for(let k of c.systems){const count=u();o+=96*count}
+ for(let left=c.systems.length;left;left--){const count=u();o+=96*count}
  }
  if(o!==buf.byteLength)throw Error('缓存长度不一致')
  return idx=>{
@@ -80,7 +80,7 @@ function unpack(buf,c){
 const posesFor=(r,time)=>{
  let value=[0,0,0,0,0,1]
  if(!r)return value
- for(let [kind,id,start,duration,to,curve] of r.move){
+ for(let [kind,,start,duration,to,curve] of r.move){
   if(time<start)continue
   const x=duration?Math.min(1,(time-start)/duration):1
   const a=curve===3?1-(1-x)**3:curve===1?1-(1-x)**2:x

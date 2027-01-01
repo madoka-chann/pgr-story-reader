@@ -34,8 +34,6 @@
       }
       selector.value=String(variant.id);header.append(selector);
     }
-    const catalogBook = ctx.books.find(b=>b.id===item.book);
-    const label = ch=>ch.regionalNames?.[ctx.lang] || ch.title;
     const sourceInfo=element('details','gs-map-source');
     sourceInfo.append(element('summary','','界面来源'));
     const sourceText=element('div','');sourceInfo.append(sourceText);header.append(sourceInfo);

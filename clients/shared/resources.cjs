@@ -2,7 +2,6 @@
 'use strict';
 const fs=require('node:fs');
 const path=require('node:path');
-const {createHash}=require('node:crypto');
 
 function finder(site){
   const {resolveRelease}=require(path.join(site,'scripts/release.cjs'));

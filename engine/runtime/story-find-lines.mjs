@@ -12,7 +12,7 @@ const NOVEL = { mode: 'illustrated' }, STAGE = { mode: 'theater' };
 const keyOf = row => `l:${row.pair[1].movie || row.pair[1].id}/${row.id}${row.choiceId == null ? '' : `#${row.choiceId}`}`;
 
 export function mountLines(find) {
-  const { state, core, positions, lang, body, box, icon, button, item, stand, homeOf, nameOf, sectionName, coverOf, called, mark, faceOf } = find;
+  const { state, core, lang, body, box, icon, button, item, stand, homeOf, nameOf, sectionName, coverOf, called, mark, faceOf } = find;
   let feed = null, flow = null, index = null, short = null, timer = 0;
   const rowOf = new WeakMap(), indexes = new Map();
   const later = () => { timer ||= setTimeout(() => { timer = 0; if (find.isGone()) return; short?.(); flow?.sync(); }, 140); };

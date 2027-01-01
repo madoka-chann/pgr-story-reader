@@ -1,7 +1,7 @@
 // 提交时提醒：这次新写的界面里，有没有另画按钮、写死颜色和圆角。只看比上一版多出来的，不翻旧账；只提醒，不拦提交。规矩见 DESIGN.md。
 // 真有理由的，在同一行或上一行写一句“规矩例外：原因”，就不再提。
 // 拿最近的提交试：node scripts/ui-check.cjs 120
-const fs=require('node:fs'),path=require('node:path'),{execFileSync}=require('node:child_process'),{COLOR,linesOf}=require('./ui-rules.cjs');
+const {execFileSync}=require('node:child_process'),{COLOR,linesOf}=require('./ui-rules.cjs');
 const FILE=/^(src|engine\/runtime)\/.*\.(css|[jt]sx?|mjs|html)$/,DESIGN=/(^|\/)site-design\.css$/,REASON=/规矩例外[:：]\s*\S{2,}/;
 const BUTTON=/<button\b[^>]{0,300}|createElement\(\s*['"]button['"]\s*\)?[^;\n]{0,160}/g,PAINT=/color$|^(background|border|outline)(-(top|right|bottom|left|image|block|inline))*$|^(fill|stroke)$/;
 /** 和变量算在一起的整段不算写死，比如 color-mix(in srgb,var(--page) 80%,#fff)。 */

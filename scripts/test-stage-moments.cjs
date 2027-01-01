@@ -79,7 +79,7 @@ async function endings(){
   const p=await map('33',33,{read:20});await go(p,1);assert.equal(await p.locator('.sm-branch').count(),0,'not before the chapter is read');await opens(p,32);await p.finish();
   const q=await map('33-read',33,{read:'all'});await go(q,.955);
   const all=q.locator('.sm-branch');assert.equal(await all.count(),4);
-  const hit=await q.evaluate(()=>{const box=e=>e.getBoundingClientRect(),nodes=[...document.querySelectorAll('.sd-node')].map(box),names=[...document.querySelectorAll('.so-title')].map(box);return [...document.querySelectorAll('.sm-branch')].map(b=>{const r=box(b),s=getComputedStyle(b);return {small:r.height<44,over:names.some(n=>n.left<r.right&&n.right>r.left&&n.top-8<r.bottom&&n.bottom>r.top)||nodes.some(n=>n.left<r.right&&n.right>r.left&&n.top-20<r.bottom&&n.bottom>r.top),label:b.getAttribute('aria-label')};});});
+  const hit=await q.evaluate(()=>{const box=e=>e.getBoundingClientRect(),nodes=[...document.querySelectorAll('.sd-node')].map(box),names=[...document.querySelectorAll('.so-title')].map(box);return [...document.querySelectorAll('.sm-branch')].map(b=>{const r=box(b);return {small:r.height<44,over:names.some(n=>n.left<r.right&&n.right>r.left&&n.top-8<r.bottom&&n.bottom>r.top)||nodes.some(n=>n.left<r.right&&n.right>r.left&&n.top-20<r.bottom&&n.bottom>r.top),label:b.getAttribute('aria-label')};});});
   assert(hit.every(h=>!h.small&&!h.over&&/结局/.test(h.label)),JSON.stringify(hit));
   await opens(q,31);
   // Focus is visible, and Enter opens the very ending.
@@ -87,7 +87,7 @@ async function endings(){
   await q.locator('.sd-node').last().focus();await q.keyboard.press('Tab');
   assert.equal(await q.evaluate(()=>document.activeElement.className),'sm-branch');assert.equal(await q.evaluate(()=>getComputedStyle(document.activeElement).outlineStyle),'solid');
   await q.screenshot({path:path.join(out,'33-branches.png')});
-  for(const [i,[name,text]] of Object.entries(texts).entries()){
+  for(const [i,text] of Object.values(texts).entries()){
     if(!i)await q.keyboard.press('Enter');else await all.nth(i).click();
     await q.waitForURL(u=>u.pathname.startsWith('/movie/'));
     await q.waitForFunction(source=>new RegExp(source).test(document.body.innerText),text.source);

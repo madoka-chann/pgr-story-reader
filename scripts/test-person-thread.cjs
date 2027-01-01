@@ -101,7 +101,7 @@ async function page(movie){
   await v.p.keyboard.press('Enter');assert.deepEqual(await reading(v.p),[after[here+1].id,await first(v.p,after[here+1].id)]);
   // 原来的内容
   await v.role(LUNA);const stories=()=>v.p.locator('.gr-detail').evaluate(e=>[[...e.querySelectorAll('[data-gr-character]')].map(b=>b.dataset.grCharacter),[...e.querySelectorAll('[data-gr-story]')].map(b=>b.dataset.grStory+b.disabled),e.querySelectorAll('.gr-emblem').length]);
-  const mine=await stories();
+  await stories();
   await v.p.locator('[data-gr-character]').last().click();
   const chip=await v.p.locator('.gr-characters').boundingBox(),group=await v.p.locator('.gr-char-stories').last().boundingBox();assert(group.y>=chip.y+chip.height-2,'the chosen frame stands below the row of frames');
   await v.p.locator('.gr-story-button:enabled').first().click();await v.p.waitForFunction(()=>document.querySelector('.gd-shell')?.dataset.view!=='roles');

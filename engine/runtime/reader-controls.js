@@ -259,7 +259,6 @@
   // the wheel moves it, and the list follows; the list's own moves (auto scroll, a step) move the page.
   // On a phone whose browser keeps its bars, 逐句 and 滚动 get a short stretch: a swipe up on the scene
   // puts the bars away, a swipe down brings them back.
-  const portrait=matchMedia('(orientation:portrait)');
   let run=null;
   function fromList(){
     const view=run?.view;

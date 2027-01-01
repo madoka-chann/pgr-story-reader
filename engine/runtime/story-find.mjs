@@ -189,7 +189,7 @@ export function mountFind({ ctx, core, positions, state, start = {}, reading, cl
   // A menu that was closed stays on the page, hidden.
   const menuOpen = () => Boolean(document.querySelector('[data-slot=select-content][data-open]'));
   function drawBar(want, at) {
-    const { who, where, q } = want;
+    const { who, where } = want;
     // A person has their own four pages, as far as there is something on them.
     const pages = who ? ABOUT.filter(([id]) => id === 'line' || id === 'scene' && seen.has(who) || id === 'file' && !where && PGRPersonProfile.hasArchives(who) || id === 'thread' && !where && core.follows(who)) : at === 'place' ? [] : KINDS;
     tabs.hidden = !pages.length || at === 'marks';

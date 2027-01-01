@@ -57,7 +57,7 @@
       const existing=pending.get(node)||[];
       existing.push(event);pending.set(node,existing);
     }
-    for (const [name,clip] of Object.entries(scenes)) {
+    for (const clip of Object.values(scenes)) {
       const rule=clip.replaces;
       if (!rule || !reading?.book) continue;
       const {book,positions={}}=reading;
