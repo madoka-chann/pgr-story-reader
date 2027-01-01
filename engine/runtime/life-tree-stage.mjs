@@ -345,17 +345,20 @@ void main(){int i=int(whose+.5);box=half_[i];at=position.xy*(box+2.4);tone=color
   const weather = createWeather({ scene, camera, renderer, mist, quality, height, assets, onChange });
 
   // --- Lamps: one for every stage of the chapter in front, on the model, strung on a thin line ---
-  const lampLook = { time, height, shown: { value: 0 } }, lamps = new Group(); let lampsOf = null;
+  const lampLook = { time, height, shown: { value: 0 } }, lamps = new Group(); let lampsOf = null, lampSkins = null;
   lamps.visible = false; world.add(lamps);
   function hang(field, level) {
-    const { items, low, tall } = field; lampsOf = field; for (const part of lamps.children.splice(0)) { part.geometry.dispose(); part.material.dispose(); part.parent = null; }
+    const { items, low, tall } = field; lampsOf = field; for (const part of lamps.children.splice(0)) { part.geometry.dispose(); part.parent = null; }
     const at = ([a, h], out) => { const y = low + h * tall, r = (towerLight ? shell : radius)(y + level) + out; return [Math.sin(a) * r, y, Math.cos(a) * r]; };
+    // Kept from chapter to chapter: a program without a material is thrown away, and building it anew holds the scroll.
+    lampSkins ||= { dots: glass(lampLook, `attribute float read;uniform float time,height;varying float k;void main(){vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;k=read;gl_PointSize=clamp(projectionMatrix[1][1]*height*.5*mix(.22,.36,read)/-p.z,5.,height*.16);}`,
+      'uniform float shown;varying float k;void main(){float d=length(gl_PointCoord-.5)*2.;float core=smoothstep(mix(.30,.26,k),.10,d),ring=smoothstep(.12,.0,abs(d-.42))*(1.-k),halo=pow(max(0.,1.-d),2.6);gl_FragColor=vec4((vec3(1.,.80,.48)*(core*3.2+halo*1.1)*mix(.0,1.,k)+vec3(1.,.90,.84)*(ring*.95+halo*.16+core*.30)*(1.-k))*shown,1.);}'),
+      wire: glass(lampLook, 'void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', 'uniform float shown;void main(){gl_FragColor=vec4(vec3(1.,.84,.72)*.42*shown,1.);}') };
     const dots = new BufferGeometry(); dots.setAttribute('position', new BufferAttribute(new Float32Array(items.flatMap(item => at(item, .13))), 3)); dots.setAttribute('read', new BufferAttribute(new Float32Array(items.map(item => item[2])), 1));
-    const points_ = new Points(dots, glass(lampLook, `attribute float read;uniform float time,height;varying float k;void main(){vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;k=read;gl_PointSize=clamp(projectionMatrix[1][1]*height*.5*mix(.22,.36,read)/-p.z,5.,height*.16);}`,
-      'uniform float shown;varying float k;void main(){float d=length(gl_PointCoord-.5)*2.;float core=smoothstep(mix(.30,.26,k),.10,d),ring=smoothstep(.12,.0,abs(d-.42))*(1.-k),halo=pow(max(0.,1.-d),2.6);gl_FragColor=vec4((vec3(1.,.80,.48)*(core*3.2+halo*1.1)*mix(.0,1.,k)+vec3(1.,.90,.84)*(ring*.95+halo*.16+core*.30)*(1.-k))*shown,1.);}'));
+    const points_ = new Points(dots, lampSkins.dots);
     const strip = []; for (let i = 1; i < items.length; i++) for (let j = 0; j < 6; j++) for (const t of [j / 6, (j + 1) / 6]) strip.push(...at([0, 1].map(n => mix(items[i - 1][n], items[i][n], t)), .10));
     const wire = new BufferGeometry(); wire.setAttribute('position', new BufferAttribute(new Float32Array(strip), 3));
-    lamps.add(new LineSegments(wire, glass(lampLook, 'void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', 'uniform float shown;void main(){gl_FragColor=vec4(vec3(1.,.84,.72)*.42*shown,1.);}')), points_);
+    lamps.add(new LineSegments(wire, lampSkins.wire), points_);
     for (const part of lamps.children) { part.frustumCulled = false; part.renderOrder = 5; }
   }
 
@@ -514,7 +517,12 @@ void main(){float h=(where_.y-base)/${SCALE.toFixed(2)},slot=clamp((h-span.x)/(s
     if (fruits || !story) return;
     const COLS = 6, urls = fruit().slice(0, COLS * COLS); if (!urls.length) { fruits = new Points(); return; }
     const sheet = document.createElement('canvas'); sheet.width = sheet.height = COLS * 192; const g = sheet.getContext('2d'), texture = new Texture(sheet); texture.colorSpace = SRGBColorSpace;
-    urls.forEach((url, i) => { const img = new Image(); img.onload = () => { const side = Math.min(img.naturalWidth, img.naturalHeight * 1.5), high = side / 1.5; g.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - high) / 2, side, high, i % COLS * 192 + 2, Math.floor(i / COLS) * 192 + 34, 188, 124); texture.needsUpdate = true; onChange(); }; img.src = url; });
+    // The sheet goes to the graphics card once for a batch of covers, not once for each.
+    let batch = 0; const send = () => { batch = 0; if (disposed) return; texture.needsUpdate = true; onChange(); };
+    urls.forEach(async (url, i) => {
+      const img = new Image(); img.src = url; try { await img.decode(); } catch { return; }
+      const side = Math.min(img.naturalWidth, img.naturalHeight * 1.5), high = side / 1.5; g.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - high) / 2, side, high, i % COLS * 192 + 2, Math.floor(i / COLS) * 192 + 34, 188, 124); batch ||= setTimeout(send, 250);
+    });
     // Places on the crown, apart from each other and from the trunk, the outer ones first.
     const from = story.points(5000, random), kept = [];
     for (let i = 0; i < from.length && kept.length < 46; i += 3) { const p = [from[i], from[i + 1], from[i + 2]]; if (p[1] > 250 && p[1] < 560 && Math.hypot(p[0], p[2]) > 60 && kept.every(q => Math.hypot(q[0] - p[0], q[1] - p[1]) > 52)) kept.push(p); }
@@ -523,7 +531,7 @@ void main(){float h=(where_.y-base)/${SCALE.toFixed(2)},slot=clamp((h-span.x)/(s
     fruits = new Points(shape, new ShaderMaterial({ uniforms, transparent: true, depthTest: false, depthWrite: false,
       vertexShader: 'attribute vec2 own;uniform vec4 aim[4];uniform float ripe,height,time;varying vec2 cell;varying float k;void main(){vec4 q=aim[0]*position.x+aim[1]*(position.y-14.-3.*sin(time*.8+own.y*40.))+aim[2]*position.z+aim[3];gl_Position=q;k=smoothstep(own.y*.8,own.y*.8+.2,ripe);cell=vec2(mod(own.x,6.),floor(own.x/6.));gl_PointSize=height*.088*k*(.75+.5*fract(own.y*7.3));}',
       fragmentShader: 'uniform sampler2D sheet;varying vec2 cell;varying float k;void main(){vec2 p=gl_PointCoord,q=abs(p-.5)-vec2(.30,.20);float d=length(max(q,0.))+min(max(q.x,q.y),0.);if(d>.2)discard;vec2 in_=(p-.5)/vec2(.60,.40)+.5;vec3 c=texture2D(sheet,vec2((cell.x+.0104+in_.x*.979)/6.,1.-(cell.y+.177+in_.y*.646)/6.)).rgb;float face=smoothstep(.006,-.006,d),rim=smoothstep(.022,.010,abs(d-.008));vec3 gold=vec3(1.5,.92,.36);gl_FragColor=vec4(c*face*.85+gold*(rim*.8+exp(-max(d,0.)*24.)*.34*(1.-face)),max(face,max(rim,exp(-max(d,0.)*24.)*.4)))*k;}' }));
-    fruits.frustumCulled = false; fruits.renderOrder = 4; scene.add(fruits); ready(fruits);
+    fruits.frustumCulled = false; fruits.renderOrder = 4; fruits.visible = false; scene.add(fruits); ready(fruits);
   }
   // A model that waits behind the scenes is prepared there, so that its first picture does not stall the way across.
   function ready(holder) {
@@ -576,7 +584,7 @@ void main(){float h=(where_.y-base)/${SCALE.toFixed(2)},slot=clamp((h-span.x)/(s
 
   // --- Frame ---
   const mood = [0, 0, 0], wanted_ = new Color(), cool = new Color(), sky = back.sky.value;
-  let ratio = 1, share = 1, slow = 0, lastTime = 0, level = quality;
+  let groundReady = false, ratio = 1, share = 1, slow = 0, lastTime = 0, level = quality;
   // A window that is being resized reports a new size with every frame, and every size needs all the pictures anew, some
   // 40 MB. iOS frees the old ones late and closes the page when they add up. So the last picture is stretched by the style
   // sheet until the window has rested for SETTLE, and each new size is asked for once.
@@ -611,7 +619,8 @@ void main(){float h=(where_.y-base)/${SCALE.toFixed(2)},slot=clamp((h-span.x)/(s
         // Effects go first, then pixels. A display that runs at 30 frames keeps its pixels.
         if (slow > 1) {
           slow = 0;
-          if (level) { level = 0; key.castShadow = false; quads.setDrawRange(0, faces.length / 2 | 0); }
+          // The light goes on casting a shadow of no strength. Without one, every lit material would need a new program at once.
+          if (level) { level = 0; key.shadow.autoUpdate = false; quads.setDrawRange(0, faces.length / 2 | 0); }
           else if (dt > .034 && share > .62) { share *= .8; fit(); }
         }
       }
@@ -660,7 +669,7 @@ void main(){float h=(where_.y-base)/${SCALE.toFixed(2)},slot=clamp((h-span.x)/(s
       // The crown of the tree is wide. Slimmer, it stays behind the cards.
       const across = cycle === 2 && !told ? SCALE * .8 : wide; world.scale.set(across, wide, across);
       air.spin.value.set(Math.cos(world.rotation.y), Math.sin(world.rotation.y)); air.size.value.set(across, wide);
-      key.shadow.intensity = 1 - stand;
+      key.shadow.intensity = level ? 1 - stand : 0;
       const own_ = cycle === 2 && story; floor.visible = beam.visible = !own_ && !(told && (stand > .02 || body < .5 || tale.dead > .02));
       if (own_) {
         seen = now ? Math.min(1, seen + Math.min(dt, .1) * 1.1) : 1;
@@ -671,7 +680,8 @@ void main(){float h=(where_.y-base)/${SCALE.toFixed(2)},slot=clamp((h-span.x)/(s
         const { ray, lean } = story.shore; back.ray.value.copy(ray); back.lean.value.set(lean.x, lean.y, lean.z);
       }
       back.sea.value = own_ ? smooth(0, 1, seen) * (1 - .75 * line.spread) * (told ? smooth(0, .3, tale.tree) : 1) : 0;
-      if (told && own_ && tale.fruit > .01) bear();
+      // Borne a few chapters early, so that covers and program are there when the first one ripens.
+      if (told && own_ && (tale.fruit > .01 || line.count - line.current < 5)) bear();
       if (fruits?.material?.uniforms) { fruits.visible = Boolean(told && own_ && tale.fruit > .01); fruits.material.uniforms.ripe.value = told ? tale.fruit : 0; }
       // The tower stands as far out of the ground as the story has come, and turns as it rises.
       const sunk = told ? (1 - tale.rise) * -10.4 : 0, clip = sunk < 0 || stand > .5;
@@ -686,7 +696,7 @@ void main(){float h=(where_.y-base)/${SCALE.toFixed(2)},slot=clamp((h-span.x)/(s
       burst.value = told && stand < .5 && body > .5 ? smooth(0, .06, tale.rise) * (1 - smooth(.72, 1, tale.rise)) * told : 0;
       // Snow lies on the land once it has fallen for a while.
       if (told) weather.update(tale, { now, dt: now ? dt : 0, aspect: size.x / size.y, axis, ground: level_, sill, k: told * (1 - open.open_k.value), read: readCount, slot: line.current, phone, snowy: clamp(Math.max(tale.snow * .9, tale.dead * .8), 0, 1), body: body > .4 }); else weather.shared.roll.value.set(1, 0), weather.update({ hold: 0 }, { k: 0 });
-      if (told && loaded()) weather.warm();
+      if (told && loaded()) { weather.warm(); if (!groundReady) { groundReady = true; ready(floor); ready(beam); } }
       points.visible = !told || tale.dark < .5; bokeh.visible = level > 0 && !told; points.material.uniforms.gain.value = told ? .35 + .5 * tale.motes : 1;
       air.base.value = high + sunk * wide; air.wide.value = across; air.part.value = part; air.span.value.set(...CLIMB[cycle]); air.hollow.value = cycle === 1 ? .85 : 0;
       clouds.swing.value = turnBy + sway; clouds.climb.value = base; clouds.spread.value = told ? 1 - told * .55 * (1 - tale.dark) * (1 - .7 * stand) : line.spread;
