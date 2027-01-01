@@ -56,7 +56,7 @@ body[data-find][data-find][data-find-phone] .pgr-notices:not(#x){--notice-low:12
 .sfd .sfd-sheet .sfd-conds{display:flex;flex:none;order:3;flex-direction:column;align-items:stretch;gap:0!important;margin:0;overflow:visible;}
 .sfd-sheet .sfd-cond{display:flex;align-items:center;justify-content:space-between;min-height:52px;border-top:1px solid var(--lab-line);}
 .sfd-sheet .sfd-cond::before{content:attr(data-name);font-size:16px;}
-.sfd-sheet .sfd-cond [data-slot=select-trigger]{height:44px;border:0;font-size:16px;color:var(--lab-soft);} .sfd-sheet .sfd-cond[data-used] [data-slot=select-trigger]{color:var(--lab-now);background:none;}
+.sfd-sheet .sfd-cond [data-slot=select-trigger]{height:44px;border:0;font-size:16px;color:var(--lab-soft);line-height:1.4;} .sfd .sfd-sheet button:is(.sfd-read,.sfd-marks-key){padding-inline:0;} .sfd-sheet .sfd-cond [data-slot=select-value]{line-height:1.4;} .sfd-sheet .sfd-cond[data-used] [data-slot=select-trigger]{color:var(--lab-now);background:none;}
 .sfd .sfd-sheet .sfd-reset{align-self:flex-start;min-height:44px;padding:0;}
 @media(orientation:landscape) and (max-height:500px){
   .sfd[data-phone] .sfd-index{inset:0 0 0 auto;width:min(380px,60%);max-height:none;border-radius:0;}

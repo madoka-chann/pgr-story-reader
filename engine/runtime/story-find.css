@@ -122,7 +122,7 @@ body[data-find][data-find] [data-slot=select-item]:is([data-highlighted],:focus,
 .sfd-wait{min-height:220px;}
 .sfd-places{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 12px;}
 .sfd button.sfd-place{display:grid;gap:7px;align-content:start;}
-.sfd-place b{font-weight:500;font-size:15px;line-height:1.4;}
+.sfd-place b{font-weight:500;font-size:15px;}
 .sfd-place .sfd-pic{outline:2px solid transparent;outline-offset:2px;transition:outline-color .15s;}
 .sfd-place:hover .sfd-pic{outline-color:var(--lab-line);}
 .sfd-place.sfd-on .sfd-pic{outline-color:var(--lab-now);}
@@ -172,7 +172,7 @@ body[data-find][data-find] [data-slot=select-item]:is([data-highlighted],:focus,
 .sfd-jump svg{color:var(--lab-soft);}
 .sfd-jump:hover svg{color:var(--lab-ink);}
 .sfd-chap{display:flex;align-items:stretch;border-radius:var(--sfd-tile);}
-.sfd .sfd-tree button:not(.sfd-fold){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;flex:1;width:100%;min-height:42px;padding:5px 8px;border-radius:var(--sfd-tile);font-size:15px;line-height:1.4;}
+.sfd .sfd-tree button:not(.sfd-fold){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;flex:1;width:100%;min-height:42px;padding:5px 8px;border-radius:var(--sfd-tile);font-size:15px;}
 .sfd .sfd-tree .sfd-chap>button:not(.sfd-fold){grid-template-columns:44px minmax(0,1fr) auto;}
 .sfd-tree .sfd-pic{width:44px;border-radius:calc(var(--sfd-tile) * .5);}
 .sfd-tree span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
@@ -372,7 +372,8 @@ body[data-find][data-find] [data-slot=select-item]:is([data-highlighted],:focus,
   .sfd small,.sfd-head .sfd-all{font-size:13px;}
   .sfd-head{min-height:26px;margin-bottom:6px;} .sfd-head h3{font-size:15px;}
   .sfd-part+.sfd-part,.sfd-actions+.sfd-part,.sfd-part+.sfd-note,.sfd-note+.sfd-part{margin-top:18px;}
-  .sfd-persons{gap:6px 2px;} .sfd button.sfd-person{min-height:0;} .sfd-person .sfd-face{width:46px;}
+  .sfd-persons{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px 2px;} .sfd button.sfd-person{min-height:0;padding-block:6px;}
+  .sfd[data-look=list][data-idle=true] .sfd-part[data-part=person] .sfd-person:nth-child(n+8){display:none;}
   .sfd :is(.sfd-person,.sfd-place) b{font-size:14px;}
   .sfd-places{gap:10px;} .sfd button.sfd-place{gap:5px;}
   .sfd button:is(.sfd-chapter,.sfd-scene){grid-template-columns:92px minmax(0,1fr);gap:12px;padding-block:6px;}
@@ -455,3 +456,18 @@ body[data-find][data-find] [data-slot=select-item]:is([data-highlighted],:focus,
   .sfd[data-look=cards] :is(.sfd-scene,.sfd-card) .sfd-text{font-size:15px;-webkit-line-clamp:4;}
   .sfd[data-look=cards] .sfd-words small{font-size:13px;}
 }
+
+/* “全部”里的地点，手机上一行一条时只放四个，不把后面的挤下去 */
+.sfd[data-phone][data-idle=true] .sfd-part[data-part=place] .sfd-rows-place>:nth-child(n+5){display:none;}
+
+/* 电脑上：分类、筛选、列表或画面排成一行，哪种语言都不换行。筛选是键下面的小窗口，按小菜单那样放大着出来 */
+.sfd[data-wide] .sfd-bar{flex-wrap:nowrap;} .sfd[data-wide] .sfd-tabs{flex:1;min-width:0;}
+.sfd[data-wide] button.sfd-filter{min-height:32px;padding:0 10px;font-size:14px;}
+.sfd[data-wide] .sfd-sheet{align-items:flex-start;justify-content:flex-end;background:none;transition:opacity var(--go),display var(--go) allow-discrete;}
+.sfd[data-wide] .sfd-sheet[hidden]{transition:opacity var(--out),display var(--out) allow-discrete;} .sfd[data-wide] .sfd-sheet[hidden] .sfd-sheet-in{transition:transform var(--out);}
+.sfd[data-wide] .sfd-sheet{--sheet-from:scale(.96);} .sfd[data-wide] .sfd-sheet-in{width:min(340px,100% - 32px);max-height:calc(100% - var(--sfd-bar-end) - 16px);margin:var(--sfd-bar-end) 16px 0;padding-block:4px;border-radius:var(--u-panel-round);transform-origin:100% 0;transition:transform var(--go);}
+.sfd[data-wide] .sfd-sheet-in:focus-visible{outline:none;} /* 面板本身不是键，只是接住焦点，里面的键照样有描边 */
+.sfd[data-wide] .sfd-sheet header{display:none;} .sfd[data-wide] .sfd-sheet .sfd-side{order:4;}
+.sfd[data-wide] .sfd-sheet :is(.sfd-cond,button.sfd-read,button.sfd-marks-key){min-height:44px;font-size:15px;} .sfd[data-wide] .sfd-sheet .sfd-cond::before{font-size:15px;} .sfd[data-wide] .sfd-sheet .sfd-cond [data-slot=select-trigger]{font-size:15px;}
+.sfd[data-wide] .sfd-sheet .sfd-cond:first-child,.sfd[data-wide] .sfd-sheet .sfd-conds[hidden]~.sfd-side .sfd-read{border-top:0;}
+@media(pointer:coarse){.sfd[data-wide] button.sfd-filter{min-height:44px;}}

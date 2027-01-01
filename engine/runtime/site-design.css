@@ -603,6 +603,7 @@ html:root[data-sys] body[data-find][data-find] [data-slot=select-content]:not(#x
 /* 搜索里的键，和首页那条提示上的一样 */
 html:root[data-sys] .sfd :is(.sfd-key:not(.sfd-quiet),.sfd-chip):not(#x){clip-path:var(--k-clip);}
 html:root[data-sys=c] .sfd :is(.sfd-key:not(.sfd-quiet,.sfd[data-phone] .sfd-strip-ask *),.sfd-chip,.sfd-filter):not(#x){background:none;color:var(--lab-ink);}
+html:root[data-sys=c] .sfd .sfd-filter:is(:hover,[aria-expanded=true]):not(#x):not(#x){background:var(--u-key-hover);}
 html:root[data-sys=c] .sfd .sfd-key:not(.sfd-quiet,.sfd[data-phone] .sfd-strip-ask *):not(#x){border-radius:0;box-shadow:inset 0 -1px #ffffff80;}
 html:root[data-sys=c] .sfd .sfd-chip:not(#x):not(#x){border-radius:0;box-shadow:inset 0 -3px var(--sys-on);}
 html:root[data-sys] .sfd :is(.sfd-close,.sfd-clear) svg path:first-child{display:none;}
@@ -642,11 +643,11 @@ html:root[data-sys] .sfd:not(#x) :is(.sfd-places,.sfd-tiles){gap:calc(var(--u-ce
 html:root[data-sys] .sfd:not(#x) button:is(.sfd-chapter,.sfd-scene,.sfd-line:not(.sfd-say *)){padding-block:calc(var(--u-row)*var(--tight));}
 @media(max-width:860px),(max-height:500px){html:root[data-sys=c]{--u-face:69px;}} /* 手机上小一点，电脑按比例换算的不变 */
 /* 只管列表里的头像。画面里的立绘铺满整张卡，不跟着它变 */
-html:root[data-sys] .sfd[data-look=list]:not(#x) .sfd-person .sfd-face{width:min(100%,calc(var(--u-face)*var(--tight)));}
+html:root[data-sys] .sfd[data-look=list]:not(#x) .sfd-person .sfd-face{width:min(100%,calc(var(--u-face)*var(--sfd-big,1)));}
 html:root[data-sys] .sfd:not(#x) .sfd-sheet-in{padding-inline:max(var(--u-side),env(safe-area-inset-left)) max(var(--u-side),env(safe-area-inset-right));}
 html:root[data-sys] .lt-root dialog.lt-page:not(#x) .lt-page-head{padding-left:var(--u-side);} html:root[data-sys] .lt-root dialog.lt-page:not(#x) .lt-page-body:not(.lt-about){padding-inline:var(--u-side);}
 @media(min-width:861px) and (min-height:501px){
-  html:root[data-sys] .sfd:not(#x){--sfd-side:calc(var(--u-side) + 6px);--tight:.75;}
+  html:root[data-sys] .sfd:not(#x){--sfd-side:calc(var(--u-side) + 6px);--tight:.75;--sfd-big:1.2;}
   html:root[data-sys] .lt-root dialog.lt-page:not(#x) .lt-page-head{padding-left:calc(var(--u-side) + 8px);} html:root[data-sys] .lt-root dialog.lt-page:not(#x) .lt-page-body:not(.lt-about){padding-inline:calc(var(--u-side) + 8px);}
 }
 /* 手机搜索的分类和“筛选”键。只留一行的那种摆法，这颗键兼着说正在找哪一类，样子不换 */

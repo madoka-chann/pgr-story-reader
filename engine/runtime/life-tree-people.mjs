@@ -37,6 +37,13 @@ export function faceOf(name, imageUrl) {
   return { face: small, portrait: frame?.portrait ? imageUrl(frame.portrait) : null, role };
 }
 
+// 客户端给能上场的角色写了阵营，别的人没有。“灰鸦小队·中级”这类等级算同一个；没写明的几种都叫“不明”。
+export function forcesOf(name) {
+  const { plot, characters, roles } = tables(), role = roles.get(name) || roles.get(ALIASES[name]);
+  const ids = new Set((role?.characters || []).flatMap(id => characters[id]?.forces || []));
+  return [...new Set((plot?.forces || []).filter(force => ids.has(force.id)).map(force => /^■+$/.test(force.name) ? /* 原文 */ '不明' : force.name.split('·')[0]))];
+}
+
 // The one name a person goes by, whatever frame or note stands beside it: 维里耶（黛） is 维里耶.
 const FRAMES = Object.fromEntries(Object.entries(ALIASES).map(([name, role]) => [role, name]));
 export const personOf = name => FRAMES[name] || name.replace(/[（(].*$/, '').replace(/^[‘'](.*)[’']$/, '$1');

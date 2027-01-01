@@ -190,11 +190,11 @@ const {LOOK}=require('./site-server.cjs');
       assert.deepEqual(errors,[]);await context.close();
     }
     const page=await browser.newPage({viewport:{width:1280,height:800}});await page.goto(url+'/');await page.waitForTimeout(1200);await page.locator('.lt-search-open:visible').first().click();await page.locator('.sfd-box').waitFor();
-    assert.equal(await page.evaluate(()=>document.querySelector('.sfd').dataset.phone),undefined);assert.equal(await page.locator('.sfd-filter').count(),0);
+    assert.equal(await page.evaluate(()=>document.querySelector('.sfd').dataset.phone),undefined);assert.equal(await page.locator('.sfd-filter').count(),1);
     // 电脑上，浮着的三样也都不透
     await page.locator('.sfd-input').fill('露西亚');await page.locator('.sfd-tabs button',{hasText:'台词'}).click();await page.locator('.sfd-say button.sfd-line').nth(3).waitFor();const clear=(what,s)=>page.evaluate(s=>{const x=document.createElement('canvas').getContext('2d');x.fillStyle=getComputedStyle(document.querySelector(s)).backgroundColor;x.fillRect(0,0,1,1);return x.getImageData(0,0,1,1).data[3]},s).then(a=>assert.equal(a,255,what+' 的底透了'));
     {const id='细线';await page.locator('.sfd-say button.sfd-line').nth(1).click();await page.locator('.sfd-tools').waitFor();await clear(id+' 几个键','.sfd-tools');await page.locator('.sfd-jump:visible').first().click();await page.locator('.sfd-index').waitFor();await clear(id+' 单子','.sfd-index');await page.keyboard.press('Escape');await page.locator('.sfd-index').waitFor({state:'detached'});
-      await page.locator('.sfd-cond [data-slot=select-trigger]').first().click();await page.locator('[data-slot=select-content]').waitFor();await clear(id+' 下拉','[data-slot=select-content]');await page.keyboard.press('Escape');await page.locator('[data-slot=select-content]').waitFor({state:'hidden'});}
+      await page.locator('.sfd-filter').click();await page.locator('.sfd-sheet').waitFor();await clear(id+' 筛选','.sfd-sheet-in');await page.locator('.sfd-cond [data-slot=select-trigger]').first().click();await page.locator('[data-slot=select-content]').waitFor();await clear(id+' 下拉','[data-slot=select-content]');await page.keyboard.press('Escape');await page.locator('[data-slot=select-content]').waitFor({state:'hidden'});}
     await page.close();
   }
   async function dock(){

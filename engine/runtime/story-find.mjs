@@ -21,7 +21,7 @@ const SHORT = { chapter: 3, person: 8, place: 4, line: [5, 2] }, PAGE = { chapte
 const spots = new Set(PLACES.map(([name]) => name));
 const typeOf = node => node.isMain ? 'main' : ROLE.has(node.sub) ? 'role' : node.kind === '支线' ? 'side' : 'more';
 // What one step back brings again.
-const STEP = ['q', 'filter', 'who', 'where', 'view', 'scope', 'type', 'done', 'source', 'more', 'top', 'on', 'lines', 'read', 'marks'];
+const STEP = ['q', 'filter', 'who', 'where', 'view', 'scope', 'type', 'done', 'cast', 'force', 'story', 'source', 'more', 'top', 'on', 'lines', 'read', 'marks'];
 const fresh = () => ({ more: {}, top: 0, on: null, lines: {}, marks: '' });
 
 /**
@@ -29,9 +29,9 @@ const fresh = () => ({ more: {}, top: 0, on: null, lines: {}, marks: '' });
  * `reading`: the reader comes from a page of the story. `closed(state)` and `left(to, from)` report back.
  */
 export function mountFind({ ctx, core, positions, state, start = {}, reading, closed, left }) {
-  const { icon, faceOf, findChapters, chapters } = PGRGameDirectory.find, lang = ctx.lang || 'zh', fine = matchMedia('(pointer: fine)').matches;
+  const { icon, faceOf, forcesOf, findChapters, chapters } = PGRGameDirectory.find, lang = ctx.lang || 'zh', fine = matchMedia('(pointer: fine)').matches;
   const locations = core.locate(ctx.books), custom = core.customOf(ctx.books);
-  for (const [key, value] of Object.entries({ q: '', filter: 'all', scope: 'all', who: '', where: '', view: 'line', type: '', done: '', sort: 'lines', source: '', look: 'list', read: false, past: [], open: {}, ...fresh() })) state[key] ??= value;
+  for (const [key, value] of Object.entries({ q: '', filter: 'all', scope: 'all', who: '', where: '', view: 'line', type: '', done: '', sort: 'lines', cast: '', force: '', story: '', source: '', look: 'list', read: false, past: [], open: {}, ...fresh() })) state[key] ??= value;
   if (!reading && ['chapter', 'book'].includes(state.scope)) state.scope = 'all';
   let gone = false, persons = null, ranked = null, active = null, timer = 0, busy = false, laid = null, aim = null;
   // Whoever is in the index of scenes. (The two modules import each other, so it is read here, not above.)
@@ -81,6 +81,15 @@ export function mountFind({ ctx, core, positions, state, start = {}, reading, cl
     return ranked.list;
   }
   const met = person => Object.entries(person[2]).some(([id, [, line]]) => { const pair = resolve(id); return pair && !stand({ pair, id: line }).secret; });
+  // 一个人在哪几章说过话，按阅读顺序。人物的筛选和排序都从这里来。
+  const chaptersOf = person => { const found = new Map(); for (const id of Object.keys(person[2])) { const pair = resolve(id), home = pair && homeOf(pair); if (home) found.set(home.node.id, home); } return [...found.values()].sort((a, b) => a.order - b.order); };
+  const fitsPerson = person => (!state.cast || (state.cast === 'play') === forcesOf(person[0]).length > 0) && (!state.force || forcesOf(person[0]).includes(state.force)) && (!state.story || chaptersOf(person).some(({ node }) => typeOf(node) === state.story));
+  function sorted(people) {
+    if (state.sort === 'name') return people.toSorted(byName);
+    if (state.sort === 'lines') return people;
+    const rank = new Map(people.map(person => { const list = chaptersOf(person); return [person, state.sort === 'first' ? list[0]?.order ?? Infinity : -list.length]; }));
+    return people.toSorted((a, b) => rank.get(a) - rank.get(b));
+  }
   // What the reader asks for: the chosen person and place, or those named in the box beside other words, and the rest.
   function wanted() {
     const words = state.q.trim().split(/\s+/).filter(Boolean); let { who, where } = state;
@@ -151,7 +160,7 @@ export function mountFind({ ctx, core, positions, state, start = {}, reading, cl
   const tabs = group('sfd-tabs', '只看一类'), conds = group('sfd-conds', '条件'), looks = group('sfd-looks', '列表或画面');
   const readKey = button('sfd-read', '', () => { state.read = !state.read; turnTo(); }, icon('history', 18), el('i'), el('span'));
   // 读者在别处读过的章节，见 story-find-marks.mjs。
-  const marksKey = button('sfd-marks-key', '', () => marks.open(), icon('check', 18), el('span', '', '设置阅读进度'));
+  const marksKey = button('sfd-marks-key', '', () => marks.open(), icon('book', 18), el('span', '', '设置阅读进度'));
   const side = el('div', 'sfd-side', readKey, marksKey, looks), bar = el('div', 'sfd-bar', tabs, conds, side), body = el('div', 'sfd-scroll'), hint = el('span', ''), live = el('p', 'sfd-live');
   body.id = 'sfd-results'; live.setAttribute('role', 'status');
   const keyHint = (sign, name) => el('span', '', el('kbd', '', sign), name);
@@ -195,7 +204,13 @@ export function mountFind({ ctx, core, positions, state, start = {}, reading, cl
       list.push({ key: 'scope', name: '剧情范围', none: 'all', options: [['all', '全部剧情'], ...reading ? SCOPES.slice(1) : [], ...TYPES.map(([id, label]) => [`t:${id}`, label]), ...subs.map(sub => [`t:${sub}`, siteText(sub)])], run: set('scope') });
     } else if (reading && !['file', 'thread'].includes(at)) list.push({ key: 'scope', name: '找的范围', none: 'all', options: SCOPES, run: set('scope'), value: scopeNow() });
     if (kind === 'chapter') list.push({ key: 'type', name: '哪类章节', none: '', options: [['', '全部章节'], ...TYPES], run: set('type') }, { key: 'done', name: '读到哪里', none: '', options: DONE, run: set('done') });
-    if (kind === 'person') list.push({ key: 'sort', name: '怎么排', none: null, options: [['lines', '说话多的在前'], ['name', '按名字排']], run: set('sort') });
+    if (kind === 'person') {
+      const forces = [...new Set(everybody().flatMap(([name]) => forcesOf(name)))].sort((a, b) => (a === '不明') - (b === '不明'));
+      list.push({ key: 'sort', name: '怎么排', none: null, options: [['lines', '说话多的在前'], ['chapters', '出场多的在前'], ['first', '先出场的在前'], ['name', '按名字排']], run: set('sort') },
+        { key: 'cast', name: '哪类人物', none: '', options: [['', '全部人物'], ['play', '可操作角色'], ['story', '剧情人物']], run: set('cast') },
+        { key: 'force', name: '阵营', none: '', options: [['', '全部阵营'], ...forces.map(name => [name, siteText(name)])], run: set('force') },
+        { key: 'story', name: '在哪出场', none: '', options: [['', '出场不限'], ...TYPES], run: set('story') });
+    }
     const value = item => item.value ?? state[item.key], used = list.filter(item => item.none !== null && value(item) !== item.none), count = at === 'marks' ? 0 : used.length + Number(state.read);
     // The menus stay the same nodes while nothing about them changes, so an open one is not pulled away.
     const key = JSON.stringify([list.map(item => [item.key, value(item), item.options]), count]);
@@ -297,10 +312,12 @@ export function mountFind({ ctx, core, positions, state, start = {}, reading, cl
     const known = people.filter(([name]) => faceOf(name).face), others = people.filter(person => !known.includes(person)), show = person => personItem(person[0], alias(person));
     return [known.length && el('div', 'sfd-persons', ...known.map(show)), others.length && el('div', 'sfd-recents', ...others.map(show))].filter(Boolean);
   }
-  const placeItem = name => item('sfd-place', `w:${name}`, () => choose('where', name), placePicture(pictureAt(name)), el('b', '', siteText(name)));
+  // 地点在列表里是一行一条，在画面里是一张图。人物两边都是卡片：列表是大头像，画面是立绘，要一眼认得出是谁。
+  const boxOf = id => id === 'place' && !cards() ? 'sfd-chapters sfd-rows-place' : `sfd-${id}s`;
+  const placeItem = name => !cards() ? item('sfd-chapter', `w:${name}`, () => choose('where', name), placePicture(pictureAt(name)), el('span', 'sfd-words', el('b', '', siteText(name)), el('small', '', `${momentsOf('', name, about()).hits.length} 处画面`))) : item('sfd-place', `w:${name}`, () => choose('where', name), placePicture(pictureAt(name)), el('b', '', siteText(name)));
   // Longer lists come a page at a time.
   function pageOf(id, list, create, each = PAGE[id]) {
-    const grid = el('div', `sfd-${id}s`), shown = list.slice(0, each * (state.more[id] || 1));
+    const grid = el('div', boxOf(id)), shown = list.slice(0, each * (state.more[id] || 1));
     grid.append(...shown.map(create));
     if (shown.length < list.length) {
       const more = item('sfd-more', `m:${id}`, () => { state.more[id] = (state.more[id] || 1) + 1; const next = list.slice(shown.length, shown.length + each).map(create); more.replaceWith(...next); if (shown.length + each < list.length) next.at(-1).after(more); shown.push(...next); setActive(next[0]); watchAll(); }, '再显示一些');
@@ -328,14 +345,15 @@ export function mountFind({ ctx, core, positions, state, start = {}, reading, cl
     // A face says more than a name alone, so among equal matches those with one come first.
     const sure = list.filter(([p, , , rank]) => !rank || faceOf(p[0]).face), near = !list[0][3] ? 3 : list[0][3] < 2 && faceOf((sure[0] || list[0])[0][0]).face ? 2 : 0;
     let people = [...sure, ...list.filter(entry => !sure.includes(entry))].map(([person]) => person);
-    if (!short && state.sort === 'name') people = people.toSorted(byName);
+    if (!short) people = sorted(people.filter(fitsPerson));
+    if (!people.length) return null;
     const count = short || PAGE.person * (state.more.person || 1), more = short && people.length > short;
     return { near, node: section('person', '人物', '', more && allOf('person', '全部人物'), ...peopleList(people.slice(0, count)), !short && people.length > count && item('sfd-more', 'm:person', () => { state.more.person = (state.more.person || 1) + 1; keep(); laid = state.top; draw(); }, '再显示一些')) };
   }
   function placePart(q, short) {
     const been = state.read && visitedPlaces(about()), list = placesLike(q).filter(name => !been || been.has(name));
     if (!list.length) return null;
-    return { near: list[0] === q.trim() ? 3 : 1, node: section('place', '地点', '', short && list.length > short && allOf('place', '全部地点'), short ? el('div', 'sfd-places', ...list.slice(0, short).map(placeItem)) : pageOf('place', list, placeItem)) };
+    return { near: list[0] === q.trim() ? 3 : 1, node: section('place', '地点', '', short && list.length > short && allOf('place', '全部地点'), short ? el('div', boxOf('place'), ...list.slice(0, short).map(placeItem)) : pageOf('place', list, placeItem)) };
   }
 
   // --- What the reader read last ---
@@ -377,8 +395,8 @@ export function mountFind({ ctx, core, positions, state, start = {}, reading, cl
     if (filter === 'chapter') { const list = nodes.filter(fitsChapter); return [list.length ? section('chapter', '按阅读顺序', '', null, pageOf('chapter', list, chapterItem)) : el('p', 'sfd-note', '没有这样的章节。')]; }
     if (filter === 'person') {
       if (!persons) return [el('p', 'sfd-note', '正在读取人物…')];
-      let list = everybody().filter(person => !read || met(person)); if (state.sort === 'name') list = list.toSorted(byName);
-      return [list.length ? pageOf('person', list, person => personItem(person[0], alias(person))) : el('p', 'sfd-note', '还没有遇到过谁。读几节再来看。'), !list.length && marks.empty()];
+      const list = sorted(everybody().filter(person => (!read || met(person)) && fitsPerson(person)));
+      return [list.length ? pageOf('person', list, person => personItem(person[0], alias(person))) : el('p', 'sfd-note', state.cast || state.force || state.story ? '没有这样的人物。' : '还没有遇到过谁。读几节再来看。'), !list.length && read && marks.empty()];
     }
     const been = read && visitedPlaces(about()), places = PLACES.map(([name]) => name).filter(name => !been || been.has(name));
     if (filter === 'place') return [places.length ? pageOf('place', places, placeItem) : el('p', 'sfd-note', '还没有去过这里的地点。读几节再来看。'), !places.length && marks.empty()];
@@ -440,7 +458,7 @@ export function mountFind({ ctx, core, positions, state, start = {}, reading, cl
 
   // --- The parts of the page ---
   const find = { state, core, custom, positions, lang, reading, locations, body, box, cards, icon, faceOf, button, item, section, pageOf, mark, called, stand, homeOf, nameOf, sectionName, coverOf, spotOf, resolve, about, met, seen, page,
-    personOf: name => persons?.find(([key]) => key === name), personItem, placeItem, peopleList, lastPart, recentPart, followPart, allOf, openAll, choose, chooseSpeaker, drop, turnTo, focusInput, go, draw, setActive, watch, watchAll, shoot, resume, alias, everybody, ctx, learn, keepPlace, nodes: () => nodes, marks: () => marks,
+    personOf: name => persons?.find(([key]) => key === name), personItem, placeItem, peopleList, boxOf, lastPart, recentPart, followPart, allOf, openAll, choose, chooseSpeaker, drop, turnTo, focusInput, go, draw, setActive, watch, watchAll, shoot, resume, alias, everybody, ctx, learn, keepPlace, nodes: () => nodes, marks: () => marks,
     // The page of what was read: turned to like any other, one step back leaves it.
     turnPage(to) { step(); Object.assign(state, { ...fresh(), ...to }); input.value = state.q = ''; draw(); body.querySelector('h2')?.focus({ preventScroll: true }); },
     swapPage(to) { Object.assign(state, to); draw(); body.querySelector('h2')?.focus({ preventScroll: true }); }, leavePage, keepTop() { if (gone) return; laid = scroller().scrollTop; draw(); },

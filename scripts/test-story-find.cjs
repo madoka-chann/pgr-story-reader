@@ -41,7 +41,10 @@ async function visit({width=1440,height=810,touch=false}={}){
   const say=async words=>{await p.locator('.sfd-input').fill(words);await p.waitForTimeout(200);};
   const part=name=>p.locator(`.sfd-part[data-part=${name}]`);
   const tab=async id=>{await press(p.locator(`.sfd-tabs [data-id=${id}]`));};
-  const cond=async(key,label)=>{await press(p.locator(`.sfd-cond[data-key=${key}] [data-slot=select-trigger]`));await press(p.locator('[data-slot=select-content][data-open] [data-slot=select-item]').getByText(label,{exact:true}));await p.waitForFunction(()=>!document.querySelector('[data-slot=select-content][data-open]')&&!document.activeElement.closest('.sfd-cond'));};
+  // 条件和“读过的”都在“筛选”里。打开，做完收起来。
+  const inside=async run=>{const sheet=p.locator('.sfd-sheet');if(await sheet.isHidden())await press(p.locator('.sfd-filter'));await sheet.waitFor();const back=await run();if(await sheet.isVisible()){await p.keyboard.press('Escape');await sheet.waitFor({state:'hidden'});}return back;};
+  const only=()=>inside(()=>press(p.locator('.sfd-read'))),reset=()=>inside(()=>press(p.locator('.sfd-reset')));
+  const cond=(key,label)=>inside(async()=>{await press(p.locator(`.sfd-cond[data-key=${key}] [data-slot=select-trigger]`));await press(p.locator('[data-slot=select-content][data-open] [data-slot=select-item]').getByText(label,{exact:true}));await p.waitForFunction(()=>!document.querySelector('[data-slot=select-content][data-open]')&&!document.activeElement.closest('.sfd-cond'));});
   const person=async name=>{await say(name);const node=p.locator(`.sfd-item[data-key="p:${name}"]`);await node.waitFor();await press(node);await shown('line');await p.locator('.sfd-line').first().waitFor();};
   const read=()=>p.waitForFunction(()=>{const meter=document.querySelector('.sfd-meter');return meter?.hidden;});
   const active=()=>p.evaluate(()=>{const node=document.querySelector('.sfd-on');return node&&{key:node.dataset.key,top:Math.round(node.getBoundingClientRect().top),id:node.id,said:document.querySelector('.sfd-input').getAttribute('aria-activedescendant')};});
@@ -54,7 +57,7 @@ async function visit({width=1440,height=810,touch=false}={}){
   // The same line is chosen again, where it stood.
   const same=async kept=>p.waitForFunction(({key,top})=>{const node=document.querySelector('.sfd-on');return node?.dataset.key===key&&Math.abs(node.getBoundingClientRect().top-top)<=4;},kept).catch(async()=>assert.fail(`expected ${JSON.stringify(kept)}, found ${JSON.stringify(await active())}`));
   const close=async()=>{const old=await p.locator('.cr-detail:visible').count();await context.close();assert.deepEqual(errors,[]);assert.equal(old,0,'the old page of a person');};
-  return {p,open,seed,shown,gone,start,say,part,tab,cond,person,read,active,story,back,same,press,close};
+  return {p,open,seed,shown,gone,start,say,part,tab,cond,person,read,active,story,back,same,press,inside,only,reset,close};
 }
 const blurred=node=>getComputedStyle(node).filter.includes('blur');
 
@@ -98,8 +101,8 @@ async function find(){
   await v.back();assert.equal(await p.locator('.sfd-input').inputValue(),'灰鸦小队');await v.same(kept);
   // --- Conditions of the lines: where from, which story, who. They are counted and cleared at once ---
   await v.cond('source','旁白');await v.read();assert.equal(await p.locator('.sfd-line .sfd-speaker').count(),0,'only narration');
-  await v.cond('scope','主线');await v.read();assert.match(await p.locator('.sfd-reset').innerText(),/2 个条件/);
-  await p.locator('.sfd-reset').click();await v.read();assert.equal(await p.locator('.sfd-reset').count(),0);
+  await v.cond('scope','主线');await v.read();assert.match(await p.locator('.sfd-reset').textContent(),/2 个条件/);
+  await v.reset();await v.read();assert.equal(await p.locator('.sfd-reset').count(),0);
   await v.cond('who','里');await p.locator('.sfd-line').first().waitFor();assert.match(await p.locator('.sfd-chip').innerText(),/里/);assert.equal(await p.locator('.sfd-input').inputValue(),'灰鸦小队');
   // Escape takes one step back at a time and closes at last.
   await p.keyboard.press('Escape');assert.equal(await p.locator('.sfd-chip').count(),0);assert.equal(await p.locator('.sfd-input').inputValue(),'灰鸦小队');
@@ -167,22 +170,25 @@ async function places(){
 // What was read: the key without words, with a person, and the conditions of chapters, people and places.
 async function read(){
   const v=await visit(),{p}=v,key=p.locator('.sfd-read'),count=()=>p.locator('.sfd-item').count();await v.open('/');await v.seed(4);await v.start();
-  await key.click();await v.part('last').locator('.sfd-last').first().waitFor();
+  await v.only();await v.part('last').locator('.sfd-last').first().waitFor();
   assert.match(await v.part('last').locator('.sfd-last').first().innerText(),/记下的一句3/,'the last one first, with its words');
   await v.person('露西亚');await p.locator('.sfd-line').first().waitFor();const secret=()=>p.locator('.sfd-line.sfd-secret').count();
-  await key.click();await p.waitForFunction(()=>document.querySelector('.sfd-read').getAttribute('aria-pressed')==='true'&&document.querySelector('.sfd-line'));
+  await v.only();await p.waitForFunction(()=>document.querySelector('.sfd-read').getAttribute('aria-pressed')==='true'&&document.querySelector('.sfd-line'));
   await p.locator('.sfd-scroll').evaluate(node=>{node.scrollTop=node.scrollHeight;});await p.waitForTimeout(400);assert.equal(await secret(),0,'only what was read');
-  await p.locator('.sfd-reset').click();assert.equal(await key.getAttribute('aria-pressed'),'false');
+  await v.reset();assert.equal(await key.getAttribute('aria-pressed'),'false');
   // Taking the tag off goes back to where the person was chosen, among what was read.
   await p.locator('.sfd-chip').click();assert.equal(await key.getAttribute('aria-pressed'),'true');await v.say('');
   await v.tab('chapter');await v.cond('done','读到一半');await p.waitForFunction(()=>document.querySelectorAll('.sfd-chapter').length===1);
-  await v.cond('done','读完');assert.equal(await count(),3);await v.cond('type','支线');assert.equal(await count(),0);await p.locator('.sfd-reset').getByText('3 个条件').click();assert(await count()>20);
+  await v.cond('done','读完');assert.equal(await count(),3);await v.cond('type','支线');assert.equal(await count(),0);assert.equal(await p.locator('.sfd-used').innerText(),'3');await v.reset();assert(await count()>20);
   await v.tab('person');await p.locator('.sfd-person').first().waitFor();const everybody=await p.locator('.sfd-person').count();
-  assert.equal(await key.innerText(),'遇到过的');await key.click();const met=await p.locator('.sfd-person').count();assert(met>2&&met<everybody);
+  assert.equal(await key.textContent(),'遇到过的');await v.only();const met=await p.locator('.sfd-person').count();assert(met>2&&met<everybody);
   const names=await p.locator('.sfd-person').allInnerTexts();await v.cond('sort','按名字排');assert.notDeepEqual(await p.locator('.sfd-person').allInnerTexts(),names);
-  await v.tab('place');assert.equal(await key.innerText(),'去过的');const been=await p.locator('.sfd-place').count();await key.click();assert(been>0&&been<await p.locator('.sfd-place').count());
+  // 人物按类别、阵营和出场的剧情挑，能一起用
+  await v.reset();await v.cond('force','升格者');const risen=await p.locator('.sfd-person').allInnerTexts();assert(risen.includes('露娜')&&!risen.includes('里')&&risen.length<everybody,String(risen));
+  await v.cond('cast','剧情人物');assert.equal(await p.locator('.sfd-person').count(),0,'阵营只有可操作角色有');await v.reset();await v.cond('cast','剧情人物');assert(!(await p.locator('.sfd-person').allInnerTexts()).includes('露西亚'));await v.reset();await v.only();
+  await v.tab('place');assert.equal(await key.textContent(),'去过的');const been=await p.locator('.sfd-rows-place .sfd-item').count();await v.only();assert(been>0&&been<await p.locator('.sfd-rows-place .sfd-item').count());
   // Going on from what was read last.
-  await v.tab('all');await key.click();await v.part('last').locator('.sfd-last').first().click();await v.story(null);assert.equal(await p.evaluate(()=>PGRHome.positions['["pgr-1003"]'].chapter),await p.evaluate(()=>PGRCatalog.books.find(b=>b.id==='pgr-1003').chapters[2].id));
+  await v.tab('all');await v.only();await v.part('last').locator('.sfd-last').first().click();await v.story(null);assert.equal(await p.evaluate(()=>PGRHome.positions['["pgr-1003"]'].chapter),await p.evaluate(()=>PGRCatalog.books.find(b=>b.id==='pgr-1003').chapters[2].id));
   await v.close();
 }
 
@@ -213,7 +219,7 @@ async function reading(){
   assert.equal(new URL(p.url()).pathname,at.pathname,'the page underneath does not move');
   const kept=await v.active();await p.keyboard.press('Enter');await p.keyboard.press('Enter');await v.story(kept.key.split('/')[1].split('#')[0]);
   await v.back();await p.waitForFunction(path=>location.pathname===path,at.pathname);
-  assert.equal(await p.locator('.sfd-input').inputValue(),'我们');assert.match(await p.locator('.sfd-cond[data-key=scope]').innerText(),/本章/);
+  assert.equal(await p.locator('.sfd-input').inputValue(),'我们');assert.match(await p.locator('.sfd-cond[data-key=scope]').textContent(),/本章/);
   await p.locator('.sfd-top .sfd-close').click();await v.gone();
   await p.getByRole('button',{name:'查找',exact:true}).click();await v.shown();await p.locator('.sfd-top .sfd-close').click();await v.gone();
   await v.close();
@@ -244,7 +250,7 @@ async function follow(){
 
 // What the reader read elsewhere: the page for it, the strip above the results, the key beside a covered line, and taking it back.
 async function marks(){
-  const open=p=>p.locator('.sfd-marks-key').click(),tile=(p,name)=>p.locator('.sfd-tile').filter({hasText:name}),undo=p=>p.locator('.pgr-notice').getByRole('button',{name:'撤销'});
+  const open=async p=>{await p.locator('.sfd-filter').click();await p.locator('.sfd-marks-key').click();},tile=(p,name)=>p.locator('.sfd-tile').filter({hasText:name}),undo=p=>p.locator('.pgr-notice').getByRole('button',{name:'撤销'});
   const marked=p=>p.evaluate(()=>Object.entries(PGRHome.positions).filter(([,at])=>at.readConfirmed).map(([key])=>JSON.parse(key)[0]).sort());
   const rest=p=>p.evaluate(()=>JSON.stringify(Object.entries(PGRHome.positions).filter(([key])=>JSON.parse(key).length===2)));
   const covered=async(v,want)=>{await v.say('空中花园');await v.p.waitForFunction(want=>document.querySelector('.sfd-line')&&Boolean(document.querySelector('.sfd-line.sfd-secret'))===want,want);};
@@ -260,7 +266,7 @@ async function marks(){
       await p.getByRole('button',{name:'前面的主线也读过'}).click();assert.equal((await marked(p)).length,upTo.length+3);
       await undo(p).click();await p.waitForFunction(n=>document.querySelectorAll('.sfd-tile[aria-pressed=true]').length===n,upTo.length);assert.deepEqual(await marked(p),upTo);
       await p.keyboard.press('Escape');await v.shown('idle');assert.equal(await p.locator('.sfd-strip-ask').count(),0,'whoever marked something is not told again');
-      await p.locator('.sfd-read').first().click();await v.part('chapter').locator('.sfd-chapter').first().waitFor();await p.locator('.sfd-read').first().click();
+      await v.only();await v.part('chapter').locator('.sfd-chapter').first().waitFor();await v.only();
       // The directory behind is drawn anew, and the chapter chosen in the search is found in it.
       await v.say('永久列车');await p.waitForFunction(()=>/^n:/.test(document.querySelector('.sfd-on')?.dataset.key));await p.keyboard.press('Enter');await v.gone();
       await p.waitForFunction(()=>/永久列车/.test(document.querySelector('.lt-root')?.innerText)&&/已读完/.test(document.querySelector('.lt-root').textContent));
@@ -298,7 +304,7 @@ async function marks(){
       await p.waitForFunction(()=>document.querySelector('.sfd-line.sfd-secret'));assert.deepEqual(await marked(p),[]);await v.shown('results');
       await mark();await p.mouse.move(5,5);const at=Date.now();await undo(p).waitFor({state:'detached'});assert(Date.now()-at>5000,'long enough to think again');await p.keyboard.press('Control+z');assert.equal((await marked(p)).length,1);
       // The key stays when the line is no longer covered, and takes the mark off again. That can be taken back as well.
-      await v.say('空中花园');await p.locator('.sfd-read').click();const same=p.locator('.sfd-line').first();await same.waitFor();await same.click();await p.locator('.sfd-tools').getByRole('button',{name:'设为未读'}).click();await p.waitForFunction(()=>!document.querySelector('.sfd-line'));assert.deepEqual(await marked(p),[]);
+      await v.say('空中花园');await v.only();const same=p.locator('.sfd-line').first();await same.waitFor();await same.click();await p.locator('.sfd-tools').getByRole('button',{name:'设为未读'}).click();await p.waitForFunction(()=>!document.querySelector('.sfd-line'));assert.deepEqual(await marked(p),[]);
       await undo(p).click();await p.waitForFunction(()=>document.querySelector('.sfd-line'));assert.equal((await marked(p)).length,1);await v.close();
     })(),
   ]);
@@ -334,7 +340,7 @@ async function phone(){
     };
     assert(!await p.evaluate(()=>document.activeElement.matches('input')),'the keyboard of the phone stays away');
     await p.waitForFunction(()=>document.querySelectorAll('.sfd-person').length>=8);await fit();
-    await v.say('机体适配室');await p.locator('.sfd-place').first().tap();await v.shown('place');await p.locator('.sfd-moment').first().waitFor();await fit();
+    await v.say('机体适配室');await p.locator('.sfd-rows-place .sfd-item').first().tap();await v.shown('place');await p.locator('.sfd-moment').first().waitFor();await fit();
     await p.locator('.sfd-chip').first().tap();
     await v.person('露西亚');await fit();
     // The first touch shows what can be done with a line, and what stands before and after it.

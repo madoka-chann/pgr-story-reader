@@ -1,5 +1,5 @@
-// 手机上的搜索。电脑上分类、条件、读过的、列表或画面都摊在外面；手机放不下，只留输入框和分类，其余收进“筛选”。
-// 摆法写在 <html> 上，竖着看 data-sea，横着看 data-sew：a 顶上两排（横过来并成一排），b 靠近拇指（竖着在最下面，横着在左边），c 只留一行，分类也收起来。都没有时和原来一样。
+// 搜索的“筛选”，手机和电脑是同一份（用户 2027-01-01 选定）：外面只留输入框和分类，条件、读过的和“设置阅读进度”收进去。电脑上还留“列表/画面”，面板是键下面的小窗口（data-wide）。
+// 手机的摆法写在 <html> 上，竖着看 data-sea，横着看 data-sew：a 顶上两排（横过来并成一排），b 靠近拇指（竖着在最下面，横着在左边），c 只留一行，分类也收起来。都没有时和原来一样。
 // data-hid=b 时往下滑收起分类，往上滑再出来。其余几样（分类、筛选键、人物、面板、提示条）只是样子，在 site-design.css。
 // 只搬动 story-find.mjs 已有的那几组键，不另做一份。选定后去掉 data-sea 的判断。
 import { el } from './story-find-kit.mjs';
@@ -13,21 +13,24 @@ export function mountPhone({ root, top, bar, box, body, tabs, conds, side, butto
   const blank = button('sfd-blank', '收起筛选', () => close());
   const panel = el('div', 'sfd-sheet-in', el('header', '', el('b', '', '筛选'))), sheet = el('div', 'sfd-sheet', blank, panel);
   panel.tabIndex = -1; panel.setAttribute('role', 'group'); panel.setAttribute('aria-label', '筛选'); sheet.hidden = true; more.setAttribute('aria-haspopup', 'true');
-  let mode = '', at = '';
-  function open() { sheet.hidden = false; more.setAttribute('aria-expanded', 'true'); panel.focus({ preventScroll: true }); }
+  const looks = side.querySelector('.sfd-looks'); let mode = '', at = '';
+  function open() { root.style.setProperty('--sfd-bar-end', `${bar.offsetTop + bar.offsetHeight}px`); sheet.hidden = false; more.setAttribute('aria-expanded', 'true'); panel.focus({ preventScroll: true }); }
   function close() { if (sheet.hidden) return false; const inside = sheet.contains(document.activeElement); sheet.hidden = true; more.setAttribute('aria-expanded', 'false'); if (inside) more.focus({ preventScroll: true }); return true; }
   // 选了一类就回到结果；“设置阅读进度”换了一页，也不用再盖着。
   // 在按下的那颗键自己动手之前就收起：它一动手，这排键会重新画一遍。
   panel.addEventListener('click', event => { if (event.target.closest('.sfd-tabs button,.sfd-marks-key')) close(); }, true);
   function place() {
-    const next = small.matches ? (flat.matches ? html.dataset.sew : html.dataset.sea) || '' : '';
+    const next = small.matches ? (flat.matches ? html.dataset.sew : html.dataset.sea) || '' : 'wide';
     const spot = next === 'c' || html.dataset.fat === 'c' ? 'top' : 'bar';
     if (next === mode && (!mode || spot === at)) return;
     mode = next; at = spot; close();
-    if (mode) root.dataset.phone = mode; else delete root.dataset.phone;
-    if (!mode) { more.remove(); sheet.remove(); bar.append(tabs, conds, side); return; }
+    if (mode && mode !== 'wide') root.dataset.phone = mode; else delete root.dataset.phone;
+    root.toggleAttribute('data-wide', mode === 'wide');
+    if (!mode) { more.remove(); sheet.remove(); side.append(looks); bar.append(tabs, conds, side); return; }
     panel.append(...mode === 'c' ? [tabs] : [], conds, side);
     if (mode === 'c') top.prepend(more); else { bar.append(tabs); if (at === 'top') top.lastElementChild.before(more); else bar.append(more); }
+    if (mode === 'wide') bar.append(more, looks);
+    else side.append(looks);
     if (sheet.parentNode !== box) box.append(sheet);
   }
   // The keyboard covers the foot of the page without making it smaller.
@@ -41,7 +44,7 @@ export function mountPhone({ root, top, bar, box, body, tabs, conds, side, butto
   function tuck(on) { if (root.hasAttribute('data-tucked') === on) return; root.toggleAttribute('data-tucked', on); turned = performance.now(); }
   body.addEventListener('scroll', event => {
     const node = event.target, end = node.scrollHeight - node.clientHeight, now = Math.min(node.scrollTop, end), by = now - last; last = now; // 滑过头弹回来的那一下不算往上滑
-    if (!mode || html.dataset.hid !== 'b' || !node.matches?.('.sfd-scroll,.sfd-flow') || performance.now() - turned < 300) return;
+    if (!root.dataset.phone || html.dataset.hid !== 'b' || !node.matches?.('.sfd-scroll,.sfd-flow') || performance.now() - turned < 300) return;
     if (now < 60) { far = 0; tuck(false); return; }
     if (by > 0 && now > end - 80) return;
     far = Math.sign(by) === Math.sign(far) ? far + by : by;

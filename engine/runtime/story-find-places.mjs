@@ -73,7 +73,7 @@ export function mountPlaces(find) {
   // --- A person's moments, each at another place. The picture comes again only when the place changes ---
   function scenes(want) {
     const { hits, met } = momentsOf(want.who, '', find.about()), list = hits.filter(hit => !state.read || !hit.secret), parts = [];
-    if (met.length) parts.push(section('place', `在哪里见过${called(want.who)}`, '', met.length > 4 && !state.more.met && find.button('sfd-all', '', () => { state.more.met = true; find.draw(); }, '全部去过的地方', icon('next', 14)), el('div', 'sfd-places', ...(state.more.met ? met : met.slice(0, 4)).map(find.placeItem))));
+    if (met.length) parts.push(section('place', `在哪里见过${called(want.who)}`, '', met.length > 4 && !state.more.met && find.button('sfd-all', '', () => { state.more.met = true; find.draw(); }, '全部去过的地方', icon('next', 14)), el('div', find.boxOf('place'), ...(state.more.met ? met : met.slice(0, 4)).map(find.placeItem))));
     let last = '';
     parts.push(list.length ? section('scene', '出场的章节', '', null, find.pageOf('scene', list, hit => {
       const pair = pairOf(hit), { node } = homeOf(pair), spot = placeOf(hit), same = !hit.secret && spot.name === last && !find.cards(); last = hit.secret ? '' : spot.name;

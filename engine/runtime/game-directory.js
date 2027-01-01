@@ -1,7 +1,7 @@
 import { icon, mountLifeTree } from './life-tree-view.mjs';
 import './key-face.mjs';
 import { attachGameCovers, buildLifeTreeModel, findChapters } from './life-tree-data.mjs';
-import { faceOf } from './life-tree-people.mjs';
+import { faceOf, forcesOf } from './life-tree-people.mjs';
 import { closeMist, dropMist, mapReady, openMist } from './life-tree-gate.mjs';
 import { followReadingOrder, inStoryOrder } from './reading-order.mjs';
 import { crossDirectory } from './life-tree-cross.mjs';
@@ -551,7 +551,7 @@ import './panel-leave.mjs';
       name: node.shortTitle, kind: siteText(node.sub || node.kind), read: node.status === 'complete', at: node.book ? [node.book.id, node.book.chapters[0]?.id] : node.entries?.length ? [node.entries[0].book, node.entries[0].section] : null}))}));
   };
   // What the search takes from the directory: its icons, the pictures of people and the chapters in reading order.
-  const find = {icon, faceOf: name => faceOf(name, imageUrl), findChapters, chapters(ctx) {
+  const find = {icon, faceOf: name => faceOf(name, imageUrl), forcesOf, findChapters, chapters(ctx) {
     const {allNodes, extras} = buildLifeTreeModel(ctx.books, (book, entries) => readingOf(ctx.positions, book, entries)), nodes = [...allNodes, ...extras];
     attachGameCovers(nodes, imageUrl);
     return nodes;

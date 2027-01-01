@@ -97,7 +97,7 @@ spacing:
   row: 5px                  # --u-row 一章、一句台词，每行上下各留多少
   key-gap: 5px              # --u-gap 顶上和小说底栏的键之间
   cap-gap: 8px              # --u-cap-gap 名字和图之间；名字压在图上时，是离图底边
-  face: 68px                # --u-face 搜索里的头像，电脑上小一档，手机上是 69
+  face: 68px                # --u-face 搜索里的头像，电脑上大两成，手机上是 69
   knob: 18px                # --u-knob 开关和滑块的圆钮
   rail: 3px                 # --u-rail 滑轨，也是选中那道线的粗细
   cols: 4                   # --u-cols 电脑上一行几张图
