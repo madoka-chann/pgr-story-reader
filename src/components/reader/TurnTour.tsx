@@ -1,4 +1,4 @@
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import "@khmyznikov/pwa-install";
 import "./turn-tour.css";
 
@@ -153,6 +153,8 @@ export function openInstall(): void {
     window.PGRNotice?.show(where, { ms: MENU_MS });
     return;
   }
+  // 提示条比安装引导高一层，留着会盖住步骤。
+  window.PGRNotice?.clear();
   const el = ensurePwaElement();
   el.setAttribute("install-description", addWhy());
   // 安卓的步骤只写 description；别的弹窗把它放在名字下面，写网址就够，空着会写成英文。
@@ -187,20 +189,19 @@ function recordAsked() {
   saveAsk({ until: Date.now() + DAYS * DAY });
 }
 
+// 翻到下一节时阅读器会整个重新装上，所以记在外面：回过目录或换过小说才算重新进来。
+let told = false;
+new MutationObserver(() => { if (document.body.dataset.pgrView === "home") told = false; })
+  .observe(document.documentElement, { subtree: true, attributeFilter: ["data-pgr-view"] });
+
 /** 沉浸式双 Toast 调度：
  *  1) 每次从目录/小说切进沉浸式，且手机竖屏时，先弹“横屏观看可获得最佳体验”（横屏即收起）；
  *  2) 横屏提示收起后间隔 1 秒（或原本就横屏进入时），按频控弹“安装为应用”。 */
 export function useImmersiveToasts(immersive: boolean, idle: boolean): void {
-  const prevImmersive = useRef(false);
-  const pendingEntry = useRef(false);
-
-  if (immersive && !prevImmersive.current) pendingEntry.current = true;
-  if (!immersive) pendingEntry.current = false;
-  prevImmersive.current = immersive;
-
   useEffect(() => {
-    if (!immersive || !idle || !pendingEntry.current) return;
-    pendingEntry.current = false;
+    if (!immersive) told = false;
+    if (!immersive || !idle || told) return;
+    told = true;
 
     const portraitQuery = matchMedia("(orientation:portrait)");
     const handheld = window.PGRScreen.handheld;

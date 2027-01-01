@@ -100,7 +100,7 @@ body.pgr-cinema{overflow:hidden}
 @media(hover:hover){.rs-stage .pgr-stage-back:not(:disabled):hover{background:rgb(8 12 17/.64);border-color:rgb(255 255 255/.6)}}
 @media(pointer:coarse){.rs-stage.pgr-immersive .rs-stage-speech > .pgr-stage-back{width:44px;height:44px;bottom:2px}}
 /* The toolbar is put away there (reader-toolbar.css); 菜单 brings it back, and a tip says so on entry. */
-.pgr-stage-menu,.pgr-stage-tip,.pgr-rotate-tip{display:none}
+.pgr-stage-menu,.pgr-stage-tip{display:none}
 @media (orientation:landscape) and (max-height:540px){
   .rs-stage.pgr-immersive > .pgr-stage-menu{display:block;position:absolute;z-index:65;top:max(8px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));min-height:32px;padding:3px 12px;border:1px solid rgb(255 255 255/.32);border-radius:var(--u-panel-round,2px);background:rgb(8 12 17/.42);color:#fff;font:500 13px/1.5 system-ui,sans-serif;cursor:pointer}
   .rs-stage.pgr-immersive[data-pgr-menu=open] > .pgr-stage-menu{display:none}
@@ -108,12 +108,6 @@ body.pgr-cinema{overflow:hidden}
 }
 @media (orientation:landscape) and (max-height:540px) and (pointer:coarse){.rs-stage.pgr-immersive > .pgr-stage-menu{min-height:40px;padding-inline:14px}}
 @keyframes pgr-stage-tip{0%{opacity:0}8%,80%{opacity:1}100%{opacity:0}}
-/* Portrait phone in 逐句: a line under the dialogue offers the landscape, game-like view. */
-@media (orientation:portrait) and (pointer:coarse){
-  .rs-stage.pgr-immersive:has(.rs-stage-speech) > .pgr-rotate-tip{order:9;flex:none;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px max(8px,env(safe-area-inset-bottom));border-top:1px solid var(--rs-rule);background:#111a22;color:var(--rs-muted);font:500 13px/1.5 system-ui,sans-serif}
-  .rs-stage .pgr-rotate-tip button{min-height:36px;padding:4px 12px;border:1px solid var(--rs-rule);border-radius:var(--u-key-round,3px);background:transparent;color:var(--rs-ink);font:inherit}
-  .rs-stage .pgr-rotate-tip button:last-child{border-color:transparent;color:var(--rs-muted);padding-inline:8px}
-}
 /* While 全屏 fills the page, the page keeps a stretch to scroll under the fixed stage (reader-controls.js,
    runway): the rest of the page is folded away and the stretch stands in for it. */
 body.pgr-cinema.pgr-runway{overflow:visible}

@@ -119,7 +119,7 @@ declare global {
     PGRNativeStageDetail:{ backKey:(button:HTMLButtonElement)=>void };
     PGRReaderControls?:{ avatar:(line:Line)=>HTMLImageElement|undefined };
     /** 全站统一的提示条，见 engine/runtime/notice.js。 */
-    PGRNotice?:{ show:(text:string,options?:{undo?:()=>void;more?:[string,()=>void];ms?:number})=>()=>void };
+    PGRNotice?:{ clear:()=>void; show:(text:string,options?:{undo?:()=>void;more?:[string,()=>void];ms?:number})=>()=>void };
     PGRHome?:{
       keepBookmark:(item:Favorite)=>()=>void; readonly favorites:Favorite[];
       readonly positions:Record<string,{resumePin?:string;line?:string;choices?:Record<string,string>}|undefined>;

@@ -1951,6 +1951,17 @@ async function landscape(browser) {
   await p.waitForFunction(()=>document.fullscreenElement&&held.includes('landscape'));
   await p.evaluate(()=>document.exitFullscreen());
   await p.waitForFunction(()=>!document.fullscreenElement&&held.at(-1)==='free');
+  // 翻到下一节不算重新进来，不再提；回一次目录再进来才提。打开安装引导时，提示条让开，不盖住步骤。
+  await p.evaluate(()=>{window.tips=[];new MutationObserver(all=>{for(const one of all)for(const n of one.addedNodes)if(n.className==='pgr-notice')tips.push(n.innerText);}).observe(document.body,{childList:true,subtree:true});});
+  const from=new URL(p.url()).pathname;
+  for(let i=0;i<1500&&new URL(p.url()).pathname===from;i++){await p.evaluate(()=>{const next=document.querySelector('.sr-ending-next');if(next)next.click();else document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));});await p.waitForTimeout(15);}
+  assert.notEqual(new URL(p.url()).pathname,from);await p.locator('.sr-page[data-mode=immersive][data-reading-line]').waitFor();await p.waitForTimeout(1500);
+  assert.deepEqual(await p.evaluate(()=>tips.filter(tip=>tip.includes('横屏观看'))),[],'下一节又提了一次横屏');
+  await p.locator('.vn-client-actions .pgr-back').click();await p.waitForFunction(()=>document.body.dataset.pgrView==='home');await p.waitForTimeout(1200);await p.locator('.sd-node').first().evaluate(n=>n.click());await p.locator('.sd-play').first().click();
+  await notice(p).filter({hasText:'横屏观看可获得最佳体验'}).waitFor();
+  await p.evaluate(()=>PGRReader.openInstall());await p.waitForFunction(()=>document.querySelector('pwa-install')?.isDialogHidden===false);
+  assert.equal(await notice(p).count(),0,'提示条盖住了安装步骤');
+  await p.goto(stage);await p.locator('.sr-page[data-mode=immersive][data-reading-line=a396]').waitFor();
   // 2) 顶栏“全屏”按钮只全屏，不强制锁横屏。
   await p.evaluate(()=>{held.length=0;});
   await p.locator('.vn-dock-keys button[aria-label="全屏"]').click();

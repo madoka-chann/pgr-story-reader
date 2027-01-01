@@ -321,7 +321,7 @@
       }
     }
   }
-  const extras=':scope > :is(.pgr-stage-menu,.pgr-stage-tip,.pgr-rotate-tip,.pgr-chrome-tip)';
+  const extras=':scope > :is(.pgr-stage-menu,.pgr-stage-tip,.pgr-chrome-tip)';
   function stageExtras(stage,ctx){
     stage.querySelectorAll(extras).forEach(node=>node.remove());
     const menu=action('菜单',null,{cls:'pgr-stage-menu'});
@@ -337,16 +337,6 @@
       chrome.append(make('span','在画面上向上滑，可收起浏览器的工具栏。想完全去掉：'),how);
       stage.append(chrome);
     }
-    let dismissed=false;try{dismissed=localStorage.getItem('pgr-rotate-tip')==='off'}catch{}
-    if(dismissed)return;
-    const rotate=make('div',null,'pgr-rotate-tip');rotate.setAttribute('role','note');
-    rotate.append(make('span','横屏体验更佳'));
-    if(canRequest()&&screen.orientation?.lock){
-      const go=action('横屏全屏',null,{variant:'outline'});go.onclick=()=>requestNative('linked');rotate.append(go);
-    }
-    const close=PGRUI.iconButton('x','不再提示横屏',null,{size:'icon-sm'});
-    close.onclick=()=>{persist('pgr-rotate-tip','off');rotate.remove()};
-    rotate.append(close);stage.append(rotate);
   }
   // 逐句 in 全屏 has no line navigation on screen; a round button at the left of the dialogue box steps back,
   // opposite the arrow that steps forward. It presses the hidden 上一句, so stepping back stays in one place.
