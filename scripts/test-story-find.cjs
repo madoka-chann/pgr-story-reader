@@ -250,13 +250,15 @@ async function follow(){
 
 // What the reader read elsewhere: the page for it, the strip above the results, the key beside a covered line, and taking it back.
 async function marks(){
+  // 能撤销的提示条 8 秒就走，电脑忙时来不及点。这里让它留久一点，只有专门试它自己走的那一段用原来的时间。
+  const calm=async size=>{const v=await visit(size);await v.p.addInitScript(()=>{const animate=Element.prototype.animate;Element.prototype.animate=function(frames,how){return animate.call(this,frames,this.matches('.pgr-notice-time')&&how.duration>=8000&&!window.noticeLeaves?{...how,duration:how.duration*10}:how);};});return v;};
   const open=async p=>{await p.locator('.sfd-filter').click();await p.locator('.sfd-marks-key').click();},tile=(p,name)=>p.locator('.sfd-tile').filter({hasText:name}),undo=p=>p.locator('.pgr-notice').getByRole('button',{name:'撤销'});
   const marked=p=>p.evaluate(()=>Object.entries(PGRHome.positions).filter(([,at])=>at.readConfirmed).map(([key])=>JSON.parse(key)[0]).sort());
   const rest=p=>p.evaluate(()=>JSON.stringify(Object.entries(PGRHome.positions).filter(([key])=>JSON.parse(key).length===2)));
   const covered=async(v,want)=>{await v.say('空中花园');await v.p.waitForFunction(want=>document.querySelector('.sfd-line')&&Boolean(document.querySelector('.sfd-line.sfd-secret'))===want,want);};
   await Promise.all([
     (async()=>{
-      const v=await visit(),{p}=v;await v.open('/');await v.start();await p.locator('.sfd-strip-ask').waitFor();
+      const v=await calm(),{p}=v;await v.open('/');await v.start();await p.locator('.sfd-strip-ask').waitFor();
       const main=await p.evaluate(()=>PGRGameDirectory.find.chapters({books:PGRCatalog.books,positions:{}}).filter(node=>node.isMain).flatMap(node=>node.bookIds));
       await covered(v,true);await v.say('');await open(p);await v.shown('marks');await p.getByRole('button',{name:'主线读到某一章'}).click();await tile(p,'永久列车').click();
       const upTo=main.slice(0,main.indexOf('pgr-1010')+1).sort();assert.deepEqual(await marked(p),upTo,'that chapter and those before it, no side stories');
@@ -274,7 +276,7 @@ async function marks(){
     })(),
     (async()=>{
       // Everything, and back. What was read here and where the reader stands do not change.
-      const v=await visit(),{p}=v;await v.open('/');await v.seed(3);const before=await rest(p);await v.start();await v.shown('idle');assert.equal(await p.locator('.sfd-strip-ask').count(),0,'a reader the site knows is not told');
+      const v=await calm(),{p}=v;await v.open('/');await v.seed(3);const before=await rest(p);await v.start();await v.shown('idle');assert.equal(await p.locator('.sfd-strip-ask').count(),0,'a reader the site knows is not told');
       await open(p);await v.shown('marks');assert(await tile(p,'序章').isDisabled(),'read here to the end');
       await p.getByRole('button',{name:'全部读完了'}).click();assert.equal((await marked(p)).length,await p.evaluate(()=>PGRCatalog.books.length));assert.equal(await p.locator('.sfd :is(.sfd-tile,.sfd-mark)[aria-pressed=false]').count(),0);
       await p.locator('.sfd-marks-back').click();await covered(v,false);
@@ -286,7 +288,7 @@ async function marks(){
     })(),
     (async()=>{
       // The strip leads to the page and back to the same results. Put away, it stays away.
-      const v=await visit(),{p}=v;await v.open('/');await v.start();await v.say('空中花园');await v.shown('results');
+      const v=await calm(),{p}=v;await v.open('/');await v.start();await v.say('空中花园');await v.shown('results');
       await p.locator('.sfd-strip-ask .sfd-key').click();await v.shown('marks');await p.locator('.sfd-mark').first().click();assert.equal((await marked(p)).length,1);
       await p.keyboard.press('Control+z');assert.deepEqual(await marked(p),[],'also with the keyboard');
       await p.keyboard.press('Escape');await v.shown('results');assert.equal(await p.locator('.sfd-input').inputValue(),'空中花园','back at the same results');assert.equal(await p.locator('.sfd-strip-ask').count(),0);
@@ -295,14 +297,14 @@ async function marks(){
     })(),
     (async()=>{
       // Beside a covered line, also while the strip is there. The notice goes by itself, and then nothing can be taken back.
-      const v=await visit(),{p}=v;await v.open('/');await v.start();await covered(v,true);await p.locator('.sfd-strip-ask').waitFor();
+      const v=await calm(),{p}=v;await v.open('/');await v.start();await covered(v,true);await p.locator('.sfd-strip-ask').waitFor();
       const line=p.locator('.sfd-line.sfd-secret').first(),key=await line.getAttribute('data-key'),mark=async()=>{await line.click();await p.mouse.move(5,5);await p.locator('.sfd-tools').getByRole('button',{name:'设为已读'}).click();
         await p.waitForFunction(key=>{const node=[...document.querySelectorAll('.sfd-line')].find(node=>node.dataset.key===key);return node&&!node.classList.contains('sfd-secret');},key);assert.equal((await marked(p)).length,1);};
       await mark();
       // With the keyboard: past the last key of the search, and the page underneath hears nothing of it.
       await p.locator('.sfd-input').focus();await p.keyboard.press('Shift+Tab');await p.waitForFunction(()=>document.activeElement.matches('.pgr-notice-undo'));await p.keyboard.press('Enter');
       await p.waitForFunction(()=>document.querySelector('.sfd-line.sfd-secret'));assert.deepEqual(await marked(p),[]);await v.shown('results');
-      await mark();await p.mouse.move(5,5);const at=Date.now();await undo(p).waitFor({state:'detached'});assert(Date.now()-at>5000,'long enough to think again');await p.keyboard.press('Control+z');assert.equal((await marked(p)).length,1);
+      await p.evaluate(()=>{window.noticeLeaves=true;});await mark();await p.mouse.move(5,5);const at=Date.now();await undo(p).waitFor({state:'detached'});assert(Date.now()-at>5000,'long enough to think again');await p.keyboard.press('Control+z');assert.equal((await marked(p)).length,1);await p.evaluate(()=>{window.noticeLeaves=false;});
       // The key stays when the line is no longer covered, and takes the mark off again. That can be taken back as well.
       await v.say('空中花园');await v.only();const same=p.locator('.sfd-line').first();await same.waitFor();await same.click();await p.locator('.sfd-tools').getByRole('button',{name:'设为未读'}).click();await p.waitForFunction(()=>!document.querySelector('.sfd-line'));assert.deepEqual(await marked(p),[]);
       await undo(p).click();await p.waitForFunction(()=>document.querySelector('.sfd-line'));assert.equal((await marked(p)).length,1);await v.close();
@@ -310,7 +312,7 @@ async function marks(){
   ]);
   // From the menu of the directory straight to the page, and back to the key of the menu, also when the directory was drawn anew.
   await Promise.all([[1280,720],[390,844],[844,390]].map(async([width,height])=>{
-    const touch=height!==720,v=await visit({width,height,touch}),{p}=v,where=String(width),onMenu=()=>p.waitForFunction(()=>document.activeElement?.matches('.lt-menu-open')).catch(()=>assert.fail(where+': the focus is not on the menu key'));
+    const touch=height!==720,v=await calm({width,height,touch}),{p}=v,where=String(width),onMenu=()=>p.waitForFunction(()=>document.activeElement?.matches('.lt-menu-open')).catch(()=>assert.fail(where+': the focus is not on the menu key'));
     const enter=async()=>{await v.press(p.locator('.lt-menu-open'));assert.equal(await p.locator('.lt-menu [data-gd=scenes]').count(),0);await v.press(p.locator('.lt-menu [data-gd=marks]'));await v.shown('marks');await p.waitForFunction(()=>document.activeElement?.matches('.sfd h2'));};
     await v.open('/');await enter();assert.equal(await p.locator('.sfd-marks-back').innerText(),'返回目录');await p.waitForTimeout(800);assert(await p.evaluate(()=>document.activeElement.matches('.sfd h2')),'and stays there when the names have come');
     await v.press(p.locator('.sfd-marks-back'));await v.gone();await onMenu();
@@ -318,7 +320,7 @@ async function marks(){
     await v.start();await v.shown('idle');assert.equal(await p.locator('.sfd-strip-ask').count(),0);await v.close();
   }));
   await Promise.all([[390,844],[844,390]].map(async([width,height])=>{
-    const v=await visit({width,height,touch:true}),{p}=v;await v.open('/');await v.start();await p.locator('.sfd-strip-ask').waitFor();
+    const v=await calm({width,height,touch:true}),{p}=v;await v.open('/');await v.start();await p.locator('.sfd-strip-ask').waitFor();
     const fit=async()=>assert.deepEqual(await p.evaluate(()=>({low:[...document.querySelectorAll('.sfd button,.pgr-notice button')].filter(node=>node.checkVisibility()&&node.getBoundingClientRect().height<43.5).map(node=>node.className+' '+node.innerText),out:[...document.querySelectorAll('.pgr-notice')].some(node=>{const r=node.getBoundingClientRect();return r.left<0||r.right>innerWidth||r.bottom>innerHeight;}),wide:document.querySelector('.sfd-scroll').scrollWidth>document.querySelector('.sfd-scroll').clientWidth})),{low:[],out:false,wide:false},String(width));
     await fit();await p.locator('.sfd-strip-ask .sfd-key').tap();await v.shown('marks');await fit();await p.locator('.sfd-tile').nth(5).tap();await p.locator('.pgr-notice-more').waitFor();await p.waitForTimeout(300);await fit();
     // 提示条贴着底边，两边一样宽（横过来时左边一栏是分类，在右边那块的正中；竖着时底下是搜索框，在它上面）；从小说页打开搜索时也一样，不用替盖住的工具栏让位置。
