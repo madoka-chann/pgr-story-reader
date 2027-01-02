@@ -59,7 +59,8 @@ export function mountTimeline(options) {
       const words = [!q ? '输入记得的人物、地点或章节。' : !found.length && `没有找到“${input.value.trim()}”。`, !facts.open && '只找已经读到的。要找全部，先点“显示未读内容”。'].filter(Boolean).join('');
       if (words) results.append(el('p', '', words));
     };
-    input.onkeydown = event => { if (event.key === 'Enter') { event.preventDefault(); results.querySelector('button')?.click(); } };
+    // 输入法选字的回车不算；Safari 这时 isComposing 已经是 false，只能看 229。
+    input.onkeydown = event => { if (event.key === 'Enter' && !event.isComposing && event.keyCode !== 229) { event.preventDefault(); results.querySelector('button')?.click(); } };
     finder = el('div', 'lt-search', input, results); finder.setAttribute('role', 'search');
     layer.append(finder); input.oninput(); input.focus();
   }

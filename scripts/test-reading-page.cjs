@@ -1,6 +1,6 @@
 // node scripts/test-reading-page.cjs
 // 阅读页：小说正文的样子、选回应、听书、沉浸式的回顾和几项小改动。
-// PGR_TEST_ONLY=book,review,voice,answers,listen,small,keep,onward,battle 只跑一部分。
+// PGR_TEST_ONLY=book,review,voice,answers,listen,small,feedback,keep,onward,battle 只跑一部分。
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const {plain}=require('./test-phone.cjs');
@@ -214,6 +214,18 @@ async function small(){
   }));
 }
 
+// 反馈窗口：从输入框里拖选文字，在窗口外面松手，窗口和写好的字都还在；点外面才关。
+async function feedback(){
+  const v=await visit(),{p}=v;await v.open(NOVEL);
+  await p.locator('.sr-gear').click();await p.locator('.sr-drawer').waitFor();await part(p,'声音');await p.locator('.sr-drawer').getByRole('button',{name:/BUG反馈/}).click();
+  const box=p.locator('dialog.sr-feedback'),note=box.locator('.sfb-note');await note.fill('这一句的配音对不上');
+  const at=await note.boundingBox(),edge=await box.boundingBox();
+  await p.mouse.move(at.x+60,at.y+16);await p.mouse.down();await p.mouse.move(edge.x-40,at.y+16,{steps:5});await p.mouse.up();await p.waitForTimeout(200);
+  assert.equal(await box.count(),1,'拖选文字不关窗口');assert.equal(await note.inputValue(),'这一句的配音对不上');
+  await p.mouse.click(edge.x-40,at.y+16);await box.waitFor({state:'detached'});
+  await v.close();
+}
+
 async function keep(){
   const v=await visit(),{p}=v;await v.open(NOVEL);
   await p.locator('[data-row] > p').first().evaluate(line=>{const range=document.createRange();range.selectNodeContents(line);const chosen=getSelection();chosen.removeAllRanges();chosen.addRange(range);});
@@ -272,7 +284,7 @@ async function battle(){
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));url='http://127.0.0.1:'+server.address().port;
   browser=await chromium.launch({headless:true,channel:'msedge',args:['--mute-audio']});
   try{
-    const only=process.env.PGR_TEST_ONLY?.split(','),queue=[review,answers,listen,book,small,voice,keep,onward,battle].filter(run=>!only||only.includes(run.name));
+    const only=process.env.PGR_TEST_ONLY?.split(','),queue=[review,answers,listen,book,small,feedback,voice,keep,onward,battle].filter(run=>!only||only.includes(run.name));
     await Promise.all([1,2].map(async()=>{
       for(let run;run=queue.shift();)try{await run();console.log('ok',run.name);}
       catch(e){process.exitCode=1;console.error('FAIL',run.name,String(e.message||e).slice(0,500),String(e.stack).match(/test-reading-page\.cjs:\d+/g)?.slice(0,3).join(' '));}

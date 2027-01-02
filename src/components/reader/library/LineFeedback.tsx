@@ -268,6 +268,7 @@ export default function LineFeedback({
 }: Props) {
   const box = useRef<HTMLDialogElement>(null);
   const previous = useRef<HTMLElement | null>(null);
+  const pressedOutside = useRef(false);
   const copyTimer = useRef<number>(undefined);
   const titleId = useId();
   const noteId = useId();
@@ -339,7 +340,9 @@ export default function LineFeedback({
 
   return <dialog ref={box} className="sr-feedback" aria-labelledby={titleId}
     onCancel={event => { event.preventDefault(); event.stopPropagation(); close(); }}
-    onClick={event => { event.stopPropagation(); if (event.target === box.current) close(); }}>
+    onPointerDown={event => { pressedOutside.current = event.target === box.current; }}
+    // 在输入框里拖选文字，到窗口外面才松手，也会算点在窗口上。按下也在外面才关。
+    onClick={event => { event.stopPropagation(); if (event.target === box.current && pressedOutside.current) close(); }}>
     <header className="sfb-head">
       <div className="sfb-title">
         <ControlIcon name="warn" size={18}/>

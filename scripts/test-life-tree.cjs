@@ -358,6 +358,9 @@ async function timeline(){
   assert.equal(await p.locator('.lt-era-map').count(),139);assert.equal(await p.locator('[data-event=crimson] .lt-era-map').getAttribute('href'),'https://gray-raven-fan-club.github.io/pgr-story-map/map/#e-crimson');
   // Something remembered leads to its event, and Escape closes the search only.
   await p.locator('.lt-era .lt-search-open').click();await p.locator('.lt-era input[type=search]').fill('千子');{const found=await p.locator('.lt-era .lt-result span').allInnerTexts();assert(['海洋博物馆，红潮入海','再临海洋博物馆'].every(t=>found.includes(t)),found.join())}
+  // The Enter that ends a word in an input method is not yet an answer. Safari tells it by 229 alone.
+  for(const how of [{isComposing:true},{keyCode:229}])await p.locator('.lt-era input[type=search]').evaluate((input,how)=>{input.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true,...how}))},how);
+  assert.equal(await p.locator('.lt-era .lt-search').count(),1,'the search stays while a word is being typed');
   await p.keyboard.press('Escape');await p.locator('.lt-era .lt-search').waitFor({state:'detached'});assert(await p.locator('.lt-era').isVisible());
   await p.keyboard.press('Enter');await p.locator('.lt-era input[type=search]').fill('第一次红潮');await p.keyboard.press('Enter');assert.equal(await p.evaluate(()=>document.activeElement.dataset.event),'crimson');
   // Counterparts stand on one line, and one leads to the other.
