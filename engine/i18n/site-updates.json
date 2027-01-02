@@ -1,5 +1,19 @@
 [
   {
+    "date": "2027-01-02",
+    "new": [
+      {"zh": "阅读指南加了动图", "tw": "閱讀指南加了動圖", "ja": "読み方ガイドに動画を追加", "ko": "읽기 가이드에 영상 추가", "en": "Video demos in the reading guide"},
+      {"zh": "搜索能按阵营筛选", "tw": "搜尋能按陣營篩選", "ja": "所属で検索を絞り込み", "ko": "소속별 검색 필터", "en": "Filter search by faction"}
+    ],
+    "better": [
+      {"zh": "竖屏沉浸式画面", "tw": "直式沉浸式畫面", "ja": "縦画面の没入モード", "ko": "세로 화면 몰입 모드", "en": "Better portrait immersive view"}
+    ],
+    "fixed": [
+      {"zh": "手机倍速语音卡住", "tw": "手機倍速語音卡住", "ja": "スマホの倍速音声が止まる", "ko": "휴대폰 배속 음성 멈춤", "en": "Sped-up voice stalling on phones"},
+      {"zh": "3D目录滚动卡顿", "tw": "3D目錄捲動卡頓", "ja": "3D目次のスクロールのカクつき", "ko": "3D 목차 스크롤 끊김", "en": "Stutter when scrolling the 3D directory"}
+    ]
+  },
+  {
     "date": "2027-01-01",
     "new": [
       {"zh": "战斗台词", "tw": "戰鬥台詞", "ja": "バトル中のセリフ", "ko": "전투 대사", "en": "Battle lines"},
